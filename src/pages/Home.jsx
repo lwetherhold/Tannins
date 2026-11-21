@@ -1,0 +1,133 @@
+import { Link } from "react-router-dom";
+import PhotoSlot from "../components/PhotoSlot.jsx";
+import { species } from "../data/content.js";
+
+export default function Home() {
+  return (
+    <main className="page">
+      <section className="hero wrap">
+        <div className="eyebrow">CS 559 · fish ethics · blackwater</div>
+        <h1>tannins</h1>
+        <p className="lede">
+          Drop in a tank photo. See which animals the models think are in the
+          water. Then read a care guide that does not come from a chain pet
+          shop.
+        </p>
+        <div className="row">
+          <Link className="btn" to="/scan">
+            Identify a photo
+          </Link>
+          <Link className="btn ghost" to="/guides">
+            Browse care guides
+          </Link>
+        </div>
+        <div className="row" style={{ marginTop: "1.1rem" }}>
+          {species.map((s) => (
+            <Link className="chip" key={s.slug} to={`/guides/${s.slug}`}>
+              {s.commonName}
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <div className="wrap">
+        <div className="bento">
+          <PhotoSlot
+            className="wide"
+            variant="community"
+            caption="placeholder · blackwater community tank"
+          />
+          <PhotoSlot variant="shrimp" caption="placeholder · neo skittles" />
+          <PhotoSlot variant="frog" caption="placeholder · African dwarf frog" />
+          <PhotoSlot variant="betta" caption="placeholder · betta in botanicals" />
+          <PhotoSlot empty emptyText="your tank photo could sit here" caption="empty slot" />
+        </div>
+
+        <section className="section">
+          <div className="kicker">how a visit works</div>
+          <h2>Photo in. Care out.</h2>
+          <div className="grid three steps">
+            <article className="card">
+              <h3>Look at a picture</h3>
+              <p>
+                Upload a photo or click one of the sample tanks. The prototype
+                is built for one frame, not a live camera yet.
+              </p>
+            </article>
+            <article className="card">
+              <h3>Compare methods</h3>
+              <p>
+                Toggle HOG + SVM, a CNN, or YOLO. The research question is
+                which one actually sees shrimp, frogs, and fish in stained
+                water.
+              </p>
+            </article>
+            <article className="card">
+              <h3>Open the honest guide</h3>
+              <p>
+                Habitat, tank size, diet, tank mates, and sources. Bettas do
+                not live in bowls. Goldfish are carp. Frogs need sand.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="split-head">
+            <div>
+              <div className="kicker">what we will try to recognize</div>
+              <h2>Fish, dwarf shrimp, frogs.</h2>
+            </div>
+            <Link className="btn tiny ghost" to="/guides">
+              All guides
+            </Link>
+          </div>
+          <div className="grid cards">
+            {species.slice(0, 6).map((s) => (
+              <Link className="card clickable" key={s.slug} to={`/guides/${s.slug}`}>
+                <PhotoSlot
+                  variant={s.art}
+                  empty={!s.hasPhoto}
+                  emptyText="dataset photo needed"
+                />
+                <div className="kicker" style={{ marginTop: "0.8rem" }}>
+                  {s.group}
+                </div>
+                <h3>{s.commonName}</h3>
+                <p className="tiny">{s.scientificName}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="section grid two">
+          <article className="card">
+            <div className="kicker">why this exists</div>
+            <h2>People get fed awful info at the register.</h2>
+            <p>
+              A betta, a goldfish, or a pleco goes home in a tiny tank with
+              rainbow gravel, fake plants, and the pineapple of death. Tannins
+              is supposed to answer “what is this animal” and then “what does
+              it actually need,” including what the water looks like where it
+              comes from.
+            </p>
+            <Link className="btn tiny" to="/about">
+              Read the ethics page
+            </Link>
+          </article>
+          <article className="card">
+            <div className="kicker">CS 559</div>
+            <h2>The experiment sits in the lab.</h2>
+            <p>
+              Classical vs deep models, confusion matrices, failure cases.
+              The website is the demo. The graded work is the comparison.
+            </p>
+            <Link className="btn tiny ghost" to="/lab">
+              Open the lab
+            </Link>
+          </article>
+        </section>
+      </div>
+    </main>
+  );
+}

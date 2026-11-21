@@ -1,0 +1,58 @@
+# Tannins — saved for later
+
+Things mentioned in this project that are **not done yet**. Check items off when finished.
+
+## Hosting and repo
+
+- [ ] Create the GitHub remote for this folder and push `main` (local `git init` may already be done).
+- [ ] Turn on **Settings → Pages → Source: GitHub Actions** after the first push so the deploy workflow can run.
+- [ ] Confirm the live URL (`https://<user-or-org>.github.io/Tannins/`) and that HashRouter routes (`#/scan`, `#/lab`, …) work on refresh.
+- [ ] Decide **public vs private** before opening the repo. Public needs a license check on iNaturalist and Roboflow images in `data/images/`. Private Pages may need GitHub Pro / Student Pack.
+
+## Live predictions (ONNX)
+
+- [ ] Export the trained ResNet-18 checkpoint to ONNX (fp32, then optionally quantized ~11 MB).
+- [ ] Load ONNX in the browser (e.g. onnxruntime-web) on the Scan page.
+- [ ] Replace staged Scan detections with a real upload → live class + confidence flow.
+- [ ] Decide whether HOG + SVM also runs in-browser or stays Lab-only / precomputed.
+
+## Bounding boxes and cropping
+
+- [ ] Hand-draw boxes for the 302 images with the local `/label` tool (`npm run dev` → Label).
+- [ ] Cropping experiment: train/eval HOG and/or CNN on box crops vs full frames (background-clutter hypothesis).
+- [ ] Optional detection extension using those boxes (YOLO stays out of the graded HOG vs ResNet comparison unless we change scope).
+
+## More species and data
+
+- [ ] Collect / ingest partner photos: **Danio, Molly, Guppy, Kuhli loach** (and frogs — ADF already in phase 1). Site care-guide stubs exist; classifier does not.
+- [ ] Find **public fish datasets** with checked licenses for remaining site species (Betta, goldfish, neon tetra, panda cory, chili rasbora, bristlenose, plus partner species as needed).
+- [ ] Expand the classifier past 2 classes so **top-5 accuracy** becomes meaningful (~6+ classes).
+- [ ] Wire Scan / Lab to real image folders for demos (beyond Lab’s precomputed JSON and example thumbs).
+- [ ] Optional: morph / species labels within shrimp or frogs (not needed while all frogs are ADF and all shrimp are neo).
+
+## Models and evaluation
+
+- [ ] Repeat key CNN runs with **several seeds** or k-fold to tighten intervals (single seed, 45 test photos today).
+- [ ] HSV / LAB color-feature variant (mentioned in the check-in, not implemented).
+- [ ] Use boxes (once drawn) in preprocessing, not only image-level labels.
+- [ ] Optional Python upload server (rejected for now in favor of Pages + later ONNX).
+
+## Site and product
+
+- [ ] Replace **staged Scan page** detections with real model output.
+- [ ] Fact-check and cite **care-guide draft copy** against reputable sources (not pet-shop cards).
+- [ ] Microfauna / food / pest scan idea (scuds, worms, etc.) — likely needs public data; may stay out of scope.
+- [ ] Fill check-in blanks: team name, your full name, Adelina’s last name.
+- [ ] Final report (≤8 pages, ≥5 related-work citations) once experiments settle.
+
+## Licensing and data hygiene
+
+- [ ] Verify **Roboflow** “Dwarf-Shrimp Detection Dataset” license before redistributing.
+- [ ] Check **per-observation iNaturalist** licenses before a public repo or public Pages source dump.
+- [ ] Spot-check image-level labels (filenames) by hand; they were confirmed at class level, not photo by photo.
+- [ ] Stronger near-duplicate / same-tank leakage checks if partner photos share sessions.
+
+## Docs / polish (only if still stale)
+
+- [ ] Keep `docs/project_checkin1/response1.txt` in sync when `response1.md` changes again.
+- [ ] Keep `docs/ai_tool_log.md` updated when AI helps with new chunks of work.

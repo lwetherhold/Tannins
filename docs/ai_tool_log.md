@@ -1,0 +1,34 @@
+# AI Tool Usage Log
+
+## 2026-10-29
+- Scaffolded the Tannins website as a Vite + React app (`package.json`, `vite.config.js`, `index.html`, `src/`).
+- Built a clickable prototype with a blackwater theme (dark brown gradient, round Sour Gummy and Fredoka type) and a tea-to-peat background.
+- Added pages for Home, Scan (staged sample detections with CNN, HOG + SVM, and YOLO toggles), Care guides, species detail, Microfauna, Lab, About, and 404.
+- Wrote draft species and care-guide copy and marked it as a draft to be checked against reputable sources.
+- Added staged sample detections and a placeholder metrics table so the flow can be clicked before any model exists.
+- Added placeholder photo slots and illustrated tank art for species and sample photos.
+- Ran the dev server and checked each page in the in-app browser.
+
+## 2026-10-30
+- Replaced the nav and favicon mark with a frog illustration based on the ADF preview art, then changed its color to dark brown.
+- Restarted the local dev server after it stopped.
+
+## 2026-11-19
+- Restarted the dev server on port 5173 with `--strictPort`.
+
+## 2026-11-20
+- Added placeholder panels to the Lab page for each rubric item: convergence curves, hyperparameter sensitivity, ablation table, data splits, and failure-case hypotheses.
+- Created `docs/project_checkin1/` with the check-in prompt, a Markdown draft, and a plain-text draft.
+- Added a Check-in route to the site and this AI tool log.
+- Chose the first build scope with the user: offline ML pipeline first, frog vs shrimp only, precomputed results shown on the site, images referenced from the HA1 folder and not copied into the repo.
+- Wrote `ml/` with four steps: `prepare_dataset.py` (labels from filenames, near-duplicate grouping, stratified 70/15/15 split), `train_hog_svm.py` (HOG + SVM sweeps, cell and orientation sensitivity, learning curve, validation only), `evaluate.py` (single test-split scoring, writes `src/data/labResults.json`), and `visualize.py` (report figures).
+- Ran the HOG + SVM pipeline on 302 HA1 photos (103 frogs, 199 shrimp). The first run gave 60% test accuracy; after adding a class-weight option to the sweep, the final HOG + SVM result is 68.9% test accuracy (95% CI 55.6–82.2%) and 0.602 macro F1 on 45 images. Results are reported as measured, not tuned to look better.
+- Wired the Lab page to the real results: comparison table, confusion matrix, learning and sensitivity curves, split counts, and the list of test errors. The CNN rows stay marked as pending.
+- Used an AI assistant to write the pipeline scripts, the Lab changes, and this log. The user reviewed the design choices. Labels come from filenames and were confirmed by the user, not checked image by image.
+- Made the project self-contained: added `ml/make_data.py`, which resizes the original photos (longest side 384 px) into `data/images/` (395 MB to 10 MB), and added `data/README.md` and `data/SOURCES.md`. Scripts now read from `data/images/` by default.
+- Added a class-weight option to the HOG + SVM sweep and reran it (validation macro F1 0.641 unbalanced vs 0.659 balanced).
+- Wrote the ResNet-18 pipeline: `ml/cnn_common.py`, `ml/train_cnn.py`, `ml/run_cnn_experiments.py` (learning-rate sweep and six ablations), and `ml/evaluate_cnn.py`. Ran it on CPU (nine runs, about 55 minutes). Learning rate and best epoch were chosen on validation macro F1. Test result: 91.1% accuracy (95% CI 82.2–97.8%), macro F1 0.900. Ablations are single runs on a 46-image validation and 45-image test set, so small differences are noise.
+- Rewrote the Lab page for both models (comparison, curves and tuning, ablation, splits, failure cases with example photos) and added `ml/export_site.py`, which writes `src/data/labResults.json` and copies thumbnails of our own test photos to `public/examples/`. Photos from iNaturalist and Roboflow are not shown on the site.
+- Built a local-only bounding-box labeling page at `/label` (draw, move, resize, undo, clear, save, no-animal flag) with a dev-server API that saves to `ml/labels/boxes.json`. The boxes are not used by any model yet.
+- Updated the check-in draft (sections 4, 5, 6, 8, 9, 10) with real data counts, results, and limitations, and regenerated `response1.txt` from the Markdown.
+- Disclosure: an AI assistant wrote the code in `ml/`, the site changes, and the docs. The user reviewed the design choices. Labels come from filenames and were confirmed by the user at the class level, not checked image by image.
