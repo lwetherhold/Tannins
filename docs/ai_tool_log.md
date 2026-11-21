@@ -32,3 +32,9 @@
 - Built a local-only bounding-box labeling page at `/label` (draw, move, resize, undo, clear, save, no-animal flag) with a dev-server API that saves to `ml/labels/boxes.json`. The boxes are not used by any model yet.
 - Updated the check-in draft (sections 4, 5, 6, 8, 9, 10) with real data counts, results, and limitations, and regenerated `response1.txt` from the Markdown.
 - Disclosure: an AI assistant wrote the code in `ml/`, the site changes, and the docs. The user reviewed the design choices. Labels come from filenames and were confirmed by the user at the class level, not checked image by image.
+
+## 2026-11-21
+- Added partner species stubs on the site (danio, molly, guppy, kuhli loach; frogs already present as ADF) and updated the check-in candidate list.
+- Set up GitHub Pages: HashRouter, Vite base /Tannins/ under GitHub Actions, .github/workflows/deploy.yml, TODO.md, git init on main.
+- Disclosure: AI assistant wrote these changes; team reviews before submit.
+
