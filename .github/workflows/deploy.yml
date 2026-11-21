@@ -16,10 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -33,16 +30,23 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
-      # enablement: true turns Pages on with "GitHub Actions" as the source if it
-      # was never set (or was still on "Deploy from a branch").
+      # enablement: true turns Pages on with "GitHub Actions" as the source if needed.
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: ./dist
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
