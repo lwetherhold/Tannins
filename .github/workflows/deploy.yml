@@ -33,8 +33,12 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
+      # enablement: true turns Pages on with "GitHub Actions" as the source if it
+      # was never set (or was still on "Deploy from a branch").
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
