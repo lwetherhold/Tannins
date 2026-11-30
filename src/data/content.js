@@ -611,19 +611,22 @@ export const models = [
     id: "cnn",
     name: "CNN",
     kind: "Deep learning",
-    blurb: "Species classification on cropped animals. The planned deep baseline.",
+    blurb:
+      "ResNet-18 ONNX in the browser. Upload a photo for a live frog-vs-shrimp prediction. Sample tanks without an upload stay staged.",
   },
   {
     id: "hog",
     name: "HOG + SVM",
     kind: "Classical",
-    blurb: "Histogram of oriented gradients with a support vector machine. The planned classical baseline.",
+    blurb:
+      "Classical baseline used in the Lab comparison. Scan results for this toggle are still staged; real scores are on the Lab page.",
   },
   {
     id: "yolo",
     name: "YOLO",
     kind: "Detection",
-    blurb: "Optional extension from the earlier frog/shrimp detector. Finds several animals in one frame.",
+    blurb:
+      "Optional detection extension. Not part of the graded HOG vs ResNet comparison; Scan results stay staged.",
   },
 ];
 

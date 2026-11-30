@@ -4,16 +4,16 @@ Things mentioned in this project that are **not done yet**. Check items off when
 
 ## Hosting and repo
 
-- [ ] Create the GitHub remote for this folder and push `main` (local `git init` may already be done).
-- [ ] Turn on **Settings → Pages → Source: GitHub Actions** after the first push so the deploy workflow can run.
-- [ ] Confirm the live URL (`https://<user-or-org>.github.io/Tannins/`) and that HashRouter routes (`#/scan`, `#/lab`, …) work on refresh.
-- [ ] Decide **public vs private** before opening the repo. Public needs a license check on iNaturalist and Roboflow images in `data/images/`. Private Pages may need GitHub Pro / Student Pack.
+- [x] Create the GitHub remote for this folder and push `main` (`lwetherhold/Tannins`).
+- [x] Turn on Pages via GitHub Actions (deploy workflow live).
+- [x] Confirm the live URL: https://lwetherhold.github.io/Tannins/ (HashRouter routes work).
+- [ ] Decide **public vs private** / license cleanup. Repo is currently **public**, so iNaturalist and Roboflow images in `data/images/` still need a license check (or removal).
 
 ## Live predictions (ONNX)
 
-- [ ] Export the trained ResNet-18 checkpoint to ONNX (fp32, then optionally quantized ~11 MB).
-- [ ] Load ONNX in the browser (e.g. onnxruntime-web) on the Scan page.
-- [ ] Replace staged Scan detections with a real upload → live class + confidence flow.
+- [x] Export the trained ResNet-18 checkpoint to ONNX (`ml/export_onnx.py` → `public/models/resnet18_adf_neo_int8.onnx` ~11 MB).
+- [x] Load ONNX in the browser (`onnxruntime-web`) on the Scan page for uploads.
+- [x] Upload → live frog/shrimp class + confidence on Scan (CNN tab). Sample tanks / HOG / YOLO stay staged.
 - [ ] Decide whether HOG + SVM also runs in-browser or stays Lab-only / precomputed.
 
 ## Bounding boxes and cropping
@@ -24,7 +24,8 @@ Things mentioned in this project that are **not done yet**. Check items off when
 
 ## More species and data
 
-- [ ] Collect / ingest partner photos: **Danio, Molly, Guppy, Kuhli loach** (and frogs — ADF already in phase 1). Site care-guide stubs exist; classifier does not.
+- [x] Set up species-level drop folders: `data/incoming/{danio,molly,guppy,kuhli-loach,african-dwarf-frog,neocaridina}/`.
+- [ ] Collect / ingest partner photos into those folders, then resize into `data/images/` and retrain. Site care-guide stubs exist; classifier does not yet include the new fish.
 - [ ] Find **public fish datasets** with checked licenses for remaining site species (Betta, goldfish, neon tetra, panda cory, chili rasbora, bristlenose, plus partner species as needed).
 - [ ] Expand the classifier past 2 classes so **top-5 accuracy** becomes meaningful (~6+ classes).
 - [ ] Wire Scan / Lab to real image folders for demos (beyond Lab’s precomputed JSON and example thumbs).
@@ -39,7 +40,7 @@ Things mentioned in this project that are **not done yet**. Check items off when
 
 ## Site and product
 
-- [ ] Replace **staged Scan page** detections with real model output.
+- [x] Replace staged Scan CNN path with real ONNX on uploads (HOG/YOLO/samples still staged).
 - [ ] Fact-check and cite **care-guide draft copy** against reputable sources (not pet-shop cards).
 - [ ] Microfauna / food / pest scan idea (scuds, worms, etc.) — likely needs public data; may stay out of scope.
 - [ ] Fill check-in blanks: team name, your full name, Adelina’s last name.

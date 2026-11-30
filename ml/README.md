@@ -31,6 +31,7 @@ python ml/run_cnn_experiments.py    # 4. ResNet-18: learning-rate sweep, then ab
 python ml/evaluate_cnn.py           # 5. score the ResNet-18 runs on val and test
 python ml/export_site.py            # 6. write src/data/labResults.json and public/examples/ for the website
 python ml/visualize.py              # 7. figures for the report (ml/figures/)
+python ml/export_onnx.py            # 8. ONNX for the Scan page (public/models/, ~11 MB int8)
 ```
 
 Steps 1 to 3 are enough for the baseline alone. `run_cnn_experiments.py` takes about 40 minutes on a CPU
@@ -49,6 +50,7 @@ To train a single ResNet-18 configuration: `python ml/train_cnn.py --name demo -
 | `evaluate_cnn.py` | CNN checkpoints, val + **test** images | `results/cnn/cnn_eval.json` |
 | `export_site.py` | `results/` JSON | `src/data/labResults.json`, `public/examples/` |
 | `visualize.py` | `results/` JSON | `figures/*.png` |
+| `export_onnx.py` | `models/cnn_lr_0.0003.pt` | `public/models/resnet18_adf_neo_int8.onnx` (+ meta JSON) |
 
 ## Protocol
 

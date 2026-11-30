@@ -38,3 +38,9 @@
 - Set up GitHub Pages: HashRouter, Vite base /Tannins/ under GitHub Actions, .github/workflows/deploy.yml, TODO.md, git init on main.
 - Disclosure: AI assistant wrote these changes; team reviews before submit.
 
+
+## 2026-11-30
+- Exported best ResNet-18 (lr_0.0003) to ONNX via ml/export_onnx.py (fp32 ~45 MB gitignored; int8 ~11 MB in public/models/).
+- Wired Scan page CNN uploads to live in-browser inference with onnxruntime-web from CDN.
+- Disclosure: AI assistant wrote the export script and Scan wiring; team reviews before submit.
+

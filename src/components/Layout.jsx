@@ -84,7 +84,7 @@ export default function Layout() {
           <div>
             <div className="wordmark">tannins</div>
             <p className="tiny">
-              Prototype. The HOG + SVM and ResNet-18 results on the Lab page are real; the Scan page still shows staged detections. Care text is a
+              Prototype. Lab results are real. Scan CNN runs live ONNX on uploads (frog vs shrimp); samples and HOG/YOLO stay staged. Care text is a
               draft for layout, to be sourced from ethical guides.
             </p>
           </div>

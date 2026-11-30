@@ -1,0 +1,33 @@
+{
+  "file": "resnet18_adf_neo_int8.onnx",
+  "fp32File": "resnet18_adf_neo.onnx",
+  "checkpoint": "lr_0.0003",
+  "classes": [
+    "adf",
+    "neo"
+  ],
+  "labels": {
+    "adf": "African dwarf frog",
+    "neo": "Neocaridina shrimp"
+  },
+  "slugs": {
+    "adf": "african-dwarf-frog",
+    "neo": "neocaridina"
+  },
+  "imgSize": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "seed": 42,
+  "inputName": "input",
+  "outputName": "logits",
+  "task": "binary classification: African dwarf frog vs Neocaridina shrimp",
+  "note": "Whole-image classifier. No bounding boxes. Softmax over logits in the browser."
+}

@@ -6,3 +6,5 @@ matplotlib
 joblib
 torch
 torchvision
+onnx
+onnxruntime

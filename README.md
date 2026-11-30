@@ -15,8 +15,9 @@ npm run dev
 ```
 
 Opens at [http://localhost:5173](http://localhost:5173). Results on the Lab page are precomputed
-(`src/data/labResults.json`), so the site needs no model at runtime and can be hosted as static files.
-Client routes use a hash (`#/scan`, `#/lab`) so they work on GitHub Pages.
+(`src/data/labResults.json`). The Scan page can also run a live ResNet-18 ONNX model in the browser when
+you upload a photo (frog vs shrimp; ~11 MB int8 under `public/models/`). Client routes use a hash
+(`#/scan`, `#/lab`) so they work on GitHub Pages.
 
 When the dev server is running, a **Label** link appears in the nav. It opens a tool for drawing bounding boxes
 around animals. Boxes save to `ml/labels/boxes.json`. The tool works only on your own computer (the save API

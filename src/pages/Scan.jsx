@@ -1,7 +1,8 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import TankArt from "../components/TankArt.jsx";
 import { models, resolveDetection, sampleScans } from "../data/content.js";
+import { classifyImage, warmupCnn } from "../lib/cnnInfer.js";
 
 export default function Scan() {
   const inputRef = useRef(null);
@@ -10,25 +11,64 @@ export default function Scan() {
   const [phase, setPhase] = useState("ready");
   const [activeIndex, setActiveIndex] = useState(0);
   const [uploadUrl, setUploadUrl] = useState("");
+  const [uploadFile, setUploadFile] = useState(null);
   const [hot, setHot] = useState(false);
+  const [liveDets, setLiveDets] = useState(null);
+  const [error, setError] = useState("");
+  const [status, setStatus] = useState("");
 
   const sample = sampleScans.find((s) => s.id === sampleId) || sampleScans[0];
-  const detections = useMemo(() => {
+  const stagedDetections = useMemo(() => {
     const raw = sample.detections[modelId] || [];
     return raw.map(resolveDetection);
   }, [sample, modelId]);
 
+  const detections = liveDets ?? stagedDetections;
   const active = detections[activeIndex] || detections[0];
+  const liveCnn = modelId === "cnn" && Boolean(uploadFile);
 
-  function runIdentify() {
-    setPhase("analyzing");
+  useEffect(() => {
+    warmupCnn();
+  }, []);
+
+  async function runIdentify() {
+    setError("");
     setActiveIndex(0);
-    window.setTimeout(() => setPhase("results"), 1400);
+
+    if (modelId === "cnn" && uploadFile) {
+      setPhase("analyzing");
+      setStatus("Loading the ResNet-18 ONNX model…");
+      try {
+        const pred = await classifyImage(uploadFile);
+        setStatus("");
+        const det = resolveDetection({
+          slug: pred.slug,
+          conf: pred.confidence,
+          box: [8, 8, 84, 84],
+          live: true,
+        });
+        det.probs = pred.probs;
+        setLiveDets([det]);
+        setPhase("results");
+      } catch (err) {
+        setPhase("ready");
+        setStatus("");
+        setError(err?.message || String(err));
+      }
+      return;
+    }
+
+    setLiveDets(null);
+    setPhase("analyzing");
+    window.setTimeout(() => setPhase("results"), 900);
   }
 
   function chooseSample(id) {
     setSampleId(id);
     setUploadUrl("");
+    setUploadFile(null);
+    setLiveDets(null);
+    setError("");
     setPhase("ready");
     setActiveIndex(0);
   }
@@ -37,6 +77,9 @@ export default function Scan() {
     if (!file) return;
     const url = URL.createObjectURL(file);
     setUploadUrl(url);
+    setUploadFile(file);
+    setLiveDets(null);
+    setError("");
     setSampleId("skittles");
     setPhase("ready");
   }
@@ -47,12 +90,14 @@ export default function Scan() {
         <div className="kicker">identify</div>
         <div className="split-head">
           <h2>Scan a tank photo.</h2>
-          <span className="chip quiet">prototype · staged detections</span>
+          <span className={`chip quiet ${liveCnn ? "tag-partial" : ""}`}>
+            {liveCnn ? "CNN · live ONNX" : "prototype · staged when no upload"}
+          </span>
         </div>
         <p>
-          Pick a sample, or drop your own picture. Then run a method. Boxes and
-          scores are fake right now so the flow can be clicked. Real inference
-          comes after the dataset is locked.
+          Upload a photo and run the CNN for a live ResNet-18 prediction (frog vs
+          shrimp). Sample tanks and HOG / YOLO still use staged detections so the
+          flow can be clicked without a photo.
         </p>
 
         <div className="tabs">
@@ -62,7 +107,10 @@ export default function Scan() {
               className={`chip ${modelId === m.id ? "active" : ""}`}
               onClick={() => {
                 setModelId(m.id);
+                setLiveDets(null);
                 setActiveIndex(0);
+                setPhase("ready");
+                setError("");
               }}
             >
               {m.name}
@@ -70,6 +118,13 @@ export default function Scan() {
           ))}
         </div>
         <p className="tiny muted">{models.find((m) => m.id === modelId)?.blurb}</p>
+        {modelId === "cnn" && !uploadFile && (
+          <p className="tiny muted">
+            Upload a photo to run the real ONNX model. Without an upload, the CNN
+            tab shows staged sample results.
+          </p>
+        )}
+        {error && <p className="tiny" style={{ color: "var(--blush)" }}>{error}</p>}
 
         <div className="scan-layout">
           <section className="card">
@@ -78,7 +133,7 @@ export default function Scan() {
                 <div>
                   <div className="spinner" />
                   <h3>reading the water…</h3>
-                  <p className="tiny">Settling tea, looking for fins and legs.</p>
+                  <p className="tiny">{status || "Settling tea, looking for fins and legs."}</p>
                 </div>
               </div>
             ) : (
@@ -112,7 +167,13 @@ export default function Scan() {
                       </button>
                     ))}
                 </div>
-                <p className="caption">{uploadUrl ? "Your upload" : sample.note}</p>
+                <p className="caption">
+                  {uploadUrl
+                    ? liveDets
+                      ? "Your upload · live ResNet-18 ONNX"
+                      : "Your upload"
+                    : sample.note}
+                </p>
                 <div className="row left" style={{ marginTop: "0.8rem" }}>
                   <button className="btn" onClick={runIdentify}>
                     Run identification
@@ -148,7 +209,7 @@ export default function Scan() {
                 >
                   <div>
                     <div className="kicker">or drop a file here</div>
-                    <p className="tiny">jpg, png, heic · one frame</p>
+                    <p className="tiny">jpg, png · one frame · frog or shrimp</p>
                   </div>
                 </div>
               </>
@@ -172,7 +233,7 @@ export default function Scan() {
 
             {phase === "results" ? (
               <>
-                <div className="kicker">detections</div>
+                <div className="kicker">{liveDets ? "live prediction" : "detections"}</div>
                 <div className="det-list">
                   {detections.map((det, i) => (
                     <button
@@ -183,12 +244,19 @@ export default function Scan() {
                       <b>{det.animal.commonName}</b>
                       <div className="tiny muted">
                         {Math.round(det.conf * 100)}% · {det.animal.scientificName}
+                        {det.live ? " · ONNX" : ""}
                         {det.limited ? " · limited class" : ""}
                         {det.falsePositive ? " · likely false positive" : ""}
                       </div>
                     </button>
                   ))}
                 </div>
+                {liveDets?.[0]?.probs && (
+                  <p className="tiny muted" style={{ marginTop: "0.75rem" }}>
+                    Frog {Math.round(liveDets[0].probs.adf * 100)}% · Shrimp{" "}
+                    {Math.round(liveDets[0].probs.neo * 100)}%
+                  </p>
+                )}
                 {active?.animal?.slug && active.animal.group !== "microfauna" ? (
                   <Link
                     className="btn"
@@ -209,8 +277,8 @@ export default function Scan() {
               </>
             ) : (
               <p className="tiny muted">
-                Results land here after you run a method. Click a box to jump
-                into a care guide.
+                Results land here after you run a method. Upload + CNN uses the
+                real model; everything else is staged.
               </p>
             )}
           </aside>

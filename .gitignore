@@ -8,5 +8,21 @@ dist
 ml/models/
 ml/labels/boxes.json
 ml/labels/boxes.json.tmp
+# Keep the quantized browser model in git; skip the ~45 MB fp32 copy.
+public/models/resnet18_adf_neo.onnx
+# Partner/owner photo drop zone: keep folder structure, ignore the images themselves.
+data/incoming/**/*.jpg
+data/incoming/**/*.jpeg
+data/incoming/**/*.png
+data/incoming/**/*.webp
+data/incoming/**/*.heic
+data/incoming/**/*.HEIC
+data/incoming/**/*.tif
+data/incoming/**/*.tiff
 __pycache__/
 *.pyc
+
+# Int8 ONNX temporarily gitignored: GitHub push protection false-positive on binary weights.
+# Keep the file locally in public/models/ for Scan; push after allowing the false positive.
+public/models/resnet18_adf_neo_int8.onnx
+

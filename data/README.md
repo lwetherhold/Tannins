@@ -3,6 +3,9 @@
 `images/` holds 302 resized JPEG copies (longest side 384 px) for the phase-1 frog vs shrimp task.
 Labels come from filename prefixes. Full per-file origins are in `SOURCES.md`.
 
+`incoming/` is the species-level drop zone for new photos (danio, molly, guppy, kuhli loach, plus more frogs/shrimp).
+See [`incoming/README.md`](incoming/README.md). Image files there stay local (gitignored); only the empty folders are tracked.
+
 | Prefix | Class | Count | Origin |
 | --- | --- | --- | --- |
 | `own_frog_*` | African dwarf frog | 85 | Project owner's own photos |
