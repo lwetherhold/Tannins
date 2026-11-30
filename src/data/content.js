@@ -228,8 +228,8 @@ export const species = [
   },
   {
     slug: "danio",
-    commonName: "Danio",
-    scientificName: "Danio rerio (zebra) and close relatives",
+    commonName: "Zebra danio",
+    scientificName: "Danio rerio",
     group: "fish",
     art: "danio",
     hasPhoto: false,
@@ -237,13 +237,13 @@ export const species = [
     minGal: "10+ shoal",
     temp: "64–77°F",
     summary:
-      "Active midwater shoaling fish. Zebra danios are hardy, but they still need a group, swimming room, and a lid — they jump.",
+      "Gray / wild-type zebra danios — active midwater shoaling fish. Hardy, but they still need a group, swimming room, and a lid — they jump.",
     ethics:
       "Not a 'beginner fish' excuse for a tiny unfiltered bowl. Keep them in a shoal with a long tank so they can sprint.",
     wild: {
-      range: "South Asia — streams and floodplains, depending on species.",
+      range: "South Asia — streams and floodplains.",
       water: "Cooler to temperate tropical; they tolerate a range but hate sudden swings.",
-      notes: "Wild-type stripes and long-fin fancy strains are the same care problem: space and a group.",
+      notes: "Partner data targets gray zebra (wild-type) danios, not every Danio species or long-fin fancy.",
     },
     tank: {
       volume: "10 gallons minimum for a small group; longer is better than tall",
@@ -261,7 +261,7 @@ export const species = [
     sources: [
       { name: "Seriously Fish", kind: "species profile" },
       { name: "FishBase", kind: "biology" },
-      { name: "Partner photos", kind: "images", note: "team member has photos; not in the classifier yet" },
+      { name: "Partner photos", kind: "images", note: "gray zebra danio only; not in the classifier yet" },
     ],
   },
   {
@@ -275,13 +275,13 @@ export const species = [
     minGal: "20+",
     temp: "72–82°F",
     summary:
-      "Livebearers sold as short-fin or sailfin mollies. They need stable, mineral-rich water and room — they are not nano fish.",
+      "Orange-and-black mollies for this project’s partner set. Livebearers need stable, mineral-rich water and room — they are not nano fish.",
     ethics:
       "Do not keep them in cups, vases, or 'desktop' tanks. They produce fry constantly, so plan for population or separate sexes.",
     wild: {
       range: "Coastal and inland fresh to brackish waters of the Americas, depending on species.",
       water: "Hard, alkaline water suits most aquarium strains. Some wild forms use brackish.",
-      notes: "Shop 'mollies' are often hybrids. Care still means space, minerals, and filtration.",
+      notes: "Partner photos: orange and black only. Platy is a separate class.",
     },
     tank: {
       volume: "20 gallons and up for a small group",
@@ -299,7 +299,45 @@ export const species = [
     sources: [
       { name: "Seriously Fish", kind: "species profile" },
       { name: "r/Aquariums", kind: "community" },
-      { name: "Partner photos", kind: "images", note: "team member has photos; not in the classifier yet" },
+      { name: "Partner photos", kind: "images", note: "orange and black only; not in the classifier yet" },
+    ],
+  },
+  {
+    slug: "platy",
+    commonName: "Platy",
+    scientificName: "Xiphophorus maculatus / X. variatus",
+    group: "fish",
+    art: "molly",
+    hasPhoto: false,
+    status: "partner-photos",
+    minGal: "10+",
+    temp: "70–82°F",
+    summary:
+      "Orange-and-black platies for this project’s partner set. Peaceful livebearers that still need a real, cycled tank — not a cup.",
+    ethics:
+      "Same livebearer reality as mollies and guppies: fry, stable water, and no dumping into local waterways.",
+    wild: {
+      range: "Mexico and Central America; aquarium strains are highly domesticated.",
+      water: "Warm, hard, alkaline water suits most shop strains.",
+      notes: "Partner photos: orange and black only. Separate class from molly.",
+    },
+    tank: {
+      volume: "10 gallons and up for a small group",
+      temp: "70–82°F (21–28°C)",
+      params: "Hard water · stable · well filtered",
+      scape: "Plants for cover, open swimming space",
+      extras: "They hybridize with swordtails; keep that in mind for breeding projects.",
+    },
+    diet: "Omnivore flakes/pellets plus veg and occasional frozen. Varied diet keeps color.",
+    behavior: "Peaceful midwater livebearers. Males may chase; females drop fry often.",
+    compatibility:
+      "Other peaceful community fish that share hard water. Adult shrimp may coexist; shrimplets usually will not.",
+    visual:
+      "Compact livebearer body, often rounder than a guppy. Orange-and-black patterns are the partner target; easy to confuse with mollies in a blurry phone crop.",
+    sources: [
+      { name: "Seriously Fish", kind: "species profile" },
+      { name: "r/Aquariums", kind: "community" },
+      { name: "Partner photos", kind: "images", note: "orange and black only; not in the classifier yet" },
     ],
   },
   {

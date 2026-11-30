@@ -1,23 +1,24 @@
 # Incoming photos (species-level labels)
 
-Drop photos into the folder that matches the animal. **One species (or common aquarium kind) per folder** — not every color morph.
+Drop photos into the folder that matches the animal. **One class per folder.** Partner scope is narrowed below — only collect those types.
 
-| Folder | Class to use | Notes |
-| --- | --- | --- |
-| `african-dwarf-frog/` | African dwarf frog | Already in phase-1 classifier (`own_frog_*` / `frog_inat*`) |
-| `neocaridina/` | Neocaridina shrimp | Already in phase-1 (`own_shrimp_*` / `neo_inat*` / `rf_neo_*`) |
-| `danio/` | Danio (zebra / common aquarium danio) | Partner photos — not in classifier yet |
-| `molly/` | Molly | Partner photos — not in classifier yet |
-| `guppy/` | Guppy | Partner photos — not in classifier yet |
-| `kuhli-loach/` | Kuhli loach | Partner photos — not in classifier yet |
+| Folder | Class to use | Collect only | Notes |
+| --- | --- | --- | --- |
+| `african-dwarf-frog/` | African dwarf frog | ADF | Already in phase-1 classifier |
+| `neocaridina/` | Neocaridina shrimp | Neo (any morph OK for now) | Already in phase-1 |
+| `danio/` | Zebra danio | **Gray zebra danio** | Partner — not wild-type-only if gray/silver wild-type stripes; skip fancy long-fin / other danio species |
+| `molly/` | Molly | **Orange and black** mollies | Partner — skip other colors |
+| `platy/` | Platy | **Orange and black** platies | Partner — separate class from molly |
+| `guppy/` | Guppy | Guppy (any common fancy OK unless partner narrows later) | Partner — not in classifier yet |
+| `kuhli-loach/` | Kuhli loach | Common kuhli / Pangio | Partner — not in classifier yet |
 
 ## Rules
 
 - Put **only that animal** in the photo when you can (or crop tight later).
 - Any filename is fine; we will rename/prefix when ingesting into `data/images/`.
 - Prefer JPG/PNG. HEIC is OK if we convert on ingest.
-- Do **not** mix species in one folder.
-- Do **not** make subfolders for color morphs (skittles vs cherry, fancy guppy colors, etc.).
+- Do **not** mix species in one folder (molly and platy are separate).
+- Stick to the color/type notes above for partner fish so the class stays consistent.
 
 ## After photos are here
 

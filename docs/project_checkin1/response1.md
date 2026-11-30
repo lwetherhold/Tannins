@@ -30,7 +30,7 @@ What makes the project interesting is that the vision comparison is paired with 
   - [ ] 3D vision
   - [ ] Others
 
-The candidate species list on the site is Betta, goldfish, neon tetra, panda cory, chili rasbora, bristlenose pleco, danio, molly, guppy, kuhli loach, Neocaridina shrimp, and African dwarf frog. A teammate already has photos for danio, molly, guppy, kuhli loach, and frogs. Only species with enough labeled photos will stay in the final classifier. Right now that is Neocaridina shrimp and African dwarf frog.
+The candidate species list on the site is Betta, goldfish, neon tetra, panda cory, chili rasbora, bristlenose pleco, zebra danio, molly, platy, guppy, kuhli loach, Neocaridina shrimp, and African dwarf frog. A teammate is collecting gray zebra danio, orange-and-black molly, orange-and-black platy, guppy, kuhli loach, and frogs. Only species with enough labeled photos will stay in the final classifier. Right now that is Neocaridina shrimp and African dwarf frog.
 
 ## 5. Dataset to Use
 

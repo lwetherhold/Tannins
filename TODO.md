@@ -24,8 +24,8 @@ Things mentioned in this project that are **not done yet**. Check items off when
 
 ## More species and data
 
-- [x] Set up species-level drop folders: `data/incoming/{danio,molly,guppy,kuhli-loach,african-dwarf-frog,neocaridina}/`.
-- [ ] Collect / ingest partner photos into those folders, then resize into `data/images/` and retrain. Site care-guide stubs exist; classifier does not yet include the new fish.
+- [x] Set up species-level drop folders: `data/incoming/{danio,molly,platy,guppy,kuhli-loach,african-dwarf-frog,neocaridina}/`.
+- [ ] Collect / ingest partner photos (**gray zebra danio**; **orange-and-black molly**; **orange-and-black platy**; guppy; kuhli), then resize into `data/images/` and retrain.
 - [ ] Find **public fish datasets** with checked licenses for remaining site species (Betta, goldfish, neon tetra, panda cory, chili rasbora, bristlenose, plus partner species as needed).
 - [ ] Expand the classifier past 2 classes so **top-5 accuracy** becomes meaningful (~6+ classes).
 - [ ] Wire Scan / Lab to real image folders for demos (beyond Lab’s precomputed JSON and example thumbs).

@@ -22,7 +22,3 @@ data/incoming/**/*.tiff
 __pycache__/
 *.pyc
 
-# Int8 ONNX temporarily gitignored: GitHub push protection false-positive on binary weights.
-# Keep the file locally in public/models/ for Scan; push after allowing the false positive.
-public/models/resnet18_adf_neo_int8.onnx
-
