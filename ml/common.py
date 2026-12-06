@@ -30,25 +30,71 @@ SEED = 42
 IMG_SIZE = 128  # every image is resized to IMG_SIZE x IMG_SIZE before HOG
 IMAGE_EXTS = {".jpg", ".jpeg", ".png"}
 
-# Phase-1 classes (frog vs shrimp). Labels come from filename prefixes.
+# Phase-1 binary classes (frog vs shrimp). Still used by the current HOG/CNN scripts.
 CLASSES = ("adf", "neo")
 CLASS_LABELS = {"adf": "African dwarf frog", "neo": "Neocaridina shrimp"}
+
+# Multi-class taxonomy (Adelina + shrimp). See src/data/labelClasses.json.
+LABEL_CLASSES_PATH = REPO_DIR / "src" / "data" / "labelClasses.json"
+_LABEL_CLASSES_CACHE: dict | None = None
 
 DEFAULT_HOG = {"orientations": 9, "pixels_per_cell": 8, "cells_per_block": 2}
 
 
-def label_for(filename: str) -> str | None:
-    """Return the class for a HA1 image filename, or None if it is not used."""
+def load_label_classes() -> dict:
+    global _LABEL_CLASSES_CACHE
+    if _LABEL_CLASSES_CACHE is None:
+        import json
+
+        _LABEL_CLASSES_CACHE = json.loads(LABEL_CLASSES_PATH.read_text(encoding="utf-8"))
+    return _LABEL_CLASSES_CACHE
+
+
+def taxonomy_id_for(filename: str) -> str | None:
+    """Return the preserved taxonomy id (e.g. dumbo_guppy, african_dwarf_frog)."""
     name = filename.lower()
     if name.startswith(("own_frog", "frog_inat")):
-        return "adf"
+        return "african_dwarf_frog"
     if name.startswith(("own_shrimp", "neo_inat", "rf_neo")):
+        return "neocaridina"
+    if name.startswith("adelina_"):
+        # adelina_<class>_<rest>.jpg — class may itself contain underscores
+        rest = filename[len("adelina_") :]
+        known = {c["id"] for c in load_label_classes()["classes"] if c["id"] != "no_fish"}
+        # longest match first so male_guppy wins over hypothetical male_
+        for cid in sorted(known, key=len, reverse=True):
+            if rest.lower().startswith(cid.lower() + "_") or rest.lower().startswith(cid.lower() + "."):
+                return cid
+            if rest.lower() == cid.lower() or Path(rest).stem.lower() == cid.lower():
+                return cid
+    return None
+
+
+def classifier_id_for(filename: str) -> str | None:
+    """Taxonomy id after merge map (dumbo_guppy → male_guppy)."""
+    tid = taxonomy_id_for(filename)
+    if not tid:
+        return None
+    for c in load_label_classes()["classes"]:
+        if c["id"] == tid:
+            return c.get("classifierId") or tid
+    return tid
+
+
+def label_for(filename: str) -> str | None:
+    """Phase-1 binary label (adf/neo), or None if the file is not in that task."""
+    tid = taxonomy_id_for(filename)
+    if tid == "african_dwarf_frog":
+        return "adf"
+    if tid == "neocaridina":
         return "neo"
     return None
 
 
 def source_for(filename: str) -> str:
     name = filename.lower()
+    if name.startswith("adelina_"):
+        return "partner"
     if name.startswith("own_"):
         return "personal"
     if name.startswith("rf_"):

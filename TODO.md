@@ -16,16 +16,33 @@ Things mentioned in this project that are **not done yet**. Check items off when
 - [x] Upload → live frog/shrimp class + confidence on Scan (CNN tab). Sample tanks / HOG / YOLO stay staged.
 - [ ] Decide whether HOG + SVM also runs in-browser or stays Lab-only / precomputed.
 
-## Bounding boxes and cropping
+## Bounding boxes and labeling
 
-- [ ] Hand-draw boxes for the 302 images with the local `/label` tool (`npm run dev` → Label).
-- [ ] Cropping experiment: train/eval HOG and/or CNN on box crops vs full frames (background-clutter hypothesis).
-- [ ] Optional detection extension using those boxes (YOLO stays out of the graded HOG vs ResNet comparison unless we change scope).
+- [x] Upgrade `/label`: per-box class, number-key hotkeys, export crops with 10% padding.
+- [x] Jump-to-filename dropdown, unreviewed-only filter, warn before leave with unsaved boxes.
+- [x] Auto-export crops on each save; list `data/partner_raw/` alongside `data/images/`.
+- [ ] Hand-draw / confirm boxes for the original ~302 frog/shrimp full frames (your set).
+- [ ] Review / confirm seeded Adelina boxes on partner raw frames (Save & next clears “seeded”).
+- [ ] After boxes: cropping experiment — train/eval on box crops vs full frames (background-clutter hypothesis).
+- [ ] Optional detection extension using those boxes.
+
+## After you finish labeling (main remaining ML work)
+
+1. **Retrain multi-class** — use taxonomy `classifierId` (dumbo → male_guppy; Endlers stay separate). Export new ONNX to `public/models/`.
+2. **Crop vs full-frame experiment** — report whether padded box crops beat full frames.
+3. **Eval write-up** — accuracy / confusion; multi-seed or k-fold if time.
+4. **Fill data gaps** if needed (molly missing; public licensed sets for Betta, goldfish, neon tetra, etc.).
+5. **Site polish** — fact-check care guides; fill check-in blanks; final report (≤8 pages, ≥5 citations).
+6. **Licenses** — Roboflow + per-observation iNaturalist before relying on a public dump.
+
+Phase-1 frog/shrimp Scan is already live. You are **not** “almost done” with the whole project: labeling is the bottleneck before the multi-class retrain and the final report. Tooling for labeling is done; the human box work + retrain + write-up are still ahead.
 
 ## More species and data
 
-- [x] Set up species-level drop folders: `data/incoming/{danio,molly,platy,guppy,kuhli-loach,african-dwarf-frog,neocaridina}/`.
-- [ ] Collect / ingest partner photos (**gray zebra danio**; **orange-and-black molly**; **orange-and-black platy**; guppy; kuhli), then resize into `data/images/` and retrain.
+- [x] Set up species-level drop folders + Adelina taxonomy (`src/data/labelClasses.json`).
+- [x] Ingest Adelina fish-detect crops (312) + annotations into Tannins (`ml/ingest_partner.py`).
+- [ ] Retrain multi-class model (keep Endlers separate; merge dumbo → male_guppy via classifierId).
+- [ ] Collect any remaining gaps (e.g. molly — not in her set).
 - [ ] Find **public fish datasets** with checked licenses for remaining site species (Betta, goldfish, neon tetra, panda cory, chili rasbora, bristlenose, plus partner species as needed).
 - [ ] Expand the classifier past 2 classes so **top-5 accuracy** becomes meaningful (~6+ classes).
 - [ ] Wire Scan / Lab to real image folders for demos (beyond Lab’s precomputed JSON and example thumbs).

@@ -3,8 +3,11 @@
 `images/` holds 302 resized JPEG copies (longest side 384 px) for the phase-1 frog vs shrimp task.
 Labels come from filename prefixes. Full per-file origins are in `SOURCES.md`.
 
-`incoming/` is the species-level drop zone for new photos (danio, molly, guppy, kuhli loach, plus more frogs/shrimp).
-See [`incoming/README.md`](incoming/README.md). Image files there stay local (gitignored); only the empty folders are tracked.
+`incoming/` is the species-level drop zone for new photos. See [`incoming/README.md`](incoming/README.md).
+Partner crops from Adelina’s [fish-detect](https://github.com/Adelina805/fish-detect) are ingested into `images/`
+as `adelina_<class>_*.jpg` (312 crops). Original box annotations: `ml/labels/partner_annotations.json`.
+Raw partner frames sync to `partner_raw/` (gitignored). Taxonomy: `src/data/labelClasses.json`
+(`dumbo_guppy` → `male_guppy` for training; Endlers stay separate).
 
 | Prefix | Class | Count | Origin |
 | --- | --- | --- | --- |

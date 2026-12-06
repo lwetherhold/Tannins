@@ -328,3 +328,10 @@ Collector / ingest scripts: `collect_test_images.py`, `fetch_roboflow_neos.py`, 
 | `rf_neo_023.jpg` | shrimp (Neocaridina) | Roboflow Universe (Neo-Caridina) |
 | `rf_neo_024.jpg` | shrimp (Neocaridina) | Roboflow Universe (Neo-Caridina) |
 | `rf_neo_025.jpg` | shrimp (Neocaridina) | Roboflow Universe (Neo-Caridina) |
+
+
+## Partner crops (Adelina805/fish-detect)
+
+Ingested by `ml/ingest_partner.py`. Filenames: `adelina_<class>_<crop>.jpg`.
+Original annotations: `ml/labels/partner_annotations.json`.
+Taxonomy kept as labeled (guppy subtypes separate; Endlers separate).

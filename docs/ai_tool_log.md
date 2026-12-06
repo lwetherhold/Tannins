@@ -44,3 +44,10 @@
 - Wired Scan page CNN uploads to live in-browser inference with onnxruntime-web from CDN.
 - Disclosure: AI assistant wrote the export script and Scan wiring; team reviews before submit.
 
+
+## 2026-12-06
+- Ingested Adelina805/fish-detect: 312 crops into data/images as adelina_<class>_*, partner_annotations.json, partner_raw gitignored.
+- Taxonomy in src/data/labelClasses.json; dumbo_guppy classifierId -> male_guppy; Endlers separate; original labels preserved in filenames.
+- Upgraded /label: per-box class, hotkeys 1-9/0/z/n/x, export crops with 10% padding (ml/export_label_crops.py).
+- Disclosure: AI assistant wrote ingest + label upgrades; team reviews.
+

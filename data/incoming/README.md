@@ -1,25 +1,23 @@
 # Incoming photos (species-level labels)
 
-Drop photos into the folder that matches the animal. **One class per folder.** Partner scope is narrowed below — only collect those types.
+Prefer Adelina’s taxonomy (also in `src/data/labelClasses.json`). Partner crops from
+[fish-detect](https://github.com/Adelina805/fish-detect) are already ingested into `data/images/`
+as `adelina_<class>_…jpg`.
 
-| Folder | Class to use | Collect only | Notes |
-| --- | --- | --- | --- |
-| `african-dwarf-frog/` | African dwarf frog | ADF | Already in phase-1 classifier |
-| `neocaridina/` | Neocaridina shrimp | Neo (any morph OK for now) | Already in phase-1 |
-| `danio/` | Zebra danio | **Gray zebra danio** | Partner — not wild-type-only if gray/silver wild-type stripes; skip fancy long-fin / other danio species |
-| `molly/` | Molly | **Orange and black** mollies | Partner — skip other colors |
-| `platy/` | Platy | **Orange and black** platies | Partner — separate class from molly |
-| `guppy/` | Guppy | Guppy (any common fancy OK unless partner narrows later) | Partner — not in classifier yet |
-| `kuhli-loach/` | Kuhli loach | Common kuhli / Pangio | Partner — not in classifier yet |
+| Folder / class id | Collect / notes |
+| --- | --- |
+| `african-dwarf-frog/` | ADF (also in phase-1) |
+| `neocaridina/` | Neo shrimp (phase-1) |
+| `zebra_danio` / `danio/` | Zebra danio |
+| `platy/` | Platy |
+| `male_guppy` / `female_guppy` / `dumbo_guppy` | Guppies — **dumbo merges to male_guppy for training**; original label stays in the filename |
+| `endler_guppy` | Keep **separate** from common guppies |
+| `betta/`, `neon_tetra/`, `golden_tetra/`, `kuhli_loach/` | As labeled in fish-detect |
 
-## Rules
+## Dumbo guppies
 
-- Put **only that animal** in the photo when you can (or crop tight later).
-- Any filename is fine; we will rename/prefix when ingesting into `data/images/`.
-- Prefer JPG/PNG. HEIC is OK if we convert on ingest.
-- Do **not** mix species in one folder (molly and platy are separate).
-- Stick to the color/type notes above for partner fish so the class stays consistent.
+Dumbo is a fancy **guppy morph** with oversized pectoral fins (“ears”). In the trade they are usually males. Same care as other guppies, so `classifierId` maps `dumbo_guppy` → `male_guppy`, while files keep `adelina_dumbo_guppy_…`.
 
-## After photos are here
+## After new photos land
 
-Tell the project to ingest them (resize into `data/images/`, update the split, retrain). Until then these folders are just a drop zone. Raw incoming files are gitignored so large dumps stay local.
+Run `python ml/ingest_partner.py` (or drop into these folders and tell the project to ingest).

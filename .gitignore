@@ -19,6 +19,10 @@ data/incoming/**/*.heic
 data/incoming/**/*.HEIC
 data/incoming/**/*.tif
 data/incoming/**/*.tiff
+# Full-resolution partner frames (synced by ingest_partner.py); crops live in data/images/.
+data/partner_raw/
+# Local crop exports from the /label tool
+data/crops/
 __pycache__/
 *.pyc
 

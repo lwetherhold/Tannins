@@ -32,6 +32,8 @@ python ml/evaluate_cnn.py           # 5. score the ResNet-18 runs on val and tes
 python ml/export_site.py            # 6. write src/data/labResults.json and public/examples/ for the website
 python ml/visualize.py              # 7. figures for the report (ml/figures/)
 python ml/export_onnx.py            # 8. ONNX for the Scan page (public/models/, ~11 MB int8)
+python ml/ingest_partner.py         # optional: Adelina fish-detect crops -> data/images/
+python ml/export_label_crops.py     # optional: export padded crops from ml/labels/boxes.json
 ```
 
 Steps 1 to 3 are enough for the baseline alone. `run_cnn_experiments.py` takes about 40 minutes on a CPU

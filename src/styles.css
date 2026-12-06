@@ -1060,3 +1060,60 @@ select.chip option {
     font-size: clamp(2.6rem, 16vw, 4.4rem);
   }
 }
+
+.label-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.label-progress {
+  flex: 1;
+  min-width: 120px;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 214, 160, 0.12);
+  overflow: hidden;
+}
+
+.label-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--amber), var(--tea-deep));
+}
+
+.label-classes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.label-classes kbd {
+  font-family: var(--ui);
+  font-size: 0.75em;
+  padding: 0.05rem 0.35rem;
+  margin-right: 0.25rem;
+  border-radius: 0.4rem;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.label-stage-card {
+  min-width: 0;
+}
+
+.label-side .label-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+
+.label-box-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
