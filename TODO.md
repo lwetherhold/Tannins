@@ -26,6 +26,13 @@ Things mentioned in this project that are **not done yet**. Check items off when
 - [ ] After boxes: cropping experiment — train/eval on box crops vs full frames (background-clutter hypothesis).
 - [ ] Optional detection extension using those boxes.
 
+### `/label` nice-to-haves (optional polish)
+
+- [x] Zoom / pan on the stage for tight boxes on large frames.
+- [x] Copy boxes from previous image (same tank / consecutive shots).
+- [x] Thumbnail strip or prev/next preview beside the stage.
+- [x] Keyboard cycle selected box (`[` / `]`) without clicking the list.
+
 ## After you finish labeling (main remaining ML work)
 
 1. **Retrain multi-class** — use taxonomy `classifierId` (dumbo → male_guppy; Endlers stay separate). Export new ONNX to `public/models/`.

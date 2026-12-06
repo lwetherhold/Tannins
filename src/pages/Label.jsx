@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const MIN_SIZE = 0.01;
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 6;
 const HANDLES = ["nw", "n", "ne", "e", "se", "s", "sw", "w"];
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -30,7 +32,7 @@ function LabelTool() {
   const [classes, setClasses] = useState([]);
   const [loadError, setLoadError] = useState("");
   const [classFilter, setClassFilter] = useState("all");
-  const [sourceFilter, setSourceFilter] = useState("all"); // all | images | partner_raw
+  const [sourceFilter, setSourceFilter] = useState("all");
   const [unreviewedOnly, setUnreviewedOnly] = useState(false);
   const [currentId, setCurrentId] = useState(null);
   const [boxes, setBoxes] = useState([]);
@@ -38,12 +40,18 @@ function LabelTool() {
   const [defaultLabel, setDefaultLabel] = useState("african_dwarf_frog");
   const [history, setHistory] = useState([]);
   const [message, setMessage] = useState("");
+  const [view, setView] = useState({ scale: 1, x: 0, y: 0 });
 
   const stageRef = useRef(null);
+  const viewportRef = useRef(null);
+  const thumbsRef = useRef(null);
   const dragRef = useRef(null);
   const boxesRef = useRef([]);
   const dirtyRef = useRef(false);
+  const spaceRef = useRef(false);
+  const viewRef = useRef(view);
   boxesRef.current = boxes;
+  viewRef.current = view;
 
   const className = useMemo(
     () => Object.fromEntries(classes.map((c) => [c.id, c.name])),
@@ -78,7 +86,6 @@ function LabelTool() {
       if (classFilter !== "all" && i.label !== classFilter) return false;
       if (unreviewedOnly) {
         const ann = annotations[i.id];
-        // Seeded partner boxes count as needing a confirm-save, treat as unreviewed until updated.
         if (ann && !ann.seeded) return false;
       }
       return true;
@@ -88,6 +95,8 @@ function LabelTool() {
   const current = images.find((i) => i.id === currentId) || null;
   const saved = current ? annotations[current.id] : undefined;
   const position = visible.findIndex((i) => i.id === currentId);
+  const prevImage = position > 0 ? visible[position - 1] : null;
+  const prevBoxes = prevImage ? annotations[prevImage.id]?.boxes : null;
   const dirty = !same(
     boxes,
     (saved?.boxes ?? []).map((b) => ({ ...b, label: b.label || current?.label || defaultLabel }))
@@ -113,6 +122,7 @@ function LabelTool() {
     setBoxes(loaded);
     setSelected(loaded.length ? 0 : -1);
     setHistory([]);
+    setView({ scale: 1, x: 0, y: 0 });
     setMessage(saved?.seeded ? "Loaded Adelina’s boxes — save to confirm." : "");
     if (current?.label) setDefaultLabel(current.label);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -128,6 +138,11 @@ function LabelTool() {
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
   }, []);
 
+  useEffect(() => {
+    const el = thumbsRef.current?.querySelector(".label-thumb.active");
+    el?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }, [currentId, visible]);
+
   const requestNavigate = (nextId) => {
     if (nextId === currentId) return;
     if (dirtyRef.current && !window.confirm("You have unsaved boxes. Leave without saving?")) return;
@@ -138,13 +153,57 @@ function LabelTool() {
     setHistory((h) => [...h.slice(-49), boxes]);
   };
 
+  const resetView = () => setView({ scale: 1, x: 0, y: 0 });
+
+  const zoomBy = (factor, cx, cy) => {
+    const vp = viewportRef.current;
+    if (!vp) return;
+    const rect = vp.getBoundingClientRect();
+    const px = cx == null ? rect.width / 2 : cx - rect.left;
+    const py = cy == null ? rect.height / 2 : cy - rect.top;
+    setView((v) => {
+      const next = clamp(+(v.scale * factor).toFixed(3), MIN_ZOOM, MAX_ZOOM);
+      if (next === v.scale) return v;
+      const ratio = next / v.scale;
+      return {
+        scale: next,
+        x: px - (px - v.x) * ratio,
+        y: py - (py - v.y) * ratio,
+      };
+    });
+  };
+
   const toFrac = (e) => {
     const r = stageRef.current.getBoundingClientRect();
     return { x: clamp((e.clientX - r.left) / r.width, 0, 1), y: clamp((e.clientY - r.top) / r.height, 0, 1) };
   };
 
+  const onViewportWheel = (e) => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+    zoomBy(factor, e.clientX, e.clientY);
+  };
+
   const onPointerDown = (e) => {
-    if (e.button !== 0 || !current) return;
+    if (!current) return;
+    const panMode = e.button === 1 || (e.button === 0 && (spaceRef.current || e.altKey));
+    if (panMode) {
+      e.preventDefault();
+      try {
+        viewportRef.current.setPointerCapture(e.pointerId);
+      } catch {
+        /* ignore */
+      }
+      dragRef.current = {
+        mode: "pan",
+        startX: e.clientX,
+        startY: e.clientY,
+        origX: viewRef.current.x,
+        origY: viewRef.current.y,
+      };
+      return;
+    }
+    if (e.button !== 0) return;
     const p = toFrac(e);
     const { handle, index } = e.target.dataset;
     try {
@@ -170,6 +229,14 @@ function LabelTool() {
   const onPointerMove = (e) => {
     const d = dragRef.current;
     if (!d) return;
+    if (d.mode === "pan") {
+      setView({
+        scale: viewRef.current.scale,
+        x: d.origX + (e.clientX - d.startX),
+        y: d.origY + (e.clientY - d.startY),
+      });
+      return;
+    }
     const p = toFrac(e);
     if (d.mode === "draw") {
       const w = Math.abs(p.x - d.start.x);
@@ -203,7 +270,9 @@ function LabelTool() {
   const onPointerUp = () => {
     const d = dragRef.current;
     dragRef.current = null;
-    if (d && !same(boxesRef.current, d.before)) setHistory((h) => [...h.slice(-49), d.before]);
+    if (d && d.mode !== "pan" && !same(boxesRef.current, d.before)) {
+      setHistory((h) => [...h.slice(-49), d.before]);
+    }
   };
 
   const setLabel = (id) => {
@@ -213,6 +282,14 @@ function LabelTool() {
       pushHistory();
       setBoxes((prev) => prev.map((b, i) => (i === selected ? { ...b, label: id } : b)));
     }
+  };
+
+  const cycleSelected = (delta) => {
+    if (!boxes.length) return;
+    setSelected((s) => {
+      if (s < 0) return delta > 0 ? 0 : boxes.length - 1;
+      return (s + delta + boxes.length) % boxes.length;
+    });
   };
 
   const undo = () => {
@@ -238,6 +315,24 @@ function LabelTool() {
     pushHistory();
     setBoxes(saved?.boxes ?? []);
     setSelected(-1);
+  };
+
+  const copyFromPrev = () => {
+    if (!prevBoxes?.length) {
+      setMessage(prevImage ? "Previous image has no boxes to copy." : "No previous image in this filter.");
+      return;
+    }
+    pushHistory();
+    const copied = prevBoxes.map((b) => ({
+      x: b.x,
+      y: b.y,
+      w: b.w,
+      h: b.h,
+      label: b.label || defaultLabel,
+    }));
+    setBoxes(copied);
+    setSelected(0);
+    setMessage(`Copied ${copied.length} box(es) from previous image.`);
   };
 
   const step = (delta) => {
@@ -319,7 +414,18 @@ function LabelTool() {
   };
 
   useEffect(() => {
-    const onKey = (e) => {
+    const onKeyDown = (e) => {
+      if (
+        e.code === "Space" &&
+        !(e.target instanceof HTMLInputElement) &&
+        !(e.target instanceof HTMLSelectElement) &&
+        !(e.target instanceof HTMLTextAreaElement) &&
+        !(e.target instanceof HTMLButtonElement)
+      ) {
+        e.preventDefault();
+        spaceRef.current = true;
+        if (viewportRef.current) viewportRef.current.dataset.pan = "1";
+      }
       if (e.target instanceof HTMLSelectElement || e.target instanceof HTMLInputElement) return;
       if (e.key === "Enter" && e.target instanceof HTMLButtonElement) return;
       const mod = e.ctrlKey || e.metaKey;
@@ -334,6 +440,21 @@ function LabelTool() {
       if (mod && key === "z") {
         e.preventDefault();
         undo();
+      } else if (key === "c" && !mod) {
+        e.preventDefault();
+        copyFromPrev();
+      } else if (e.key === "[" || e.key === "]") {
+        e.preventDefault();
+        cycleSelected(e.key === "]" ? 1 : -1);
+      } else if (e.key === "+" || e.key === "=") {
+        e.preventDefault();
+        zoomBy(1.2);
+      } else if (e.key === "-" || e.key === "_") {
+        e.preventDefault();
+        zoomBy(1 / 1.2);
+      } else if (key === "0" && !keyToId["0"]) {
+        e.preventDefault();
+        resetView();
       } else if (e.key === "Delete" || e.key === "Backspace") {
         e.preventDefault();
         deleteSelected();
@@ -346,10 +467,21 @@ function LabelTool() {
         step(-1);
       } else if (e.key === "Escape") {
         setSelected(-1);
+        if (viewRef.current.scale !== 1) resetView();
       }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const onKeyUp = (e) => {
+      if (e.code === "Space") {
+        spaceRef.current = false;
+        if (viewportRef.current) delete viewportRef.current.dataset.pan;
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keyup", onKeyUp);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keyup", onKeyUp);
+    };
   });
 
   if (loadError) {
@@ -364,6 +496,7 @@ function LabelTool() {
   }
 
   const activeLabel = selected >= 0 ? boxes[selected]?.label : defaultLabel;
+  const panning = view.scale > 1 || spaceRef.current;
 
   return (
     <main className="page">
@@ -371,9 +504,8 @@ function LabelTool() {
         <div className="kicker">dev tool · local only · multi-class</div>
         <h2>Draw a box and tag the animal.</h2>
         <p>
-          Includes <code>data/images/</code> and partner raw frames in <code>data/partner_raw/</code>. Saving exports
-          padded crops automatically. Keys <code>1</code>–<code>9</code>/<code>0</code>/<code>z</code>/<code>n</code>;{" "}
-          <code>x</code> = no animal.
+          Includes <code>data/images/</code> and partner raw frames in <code>data/partner_raw/</code>. Wheel zoom ·
+          Space/Alt-drag pan · <code>[</code>/<code>]</code> cycle boxes · <code>c</code> copy from prev · Enter save.
         </p>
 
         <div className="label-toolbar">
@@ -384,6 +516,7 @@ function LabelTool() {
             {doneCount}/{total} confirmed
             {current ? ` · ${position + 1}/${visible.length} shown` : ""}
             {dirty ? " · unsaved" : ""}
+            {view.scale !== 1 ? ` · ${view.scale.toFixed(1)}×` : ""}
           </span>
           <select className="chip" value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)}>
             <option value="all">All sources</option>
@@ -449,38 +582,84 @@ function LabelTool() {
         ) : (
           <div className="label-layout">
             <section className="card label-stage-card">
+              <div className="label-zoom-bar">
+                <button className="chip quiet" type="button" onClick={() => zoomBy(1 / 1.25)} title="Zoom out (-)">
+                  −
+                </button>
+                <button className="chip quiet" type="button" onClick={resetView} title="Reset zoom (Esc)">
+                  {view.scale.toFixed(1)}×
+                </button>
+                <button className="chip quiet" type="button" onClick={() => zoomBy(1.25)} title="Zoom in (+)">
+                  +
+                </button>
+                <span className="tiny muted">Wheel zoom · Space/Alt-drag pan</span>
+              </div>
               <div
-                className="label-stage"
-                ref={stageRef}
+                className={`label-viewport${panning ? " pan" : ""}`}
+                ref={viewportRef}
+                onWheel={onViewportWheel}
                 onPointerDown={onPointerDown}
                 onPointerMove={onPointerMove}
                 onPointerUp={onPointerUp}
                 onPointerCancel={onPointerUp}
+                onContextMenu={(e) => e.preventDefault()}
               >
-                <img
-                  src={`/api/label/image/${encodeURIComponent(current.id)}`}
-                  alt={current.filename}
-                  draggable={false}
-                />
-                {boxes.map((b, i) => (
-                  <div
-                    key={i}
-                    className={`label-box ${i === selected ? "sel" : ""}`}
-                    data-index={i}
-                    style={{
-                      left: `${b.x * 100}%`,
-                      top: `${b.y * 100}%`,
-                      width: `${b.w * 100}%`,
-                      height: `${b.h * 100}%`,
-                    }}
-                  >
-                    <span className="label-tag">{className[b.label] || b.label}</span>
-                    {i === selected &&
-                      HANDLES.map((h) => (
-                        <i key={h} className={`label-handle ${h}`} data-index={i} data-handle={h} />
-                      ))}
-                  </div>
-                ))}
+                <div
+                  className="label-stage"
+                  ref={stageRef}
+                  style={{
+                    transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`,
+                    transformOrigin: "0 0",
+                  }}
+                >
+                  <img
+                    src={`/api/label/image/${encodeURIComponent(current.id)}`}
+                    alt={current.filename}
+                    draggable={false}
+                  />
+                  {boxes.map((b, i) => (
+                    <div
+                      key={i}
+                      className={`label-box ${i === selected ? "sel" : ""}`}
+                      data-index={i}
+                      style={{
+                        left: `${b.x * 100}%`,
+                        top: `${b.y * 100}%`,
+                        width: `${b.w * 100}%`,
+                        height: `${b.h * 100}%`,
+                      }}
+                    >
+                      <span className="label-tag">{className[b.label] || b.label}</span>
+                      {i === selected &&
+                        HANDLES.map((h) => (
+                          <i key={h} className={`label-handle ${h}`} data-index={i} data-handle={h} />
+                        ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="label-thumbs" ref={thumbsRef}>
+                {visible.map((img) => {
+                  const a = annotations[img.id];
+                  const done = a && !a.seeded;
+                  const seeded = !!a?.seeded;
+                  return (
+                    <button
+                      key={img.id}
+                      type="button"
+                      className={`label-thumb${img.id === currentId ? " active" : ""}${done ? " done" : ""}${seeded ? " seeded" : ""}`}
+                      onClick={() => requestNavigate(img.id)}
+                      title={img.filename}
+                    >
+                      <img
+                        src={`/api/label/image/${encodeURIComponent(img.id)}`}
+                        alt=""
+                        loading="lazy"
+                        draggable={false}
+                      />
+                    </button>
+                  );
+                })}
               </div>
               <p className="caption">
                 {current.source}/{current.filename}
@@ -517,6 +696,15 @@ function LabelTool() {
                 </button>
                 <button className="btn ghost" type="button" onClick={() => save("no_animal")}>
                   No animal (x)
+                </button>
+                <button
+                  className="btn ghost"
+                  type="button"
+                  onClick={copyFromPrev}
+                  disabled={!prevBoxes?.length}
+                  title="Copy boxes from previous image (c)"
+                >
+                  Copy from prev (c)
                 </button>
                 <button className="btn ghost" type="button" onClick={undo} disabled={!history.length}>
                   Undo

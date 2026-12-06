@@ -947,6 +947,36 @@ select.chip option {
   padding: 0.6rem;
 }
 
+.label-zoom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 0.55rem;
+}
+
+.label-viewport {
+  position: relative;
+  overflow: hidden;
+  min-height: 12rem;
+  max-height: 70vh;
+  background: rgba(8, 3, 2, 0.35);
+  border-radius: var(--radius);
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+
+.label-viewport.pan,
+.label-viewport[data-pan="1"] {
+  cursor: grab;
+}
+
+.label-viewport.pan:active,
+.label-viewport[data-pan="1"]:active {
+  cursor: grabbing;
+}
+
 .label-stage {
   position: relative;
   display: inline-block;
@@ -955,6 +985,7 @@ select.chip option {
   cursor: crosshair;
   touch-action: none;
   user-select: none;
+  will-change: transform;
 }
 
 .label-stage img {
@@ -965,6 +996,54 @@ select.chip option {
   height: auto;
   border-radius: 0.6rem;
   pointer-events: none;
+}
+
+.label-thumbs {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.55rem 0 0.15rem;
+  margin-top: 0.55rem;
+  scroll-snap-type: x proximity;
+}
+
+.label-thumb {
+  flex: 0 0 auto;
+  width: 4.25rem;
+  height: 3.1rem;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 0.45rem;
+  overflow: hidden;
+  background: rgba(8, 3, 2, 0.45);
+  cursor: pointer;
+  scroll-snap-align: center;
+  opacity: 0.72;
+}
+
+.label-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.label-thumb:hover {
+  opacity: 1;
+}
+
+.label-thumb.active {
+  border-color: var(--foam);
+  opacity: 1;
+}
+
+.label-thumb.done {
+  box-shadow: inset 0 0 0 1px rgba(120, 200, 140, 0.7);
+}
+
+.label-thumb.seeded:not(.active) {
+  box-shadow: inset 0 0 0 1px rgba(224, 179, 106, 0.55);
 }
 
 .label-box {
