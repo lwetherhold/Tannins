@@ -1,11 +1,14 @@
 # Tannins
 
-A CS 559 project: identify aquarium animals from a photo, then open an ethical care guide. The site is a React
-app, and the models are trained by the Python scripts in `ml/`.
+A CS 559 project: **detect which aquarium species are in a photo, then open a standalone ethical care guide.**
+The site is a React app; models are trained by the Python scripts in `ml/`.
 
-Phase 1 compares a classical baseline (HOG + SVM) with a fine-tuned ResNet-18 on African dwarf frog vs
-Neocaridina shrimp photos. The Lab page shows the real results. The Scan page still uses staged sample
-detections, and the care-guide text is draft copy.
+Product decisions and clarifications: [`docs/PRODUCT.md`](docs/PRODUCT.md). Checklist: [`TODO.md`](TODO.md).
+
+**Phase 1 (done, Lab history):** classical HOG + SVM vs fine-tuned ResNet-18 on African dwarf frog vs
+Neocaridina (image classification). Live Scan CNN ONNX is still that 2-class model until the multi-species
+**detector** is trained and wired. Care-guide text is draft; guides are meant as click-through destinations,
+not an embed inside Scan.
 
 ## Website
 

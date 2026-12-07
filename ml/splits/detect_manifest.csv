@@ -1,0 +1,1301 @@
+crop_path,frame_id,source,taxonomy_id,label,box_index,frame_primary,split
+african_dwarf_frog/frog_inat_005_box1.jpg,images/frog_inat_005.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
+african_dwarf_frog/frog_inat_008_box1.jpg,images/frog_inat_008.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/frog_inat_009_box1.jpg,images/frog_inat_009.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
+african_dwarf_frog/frog_inat_010_box1.jpg,images/frog_inat_010.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
+african_dwarf_frog/frog_inat_011_box1.jpg,images/frog_inat_011.jpeg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+african_dwarf_frog/frog_inat_012_box1.jpg,images/frog_inat_012.jpeg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/frog_inat_012_box1.jpg,images/frog_inat_012.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/frog_inat_013_box1.jpg,images/frog_inat_013.jpeg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/frog_inat_013_box1.jpg,images/frog_inat_013.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/frog_inat_014_box1.jpg,images/frog_inat_014.jpeg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/frog_inat_014_box1.jpg,images/frog_inat_014.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/frog_inat_015_box1.jpg,images/frog_inat_015.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/frog_inatg_001_box1.jpg,images/frog_inatg_001.jpeg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/frog_inatg_002_box1.jpg,images/frog_inatg_002.jpeg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/frog_inatg_003_box1.jpg,images/frog_inatg_003.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/frog_inatg_004_box1.jpg,images/frog_inatg_004.jpeg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/frog_inatg_005_box1.jpg,images/frog_inatg_005.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/frog_inatg_006_box1.jpg,images/frog_inatg_006.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+neocaridina/neo_inat_012_box1.jpg,images/neo_inat_012.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/neo_inat_012_box2.jpg,images/neo_inat_012.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/neo_inat_012_box3.jpg,images/neo_inat_012.jpg,owner,neocaridina,neocaridina,3,neocaridina,test
+neocaridina/neo_inat_012_box4.jpg,images/neo_inat_012.jpg,owner,neocaridina,neocaridina,4,neocaridina,test
+neocaridina/neo_inat_012_box5.jpg,images/neo_inat_012.jpg,owner,neocaridina,neocaridina,5,neocaridina,test
+neocaridina/neo_inat_012_box6.jpg,images/neo_inat_012.jpg,owner,neocaridina,neocaridina,6,neocaridina,test
+neocaridina/neo_inat_012_box7.jpg,images/neo_inat_012.jpg,owner,neocaridina,neocaridina,7,neocaridina,test
+neocaridina/neo_inat_012_box8.jpg,images/neo_inat_012.jpg,owner,neocaridina,neocaridina,8,neocaridina,test
+neocaridina/neo_inat_012_box9.jpg,images/neo_inat_012.jpg,owner,neocaridina,neocaridina,9,neocaridina,test
+neocaridina/neo_inat_012_box10.jpg,images/neo_inat_012.jpg,owner,neocaridina,neocaridina,10,neocaridina,test
+neocaridina/neo_inat_012_box11.jpg,images/neo_inat_012.jpg,owner,neocaridina,neocaridina,11,neocaridina,test
+neocaridina/neo_inat_015_box1.jpg,images/neo_inat_015.jpeg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inat_015_box2.jpg,images/neo_inat_015.jpeg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/neo_inat_015_box1.jpg,images/neo_inat_015.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/neo_inat_016_box1.jpg,images/neo_inat_016.jpeg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inat_016_box2.jpg,images/neo_inat_016.jpeg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/neo_inat_016_box1.jpg,images/neo_inat_016.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/neo_inat_017_box1.jpg,images/neo_inat_017.jpeg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inat_017_box2.jpg,images/neo_inat_017.jpeg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/neo_inat_017_box1.jpg,images/neo_inat_017.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inat_018_box1.jpg,images/neo_inat_018.jpeg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inat_018_box2.jpg,images/neo_inat_018.jpeg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/neo_inat_019_box1.jpg,images/neo_inat_019.jpeg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/neo_inat_019_box2.jpg,images/neo_inat_019.jpeg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/neo_inat_024_box1.jpg,images/neo_inat_024.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inat_025_box1.jpg,images/neo_inat_025.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inatg_001_box1.jpg,images/neo_inatg_001.jpeg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inatg_001_box2.jpg,images/neo_inatg_001.jpeg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/neo_inatg_001_box3.jpg,images/neo_inatg_001.jpeg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/neo_inatg_001_box4.jpg,images/neo_inatg_001.jpeg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/neo_inatg_001_box5.jpg,images/neo_inatg_001.jpeg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/neo_inatg_001_box6.jpg,images/neo_inatg_001.jpeg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/neo_inatg_001_box7.jpg,images/neo_inatg_001.jpeg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/neo_inatg_001_box8.jpg,images/neo_inatg_001.jpeg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/neo_inatg_001_box9.jpg,images/neo_inatg_001.jpeg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/neo_inatg_006_box1.jpg,images/neo_inatg_006.jpeg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inatg_007_box1.jpg,images/neo_inatg_007.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inatg_008_box1.jpg,images/neo_inatg_008.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inatg_009_box1.jpg,images/neo_inatg_009.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inatg_010_box1.jpg,images/neo_inatg_010.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inatg_010_box2.jpg,images/neo_inatg_010.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/neo_inatg_010_box3.jpg,images/neo_inatg_010.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/neo_inatg_011_box1.jpg,images/neo_inatg_011.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/neo_inatg_012_box1.jpg,images/neo_inatg_012.jpeg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inatg_012_box2.jpg,images/neo_inatg_012.jpeg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/neo_inatg_012_box3.jpg,images/neo_inatg_012.jpeg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/neo_inatg_012_box4.jpg,images/neo_inatg_012.jpeg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/neo_inatg_012_box5.jpg,images/neo_inatg_012.jpeg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/neo_inatg_013_box1.jpg,images/neo_inatg_013.jpeg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inatg_013_box2.jpg,images/neo_inatg_013.jpeg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/neo_inatg_013_box3.jpg,images/neo_inatg_013.jpeg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/neo_inatg_013_box4.jpg,images/neo_inatg_013.jpeg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/neo_inatg_013_box5.jpg,images/neo_inatg_013.jpeg,owner,neocaridina,neocaridina,5,neocaridina,train
+african_dwarf_frog/own_frog_001_box1.jpg,images/own_frog_001.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+african_dwarf_frog/own_frog_002_box1.jpg,images/own_frog_002.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_003_box1.jpg,images/own_frog_003.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+african_dwarf_frog/own_frog_004_box1.jpg,images/own_frog_004.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+african_dwarf_frog/own_frog_005_box1.jpg,images/own_frog_005.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_006_box1.jpg,images/own_frog_006.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_007_box1.jpg,images/own_frog_007.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
+african_dwarf_frog/own_frog_008_box1.jpg,images/own_frog_008.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
+african_dwarf_frog/own_frog_009_box1.jpg,images/own_frog_009.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_010_box1.jpg,images/own_frog_010.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+african_dwarf_frog/own_frog_010_box2.jpg,images/own_frog_010.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,val
+african_dwarf_frog/own_frog_011_box1.jpg,images/own_frog_011.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
+african_dwarf_frog/own_frog_011_box2.jpg,images/own_frog_011.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,test
+african_dwarf_frog/own_frog_012_box1.jpg,images/own_frog_012.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_012_box2.jpg,images/own_frog_012.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/own_frog_012_box3.jpg,images/own_frog_012.jpg,owner,african_dwarf_frog,african_dwarf_frog,3,african_dwarf_frog,train
+african_dwarf_frog/own_frog_013_box1.jpg,images/own_frog_013.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_013_box2.jpg,images/own_frog_013.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/own_frog_014_box1.jpg,images/own_frog_014.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_015_box1.jpg,images/own_frog_015.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_015_box2.jpg,images/own_frog_015.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/own_frog_016_box1.jpg,images/own_frog_016.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
+african_dwarf_frog/own_frog_016_box2.jpg,images/own_frog_016.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,test
+african_dwarf_frog/own_frog_017_box1.jpg,images/own_frog_017.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_019_box1.jpg,images/own_frog_019.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_020_box1.jpg,images/own_frog_020.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_021_box1.jpg,images/own_frog_021.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+african_dwarf_frog/own_frog_021_box2.jpg,images/own_frog_021.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,val
+african_dwarf_frog/own_frog_022_box1.jpg,images/own_frog_022.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
+african_dwarf_frog/own_frog_023_box1.jpg,images/own_frog_023.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_023_box2.jpg,images/own_frog_023.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/own_frog_024_box1.jpg,images/own_frog_024.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_024_box2.jpg,images/own_frog_024.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/own_frog_024_box3.jpg,images/own_frog_024.jpg,owner,african_dwarf_frog,african_dwarf_frog,3,african_dwarf_frog,train
+african_dwarf_frog/own_frog_025_box1.jpg,images/own_frog_025.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_025_box2.jpg,images/own_frog_025.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/own_frog_025_box3.jpg,images/own_frog_025.jpg,owner,african_dwarf_frog,african_dwarf_frog,3,african_dwarf_frog,train
+african_dwarf_frog/own_frog_026_box1.jpg,images/own_frog_026.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_026_box2.jpg,images/own_frog_026.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/own_frog_026_box3.jpg,images/own_frog_026.jpg,owner,african_dwarf_frog,african_dwarf_frog,3,african_dwarf_frog,train
+african_dwarf_frog/own_frog_027_box1.jpg,images/own_frog_027.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_027_box2.jpg,images/own_frog_027.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/own_frog_027_box3.jpg,images/own_frog_027.jpg,owner,african_dwarf_frog,african_dwarf_frog,3,african_dwarf_frog,train
+african_dwarf_frog/own_frog_028_box1.jpg,images/own_frog_028.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_028_box2.jpg,images/own_frog_028.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/own_frog_028_box3.jpg,images/own_frog_028.jpg,owner,african_dwarf_frog,african_dwarf_frog,3,african_dwarf_frog,train
+african_dwarf_frog/own_frog_028_box4.jpg,images/own_frog_028.jpg,owner,african_dwarf_frog,african_dwarf_frog,4,african_dwarf_frog,train
+african_dwarf_frog/own_frog_029_box1.jpg,images/own_frog_029.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
+african_dwarf_frog/own_frog_029_box2.jpg,images/own_frog_029.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,test
+african_dwarf_frog/own_frog_029_box3.jpg,images/own_frog_029.jpg,owner,african_dwarf_frog,african_dwarf_frog,3,african_dwarf_frog,test
+african_dwarf_frog/own_frog_029_box4.jpg,images/own_frog_029.jpg,owner,african_dwarf_frog,african_dwarf_frog,4,african_dwarf_frog,test
+african_dwarf_frog/own_frog_030_box1.jpg,images/own_frog_030.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,neocaridina,train
+african_dwarf_frog/own_frog_030_box2.jpg,images/own_frog_030.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,neocaridina,train
+neocaridina/own_frog_030_box3.jpg,images/own_frog_030.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_frog_030_box4.jpg,images/own_frog_030.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_frog_030_box5.jpg,images/own_frog_030.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_frog_030_box6.jpg,images/own_frog_030.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_frog_030_box7.jpg,images/own_frog_030.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+african_dwarf_frog/own_frog_031_box1.jpg,images/own_frog_031.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,neocaridina,train
+african_dwarf_frog/own_frog_031_box2.jpg,images/own_frog_031.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,neocaridina,train
+neocaridina/own_frog_031_box3.jpg,images/own_frog_031.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_frog_031_box4.jpg,images/own_frog_031.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_frog_031_box5.jpg,images/own_frog_031.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_frog_031_box6.jpg,images/own_frog_031.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+african_dwarf_frog/own_frog_032_box1.jpg,images/own_frog_032.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
+neocaridina/own_frog_032_box2.jpg,images/own_frog_032.jpg,owner,neocaridina,neocaridina,2,african_dwarf_frog,test
+african_dwarf_frog/own_frog_033_box1.jpg,images/own_frog_033.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_033_box2.jpg,images/own_frog_033.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/own_frog_033_box3.jpg,images/own_frog_033.jpg,owner,african_dwarf_frog,african_dwarf_frog,3,african_dwarf_frog,train
+african_dwarf_frog/own_frog_034_box1.jpg,images/own_frog_034.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_034_box2.jpg,images/own_frog_034.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/own_frog_034_box3.jpg,images/own_frog_034.jpg,owner,african_dwarf_frog,african_dwarf_frog,3,african_dwarf_frog,train
+african_dwarf_frog/own_frog_035_box1.jpg,images/own_frog_035.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_035_box2.jpg,images/own_frog_035.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/own_frog_036_box1.jpg,images/own_frog_036.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_037_box1.jpg,images/own_frog_037.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
+neocaridina/own_frog_038_box1.jpg,images/own_frog_038.jpg,owner,neocaridina,neocaridina,1,african_dwarf_frog,test
+african_dwarf_frog/own_frog_038_box2.jpg,images/own_frog_038.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,test
+african_dwarf_frog/own_frog_038_box3.jpg,images/own_frog_038.jpg,owner,african_dwarf_frog,african_dwarf_frog,3,african_dwarf_frog,test
+african_dwarf_frog/own_frog_038_box4.jpg,images/own_frog_038.jpg,owner,african_dwarf_frog,african_dwarf_frog,4,african_dwarf_frog,test
+african_dwarf_frog/own_frog_039_box1.jpg,images/own_frog_039.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_040_box1.jpg,images/own_frog_040.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+neocaridina/own_frog_041_box1.jpg,images/own_frog_041.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_frog_041_box2.jpg,images/own_frog_041.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_frog_041_box3.jpg,images/own_frog_041.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_frog_041_box4.jpg,images/own_frog_041.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_frog_041_box5.jpg,images/own_frog_041.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_frog_041_box6.jpg,images/own_frog_041.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+african_dwarf_frog/own_frog_041_box7.jpg,images/own_frog_041.jpg,owner,african_dwarf_frog,african_dwarf_frog,7,neocaridina,train
+african_dwarf_frog/own_frog_041_box8.jpg,images/own_frog_041.jpg,owner,african_dwarf_frog,african_dwarf_frog,8,neocaridina,train
+neocaridina/own_frog_042_box1.jpg,images/own_frog_042.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_frog_042_box2.jpg,images/own_frog_042.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_frog_042_box3.jpg,images/own_frog_042.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+african_dwarf_frog/own_frog_042_box4.jpg,images/own_frog_042.jpg,owner,african_dwarf_frog,african_dwarf_frog,4,neocaridina,train
+african_dwarf_frog/own_frog_042_box5.jpg,images/own_frog_042.jpg,owner,african_dwarf_frog,african_dwarf_frog,5,neocaridina,train
+neocaridina/own_frog_043_box1.jpg,images/own_frog_043.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_frog_043_box2.jpg,images/own_frog_043.jpg,owner,neocaridina,neocaridina,2,neocaridina,val
+african_dwarf_frog/own_frog_043_box3.jpg,images/own_frog_043.jpg,owner,african_dwarf_frog,african_dwarf_frog,3,neocaridina,val
+african_dwarf_frog/own_frog_043_box4.jpg,images/own_frog_043.jpg,owner,african_dwarf_frog,african_dwarf_frog,4,neocaridina,val
+african_dwarf_frog/own_frog_046_box1.jpg,images/own_frog_046.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+african_dwarf_frog/own_frog_047_box1.jpg,images/own_frog_047.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
+african_dwarf_frog/own_frog_048_box1.jpg,images/own_frog_048.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_049_box1.jpg,images/own_frog_049.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_050_box1.jpg,images/own_frog_050.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_051_box1.jpg,images/own_frog_051.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_052_box1.jpg,images/own_frog_052.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_053_box1.jpg,images/own_frog_053.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_054_box1.jpg,images/own_frog_054.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_055_box1.jpg,images/own_frog_055.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_056_box1.jpg,images/own_frog_056.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_057_box1.jpg,images/own_frog_057.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_058_box1.jpg,images/own_frog_058.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_059_box1.jpg,images/own_frog_059.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
+african_dwarf_frog/own_frog_060_box1.jpg,images/own_frog_060.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_060_box2.jpg,images/own_frog_060.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/own_frog_061_box1.jpg,images/own_frog_061.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_061_box2.jpg,images/own_frog_061.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/own_frog_062_box1.jpg,images/own_frog_062.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_062_box2.jpg,images/own_frog_062.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/own_frog_063_box1.jpg,images/own_frog_063.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+african_dwarf_frog/own_frog_063_box2.jpg,images/own_frog_063.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,val
+african_dwarf_frog/own_frog_064_box1.jpg,images/own_frog_064.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_064_box2.jpg,images/own_frog_064.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/own_frog_065_box1.jpg,images/own_frog_065.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_066_box1.jpg,images/own_frog_066.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
+african_dwarf_frog/own_frog_067_box1.jpg,images/own_frog_067.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_068_box1.jpg,images/own_frog_068.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_069_box1.jpg,images/own_frog_069.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+african_dwarf_frog/own_frog_070_box1.jpg,images/own_frog_070.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
+african_dwarf_frog/own_frog_071_box1.jpg,images/own_frog_071.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+african_dwarf_frog/own_frog_072_box1.jpg,images/own_frog_072.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_072_box2.jpg,images/own_frog_072.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/own_frog_073_box1.jpg,images/own_frog_073.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_074_box1.jpg,images/own_frog_074.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+african_dwarf_frog/own_frog_075_box1.jpg,images/own_frog_075.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_076_box1.jpg,images/own_frog_076.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+african_dwarf_frog/own_frog_077_box1.jpg,images/own_frog_077.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_078_box1.jpg,images/own_frog_078.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_079_box1.jpg,images/own_frog_079.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_080_box1.jpg,images/own_frog_080.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
+african_dwarf_frog/own_frog_081_box1.jpg,images/own_frog_081.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_082_box1.jpg,images/own_frog_082.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_083_box1.jpg,images/own_frog_083.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_084_box1.jpg,images/own_frog_084.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+african_dwarf_frog/own_frog_084_box2.jpg,images/own_frog_084.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,val
+african_dwarf_frog/own_frog_085_box1.jpg,images/own_frog_085.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+neocaridina/own_shrimp_002_box1.jpg,images/own_shrimp_002.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_003_box1.jpg,images/own_shrimp_003.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_003_box2.jpg,images/own_shrimp_003.jpg,owner,neocaridina,neocaridina,2,neocaridina,val
+neocaridina/own_shrimp_003_box3.jpg,images/own_shrimp_003.jpg,owner,neocaridina,neocaridina,3,neocaridina,val
+neocaridina/own_shrimp_005_box1.jpg,images/own_shrimp_005.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_005_box2.jpg,images/own_shrimp_005.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_005_box3.jpg,images/own_shrimp_005.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_005_box4.jpg,images/own_shrimp_005.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_005_box5.jpg,images/own_shrimp_005.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_005_box6.jpg,images/own_shrimp_005.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_005_box7.jpg,images/own_shrimp_005.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_006_box1.jpg,images/own_shrimp_006.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_006_box2.jpg,images/own_shrimp_006.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/own_shrimp_006_box3.jpg,images/own_shrimp_006.jpg,owner,neocaridina,neocaridina,3,neocaridina,test
+neocaridina/own_shrimp_006_box4.jpg,images/own_shrimp_006.jpg,owner,neocaridina,neocaridina,4,neocaridina,test
+neocaridina/own_shrimp_006_box5.jpg,images/own_shrimp_006.jpg,owner,neocaridina,neocaridina,5,neocaridina,test
+neocaridina/own_shrimp_006_box6.jpg,images/own_shrimp_006.jpg,owner,neocaridina,neocaridina,6,neocaridina,test
+neocaridina/own_shrimp_006_box7.jpg,images/own_shrimp_006.jpg,owner,neocaridina,neocaridina,7,neocaridina,test
+neocaridina/own_shrimp_006_box8.jpg,images/own_shrimp_006.jpg,owner,neocaridina,neocaridina,8,neocaridina,test
+neocaridina/own_shrimp_007_box1.jpg,images/own_shrimp_007.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_007_box2.jpg,images/own_shrimp_007.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_007_box3.jpg,images/own_shrimp_007.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_007_box4.jpg,images/own_shrimp_007.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_007_box5.jpg,images/own_shrimp_007.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_007_box6.jpg,images/own_shrimp_007.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_007_box7.jpg,images/own_shrimp_007.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+african_dwarf_frog/own_shrimp_007_box8.jpg,images/own_shrimp_007.jpg,owner,african_dwarf_frog,african_dwarf_frog,8,neocaridina,train
+neocaridina/own_shrimp_008_box1.jpg,images/own_shrimp_008.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_008_box2.jpg,images/own_shrimp_008.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_008_box3.jpg,images/own_shrimp_008.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_008_box4.jpg,images/own_shrimp_008.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_008_box5.jpg,images/own_shrimp_008.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+african_dwarf_frog/own_shrimp_008_box6.jpg,images/own_shrimp_008.jpg,owner,african_dwarf_frog,african_dwarf_frog,6,neocaridina,train
+neocaridina/own_shrimp_009_box1.jpg,images/own_shrimp_009.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_009_box2.jpg,images/own_shrimp_009.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_009_box3.jpg,images/own_shrimp_009.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_010_box1.jpg,images/own_shrimp_010.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_010_box2.jpg,images/own_shrimp_010.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_010_box3.jpg,images/own_shrimp_010.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_010_box4.jpg,images/own_shrimp_010.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_010_box5.jpg,images/own_shrimp_010.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_010_box6.jpg,images/own_shrimp_010.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_010_box7.jpg,images/own_shrimp_010.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_010_box8.jpg,images/own_shrimp_010.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_010_box9.jpg,images/own_shrimp_010.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/own_shrimp_011_box1.jpg,images/own_shrimp_011.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_011_box2.jpg,images/own_shrimp_011.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_011_box3.jpg,images/own_shrimp_011.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_011_box4.jpg,images/own_shrimp_011.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_011_box5.jpg,images/own_shrimp_011.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_011_box6.jpg,images/own_shrimp_011.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_011_box7.jpg,images/own_shrimp_011.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_011_box8.jpg,images/own_shrimp_011.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_012_box1.jpg,images/own_shrimp_012.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_012_box2.jpg,images/own_shrimp_012.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_012_box3.jpg,images/own_shrimp_012.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_012_box4.jpg,images/own_shrimp_012.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_012_box5.jpg,images/own_shrimp_012.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_012_box6.jpg,images/own_shrimp_012.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_012_box7.jpg,images/own_shrimp_012.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_012_box8.jpg,images/own_shrimp_012.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_012_box9.jpg,images/own_shrimp_012.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/own_shrimp_012_box10.jpg,images/own_shrimp_012.jpg,owner,neocaridina,neocaridina,10,neocaridina,train
+neocaridina/own_shrimp_013_box1.jpg,images/own_shrimp_013.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_013_box2.jpg,images/own_shrimp_013.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_013_box3.jpg,images/own_shrimp_013.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_013_box4.jpg,images/own_shrimp_013.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_013_box5.jpg,images/own_shrimp_013.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_013_box6.jpg,images/own_shrimp_013.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_013_box7.jpg,images/own_shrimp_013.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_013_box8.jpg,images/own_shrimp_013.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_013_box9.jpg,images/own_shrimp_013.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/own_shrimp_014_box1.jpg,images/own_shrimp_014.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_014_box2.jpg,images/own_shrimp_014.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_014_box3.jpg,images/own_shrimp_014.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_014_box4.jpg,images/own_shrimp_014.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_014_box5.jpg,images/own_shrimp_014.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_014_box6.jpg,images/own_shrimp_014.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_014_box7.jpg,images/own_shrimp_014.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_014_box8.jpg,images/own_shrimp_014.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_014_box9.jpg,images/own_shrimp_014.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/own_shrimp_016_box1.jpg,images/own_shrimp_016.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_016_box2.jpg,images/own_shrimp_016.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+female_guppy/own_shrimp_016_box3.jpg,images/own_shrimp_016.jpg,owner,female_guppy,female_guppy,3,neocaridina,train
+female_guppy/own_shrimp_016_box4.jpg,images/own_shrimp_016.jpg,owner,female_guppy,female_guppy,4,neocaridina,train
+neocaridina/own_shrimp_017_box1.jpg,images/own_shrimp_017.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_017_box2.jpg,images/own_shrimp_017.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+female_guppy/own_shrimp_017_box3.jpg,images/own_shrimp_017.jpg,owner,female_guppy,female_guppy,3,neocaridina,train
+female_guppy/own_shrimp_017_box4.jpg,images/own_shrimp_017.jpg,owner,female_guppy,female_guppy,4,neocaridina,train
+neocaridina/own_shrimp_018_box1.jpg,images/own_shrimp_018.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_018_box2.jpg,images/own_shrimp_018.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+female_guppy/own_shrimp_018_box3.jpg,images/own_shrimp_018.jpg,owner,female_guppy,female_guppy,3,neocaridina,test
+female_guppy/own_shrimp_018_box4.jpg,images/own_shrimp_018.jpg,owner,female_guppy,female_guppy,4,neocaridina,test
+neocaridina/own_shrimp_019_box1.jpg,images/own_shrimp_019.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_019_box2.jpg,images/own_shrimp_019.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_019_box3.jpg,images/own_shrimp_019.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_019_box4.jpg,images/own_shrimp_019.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_019_box5.jpg,images/own_shrimp_019.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_019_box6.jpg,images/own_shrimp_019.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_019_box7.jpg,images/own_shrimp_019.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_019_box8.jpg,images/own_shrimp_019.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_019_box9.jpg,images/own_shrimp_019.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/own_shrimp_019_box10.jpg,images/own_shrimp_019.jpg,owner,neocaridina,neocaridina,10,neocaridina,train
+neocaridina/own_shrimp_020_box1.jpg,images/own_shrimp_020.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_020_box2.jpg,images/own_shrimp_020.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_020_box3.jpg,images/own_shrimp_020.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_020_box4.jpg,images/own_shrimp_020.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_020_box5.jpg,images/own_shrimp_020.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_020_box6.jpg,images/own_shrimp_020.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_020_box7.jpg,images/own_shrimp_020.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_020_box8.jpg,images/own_shrimp_020.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_021_box1.jpg,images/own_shrimp_021.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_021_box2.jpg,images/own_shrimp_021.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_021_box3.jpg,images/own_shrimp_021.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_021_box4.jpg,images/own_shrimp_021.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_021_box5.jpg,images/own_shrimp_021.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_021_box6.jpg,images/own_shrimp_021.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_021_box7.jpg,images/own_shrimp_021.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_021_box8.jpg,images/own_shrimp_021.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_022_box1.jpg,images/own_shrimp_022.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_022_box2.jpg,images/own_shrimp_022.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_022_box3.jpg,images/own_shrimp_022.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_022_box4.jpg,images/own_shrimp_022.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_022_box5.jpg,images/own_shrimp_022.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_022_box6.jpg,images/own_shrimp_022.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_022_box7.jpg,images/own_shrimp_022.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_023_box1.jpg,images/own_shrimp_023.jpg,owner,neocaridina,neocaridina,1,female_guppy,train
+neocaridina/own_shrimp_023_box2.jpg,images/own_shrimp_023.jpg,owner,neocaridina,neocaridina,2,female_guppy,train
+female_guppy/own_shrimp_023_box3.jpg,images/own_shrimp_023.jpg,owner,female_guppy,female_guppy,3,female_guppy,train
+female_guppy/own_shrimp_023_box4.jpg,images/own_shrimp_023.jpg,owner,female_guppy,female_guppy,4,female_guppy,train
+female_guppy/own_shrimp_023_box5.jpg,images/own_shrimp_023.jpg,owner,female_guppy,female_guppy,5,female_guppy,train
+neocaridina/own_shrimp_024_box1.jpg,images/own_shrimp_024.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_024_box2.jpg,images/own_shrimp_024.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_025_box1.jpg,images/own_shrimp_025.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_025_box2.jpg,images/own_shrimp_025.jpg,owner,neocaridina,neocaridina,2,neocaridina,val
+neocaridina/own_shrimp_026_box1.jpg,images/own_shrimp_026.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_026_box2.jpg,images/own_shrimp_026.jpg,owner,neocaridina,neocaridina,2,neocaridina,val
+female_guppy/own_shrimp_026_box3.jpg,images/own_shrimp_026.jpg,owner,female_guppy,female_guppy,3,neocaridina,val
+neocaridina/own_shrimp_027_box1.jpg,images/own_shrimp_027.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_027_box2.jpg,images/own_shrimp_027.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_028_box1.jpg,images/own_shrimp_028.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_028_box2.jpg,images/own_shrimp_028.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_029_box1.jpg,images/own_shrimp_029.jpg,owner,neocaridina,neocaridina,1,female_guppy,val
+neocaridina/own_shrimp_029_box2.jpg,images/own_shrimp_029.jpg,owner,neocaridina,neocaridina,2,female_guppy,val
+neocaridina/own_shrimp_029_box3.jpg,images/own_shrimp_029.jpg,owner,neocaridina,neocaridina,3,female_guppy,val
+female_guppy/own_shrimp_029_box4.jpg,images/own_shrimp_029.jpg,owner,female_guppy,female_guppy,4,female_guppy,val
+female_guppy/own_shrimp_029_box5.jpg,images/own_shrimp_029.jpg,owner,female_guppy,female_guppy,5,female_guppy,val
+female_guppy/own_shrimp_029_box6.jpg,images/own_shrimp_029.jpg,owner,female_guppy,female_guppy,6,female_guppy,val
+female_guppy/own_shrimp_029_box7.jpg,images/own_shrimp_029.jpg,owner,female_guppy,female_guppy,7,female_guppy,val
+neocaridina/own_shrimp_030_box1.jpg,images/own_shrimp_030.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_030_box2.jpg,images/own_shrimp_030.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_030_box3.jpg,images/own_shrimp_030.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+female_guppy/own_shrimp_030_box4.jpg,images/own_shrimp_030.jpg,owner,female_guppy,female_guppy,4,neocaridina,train
+female_guppy/own_shrimp_030_box5.jpg,images/own_shrimp_030.jpg,owner,female_guppy,female_guppy,5,neocaridina,train
+female_guppy/own_shrimp_030_box6.jpg,images/own_shrimp_030.jpg,owner,female_guppy,female_guppy,6,neocaridina,train
+neocaridina/own_shrimp_031_box1.jpg,images/own_shrimp_031.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_031_box2.jpg,images/own_shrimp_031.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+female_guppy/own_shrimp_031_box3.jpg,images/own_shrimp_031.jpg,owner,female_guppy,female_guppy,3,neocaridina,test
+neocaridina/own_shrimp_032_box1.jpg,images/own_shrimp_032.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_032_box2.jpg,images/own_shrimp_032.jpg,owner,neocaridina,neocaridina,2,neocaridina,val
+neocaridina/own_shrimp_032_box3.jpg,images/own_shrimp_032.jpg,owner,neocaridina,neocaridina,3,neocaridina,val
+neocaridina/own_shrimp_033_box1.jpg,images/own_shrimp_033.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_033_box2.jpg,images/own_shrimp_033.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_033_box3.jpg,images/own_shrimp_033.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_033_box4.jpg,images/own_shrimp_033.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_034_box1.jpg,images/own_shrimp_034.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_034_box2.jpg,images/own_shrimp_034.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/own_shrimp_034_box3.jpg,images/own_shrimp_034.jpg,owner,neocaridina,neocaridina,3,neocaridina,test
+neocaridina/own_shrimp_034_box4.jpg,images/own_shrimp_034.jpg,owner,neocaridina,neocaridina,4,neocaridina,test
+neocaridina/own_shrimp_034_box5.jpg,images/own_shrimp_034.jpg,owner,neocaridina,neocaridina,5,neocaridina,test
+neocaridina/own_shrimp_034_box6.jpg,images/own_shrimp_034.jpg,owner,neocaridina,neocaridina,6,neocaridina,test
+neocaridina/own_shrimp_034_box7.jpg,images/own_shrimp_034.jpg,owner,neocaridina,neocaridina,7,neocaridina,test
+neocaridina/own_shrimp_034_box8.jpg,images/own_shrimp_034.jpg,owner,neocaridina,neocaridina,8,neocaridina,test
+neocaridina/own_shrimp_034_box9.jpg,images/own_shrimp_034.jpg,owner,neocaridina,neocaridina,9,neocaridina,test
+neocaridina/own_shrimp_034_box10.jpg,images/own_shrimp_034.jpg,owner,neocaridina,neocaridina,10,neocaridina,test
+neocaridina/own_shrimp_035_box1.jpg,images/own_shrimp_035.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_035_box2.jpg,images/own_shrimp_035.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_035_box3.jpg,images/own_shrimp_035.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_035_box4.jpg,images/own_shrimp_035.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_035_box5.jpg,images/own_shrimp_035.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_035_box6.jpg,images/own_shrimp_035.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_035_box7.jpg,images/own_shrimp_035.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_035_box8.jpg,images/own_shrimp_035.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_035_box9.jpg,images/own_shrimp_035.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/own_shrimp_035_box10.jpg,images/own_shrimp_035.jpg,owner,neocaridina,neocaridina,10,neocaridina,train
+neocaridina/own_shrimp_035_box11.jpg,images/own_shrimp_035.jpg,owner,neocaridina,neocaridina,11,neocaridina,train
+neocaridina/own_shrimp_036_box1.jpg,images/own_shrimp_036.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_036_box2.jpg,images/own_shrimp_036.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/own_shrimp_036_box3.jpg,images/own_shrimp_036.jpg,owner,neocaridina,neocaridina,3,neocaridina,test
+neocaridina/own_shrimp_036_box4.jpg,images/own_shrimp_036.jpg,owner,neocaridina,neocaridina,4,neocaridina,test
+neocaridina/own_shrimp_036_box5.jpg,images/own_shrimp_036.jpg,owner,neocaridina,neocaridina,5,neocaridina,test
+neocaridina/own_shrimp_036_box6.jpg,images/own_shrimp_036.jpg,owner,neocaridina,neocaridina,6,neocaridina,test
+neocaridina/own_shrimp_036_box7.jpg,images/own_shrimp_036.jpg,owner,neocaridina,neocaridina,7,neocaridina,test
+neocaridina/own_shrimp_036_box8.jpg,images/own_shrimp_036.jpg,owner,neocaridina,neocaridina,8,neocaridina,test
+neocaridina/own_shrimp_036_box9.jpg,images/own_shrimp_036.jpg,owner,neocaridina,neocaridina,9,neocaridina,test
+neocaridina/own_shrimp_036_box10.jpg,images/own_shrimp_036.jpg,owner,neocaridina,neocaridina,10,neocaridina,test
+neocaridina/own_shrimp_037_box1.jpg,images/own_shrimp_037.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_038_box1.jpg,images/own_shrimp_038.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_038_box2.jpg,images/own_shrimp_038.jpg,owner,neocaridina,neocaridina,2,neocaridina,val
+neocaridina/own_shrimp_038_box3.jpg,images/own_shrimp_038.jpg,owner,neocaridina,neocaridina,3,neocaridina,val
+neocaridina/own_shrimp_039_box1.jpg,images/own_shrimp_039.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_040_box1.jpg,images/own_shrimp_040.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_040_box2.jpg,images/own_shrimp_040.jpg,owner,neocaridina,neocaridina,2,neocaridina,val
+neocaridina/own_shrimp_040_box3.jpg,images/own_shrimp_040.jpg,owner,neocaridina,neocaridina,3,neocaridina,val
+neocaridina/own_shrimp_040_box4.jpg,images/own_shrimp_040.jpg,owner,neocaridina,neocaridina,4,neocaridina,val
+neocaridina/own_shrimp_040_box5.jpg,images/own_shrimp_040.jpg,owner,neocaridina,neocaridina,5,neocaridina,val
+male_guppy/own_shrimp_040_box6.jpg,images/own_shrimp_040.jpg,owner,male_guppy,male_guppy,6,neocaridina,val
+neocaridina/own_shrimp_041_box1.jpg,images/own_shrimp_041.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_041_box2.jpg,images/own_shrimp_041.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_041_box3.jpg,images/own_shrimp_041.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_041_box4.jpg,images/own_shrimp_041.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_041_box5.jpg,images/own_shrimp_041.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_041_box6.jpg,images/own_shrimp_041.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_042_box1.jpg,images/own_shrimp_042.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_042_box2.jpg,images/own_shrimp_042.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/own_shrimp_042_box3.jpg,images/own_shrimp_042.jpg,owner,neocaridina,neocaridina,3,neocaridina,test
+neocaridina/own_shrimp_042_box4.jpg,images/own_shrimp_042.jpg,owner,neocaridina,neocaridina,4,neocaridina,test
+neocaridina/own_shrimp_042_box5.jpg,images/own_shrimp_042.jpg,owner,neocaridina,neocaridina,5,neocaridina,test
+neocaridina/own_shrimp_042_box6.jpg,images/own_shrimp_042.jpg,owner,neocaridina,neocaridina,6,neocaridina,test
+neocaridina/own_shrimp_042_box7.jpg,images/own_shrimp_042.jpg,owner,neocaridina,neocaridina,7,neocaridina,test
+neocaridina/own_shrimp_043_box1.jpg,images/own_shrimp_043.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_043_box2.jpg,images/own_shrimp_043.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_043_box3.jpg,images/own_shrimp_043.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_043_box4.jpg,images/own_shrimp_043.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_043_box5.jpg,images/own_shrimp_043.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_043_box6.jpg,images/own_shrimp_043.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_043_box7.jpg,images/own_shrimp_043.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_043_box8.jpg,images/own_shrimp_043.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_043_box9.jpg,images/own_shrimp_043.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/own_shrimp_043_box10.jpg,images/own_shrimp_043.jpg,owner,neocaridina,neocaridina,10,neocaridina,train
+neocaridina/own_shrimp_044_box1.jpg,images/own_shrimp_044.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_044_box2.jpg,images/own_shrimp_044.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_044_box3.jpg,images/own_shrimp_044.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_044_box4.jpg,images/own_shrimp_044.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_044_box5.jpg,images/own_shrimp_044.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_044_box6.jpg,images/own_shrimp_044.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_044_box7.jpg,images/own_shrimp_044.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_044_box8.jpg,images/own_shrimp_044.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_044_box9.jpg,images/own_shrimp_044.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/own_shrimp_044_box10.jpg,images/own_shrimp_044.jpg,owner,neocaridina,neocaridina,10,neocaridina,train
+neocaridina/own_shrimp_044_box11.jpg,images/own_shrimp_044.jpg,owner,neocaridina,neocaridina,11,neocaridina,train
+neocaridina/own_shrimp_045_box1.jpg,images/own_shrimp_045.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_045_box2.jpg,images/own_shrimp_045.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/own_shrimp_045_box3.jpg,images/own_shrimp_045.jpg,owner,neocaridina,neocaridina,3,neocaridina,test
+neocaridina/own_shrimp_045_box4.jpg,images/own_shrimp_045.jpg,owner,neocaridina,neocaridina,4,neocaridina,test
+neocaridina/own_shrimp_045_box5.jpg,images/own_shrimp_045.jpg,owner,neocaridina,neocaridina,5,neocaridina,test
+neocaridina/own_shrimp_045_box6.jpg,images/own_shrimp_045.jpg,owner,neocaridina,neocaridina,6,neocaridina,test
+neocaridina/own_shrimp_045_box7.jpg,images/own_shrimp_045.jpg,owner,neocaridina,neocaridina,7,neocaridina,test
+neocaridina/own_shrimp_045_box8.jpg,images/own_shrimp_045.jpg,owner,neocaridina,neocaridina,8,neocaridina,test
+neocaridina/own_shrimp_045_box9.jpg,images/own_shrimp_045.jpg,owner,neocaridina,neocaridina,9,neocaridina,test
+neocaridina/own_shrimp_045_box10.jpg,images/own_shrimp_045.jpg,owner,neocaridina,neocaridina,10,neocaridina,test
+male_guppy/own_shrimp_045_box11.jpg,images/own_shrimp_045.jpg,owner,male_guppy,male_guppy,11,neocaridina,test
+neocaridina/own_shrimp_045_box12.jpg,images/own_shrimp_045.jpg,owner,neocaridina,neocaridina,12,neocaridina,test
+neocaridina/own_shrimp_046_box1.jpg,images/own_shrimp_046.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_046_box2.jpg,images/own_shrimp_046.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_046_box3.jpg,images/own_shrimp_046.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_046_box4.jpg,images/own_shrimp_046.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_046_box5.jpg,images/own_shrimp_046.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_046_box6.jpg,images/own_shrimp_046.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_046_box7.jpg,images/own_shrimp_046.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+male_guppy/own_shrimp_046_box8.jpg,images/own_shrimp_046.jpg,owner,male_guppy,male_guppy,8,neocaridina,train
+male_guppy/own_shrimp_046_box9.jpg,images/own_shrimp_046.jpg,owner,male_guppy,male_guppy,9,neocaridina,train
+neocaridina/own_shrimp_047_box1.jpg,images/own_shrimp_047.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_047_box2.jpg,images/own_shrimp_047.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_047_box3.jpg,images/own_shrimp_047.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_047_box4.jpg,images/own_shrimp_047.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_047_box5.jpg,images/own_shrimp_047.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_047_box6.jpg,images/own_shrimp_047.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_047_box7.jpg,images/own_shrimp_047.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_047_box8.jpg,images/own_shrimp_047.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_047_box9.jpg,images/own_shrimp_047.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+male_guppy/own_shrimp_047_box10.jpg,images/own_shrimp_047.jpg,owner,male_guppy,male_guppy,10,neocaridina,train
+neocaridina/own_shrimp_048_box1.jpg,images/own_shrimp_048.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_048_box2.jpg,images/own_shrimp_048.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_048_box3.jpg,images/own_shrimp_048.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_048_box4.jpg,images/own_shrimp_048.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_048_box5.jpg,images/own_shrimp_048.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_048_box6.jpg,images/own_shrimp_048.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_048_box7.jpg,images/own_shrimp_048.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_048_box8.jpg,images/own_shrimp_048.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_048_box9.jpg,images/own_shrimp_048.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/own_shrimp_048_box10.jpg,images/own_shrimp_048.jpg,owner,neocaridina,neocaridina,10,neocaridina,train
+male_guppy/own_shrimp_048_box11.jpg,images/own_shrimp_048.jpg,owner,male_guppy,male_guppy,11,neocaridina,train
+neocaridina/own_shrimp_049_box1.jpg,images/own_shrimp_049.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_049_box2.jpg,images/own_shrimp_049.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_049_box3.jpg,images/own_shrimp_049.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_049_box4.jpg,images/own_shrimp_049.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_050_box1.jpg,images/own_shrimp_050.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_050_box2.jpg,images/own_shrimp_050.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_050_box3.jpg,images/own_shrimp_050.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_050_box4.jpg,images/own_shrimp_050.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_051_box1.jpg,images/own_shrimp_051.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+male_guppy/own_shrimp_052_box1.jpg,images/own_shrimp_052.jpg,owner,male_guppy,male_guppy,1,neocaridina,train
+neocaridina/own_shrimp_052_box2.jpg,images/own_shrimp_052.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_052_box3.jpg,images/own_shrimp_052.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_052_box4.jpg,images/own_shrimp_052.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_052_box5.jpg,images/own_shrimp_052.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_052_box6.jpg,images/own_shrimp_052.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_052_box7.jpg,images/own_shrimp_052.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_052_box8.jpg,images/own_shrimp_052.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_052_box9.jpg,images/own_shrimp_052.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/own_shrimp_052_box10.jpg,images/own_shrimp_052.jpg,owner,neocaridina,neocaridina,10,neocaridina,train
+neocaridina/own_shrimp_052_box11.jpg,images/own_shrimp_052.jpg,owner,neocaridina,neocaridina,11,neocaridina,train
+neocaridina/own_shrimp_052_box12.jpg,images/own_shrimp_052.jpg,owner,neocaridina,neocaridina,12,neocaridina,train
+neocaridina/own_shrimp_052_box13.jpg,images/own_shrimp_052.jpg,owner,neocaridina,neocaridina,13,neocaridina,train
+neocaridina/own_shrimp_053_box1.jpg,images/own_shrimp_053.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_053_box2.jpg,images/own_shrimp_053.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_053_box3.jpg,images/own_shrimp_053.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_053_box4.jpg,images/own_shrimp_053.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_053_box5.jpg,images/own_shrimp_053.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_053_box6.jpg,images/own_shrimp_053.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+male_guppy/own_shrimp_053_box7.jpg,images/own_shrimp_053.jpg,owner,male_guppy,male_guppy,7,neocaridina,train
+neocaridina/own_shrimp_053_box8.jpg,images/own_shrimp_053.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_053_box9.jpg,images/own_shrimp_053.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/own_shrimp_054_box1.jpg,images/own_shrimp_054.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_054_box2.jpg,images/own_shrimp_054.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_054_box3.jpg,images/own_shrimp_054.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_054_box4.jpg,images/own_shrimp_054.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_055_box1.jpg,images/own_shrimp_055.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_055_box2.jpg,images/own_shrimp_055.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_055_box3.jpg,images/own_shrimp_055.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_055_box4.jpg,images/own_shrimp_055.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_055_box5.jpg,images/own_shrimp_055.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_055_box6.jpg,images/own_shrimp_055.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_055_box7.jpg,images/own_shrimp_055.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_055_box8.jpg,images/own_shrimp_055.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_055_box9.jpg,images/own_shrimp_055.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/own_shrimp_055_box10.jpg,images/own_shrimp_055.jpg,owner,neocaridina,neocaridina,10,neocaridina,train
+neocaridina/own_shrimp_055_box11.jpg,images/own_shrimp_055.jpg,owner,neocaridina,neocaridina,11,neocaridina,train
+neocaridina/own_shrimp_055_box12.jpg,images/own_shrimp_055.jpg,owner,neocaridina,neocaridina,12,neocaridina,train
+neocaridina/own_shrimp_055_box13.jpg,images/own_shrimp_055.jpg,owner,neocaridina,neocaridina,13,neocaridina,train
+neocaridina/own_shrimp_056_box1.jpg,images/own_shrimp_056.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_057_box1.jpg,images/own_shrimp_057.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_058_box1.jpg,images/own_shrimp_058.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_058_box2.jpg,images/own_shrimp_058.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/own_shrimp_058_box3.jpg,images/own_shrimp_058.jpg,owner,neocaridina,neocaridina,3,neocaridina,test
+neocaridina/own_shrimp_058_box4.jpg,images/own_shrimp_058.jpg,owner,neocaridina,neocaridina,4,neocaridina,test
+neocaridina/own_shrimp_058_box5.jpg,images/own_shrimp_058.jpg,owner,neocaridina,neocaridina,5,neocaridina,test
+neocaridina/own_shrimp_059_box1.jpg,images/own_shrimp_059.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_059_box2.jpg,images/own_shrimp_059.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_059_box3.jpg,images/own_shrimp_059.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_059_box4.jpg,images/own_shrimp_059.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_059_box5.jpg,images/own_shrimp_059.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_060_box1.jpg,images/own_shrimp_060.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_061_box1.jpg,images/own_shrimp_061.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_062_box1.jpg,images/own_shrimp_062.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_063_box1.jpg,images/own_shrimp_063.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_064_box1.jpg,images/own_shrimp_064.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_065_box1.jpg,images/own_shrimp_065.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_066_box1.jpg,images/own_shrimp_066.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_067_box1.jpg,images/own_shrimp_067.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_068_box1.jpg,images/own_shrimp_068.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_069_box1.jpg,images/own_shrimp_069.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_069_box2.jpg,images/own_shrimp_069.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_069_box3.jpg,images/own_shrimp_069.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_070_box1.jpg,images/own_shrimp_070.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_070_box2.jpg,images/own_shrimp_070.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_070_box3.jpg,images/own_shrimp_070.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_070_box4.jpg,images/own_shrimp_070.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_070_box5.jpg,images/own_shrimp_070.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_070_box6.jpg,images/own_shrimp_070.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_071_box1.jpg,images/own_shrimp_071.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_071_box2.jpg,images/own_shrimp_071.jpg,owner,neocaridina,neocaridina,2,neocaridina,val
+neocaridina/own_shrimp_071_box3.jpg,images/own_shrimp_071.jpg,owner,neocaridina,neocaridina,3,neocaridina,val
+neocaridina/own_shrimp_071_box4.jpg,images/own_shrimp_071.jpg,owner,neocaridina,neocaridina,4,neocaridina,val
+neocaridina/own_shrimp_072_box1.jpg,images/own_shrimp_072.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_072_box2.jpg,images/own_shrimp_072.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_072_box3.jpg,images/own_shrimp_072.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_072_box4.jpg,images/own_shrimp_072.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_073_box1.jpg,images/own_shrimp_073.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_073_box2.jpg,images/own_shrimp_073.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_073_box3.jpg,images/own_shrimp_073.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_074_box1.jpg,images/own_shrimp_074.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_074_box2.jpg,images/own_shrimp_074.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_074_box3.jpg,images/own_shrimp_074.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_074_box4.jpg,images/own_shrimp_074.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_075_box1.jpg,images/own_shrimp_075.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_075_box2.jpg,images/own_shrimp_075.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_075_box3.jpg,images/own_shrimp_075.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_075_box4.jpg,images/own_shrimp_075.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_076_box1.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_076_box2.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_076_box3.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_076_box4.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_076_box5.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_076_box6.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_076_box7.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_076_box8.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_076_box9.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/own_shrimp_076_box10.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,10,neocaridina,train
+neocaridina/own_shrimp_076_box11.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,11,neocaridina,train
+neocaridina/own_shrimp_076_box12.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,12,neocaridina,train
+neocaridina/own_shrimp_076_box13.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,13,neocaridina,train
+neocaridina/own_shrimp_076_box14.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,14,neocaridina,train
+neocaridina/own_shrimp_076_box15.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,15,neocaridina,train
+neocaridina/own_shrimp_076_box16.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,16,neocaridina,train
+neocaridina/own_shrimp_076_box17.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,17,neocaridina,train
+neocaridina/own_shrimp_076_box18.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,18,neocaridina,train
+neocaridina/own_shrimp_076_box19.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,19,neocaridina,train
+neocaridina/own_shrimp_076_box20.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,20,neocaridina,train
+neocaridina/own_shrimp_076_box21.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,21,neocaridina,train
+neocaridina/own_shrimp_076_box22.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,22,neocaridina,train
+neocaridina/own_shrimp_076_box23.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,23,neocaridina,train
+neocaridina/own_shrimp_076_box24.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,24,neocaridina,train
+neocaridina/own_shrimp_076_box25.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,25,neocaridina,train
+neocaridina/own_shrimp_076_box26.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,26,neocaridina,train
+neocaridina/own_shrimp_076_box27.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,27,neocaridina,train
+neocaridina/own_shrimp_076_box28.jpg,images/own_shrimp_076.jpg,owner,neocaridina,neocaridina,28,neocaridina,train
+neocaridina/own_shrimp_077_box1.jpg,images/own_shrimp_077.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_077_box2.jpg,images/own_shrimp_077.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/own_shrimp_077_box3.jpg,images/own_shrimp_077.jpg,owner,neocaridina,neocaridina,3,neocaridina,test
+neocaridina/own_shrimp_077_box4.jpg,images/own_shrimp_077.jpg,owner,neocaridina,neocaridina,4,neocaridina,test
+neocaridina/own_shrimp_077_box5.jpg,images/own_shrimp_077.jpg,owner,neocaridina,neocaridina,5,neocaridina,test
+neocaridina/own_shrimp_077_box6.jpg,images/own_shrimp_077.jpg,owner,neocaridina,neocaridina,6,neocaridina,test
+neocaridina/own_shrimp_077_box7.jpg,images/own_shrimp_077.jpg,owner,neocaridina,neocaridina,7,neocaridina,test
+neocaridina/own_shrimp_077_box8.jpg,images/own_shrimp_077.jpg,owner,neocaridina,neocaridina,8,neocaridina,test
+neocaridina/own_shrimp_077_box9.jpg,images/own_shrimp_077.jpg,owner,neocaridina,neocaridina,9,neocaridina,test
+neocaridina/own_shrimp_077_box10.jpg,images/own_shrimp_077.jpg,owner,neocaridina,neocaridina,10,neocaridina,test
+neocaridina/own_shrimp_077_box11.jpg,images/own_shrimp_077.jpg,owner,neocaridina,neocaridina,11,neocaridina,test
+neocaridina/own_shrimp_077_box12.jpg,images/own_shrimp_077.jpg,owner,neocaridina,neocaridina,12,neocaridina,test
+neocaridina/own_shrimp_077_box13.jpg,images/own_shrimp_077.jpg,owner,neocaridina,neocaridina,13,neocaridina,test
+neocaridina/own_shrimp_077_box14.jpg,images/own_shrimp_077.jpg,owner,neocaridina,neocaridina,14,neocaridina,test
+neocaridina/own_shrimp_077_box15.jpg,images/own_shrimp_077.jpg,owner,neocaridina,neocaridina,15,neocaridina,test
+neocaridina/own_shrimp_078_box1.jpg,images/own_shrimp_078.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_078_box2.jpg,images/own_shrimp_078.jpg,owner,neocaridina,neocaridina,2,neocaridina,val
+neocaridina/own_shrimp_078_box3.jpg,images/own_shrimp_078.jpg,owner,neocaridina,neocaridina,3,neocaridina,val
+neocaridina/own_shrimp_078_box4.jpg,images/own_shrimp_078.jpg,owner,neocaridina,neocaridina,4,neocaridina,val
+neocaridina/own_shrimp_078_box5.jpg,images/own_shrimp_078.jpg,owner,neocaridina,neocaridina,5,neocaridina,val
+neocaridina/own_shrimp_079_box1.jpg,images/own_shrimp_079.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_080_box1.jpg,images/own_shrimp_080.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_081_box1.jpg,images/own_shrimp_081.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_081_box2.jpg,images/own_shrimp_081.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_082_box1.jpg,images/own_shrimp_082.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_082_box2.jpg,images/own_shrimp_082.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_083_box1.jpg,images/own_shrimp_083.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_083_box2.jpg,images/own_shrimp_083.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_084_box1.jpg,images/own_shrimp_084.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_085_box1.jpg,images/own_shrimp_085.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_086_box1.jpg,images/own_shrimp_086.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_087_box1.jpg,images/own_shrimp_087.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_088_box1.jpg,images/own_shrimp_088.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_089_box1.jpg,images/own_shrimp_089.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_090_box1.jpg,images/own_shrimp_090.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_090_box2.jpg,images/own_shrimp_090.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_091_box1.jpg,images/own_shrimp_091.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_091_box2.jpg,images/own_shrimp_091.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_092_box1.jpg,images/own_shrimp_092.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_093_box1.jpg,images/own_shrimp_093.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_094_box1.jpg,images/own_shrimp_094.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_094_box2.jpg,images/own_shrimp_094.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_094_box3.jpg,images/own_shrimp_094.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_094_box4.jpg,images/own_shrimp_094.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_095_box1.jpg,images/own_shrimp_095.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_095_box2.jpg,images/own_shrimp_095.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/own_shrimp_096_box1.jpg,images/own_shrimp_096.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_097_box1.jpg,images/own_shrimp_097.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_098_box1.jpg,images/own_shrimp_098.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_099_box1.jpg,images/own_shrimp_099.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_100_box1.jpg,images/own_shrimp_100.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_101_box1.jpg,images/own_shrimp_101.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_102_box1.jpg,images/own_shrimp_102.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_103_box1.jpg,images/own_shrimp_103.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_104_box1.jpg,images/own_shrimp_104.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_105_box1.jpg,images/own_shrimp_105.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_106_box1.jpg,images/own_shrimp_106.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_107_box1.jpg,images/own_shrimp_107.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_108_box1.jpg,images/own_shrimp_108.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_109_box1.jpg,images/own_shrimp_109.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_110_box1.jpg,images/own_shrimp_110.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_111_box1.jpg,images/own_shrimp_111.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_112_box1.jpg,images/own_shrimp_112.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_113_box1.jpg,images/own_shrimp_113.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_114_box1.jpg,images/own_shrimp_114.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_114_box2.jpg,images/own_shrimp_114.jpg,owner,neocaridina,neocaridina,2,neocaridina,val
+neocaridina/own_shrimp_115_box1.jpg,images/own_shrimp_115.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_116_box1.jpg,images/own_shrimp_116.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_117_box1.jpg,images/own_shrimp_117.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_118_box1.jpg,images/own_shrimp_118.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_119_box1.jpg,images/own_shrimp_119.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_119_box2.jpg,images/own_shrimp_119.jpg,owner,neocaridina,neocaridina,2,neocaridina,val
+neocaridina/own_shrimp_120_box1.jpg,images/own_shrimp_120.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_120_box2.jpg,images/own_shrimp_120.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_121_box1.jpg,images/own_shrimp_121.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_121_box2.jpg,images/own_shrimp_121.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/own_shrimp_122_box1.jpg,images/own_shrimp_122.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_123_box1.jpg,images/own_shrimp_123.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_124_box1.jpg,images/own_shrimp_124.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_125_box1.jpg,images/own_shrimp_125.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_125_box2.jpg,images/own_shrimp_125.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_126_box1.jpg,images/own_shrimp_126.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_126_box2.jpg,images/own_shrimp_126.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_127_box1.jpg,images/own_shrimp_127.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_127_box2.jpg,images/own_shrimp_127.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/own_shrimp_128_box1.jpg,images/own_shrimp_128.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_128_box2.jpg,images/own_shrimp_128.jpg,owner,neocaridina,neocaridina,2,neocaridina,val
+neocaridina/own_shrimp_129_box1.jpg,images/own_shrimp_129.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_129_box2.jpg,images/own_shrimp_129.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_130_box1.jpg,images/own_shrimp_130.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_130_box2.jpg,images/own_shrimp_130.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_131_box1.jpg,images/own_shrimp_131.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_131_box2.jpg,images/own_shrimp_131.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_132_box1.jpg,images/own_shrimp_132.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_132_box2.jpg,images/own_shrimp_132.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_133_box1.jpg,images/own_shrimp_133.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_134_box1.jpg,images/own_shrimp_134.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_135_box1.jpg,images/own_shrimp_135.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_136_box1.jpg,images/own_shrimp_136.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_137_box1.jpg,images/own_shrimp_137.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_138_box1.jpg,images/own_shrimp_138.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_139_box1.jpg,images/own_shrimp_139.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_140_box1.jpg,images/own_shrimp_140.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_140_box2.jpg,images/own_shrimp_140.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_140_box3.jpg,images/own_shrimp_140.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_140_box4.jpg,images/own_shrimp_140.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_141_box1.jpg,images/own_shrimp_141.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_142_box1.jpg,images/own_shrimp_142.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_143_box1.jpg,images/own_shrimp_143.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_143_box2.jpg,images/own_shrimp_143.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_143_box3.jpg,images/own_shrimp_143.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_144_box1.jpg,images/own_shrimp_144.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_144_box2.jpg,images/own_shrimp_144.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/own_shrimp_145_box1.jpg,images/own_shrimp_145.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_145_box2.jpg,images/own_shrimp_145.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/own_shrimp_146_box1.jpg,images/own_shrimp_146.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_146_box2.jpg,images/own_shrimp_146.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_147_box1.jpg,images/own_shrimp_147.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/rf_neo_001_box1.jpg,images/rf_neo_001.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_001_box2.jpg,images/rf_neo_001.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/rf_neo_001_box3.jpg,images/rf_neo_001.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/rf_neo_001_box4.jpg,images/rf_neo_001.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/rf_neo_001_box5.jpg,images/rf_neo_001.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/rf_neo_001_box6.jpg,images/rf_neo_001.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/rf_neo_001_box7.jpg,images/rf_neo_001.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/rf_neo_001_box8.jpg,images/rf_neo_001.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/rf_neo_001_box9.jpg,images/rf_neo_001.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/rf_neo_001_box10.jpg,images/rf_neo_001.jpg,owner,neocaridina,neocaridina,10,neocaridina,train
+neocaridina/rf_neo_001_box11.jpg,images/rf_neo_001.jpg,owner,neocaridina,neocaridina,11,neocaridina,train
+neocaridina/rf_neo_001_box12.jpg,images/rf_neo_001.jpg,owner,neocaridina,neocaridina,12,neocaridina,train
+neocaridina/rf_neo_001_box13.jpg,images/rf_neo_001.jpg,owner,neocaridina,neocaridina,13,neocaridina,train
+neocaridina/rf_neo_001_box14.jpg,images/rf_neo_001.jpg,owner,neocaridina,neocaridina,14,neocaridina,train
+neocaridina/rf_neo_001_box15.jpg,images/rf_neo_001.jpg,owner,neocaridina,neocaridina,15,neocaridina,train
+neocaridina/rf_neo_002_box1.jpg,images/rf_neo_002.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_002_box2.jpg,images/rf_neo_002.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/rf_neo_003_box1.jpg,images/rf_neo_003.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_003_box2.jpg,images/rf_neo_003.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/rf_neo_003_box3.jpg,images/rf_neo_003.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/rf_neo_003_box4.jpg,images/rf_neo_003.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/rf_neo_003_box5.jpg,images/rf_neo_003.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/rf_neo_003_box6.jpg,images/rf_neo_003.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/rf_neo_003_box7.jpg,images/rf_neo_003.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/rf_neo_003_box8.jpg,images/rf_neo_003.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/rf_neo_003_box9.jpg,images/rf_neo_003.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/rf_neo_003_box10.jpg,images/rf_neo_003.jpg,owner,neocaridina,neocaridina,10,neocaridina,train
+neocaridina/rf_neo_003_box11.jpg,images/rf_neo_003.jpg,owner,neocaridina,neocaridina,11,neocaridina,train
+neocaridina/rf_neo_003_box12.jpg,images/rf_neo_003.jpg,owner,neocaridina,neocaridina,12,neocaridina,train
+neocaridina/rf_neo_003_box13.jpg,images/rf_neo_003.jpg,owner,neocaridina,neocaridina,13,neocaridina,train
+neocaridina/rf_neo_004_box1.jpg,images/rf_neo_004.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_004_box2.jpg,images/rf_neo_004.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/rf_neo_005_box1.jpg,images/rf_neo_005.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_005_box2.jpg,images/rf_neo_005.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/rf_neo_006_box1.jpg,images/rf_neo_006.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/rf_neo_006_box2.jpg,images/rf_neo_006.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/rf_neo_007_box1.jpg,images/rf_neo_007.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_007_box2.jpg,images/rf_neo_007.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/rf_neo_007_box3.jpg,images/rf_neo_007.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/rf_neo_007_box4.jpg,images/rf_neo_007.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/rf_neo_007_box5.jpg,images/rf_neo_007.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/rf_neo_007_box6.jpg,images/rf_neo_007.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/rf_neo_007_box7.jpg,images/rf_neo_007.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/rf_neo_007_box8.jpg,images/rf_neo_007.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/rf_neo_007_box9.jpg,images/rf_neo_007.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/rf_neo_007_box10.jpg,images/rf_neo_007.jpg,owner,neocaridina,neocaridina,10,neocaridina,train
+neocaridina/rf_neo_007_box11.jpg,images/rf_neo_007.jpg,owner,neocaridina,neocaridina,11,neocaridina,train
+neocaridina/rf_neo_008_box1.jpg,images/rf_neo_008.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_009_box1.jpg,images/rf_neo_009.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_009_box2.jpg,images/rf_neo_009.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/rf_neo_010_box1.jpg,images/rf_neo_010.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_010_box2.jpg,images/rf_neo_010.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/rf_neo_011_box1.jpg,images/rf_neo_011.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_011_box2.jpg,images/rf_neo_011.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/rf_neo_012_box1.jpg,images/rf_neo_012.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_013_box1.jpg,images/rf_neo_013.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/rf_neo_014_box1.jpg,images/rf_neo_014.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_014_box2.jpg,images/rf_neo_014.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/rf_neo_015_box1.jpg,images/rf_neo_015.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_015_box2.jpg,images/rf_neo_015.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/rf_neo_017_box1.jpg,images/rf_neo_017.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_017_box2.jpg,images/rf_neo_017.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/rf_neo_018_box1.jpg,images/rf_neo_018.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/rf_neo_018_box2.jpg,images/rf_neo_018.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/rf_neo_019_box1.jpg,images/rf_neo_019.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_019_box2.jpg,images/rf_neo_019.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/rf_neo_019_box3.jpg,images/rf_neo_019.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/rf_neo_020_box1.jpg,images/rf_neo_020.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/rf_neo_020_box2.jpg,images/rf_neo_020.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/rf_neo_020_box3.jpg,images/rf_neo_020.jpg,owner,neocaridina,neocaridina,3,neocaridina,test
+neocaridina/rf_neo_020_box4.jpg,images/rf_neo_020.jpg,owner,neocaridina,neocaridina,4,neocaridina,test
+neocaridina/rf_neo_021_box1.jpg,images/rf_neo_021.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/rf_neo_021_box2.jpg,images/rf_neo_021.jpg,owner,neocaridina,neocaridina,2,neocaridina,val
+neocaridina/rf_neo_022_box1.jpg,images/rf_neo_022.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_022_box2.jpg,images/rf_neo_022.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/rf_neo_022_box3.jpg,images/rf_neo_022.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/rf_neo_022_box4.jpg,images/rf_neo_022.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/rf_neo_022_box5.jpg,images/rf_neo_022.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/rf_neo_022_box6.jpg,images/rf_neo_022.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/rf_neo_022_box7.jpg,images/rf_neo_022.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/rf_neo_022_box8.jpg,images/rf_neo_022.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/rf_neo_022_box9.jpg,images/rf_neo_022.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/rf_neo_022_box10.jpg,images/rf_neo_022.jpg,owner,neocaridina,neocaridina,10,neocaridina,train
+neocaridina/rf_neo_023_box1.jpg,images/rf_neo_023.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_023_box2.jpg,images/rf_neo_023.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/rf_neo_024_box1.jpg,images/rf_neo_024.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_024_box2.jpg,images/rf_neo_024.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/rf_neo_024_box3.jpg,images/rf_neo_024.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/rf_neo_024_box4.jpg,images/rf_neo_024.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/rf_neo_024_box5.jpg,images/rf_neo_024.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/rf_neo_024_box6.jpg,images/rf_neo_024.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/rf_neo_024_box7.jpg,images/rf_neo_024.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/rf_neo_024_box8.jpg,images/rf_neo_024.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/rf_neo_024_box9.jpg,images/rf_neo_024.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/rf_neo_025_box1.jpg,images/rf_neo_025.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/rf_neo_025_box2.jpg,images/rf_neo_025.jpg,owner,neocaridina,neocaridina,2,neocaridina,val
+neocaridina/neo_inat_013_box1.jpg,images/neo_inat_013.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/neo_inat_013_box2.jpg,images/neo_inat_013.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/neo_inat_013_box3.jpg,images/neo_inat_013.jpg,owner,neocaridina,neocaridina,3,neocaridina,test
+neocaridina/neo_inat_013_box4.jpg,images/neo_inat_013.jpg,owner,neocaridina,neocaridina,4,neocaridina,test
+neocaridina/neo_inat_013_box5.jpg,images/neo_inat_013.jpg,owner,neocaridina,neocaridina,5,neocaridina,test
+neocaridina/neo_inat_013_box6.jpg,images/neo_inat_013.jpg,owner,neocaridina,neocaridina,6,neocaridina,test
+neocaridina/neo_inat_013_box7.jpg,images/neo_inat_013.jpg,owner,neocaridina,neocaridina,7,neocaridina,test
+neocaridina/neo_inat_013_box8.jpg,images/neo_inat_013.jpg,owner,neocaridina,neocaridina,8,neocaridina,test
+neocaridina/neo_inat_013_box9.jpg,images/neo_inat_013.jpg,owner,neocaridina,neocaridina,9,neocaridina,test
+neocaridina/neo_inat_013_box10.jpg,images/neo_inat_013.jpg,owner,neocaridina,neocaridina,10,neocaridina,test
+neocaridina/neo_inat_013_box11.jpg,images/neo_inat_013.jpg,owner,neocaridina,neocaridina,11,neocaridina,test
+neocaridina/neo_inat_013_box12.jpg,images/neo_inat_013.jpg,owner,neocaridina,neocaridina,12,neocaridina,test
+neocaridina/neo_inat_013_box13.jpg,images/neo_inat_013.jpg,owner,neocaridina,neocaridina,13,neocaridina,test
+neocaridina/neo_inat_013_box14.jpg,images/neo_inat_013.jpg,owner,neocaridina,neocaridina,14,neocaridina,test
+neocaridina/neo_inat_013_box15.jpg,images/neo_inat_013.jpg,owner,neocaridina,neocaridina,15,neocaridina,test
+neocaridina/neo_inat_013_box16.jpg,images/neo_inat_013.jpg,owner,neocaridina,neocaridina,16,neocaridina,test
+neocaridina/neo_inat_014_box1.jpg,images/neo_inat_014.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inat_014_box2.jpg,images/neo_inat_014.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/neo_inat_014_box3.jpg,images/neo_inat_014.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/neo_inat_014_box4.jpg,images/neo_inat_014.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/neo_inat_014_box5.jpg,images/neo_inat_014.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/neo_inat_014_box6.jpg,images/neo_inat_014.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/neo_inat_014_box7.jpg,images/neo_inat_014.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/neo_inat_014_box8.jpg,images/neo_inat_014.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/neo_inat_014_box9.jpg,images/neo_inat_014.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/neo_inat_014_box10.jpg,images/neo_inat_014.jpg,owner,neocaridina,neocaridina,10,neocaridina,train
+neocaridina/neo_inat_014_box11.jpg,images/neo_inat_014.jpg,owner,neocaridina,neocaridina,11,neocaridina,train
+neocaridina/neo_inat_014_box12.jpg,images/neo_inat_014.jpg,owner,neocaridina,neocaridina,12,neocaridina,train
+neocaridina/neo_inat_014_box13.jpg,images/neo_inat_014.jpg,owner,neocaridina,neocaridina,13,neocaridina,train
+neocaridina/neo_inat_014_box14.jpg,images/neo_inat_014.jpg,owner,neocaridina,neocaridina,14,neocaridina,train
+neocaridina/neo_inat_014_box15.jpg,images/neo_inat_014.jpg,owner,neocaridina,neocaridina,15,neocaridina,train
+neocaridina/neo_inat_014_box16.jpg,images/neo_inat_014.jpg,owner,neocaridina,neocaridina,16,neocaridina,train
+neocaridina/neo_inat_023_box1.jpg,images/neo_inat_023.jpeg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/neo_inat_023_box2.jpg,images/neo_inat_023.jpeg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/neo_inat_023_box3.jpg,images/neo_inat_023.jpeg,owner,neocaridina,neocaridina,3,neocaridina,test
+neocaridina/neo_inat_023_box4.jpg,images/neo_inat_023.jpeg,owner,neocaridina,neocaridina,4,neocaridina,test
+neocaridina/neo_inatg_002_box1.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inatg_002_box2.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/neo_inatg_002_box3.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/neo_inatg_002_box4.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/neo_inatg_002_box5.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/neo_inatg_002_box6.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/neo_inatg_002_box7.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/neo_inatg_002_box8.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/neo_inatg_002_box9.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/neo_inatg_002_box10.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,10,neocaridina,train
+neocaridina/neo_inatg_002_box11.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,11,neocaridina,train
+neocaridina/neo_inatg_002_box12.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,12,neocaridina,train
+neocaridina/neo_inatg_002_box13.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,13,neocaridina,train
+neocaridina/neo_inatg_002_box14.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,14,neocaridina,train
+neocaridina/neo_inatg_002_box15.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,15,neocaridina,train
+neocaridina/neo_inatg_002_box16.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,16,neocaridina,train
+neocaridina/neo_inatg_002_box17.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,17,neocaridina,train
+neocaridina/neo_inatg_002_box18.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,18,neocaridina,train
+neocaridina/neo_inatg_002_box19.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,19,neocaridina,train
+neocaridina/neo_inatg_002_box20.jpg,images/neo_inatg_002.jpeg,owner,neocaridina,neocaridina,20,neocaridina,train
+neocaridina/neo_inatg_003_box1.jpg,images/neo_inatg_003.jpeg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/neo_inatg_003_box2.jpg,images/neo_inatg_003.jpeg,owner,neocaridina,neocaridina,2,neocaridina,val
+neocaridina/neo_inatg_003_box3.jpg,images/neo_inatg_003.jpeg,owner,neocaridina,neocaridina,3,neocaridina,val
+neocaridina/neo_inatg_003_box4.jpg,images/neo_inatg_003.jpeg,owner,neocaridina,neocaridina,4,neocaridina,val
+neocaridina/neo_inatg_003_box5.jpg,images/neo_inatg_003.jpeg,owner,neocaridina,neocaridina,5,neocaridina,val
+neocaridina/neo_inatg_003_box6.jpg,images/neo_inatg_003.jpeg,owner,neocaridina,neocaridina,6,neocaridina,val
+neocaridina/neo_inatg_003_box7.jpg,images/neo_inatg_003.jpeg,owner,neocaridina,neocaridina,7,neocaridina,val
+neocaridina/neo_inatg_003_box8.jpg,images/neo_inatg_003.jpeg,owner,neocaridina,neocaridina,8,neocaridina,val
+neocaridina/neo_inatg_003_box9.jpg,images/neo_inatg_003.jpeg,owner,neocaridina,neocaridina,9,neocaridina,val
+neocaridina/neo_inatg_003_box10.jpg,images/neo_inatg_003.jpeg,owner,neocaridina,neocaridina,10,neocaridina,val
+neocaridina/neo_inatg_003_box11.jpg,images/neo_inatg_003.jpeg,owner,neocaridina,neocaridina,11,neocaridina,val
+neocaridina/neo_inatg_003_box12.jpg,images/neo_inatg_003.jpeg,owner,neocaridina,neocaridina,12,neocaridina,val
+neocaridina/neo_inatg_004_box1.jpg,images/neo_inatg_004.jpeg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inatg_004_box2.jpg,images/neo_inatg_004.jpeg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/neo_inatg_004_box3.jpg,images/neo_inatg_004.jpeg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/neo_inatg_004_box4.jpg,images/neo_inatg_004.jpeg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/neo_inatg_004_box5.jpg,images/neo_inatg_004.jpeg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/neo_inatg_005_box1.jpg,images/neo_inatg_005.jpeg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/neo_inatg_005_box2.jpg,images/neo_inatg_005.jpeg,owner,neocaridina,neocaridina,2,neocaridina,val
+neocaridina/neo_inatg_005_box3.jpg,images/neo_inatg_005.jpeg,owner,neocaridina,neocaridina,3,neocaridina,val
+neocaridina/neo_inatg_005_box4.jpg,images/neo_inatg_005.jpeg,owner,neocaridina,neocaridina,4,neocaridina,val
+neocaridina/neo_inatg_005_box5.jpg,images/neo_inatg_005.jpeg,owner,neocaridina,neocaridina,5,neocaridina,val
+neocaridina/neo_inatg_005_box6.jpg,images/neo_inatg_005.jpeg,owner,neocaridina,neocaridina,6,neocaridina,val
+neocaridina/neo_inatg_005_box7.jpg,images/neo_inatg_005.jpeg,owner,neocaridina,neocaridina,7,neocaridina,val
+neocaridina/neo_inatg_005_box8.jpg,images/neo_inatg_005.jpeg,owner,neocaridina,neocaridina,8,neocaridina,val
+neocaridina/neo_inatg_005_box9.jpg,images/neo_inatg_005.jpeg,owner,neocaridina,neocaridina,9,neocaridina,val
+neocaridina/neo_inatg_005_box10.jpg,images/neo_inatg_005.jpeg,owner,neocaridina,neocaridina,10,neocaridina,val
+neocaridina/neo_inatg_005_box11.jpg,images/neo_inatg_005.jpeg,owner,neocaridina,neocaridina,11,neocaridina,val
+neocaridina/neo_inatg_005_box12.jpg,images/neo_inatg_005.jpeg,owner,neocaridina,neocaridina,12,neocaridina,val
+african_dwarf_frog/own_frog_018_box1.jpg,images/own_frog_018.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/own_frog_044_box1.jpg,images/own_frog_044.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+african_dwarf_frog/own_frog_044_box2.jpg,images/own_frog_044.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,val
+african_dwarf_frog/own_frog_044_box3.jpg,images/own_frog_044.jpg,owner,african_dwarf_frog,african_dwarf_frog,3,african_dwarf_frog,val
+african_dwarf_frog/own_frog_044_box4.jpg,images/own_frog_044.jpg,owner,african_dwarf_frog,african_dwarf_frog,4,african_dwarf_frog,val
+neocaridina/own_frog_044_box5.jpg,images/own_frog_044.jpg,owner,neocaridina,neocaridina,5,african_dwarf_frog,val
+neocaridina/own_frog_044_box6.jpg,images/own_frog_044.jpg,owner,neocaridina,neocaridina,6,african_dwarf_frog,val
+neocaridina/own_frog_044_box7.jpg,images/own_frog_044.jpg,owner,neocaridina,neocaridina,7,african_dwarf_frog,val
+neocaridina/own_frog_044_box8.jpg,images/own_frog_044.jpg,owner,neocaridina,neocaridina,8,african_dwarf_frog,val
+african_dwarf_frog/own_frog_045_box1.jpg,images/own_frog_045.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,neocaridina,val
+african_dwarf_frog/own_frog_045_box2.jpg,images/own_frog_045.jpg,owner,african_dwarf_frog,african_dwarf_frog,2,neocaridina,val
+african_dwarf_frog/own_frog_045_box3.jpg,images/own_frog_045.jpg,owner,african_dwarf_frog,african_dwarf_frog,3,neocaridina,val
+african_dwarf_frog/own_frog_045_box4.jpg,images/own_frog_045.jpg,owner,african_dwarf_frog,african_dwarf_frog,4,neocaridina,val
+neocaridina/own_frog_045_box5.jpg,images/own_frog_045.jpg,owner,neocaridina,neocaridina,5,neocaridina,val
+neocaridina/own_frog_045_box6.jpg,images/own_frog_045.jpg,owner,neocaridina,neocaridina,6,neocaridina,val
+neocaridina/own_frog_045_box7.jpg,images/own_frog_045.jpg,owner,neocaridina,neocaridina,7,neocaridina,val
+neocaridina/own_frog_045_box8.jpg,images/own_frog_045.jpg,owner,neocaridina,neocaridina,8,neocaridina,val
+neocaridina/own_frog_045_box9.jpg,images/own_frog_045.jpg,owner,neocaridina,neocaridina,9,neocaridina,val
+neocaridina/own_frog_045_box10.jpg,images/own_frog_045.jpg,owner,neocaridina,neocaridina,10,neocaridina,val
+neocaridina/own_frog_045_box11.jpg,images/own_frog_045.jpg,owner,neocaridina,neocaridina,11,neocaridina,val
+neocaridina/own_frog_045_box12.jpg,images/own_frog_045.jpg,owner,neocaridina,neocaridina,12,neocaridina,val
+neocaridina/own_shrimp_001_box1.jpg,images/own_shrimp_001.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/own_shrimp_001_box2.jpg,images/own_shrimp_001.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/own_shrimp_001_box3.jpg,images/own_shrimp_001.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/own_shrimp_001_box4.jpg,images/own_shrimp_001.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/own_shrimp_001_box5.jpg,images/own_shrimp_001.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/own_shrimp_001_box6.jpg,images/own_shrimp_001.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/own_shrimp_001_box7.jpg,images/own_shrimp_001.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/own_shrimp_001_box8.jpg,images/own_shrimp_001.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/own_shrimp_001_box9.jpg,images/own_shrimp_001.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/own_shrimp_001_box10.jpg,images/own_shrimp_001.jpg,owner,neocaridina,neocaridina,10,neocaridina,train
+neocaridina/own_shrimp_001_box11.jpg,images/own_shrimp_001.jpg,owner,neocaridina,neocaridina,11,neocaridina,train
+neocaridina/own_shrimp_004_box1.jpg,images/own_shrimp_004.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
+neocaridina/own_shrimp_004_box2.jpg,images/own_shrimp_004.jpg,owner,neocaridina,neocaridina,2,neocaridina,test
+neocaridina/own_shrimp_004_box3.jpg,images/own_shrimp_004.jpg,owner,neocaridina,neocaridina,3,neocaridina,test
+neocaridina/own_shrimp_004_box4.jpg,images/own_shrimp_004.jpg,owner,neocaridina,neocaridina,4,neocaridina,test
+neocaridina/own_shrimp_004_box5.jpg,images/own_shrimp_004.jpg,owner,neocaridina,neocaridina,5,neocaridina,test
+neocaridina/own_shrimp_004_box6.jpg,images/own_shrimp_004.jpg,owner,neocaridina,neocaridina,6,neocaridina,test
+neocaridina/own_shrimp_004_box7.jpg,images/own_shrimp_004.jpg,owner,neocaridina,neocaridina,7,neocaridina,test
+neocaridina/own_shrimp_004_box8.jpg,images/own_shrimp_004.jpg,owner,neocaridina,neocaridina,8,neocaridina,test
+neocaridina/own_shrimp_004_box9.jpg,images/own_shrimp_004.jpg,owner,neocaridina,neocaridina,9,neocaridina,test
+neocaridina/own_shrimp_015_box1.jpg,images/own_shrimp_015.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
+neocaridina/own_shrimp_015_box2.jpg,images/own_shrimp_015.jpg,owner,neocaridina,neocaridina,2,neocaridina,val
+neocaridina/own_shrimp_015_box3.jpg,images/own_shrimp_015.jpg,owner,neocaridina,neocaridina,3,neocaridina,val
+neocaridina/own_shrimp_015_box4.jpg,images/own_shrimp_015.jpg,owner,neocaridina,neocaridina,4,neocaridina,val
+neocaridina/own_shrimp_015_box5.jpg,images/own_shrimp_015.jpg,owner,neocaridina,neocaridina,5,neocaridina,val
+neocaridina/own_shrimp_015_box6.jpg,images/own_shrimp_015.jpg,owner,neocaridina,neocaridina,6,neocaridina,val
+neocaridina/own_shrimp_015_box7.jpg,images/own_shrimp_015.jpg,owner,neocaridina,neocaridina,7,neocaridina,val
+neocaridina/own_shrimp_015_box8.jpg,images/own_shrimp_015.jpg,owner,neocaridina,neocaridina,8,neocaridina,val
+neocaridina/own_shrimp_015_box9.jpg,images/own_shrimp_015.jpg,owner,neocaridina,neocaridina,9,neocaridina,val
+neocaridina/own_shrimp_015_box10.jpg,images/own_shrimp_015.jpg,owner,neocaridina,neocaridina,10,neocaridina,val
+neocaridina/rf_neo_016_box1.jpg,images/rf_neo_016.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/rf_neo_016_box2.jpg,images/rf_neo_016.jpg,owner,neocaridina,neocaridina,2,neocaridina,train
+neocaridina/rf_neo_016_box3.jpg,images/rf_neo_016.jpg,owner,neocaridina,neocaridina,3,neocaridina,train
+neocaridina/rf_neo_016_box4.jpg,images/rf_neo_016.jpg,owner,neocaridina,neocaridina,4,neocaridina,train
+neocaridina/rf_neo_016_box5.jpg,images/rf_neo_016.jpg,owner,neocaridina,neocaridina,5,neocaridina,train
+neocaridina/rf_neo_016_box6.jpg,images/rf_neo_016.jpg,owner,neocaridina,neocaridina,6,neocaridina,train
+neocaridina/rf_neo_016_box7.jpg,images/rf_neo_016.jpg,owner,neocaridina,neocaridina,7,neocaridina,train
+neocaridina/rf_neo_016_box8.jpg,images/rf_neo_016.jpg,owner,neocaridina,neocaridina,8,neocaridina,train
+neocaridina/rf_neo_016_box9.jpg,images/rf_neo_016.jpg,owner,neocaridina,neocaridina,9,neocaridina,train
+neocaridina/rf_neo_016_box10.jpg,images/rf_neo_016.jpg,owner,neocaridina,neocaridina,10,neocaridina,train
+neocaridina/rf_neo_016_box11.jpg,images/rf_neo_016.jpg,owner,neocaridina,neocaridina,11,neocaridina,train
+neocaridina/rf_neo_016_box12.jpg,images/rf_neo_016.jpg,owner,neocaridina,neocaridina,12,neocaridina,train
+neocaridina/rf_neo_016_box13.jpg,images/rf_neo_016.jpg,owner,neocaridina,neocaridina,13,neocaridina,train
+african_dwarf_frog/IMG_6168_2_box1.jpg,partner_raw/IMG_6168 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+kuhli_loach/IMG_6168_2_box2.jpg,partner_raw/IMG_6168 2.jpeg,partner,kuhli_loach,kuhli_loach,2,african_dwarf_frog,train
+kuhli_loach/IMG_6169_2_box1.jpg,partner_raw/IMG_6169 2.jpeg,partner,kuhli_loach,kuhli_loach,1,kuhli_loach,train
+kuhli_loach/IMG_6170_2_box1.jpg,partner_raw/IMG_6170 2.jpeg,partner,kuhli_loach,kuhli_loach,1,kuhli_loach,train
+kuhli_loach/IMG_6171_2_box1.jpg,partner_raw/IMG_6171 2.jpeg,partner,kuhli_loach,kuhli_loach,1,kuhli_loach,val
+kuhli_loach/IMG_6172_2_box1.jpg,partner_raw/IMG_6172 2.jpeg,partner,kuhli_loach,kuhli_loach,1,kuhli_loach,test
+female_guppy/IMG_6173_2_box1.jpg,partner_raw/IMG_6173 2.jpeg,partner,female_guppy,female_guppy,1,female_guppy,train
+male_guppy/IMG_6173_2_box2.jpg,partner_raw/IMG_6173 2.jpeg,partner,dumbo_guppy,male_guppy,2,female_guppy,train
+male_guppy/IMG_6174_2_box1.jpg,partner_raw/IMG_6174 2.jpeg,partner,dumbo_guppy,male_guppy,1,male_guppy,train
+female_guppy/IMG_6174_2_box2.jpg,partner_raw/IMG_6174 2.jpeg,partner,female_guppy,female_guppy,2,male_guppy,train
+female_guppy/IMG_6175_2_box1.jpg,partner_raw/IMG_6175 2.jpeg,partner,female_guppy,female_guppy,1,female_guppy,test
+male_guppy/IMG_6175_2_box2.jpg,partner_raw/IMG_6175 2.jpeg,partner,dumbo_guppy,male_guppy,2,female_guppy,test
+male_guppy/IMG_6176_2_box1.jpg,partner_raw/IMG_6176 2.jpeg,partner,dumbo_guppy,male_guppy,1,male_guppy,train
+female_guppy/IMG_6176_2_box2.jpg,partner_raw/IMG_6176 2.jpeg,partner,female_guppy,female_guppy,2,male_guppy,train
+male_guppy/IMG_6177_2_box1.jpg,partner_raw/IMG_6177 2.jpeg,partner,dumbo_guppy,male_guppy,1,male_guppy,val
+female_guppy/IMG_6177_2_box2.jpg,partner_raw/IMG_6177 2.jpeg,partner,female_guppy,female_guppy,2,male_guppy,val
+betta/IMG_6177_2_box3.jpg,partner_raw/IMG_6177 2.jpeg,partner,betta,betta,3,male_guppy,val
+neon_tetra/IMG_6177_2_box4.jpg,partner_raw/IMG_6177 2.jpeg,partner,neon_tetra,neon_tetra,4,male_guppy,val
+neon_tetra/IMG_6178_2_box1.jpg,partner_raw/IMG_6178 2.jpeg,partner,neon_tetra,neon_tetra,1,neon_tetra,train
+male_guppy/IMG_6178_2_box2.jpg,partner_raw/IMG_6178 2.jpeg,partner,dumbo_guppy,male_guppy,2,neon_tetra,train
+female_guppy/IMG_6178_2_box3.jpg,partner_raw/IMG_6178 2.jpeg,partner,female_guppy,female_guppy,3,neon_tetra,train
+betta/IMG_6178_2_box4.jpg,partner_raw/IMG_6178 2.jpeg,partner,betta,betta,4,neon_tetra,train
+male_guppy/IMG_6179_2_box1.jpg,partner_raw/IMG_6179 2.jpeg,partner,dumbo_guppy,male_guppy,1,male_guppy,train
+neon_tetra/IMG_6179_2_box2.jpg,partner_raw/IMG_6179 2.jpeg,partner,neon_tetra,neon_tetra,2,male_guppy,train
+endler_guppy/IMG_6180_2_box1.jpg,partner_raw/IMG_6180 2.jpeg,partner,endler_guppy,endler_guppy,1,endler_guppy,val
+male_guppy/IMG_6180_2_box2.jpg,partner_raw/IMG_6180 2.jpeg,partner,dumbo_guppy,male_guppy,2,endler_guppy,val
+male_guppy/IMG_6181_2_box1.jpg,partner_raw/IMG_6181 2.jpeg,partner,male_guppy,male_guppy,1,male_guppy,train
+male_guppy/IMG_6181_2_box2.jpg,partner_raw/IMG_6181 2.jpeg,partner,dumbo_guppy,male_guppy,2,male_guppy,train
+male_guppy/IMG_6182_2_box1.jpg,partner_raw/IMG_6182 2.jpeg,partner,dumbo_guppy,male_guppy,1,male_guppy,train
+male_guppy/IMG_6182_2_box2.jpg,partner_raw/IMG_6182 2.jpeg,partner,male_guppy,male_guppy,2,male_guppy,train
+neon_tetra/IMG_6183_2_box1.jpg,partner_raw/IMG_6183 2.jpeg,partner,neon_tetra,neon_tetra,1,neon_tetra,val
+neon_tetra/IMG_6184_2_box1.jpg,partner_raw/IMG_6184 2.jpeg,partner,neon_tetra,neon_tetra,1,neon_tetra,train
+neon_tetra/IMG_6185_2_box1.jpg,partner_raw/IMG_6185 2.jpeg,partner,neon_tetra,neon_tetra,1,neon_tetra,train
+neon_tetra/IMG_6186_2_box1.jpg,partner_raw/IMG_6186 2.jpeg,partner,neon_tetra,neon_tetra,1,neon_tetra,train
+zebra_danio/IMG_6187_2_box1.jpg,partner_raw/IMG_6187 2.jpeg,partner,zebra_danio,zebra_danio,1,zebra_danio,test
+neon_tetra/IMG_6187_2_box2.jpg,partner_raw/IMG_6187 2.jpeg,partner,neon_tetra,neon_tetra,2,zebra_danio,test
+female_guppy/IMG_6187_2_box3.jpg,partner_raw/IMG_6187 2.jpeg,partner,female_guppy,female_guppy,3,zebra_danio,test
+kuhli_loach/IMG_6188_2_box1.jpg,partner_raw/IMG_6188 2.jpeg,partner,kuhli_loach,kuhli_loach,1,kuhli_loach,train
+female_guppy/IMG_6188_2_box2.jpg,partner_raw/IMG_6188 2.jpeg,partner,female_guppy,female_guppy,2,kuhli_loach,train
+neon_tetra/IMG_6188_2_box3.jpg,partner_raw/IMG_6188 2.jpeg,partner,neon_tetra,neon_tetra,3,kuhli_loach,train
+african_dwarf_frog/IMG_6189_2_box1.jpg,partner_raw/IMG_6189 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+neon_tetra/IMG_6190_2_box1.jpg,partner_raw/IMG_6190 2.jpeg,partner,neon_tetra,neon_tetra,1,neon_tetra,train
+female_guppy/IMG_6190_2_box2.jpg,partner_raw/IMG_6190 2.jpeg,partner,female_guppy,female_guppy,2,neon_tetra,train
+betta/IMG_6190_2_box3.jpg,partner_raw/IMG_6190 2.jpeg,partner,betta,betta,3,neon_tetra,train
+betta/IMG_6191_2_box1.jpg,partner_raw/IMG_6191 2.jpeg,partner,betta,betta,1,betta,test
+female_guppy/IMG_6191_2_box2.jpg,partner_raw/IMG_6191 2.jpeg,partner,female_guppy,female_guppy,2,betta,test
+kuhli_loach/IMG_6191_2_box3.jpg,partner_raw/IMG_6191 2.jpeg,partner,kuhli_loach,kuhli_loach,3,betta,test
+kuhli_loach/IMG_6192_2_box1.jpg,partner_raw/IMG_6192 2.jpeg,partner,kuhli_loach,kuhli_loach,1,kuhli_loach,train
+betta/IMG_6192_2_box2.jpg,partner_raw/IMG_6192 2.jpeg,partner,betta,betta,2,kuhli_loach,train
+female_guppy/IMG_6192_2_box3.jpg,partner_raw/IMG_6192 2.jpeg,partner,female_guppy,female_guppy,3,kuhli_loach,train
+female_guppy/IMG_6193_2_box1.jpg,partner_raw/IMG_6193 2.jpeg,partner,female_guppy,female_guppy,1,female_guppy,train
+betta/IMG_6193_2_box2.jpg,partner_raw/IMG_6193 2.jpeg,partner,betta,betta,2,female_guppy,train
+kuhli_loach/IMG_6193_2_box3.jpg,partner_raw/IMG_6193 2.jpeg,partner,kuhli_loach,kuhli_loach,3,female_guppy,train
+betta/IMG_6194_2_box1.jpg,partner_raw/IMG_6194 2.jpeg,partner,betta,betta,1,betta,train
+betta/IMG_6195_2_box1.jpg,partner_raw/IMG_6195 2.jpeg,partner,betta,betta,1,betta,train
+female_guppy/IMG_6195_2_box2.jpg,partner_raw/IMG_6195 2.jpeg,partner,female_guppy,female_guppy,2,betta,train
+betta/IMG_6196_2_box1.jpg,partner_raw/IMG_6196 2.jpeg,partner,betta,betta,1,betta,train
+zebra_danio/IMG_6196_2_box2.jpg,partner_raw/IMG_6196 2.jpeg,partner,zebra_danio,zebra_danio,2,betta,train
+zebra_danio/IMG_6197_2_box1.jpg,partner_raw/IMG_6197 2.jpeg,partner,zebra_danio,zebra_danio,1,zebra_danio,train
+female_guppy/IMG_6197_2_box2.jpg,partner_raw/IMG_6197 2.jpeg,partner,female_guppy,female_guppy,2,zebra_danio,train
+betta/IMG_6197_2_box3.jpg,partner_raw/IMG_6197 2.jpeg,partner,betta,betta,3,zebra_danio,train
+neon_tetra/IMG_6198_2_box1.jpg,partner_raw/IMG_6198 2.jpeg,partner,neon_tetra,neon_tetra,1,neon_tetra,train
+neon_tetra/IMG_6199_2_box1.jpg,partner_raw/IMG_6199 2.jpeg,partner,neon_tetra,neon_tetra,1,neon_tetra,train
+female_guppy/IMG_6200_2_box1.jpg,partner_raw/IMG_6200 2.jpeg,partner,female_guppy,female_guppy,1,female_guppy,val
+female_guppy/IMG_6200_2_box2.jpg,partner_raw/IMG_6200 2.jpeg,partner,female_guppy,female_guppy,2,female_guppy,val
+female_guppy/IMG_6200_2_box3.jpg,partner_raw/IMG_6200 2.jpeg,partner,female_guppy,female_guppy,3,female_guppy,val
+african_dwarf_frog/IMG_6200_2_box4.jpg,partner_raw/IMG_6200 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,4,female_guppy,val
+female_guppy/IMG_6201_2_box1.jpg,partner_raw/IMG_6201 2.jpeg,partner,female_guppy,female_guppy,1,female_guppy,train
+female_guppy/IMG_6201_2_box2.jpg,partner_raw/IMG_6201 2.jpeg,partner,female_guppy,female_guppy,2,female_guppy,train
+female_guppy/IMG_6201_2_box3.jpg,partner_raw/IMG_6201 2.jpeg,partner,female_guppy,female_guppy,3,female_guppy,train
+betta/IMG_6201_2_box4.jpg,partner_raw/IMG_6201 2.jpeg,partner,betta,betta,4,female_guppy,train
+african_dwarf_frog/IMG_6203_2_box1.jpg,partner_raw/IMG_6203 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/IMG_6204_2_box1.jpg,partner_raw/IMG_6204 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+golden_tetra/IMG_6205_2_box1.jpg,partner_raw/IMG_6205 2.jpeg,partner,golden_tetra,golden_tetra,1,golden_tetra,train
+golden_tetra/IMG_6206_2_box1.jpg,partner_raw/IMG_6206 2.jpeg,partner,golden_tetra,golden_tetra,1,golden_tetra,train
+african_dwarf_frog/IMG_6207_2_box1.jpg,partner_raw/IMG_6207 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/IMG_6208_2_box1.jpg,partner_raw/IMG_6208 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+african_dwarf_frog/IMG_6216_2_box1.jpg,partner_raw/IMG_6216 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+male_guppy/IMG_6216_2_box2.jpg,partner_raw/IMG_6216 2.jpeg,partner,dumbo_guppy,male_guppy,2,african_dwarf_frog,train
+male_guppy/IMG_6217_2_box1.jpg,partner_raw/IMG_6217 2.jpeg,partner,dumbo_guppy,male_guppy,1,male_guppy,test
+african_dwarf_frog/IMG_6217_2_box2.jpg,partner_raw/IMG_6217 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,2,male_guppy,test
+african_dwarf_frog/IMG_6218_2_box1.jpg,partner_raw/IMG_6218 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+male_guppy/IMG_6218_2_box2.jpg,partner_raw/IMG_6218 2.jpeg,partner,dumbo_guppy,male_guppy,2,african_dwarf_frog,val
+male_guppy/IMG_6219_2_box1.jpg,partner_raw/IMG_6219 2.jpeg,partner,dumbo_guppy,male_guppy,1,male_guppy,train
+african_dwarf_frog/IMG_6219_2_box2.jpg,partner_raw/IMG_6219 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,2,male_guppy,train
+female_guppy/IMG_6219_2_box3.jpg,partner_raw/IMG_6219 2.jpeg,partner,female_guppy,female_guppy,3,male_guppy,train
+african_dwarf_frog/IMG_6220_2_box1.jpg,partner_raw/IMG_6220 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/IMG_6221_2_box1.jpg,partner_raw/IMG_6221 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/IMG_6222_2_box1.jpg,partner_raw/IMG_6222 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/IMG_6223_2_box1.jpg,partner_raw/IMG_6223 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+neon_tetra/IMG_6223_2_box2.jpg,partner_raw/IMG_6223 2.jpeg,partner,neon_tetra,neon_tetra,2,african_dwarf_frog,train
+female_guppy/IMG_6224_2_box1.jpg,partner_raw/IMG_6224 2.jpeg,partner,female_guppy,female_guppy,1,female_guppy,train
+male_guppy/IMG_6224_2_box2.jpg,partner_raw/IMG_6224 2.jpeg,partner,dumbo_guppy,male_guppy,2,female_guppy,train
+african_dwarf_frog/IMG_6224_2_box3.jpg,partner_raw/IMG_6224 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,3,female_guppy,train
+male_guppy/IMG_6225_2_box1.jpg,partner_raw/IMG_6225 2.jpeg,partner,dumbo_guppy,male_guppy,1,male_guppy,train
+female_guppy/IMG_6225_2_box2.jpg,partner_raw/IMG_6225 2.jpeg,partner,female_guppy,female_guppy,2,male_guppy,train
+african_dwarf_frog/IMG_6225_2_box3.jpg,partner_raw/IMG_6225 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,3,male_guppy,train
+african_dwarf_frog/IMG_6226_2_box1.jpg,partner_raw/IMG_6226 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+male_guppy/IMG_6226_2_box2.jpg,partner_raw/IMG_6226 2.jpeg,partner,dumbo_guppy,male_guppy,2,african_dwarf_frog,train
+male_guppy/IMG_6227_2_box1.jpg,partner_raw/IMG_6227 2.jpeg,partner,dumbo_guppy,male_guppy,1,male_guppy,train
+female_guppy/IMG_6227_2_box2.jpg,partner_raw/IMG_6227 2.jpeg,partner,female_guppy,female_guppy,2,male_guppy,train
+african_dwarf_frog/IMG_6227_2_box3.jpg,partner_raw/IMG_6227 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,3,male_guppy,train
+betta/IMG_6228_2_box1.jpg,partner_raw/IMG_6228 2.jpeg,partner,betta,betta,1,betta,test
+platy/IMG_6229_2_box1.jpg,partner_raw/IMG_6229 2.jpeg,partner,platy,platy,1,platy,test
+golden_tetra/IMG_6229_2_box2.jpg,partner_raw/IMG_6229 2.jpeg,partner,golden_tetra,golden_tetra,2,platy,test
+golden_tetra/IMG_6230_2_box1.jpg,partner_raw/IMG_6230 2.jpeg,partner,golden_tetra,golden_tetra,1,golden_tetra,train
+platy/IMG_6230_2_box2.jpg,partner_raw/IMG_6230 2.jpeg,partner,platy,platy,2,golden_tetra,train
+platy/IMG_6231_2_box1.jpg,partner_raw/IMG_6231 2.jpeg,partner,platy,platy,1,platy,train
+golden_tetra/IMG_6231_2_box2.jpg,partner_raw/IMG_6231 2.jpeg,partner,golden_tetra,golden_tetra,2,platy,train
+golden_tetra/IMG_6232_2_box1.jpg,partner_raw/IMG_6232 2.jpeg,partner,golden_tetra,golden_tetra,1,golden_tetra,train
+platy/IMG_6232_2_box2.jpg,partner_raw/IMG_6232 2.jpeg,partner,platy,platy,2,golden_tetra,train
+african_dwarf_frog/IMG_6233_2_box1.jpg,partner_raw/IMG_6233 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+male_guppy/IMG_6233_2_box2.jpg,partner_raw/IMG_6233 2.jpeg,partner,dumbo_guppy,male_guppy,2,african_dwarf_frog,val
+neon_tetra/IMG_6233_2_box3.jpg,partner_raw/IMG_6233 2.jpeg,partner,neon_tetra,neon_tetra,3,african_dwarf_frog,val
+betta/IMG_6234_2_box1.jpg,partner_raw/IMG_6234 2.jpeg,partner,betta,betta,1,betta,val
+african_dwarf_frog/IMG_6234_2_box2.jpg,partner_raw/IMG_6234 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,2,betta,val
+platy/IMG_6235_2_box1.jpg,partner_raw/IMG_6235 2.jpeg,partner,platy,platy,1,platy,train
+golden_tetra/IMG_6236_2_box1.jpg,partner_raw/IMG_6236 2.jpeg,partner,golden_tetra,golden_tetra,1,golden_tetra,val
+golden_tetra/IMG_6237_2_box1.jpg,partner_raw/IMG_6237 2.jpeg,partner,golden_tetra,golden_tetra,1,golden_tetra,train
+female_guppy/IMG_6238_2_box1.jpg,partner_raw/IMG_6238 2.jpeg,partner,female_guppy,female_guppy,1,female_guppy,test
+male_guppy/IMG_6238_2_box2.jpg,partner_raw/IMG_6238 2.jpeg,partner,dumbo_guppy,male_guppy,2,female_guppy,test
+betta/IMG_6238_2_box3.jpg,partner_raw/IMG_6238 2.jpeg,partner,betta,betta,3,female_guppy,test
+african_dwarf_frog/IMG_6238_2_box4.jpg,partner_raw/IMG_6238 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,4,female_guppy,test
+neon_tetra/IMG_6239_2_box1.jpg,partner_raw/IMG_6239 2.jpeg,partner,neon_tetra,neon_tetra,1,neon_tetra,test
+kuhli_loach/IMG_6239_2_box2.jpg,partner_raw/IMG_6239 2.jpeg,partner,kuhli_loach,kuhli_loach,2,neon_tetra,test
+african_dwarf_frog/IMG_6240_2_box1.jpg,partner_raw/IMG_6240 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
+african_dwarf_frog/IMG_6240_2_box2.jpg,partner_raw/IMG_6240 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,test
+male_guppy/IMG_6241_2_box1.jpg,partner_raw/IMG_6241 2.jpeg,partner,dumbo_guppy,male_guppy,1,male_guppy,val
+african_dwarf_frog/IMG_6241_2_box2.jpg,partner_raw/IMG_6241 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,2,male_guppy,val
+female_guppy/IMG_6241_2_box3.jpg,partner_raw/IMG_6241 2.jpeg,partner,female_guppy,female_guppy,3,male_guppy,val
+male_guppy/IMG_6241_2_box4.jpg,partner_raw/IMG_6241 2.jpeg,partner,male_guppy,male_guppy,4,male_guppy,val
+male_guppy/IMG_6242_2_box1.jpg,partner_raw/IMG_6242 2.jpeg,partner,male_guppy,male_guppy,1,male_guppy,train
+female_guppy/IMG_6242_2_box2.jpg,partner_raw/IMG_6242 2.jpeg,partner,female_guppy,female_guppy,2,male_guppy,train
+african_dwarf_frog/IMG_6242_2_box3.jpg,partner_raw/IMG_6242 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,3,male_guppy,train
+male_guppy/IMG_6242_2_box4.jpg,partner_raw/IMG_6242 2.jpeg,partner,dumbo_guppy,male_guppy,4,male_guppy,train
+male_guppy/IMG_6243_2_box1.jpg,partner_raw/IMG_6243 2.jpeg,partner,dumbo_guppy,male_guppy,1,male_guppy,test
+female_guppy/IMG_6243_2_box2.jpg,partner_raw/IMG_6243 2.jpeg,partner,female_guppy,female_guppy,2,male_guppy,test
+endler_guppy/IMG_6243_2_box3.jpg,partner_raw/IMG_6243 2.jpeg,partner,endler_guppy,endler_guppy,3,male_guppy,test
+male_guppy/IMG_6243_2_box4.jpg,partner_raw/IMG_6243 2.jpeg,partner,male_guppy,male_guppy,4,male_guppy,test
+african_dwarf_frog/IMG_6243_2_box5.jpg,partner_raw/IMG_6243 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,5,male_guppy,test
+zebra_danio/IMG_6244_2_box1.jpg,partner_raw/IMG_6244 2.jpeg,partner,zebra_danio,zebra_danio,1,zebra_danio,train
+kuhli_loach/IMG_6244_2_box2.jpg,partner_raw/IMG_6244 2.jpeg,partner,kuhli_loach,kuhli_loach,2,zebra_danio,train
+zebra_danio/IMG_6245_2_box1.jpg,partner_raw/IMG_6245 2.jpeg,partner,zebra_danio,zebra_danio,1,zebra_danio,train
+golden_tetra/IMG_6245_2_box2.jpg,partner_raw/IMG_6245 2.jpeg,partner,golden_tetra,golden_tetra,2,zebra_danio,train
+zebra_danio/IMG_6246_2_box1.jpg,partner_raw/IMG_6246 2.jpeg,partner,zebra_danio,zebra_danio,1,female_guppy,train
+platy/IMG_6246_2_box2.jpg,partner_raw/IMG_6246 2.jpeg,partner,platy,platy,2,female_guppy,train
+male_guppy/IMG_6246_2_box3.jpg,partner_raw/IMG_6246 2.jpeg,partner,dumbo_guppy,male_guppy,3,female_guppy,train
+female_guppy/IMG_6246_2_box4.jpg,partner_raw/IMG_6246 2.jpeg,partner,female_guppy,female_guppy,4,female_guppy,train
+female_guppy/IMG_6246_2_box5.jpg,partner_raw/IMG_6246 2.jpeg,partner,female_guppy,female_guppy,5,female_guppy,train
+platy/IMG_6247_2_box1.jpg,partner_raw/IMG_6247 2.jpeg,partner,platy,platy,1,platy,val
+male_guppy/IMG_6247_2_box2.jpg,partner_raw/IMG_6247 2.jpeg,partner,dumbo_guppy,male_guppy,2,platy,val
+female_guppy/IMG_6247_2_box3.jpg,partner_raw/IMG_6247 2.jpeg,partner,female_guppy,female_guppy,3,platy,val
+kuhli_loach/IMG_6247_2_box4.jpg,partner_raw/IMG_6247 2.jpeg,partner,kuhli_loach,kuhli_loach,4,platy,val
+platy/IMG_6248_2_box1.jpg,partner_raw/IMG_6248 2.jpeg,partner,platy,platy,1,platy,test
+male_guppy/IMG_6248_2_box2.jpg,partner_raw/IMG_6248 2.jpeg,partner,dumbo_guppy,male_guppy,2,platy,test
+female_guppy/IMG_6249_2_box1.jpg,partner_raw/IMG_6249 2.jpeg,partner,female_guppy,female_guppy,1,female_guppy,train
+male_guppy/IMG_6249_2_box2.jpg,partner_raw/IMG_6249 2.jpeg,partner,male_guppy,male_guppy,2,female_guppy,train
+african_dwarf_frog/IMG_6249_2_box3.jpg,partner_raw/IMG_6249 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,3,female_guppy,train
+male_guppy/IMG_6250_2_box1.jpg,partner_raw/IMG_6250 2.jpeg,partner,dumbo_guppy,male_guppy,1,male_guppy,train
+platy/IMG_6250_2_box2.jpg,partner_raw/IMG_6250 2.jpeg,partner,platy,platy,2,male_guppy,train
+female_guppy/IMG_6250_2_box3.jpg,partner_raw/IMG_6250 2.jpeg,partner,female_guppy,female_guppy,3,male_guppy,train
+male_guppy/IMG_6250_2_box4.jpg,partner_raw/IMG_6250 2.jpeg,partner,male_guppy,male_guppy,4,male_guppy,train
+platy/IMG_6251_2_box1.jpg,partner_raw/IMG_6251 2.jpeg,partner,platy,platy,1,platy,train
+male_guppy/IMG_6251_2_box2.jpg,partner_raw/IMG_6251 2.jpeg,partner,dumbo_guppy,male_guppy,2,platy,train
+african_dwarf_frog/IMG_6252_2_box1.jpg,partner_raw/IMG_6252 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/IMG_6252_2_box2.jpg,partner_raw/IMG_6252 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+platy/IMG_6253_2_box1.jpg,partner_raw/IMG_6253 2.jpeg,partner,platy,platy,1,platy,train
+betta/IMG_6253_2_box2.jpg,partner_raw/IMG_6253 2.jpeg,partner,betta,betta,2,platy,train
+male_guppy/IMG_6253_2_box3.jpg,partner_raw/IMG_6253 2.jpeg,partner,dumbo_guppy,male_guppy,3,platy,train
+male_guppy/IMG_6254_2_box1.jpg,partner_raw/IMG_6254 2.jpeg,partner,dumbo_guppy,male_guppy,1,male_guppy,train
+platy/IMG_6254_2_box2.jpg,partner_raw/IMG_6254 2.jpeg,partner,platy,platy,2,male_guppy,train
+betta/IMG_6254_2_box3.jpg,partner_raw/IMG_6254 2.jpeg,partner,betta,betta,3,male_guppy,train
+neon_tetra/IMG_6254_2_box4.jpg,partner_raw/IMG_6254 2.jpeg,partner,neon_tetra,neon_tetra,4,male_guppy,train
+female_guppy/IMG_6254_2_box5.jpg,partner_raw/IMG_6254 2.jpeg,partner,female_guppy,female_guppy,5,male_guppy,train
+endler_guppy/IMG_6254_2_box6.jpg,partner_raw/IMG_6254 2.jpeg,partner,endler_guppy,endler_guppy,6,male_guppy,train
+betta/IMG_6255_2_box1.jpg,partner_raw/IMG_6255 2.jpeg,partner,betta,betta,1,male_guppy,train
+platy/IMG_6255_2_box2.jpg,partner_raw/IMG_6255 2.jpeg,partner,platy,platy,2,male_guppy,train
+male_guppy/IMG_6255_2_box3.jpg,partner_raw/IMG_6255 2.jpeg,partner,dumbo_guppy,male_guppy,3,male_guppy,train
+male_guppy/IMG_6255_2_box4.jpg,partner_raw/IMG_6255 2.jpeg,partner,male_guppy,male_guppy,4,male_guppy,train
+female_guppy/IMG_6255_2_box5.jpg,partner_raw/IMG_6255 2.jpeg,partner,female_guppy,female_guppy,5,male_guppy,train
+female_guppy/IMG_6255_2_box6.jpg,partner_raw/IMG_6255 2.jpeg,partner,female_guppy,female_guppy,6,male_guppy,train
+platy/IMG_6256_2_box1.jpg,partner_raw/IMG_6256 2.jpeg,partner,platy,platy,1,female_guppy,train
+platy/IMG_6256_2_box2.jpg,partner_raw/IMG_6256 2.jpeg,partner,platy,platy,2,female_guppy,train
+female_guppy/IMG_6256_2_box3.jpg,partner_raw/IMG_6256 2.jpeg,partner,female_guppy,female_guppy,3,female_guppy,train
+female_guppy/IMG_6256_2_box4.jpg,partner_raw/IMG_6256 2.jpeg,partner,female_guppy,female_guppy,4,female_guppy,train
+female_guppy/IMG_6256_2_box5.jpg,partner_raw/IMG_6256 2.jpeg,partner,female_guppy,female_guppy,5,female_guppy,train
+female_guppy/IMG_6257_2_box1.jpg,partner_raw/IMG_6257 2.jpeg,partner,female_guppy,female_guppy,1,female_guppy,train
+female_guppy/IMG_6257_2_box2.jpg,partner_raw/IMG_6257 2.jpeg,partner,female_guppy,female_guppy,2,female_guppy,train
+female_guppy/IMG_6257_2_box3.jpg,partner_raw/IMG_6257 2.jpeg,partner,female_guppy,female_guppy,3,female_guppy,train
+male_guppy/IMG_6257_2_box4.jpg,partner_raw/IMG_6257 2.jpeg,partner,dumbo_guppy,male_guppy,4,female_guppy,train
+male_guppy/IMG_6257_2_box5.jpg,partner_raw/IMG_6257 2.jpeg,partner,dumbo_guppy,male_guppy,5,female_guppy,train
+zebra_danio/IMG_6257_2_box6.jpg,partner_raw/IMG_6257 2.jpeg,partner,zebra_danio,zebra_danio,6,female_guppy,train
+platy/IMG_6257_2_box7.jpg,partner_raw/IMG_6257 2.jpeg,partner,platy,platy,7,female_guppy,train
+platy/IMG_6257_2_box8.jpg,partner_raw/IMG_6257 2.jpeg,partner,platy,platy,8,female_guppy,train
+platy/IMG_6258_2_box1.jpg,partner_raw/IMG_6258 2.jpeg,partner,platy,platy,1,female_guppy,val
+female_guppy/IMG_6258_2_box2.jpg,partner_raw/IMG_6258 2.jpeg,partner,female_guppy,female_guppy,2,female_guppy,val
+female_guppy/IMG_6258_2_box3.jpg,partner_raw/IMG_6258 2.jpeg,partner,female_guppy,female_guppy,3,female_guppy,val
+platy/IMG_6258_2_box4.jpg,partner_raw/IMG_6258 2.jpeg,partner,platy,platy,4,female_guppy,val
+female_guppy/IMG_6258_2_box5.jpg,partner_raw/IMG_6258 2.jpeg,partner,female_guppy,female_guppy,5,female_guppy,val
+female_guppy/IMG_6259_2_box1.jpg,partner_raw/IMG_6259 2.jpeg,partner,female_guppy,female_guppy,1,female_guppy,test
+female_guppy/IMG_6259_2_box2.jpg,partner_raw/IMG_6259 2.jpeg,partner,female_guppy,female_guppy,2,female_guppy,test
+female_guppy/IMG_6259_2_box3.jpg,partner_raw/IMG_6259 2.jpeg,partner,female_guppy,female_guppy,3,female_guppy,test
+platy/IMG_6259_2_box4.jpg,partner_raw/IMG_6259 2.jpeg,partner,platy,platy,4,female_guppy,test
+platy/IMG_6259_2_box5.jpg,partner_raw/IMG_6259 2.jpeg,partner,platy,platy,5,female_guppy,test
+betta/IMG_6260_2_box1.jpg,partner_raw/IMG_6260 2.jpeg,partner,betta,betta,1,betta,train
+male_guppy/IMG_6260_2_box2.jpg,partner_raw/IMG_6260 2.jpeg,partner,male_guppy,male_guppy,2,betta,train
+endler_guppy/IMG_6260_2_box3.jpg,partner_raw/IMG_6260 2.jpeg,partner,endler_guppy,endler_guppy,3,betta,train
+female_guppy/IMG_6260_2_box4.jpg,partner_raw/IMG_6260 2.jpeg,partner,female_guppy,female_guppy,4,betta,train
+endler_guppy/IMG_6261_2_box1.jpg,partner_raw/IMG_6261 2.jpeg,partner,endler_guppy,endler_guppy,1,endler_guppy,train
+male_guppy/IMG_6261_2_box2.jpg,partner_raw/IMG_6261 2.jpeg,partner,male_guppy,male_guppy,2,endler_guppy,train
+female_guppy/IMG_6261_2_box3.jpg,partner_raw/IMG_6261 2.jpeg,partner,female_guppy,female_guppy,3,endler_guppy,train
+betta/IMG_6261_2_box4.jpg,partner_raw/IMG_6261 2.jpeg,partner,betta,betta,4,endler_guppy,train
+betta/IMG_6262_2_box1.jpg,partner_raw/IMG_6262 2.jpeg,partner,betta,betta,1,female_guppy,train
+female_guppy/IMG_6262_2_box2.jpg,partner_raw/IMG_6262 2.jpeg,partner,female_guppy,female_guppy,2,female_guppy,train
+male_guppy/IMG_6262_2_box3.jpg,partner_raw/IMG_6262 2.jpeg,partner,male_guppy,male_guppy,3,female_guppy,train
+neon_tetra/IMG_6262_2_box4.jpg,partner_raw/IMG_6262 2.jpeg,partner,neon_tetra,neon_tetra,4,female_guppy,train
+platy/IMG_6262_2_box5.jpg,partner_raw/IMG_6262 2.jpeg,partner,platy,platy,5,female_guppy,train
+male_guppy/IMG_6262_2_box6.jpg,partner_raw/IMG_6262 2.jpeg,partner,dumbo_guppy,male_guppy,6,female_guppy,train
+female_guppy/IMG_6262_2_box7.jpg,partner_raw/IMG_6262 2.jpeg,partner,female_guppy,female_guppy,7,female_guppy,train
+female_guppy/IMG_6263_2_box1.jpg,partner_raw/IMG_6263 2.jpeg,partner,female_guppy,female_guppy,1,female_guppy,train
+endler_guppy/IMG_6263_2_box2.jpg,partner_raw/IMG_6263 2.jpeg,partner,endler_guppy,endler_guppy,2,female_guppy,train
+male_guppy/IMG_6263_2_box3.jpg,partner_raw/IMG_6263 2.jpeg,partner,male_guppy,male_guppy,3,female_guppy,train
+neon_tetra/IMG_6263_2_box4.jpg,partner_raw/IMG_6263 2.jpeg,partner,neon_tetra,neon_tetra,4,female_guppy,train
+betta/IMG_6263_2_box5.jpg,partner_raw/IMG_6263 2.jpeg,partner,betta,betta,5,female_guppy,train
+african_dwarf_frog/IMG_6263_2_box6.jpg,partner_raw/IMG_6263 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,6,female_guppy,train
+betta/IMG_6264_2_box1.jpg,partner_raw/IMG_6264 2.jpeg,partner,betta,betta,1,male_guppy,train
+male_guppy/IMG_6264_2_box2.jpg,partner_raw/IMG_6264 2.jpeg,partner,male_guppy,male_guppy,2,male_guppy,train
+male_guppy/IMG_6264_2_box3.jpg,partner_raw/IMG_6264 2.jpeg,partner,dumbo_guppy,male_guppy,3,male_guppy,train
+female_guppy/IMG_6264_2_box4.jpg,partner_raw/IMG_6264 2.jpeg,partner,female_guppy,female_guppy,4,male_guppy,train
+african_dwarf_frog/IMG_6264_2_box5.jpg,partner_raw/IMG_6264 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,5,male_guppy,train
+neon_tetra/IMG_6264_2_box6.jpg,partner_raw/IMG_6264 2.jpeg,partner,neon_tetra,neon_tetra,6,male_guppy,train
+african_dwarf_frog/IMG_6265_2_box1.jpg,partner_raw/IMG_6265 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+male_guppy/IMG_6265_2_box2.jpg,partner_raw/IMG_6265 2.jpeg,partner,dumbo_guppy,male_guppy,2,african_dwarf_frog,train
+betta/IMG_6265_2_box3.jpg,partner_raw/IMG_6265 2.jpeg,partner,betta,betta,3,african_dwarf_frog,train
+female_guppy/IMG_6265_2_box4.jpg,partner_raw/IMG_6265 2.jpeg,partner,female_guppy,female_guppy,4,african_dwarf_frog,train
+male_guppy/IMG_6266_2_box1.jpg,partner_raw/IMG_6266 2.jpeg,partner,dumbo_guppy,male_guppy,1,male_guppy,train
+betta/IMG_6266_2_box2.jpg,partner_raw/IMG_6266 2.jpeg,partner,betta,betta,2,male_guppy,train
+african_dwarf_frog/IMG_6266_2_box3.jpg,partner_raw/IMG_6266 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,3,male_guppy,train
+golden_tetra/IMG_6266_2_box4.jpg,partner_raw/IMG_6266 2.jpeg,partner,golden_tetra,golden_tetra,4,male_guppy,train
+platy/IMG_6267_2_box1.jpg,partner_raw/IMG_6267 2.jpeg,partner,platy,platy,1,platy,val
+neon_tetra/IMG_6268_2_box1.jpg,partner_raw/IMG_6268 2.jpeg,partner,neon_tetra,neon_tetra,1,neon_tetra,train
+endler_guppy/IMG_6268_2_box2.jpg,partner_raw/IMG_6268 2.jpeg,partner,endler_guppy,endler_guppy,2,neon_tetra,train
+endler_guppy/IMG_6269_2_box1.jpg,partner_raw/IMG_6269 2.jpeg,partner,endler_guppy,endler_guppy,1,endler_guppy,train
+neon_tetra/IMG_6269_2_box2.jpg,partner_raw/IMG_6269 2.jpeg,partner,neon_tetra,neon_tetra,2,endler_guppy,train
+male_guppy/IMG_6269_2_box3.jpg,partner_raw/IMG_6269 2.jpeg,partner,male_guppy,male_guppy,3,endler_guppy,train
+male_guppy/IMG_6270_2_box1.jpg,partner_raw/IMG_6270 2.jpeg,partner,male_guppy,male_guppy,1,male_guppy,train
+endler_guppy/IMG_6270_2_box2.jpg,partner_raw/IMG_6270 2.jpeg,partner,endler_guppy,endler_guppy,2,male_guppy,train
+african_dwarf_frog/IMG_6270_2_box3.jpg,partner_raw/IMG_6270 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,3,male_guppy,train
+male_guppy/IMG_6270_2_box4.jpg,partner_raw/IMG_6270 2.jpeg,partner,dumbo_guppy,male_guppy,4,male_guppy,train
+betta/IMG_6270_2_box5.jpg,partner_raw/IMG_6270 2.jpeg,partner,betta,betta,5,male_guppy,train
+female_guppy/IMG_6270_2_box6.jpg,partner_raw/IMG_6270 2.jpeg,partner,female_guppy,female_guppy,6,male_guppy,train
+male_guppy/IMG_6271_2_box1.jpg,partner_raw/IMG_6271 2.jpeg,partner,dumbo_guppy,male_guppy,1,male_guppy,val
+endler_guppy/IMG_6271_2_box2.jpg,partner_raw/IMG_6271 2.jpeg,partner,endler_guppy,endler_guppy,2,male_guppy,val
+african_dwarf_frog/IMG_6271_2_box3.jpg,partner_raw/IMG_6271 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,3,male_guppy,val
+betta/IMG_6271_2_box4.jpg,partner_raw/IMG_6271 2.jpeg,partner,betta,betta,4,male_guppy,val
+female_guppy/IMG_6271_2_box5.jpg,partner_raw/IMG_6271 2.jpeg,partner,female_guppy,female_guppy,5,male_guppy,val
+male_guppy/IMG_6271_2_box6.jpg,partner_raw/IMG_6271 2.jpeg,partner,male_guppy,male_guppy,6,male_guppy,val
+platy/IMG_6272_2_box1.jpg,partner_raw/IMG_6272 2.jpeg,partner,platy,platy,1,platy,train
+female_guppy/IMG_6272_2_box2.jpg,partner_raw/IMG_6272 2.jpeg,partner,female_guppy,female_guppy,2,platy,train
+zebra_danio/IMG_6273_2_box1.jpg,partner_raw/IMG_6273 2.jpeg,partner,zebra_danio,zebra_danio,1,zebra_danio,train
+male_guppy/IMG_6273_2_box2.jpg,partner_raw/IMG_6273 2.jpeg,partner,dumbo_guppy,male_guppy,2,zebra_danio,train
+female_guppy/IMG_6273_2_box3.jpg,partner_raw/IMG_6273 2.jpeg,partner,female_guppy,female_guppy,3,zebra_danio,train
+female_guppy/IMG_6274_2_box1.jpg,partner_raw/IMG_6274 2.jpeg,partner,female_guppy,female_guppy,1,female_guppy,train
+platy/IMG_6274_2_box2.jpg,partner_raw/IMG_6274 2.jpeg,partner,platy,platy,2,female_guppy,train
+zebra_danio/IMG_6274_2_box3.jpg,partner_raw/IMG_6274 2.jpeg,partner,zebra_danio,zebra_danio,3,female_guppy,train
+african_dwarf_frog/IMG_6274_2_box4.jpg,partner_raw/IMG_6274 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,4,female_guppy,train
+male_guppy/IMG_6274_2_box5.jpg,partner_raw/IMG_6274 2.jpeg,partner,dumbo_guppy,male_guppy,5,female_guppy,train
+platy/IMG_6275_2_box1.jpg,partner_raw/IMG_6275 2.jpeg,partner,platy,platy,1,male_guppy,train
+african_dwarf_frog/IMG_6275_2_box2.jpg,partner_raw/IMG_6275 2.jpeg,partner,african_dwarf_frog,african_dwarf_frog,2,male_guppy,train
+male_guppy/IMG_6275_2_box3.jpg,partner_raw/IMG_6275 2.jpeg,partner,dumbo_guppy,male_guppy,3,male_guppy,train
+female_guppy/IMG_6275_2_box4.jpg,partner_raw/IMG_6275 2.jpeg,partner,female_guppy,female_guppy,4,male_guppy,train
+male_guppy/IMG_6275_2_box5.jpg,partner_raw/IMG_6275 2.jpeg,partner,male_guppy,male_guppy,5,male_guppy,train
+female_guppy/IMG_6275_2_box6.jpg,partner_raw/IMG_6275 2.jpeg,partner,female_guppy,female_guppy,6,male_guppy,train
+betta/IMG_6304_box1.jpg,partner_raw/IMG_6304.jpeg,partner,betta,betta,1,betta,train
+neon_tetra/IMG_6304_box2.jpg,partner_raw/IMG_6304.jpeg,partner,neon_tetra,neon_tetra,2,betta,train
+neon_tetra/IMG_6305_box1.jpg,partner_raw/IMG_6305.jpeg,partner,neon_tetra,neon_tetra,1,neon_tetra,test
+betta/IMG_6305_box2.jpg,partner_raw/IMG_6305.jpeg,partner,betta,betta,2,neon_tetra,test
+betta/IMG_6306_box1.jpg,partner_raw/IMG_6306.jpeg,partner,betta,betta,1,betta,val
+betta/IMG_6307_box1.jpg,partner_raw/IMG_6307.jpeg,partner,betta,betta,1,betta,train
+zebra_danio/IMG_6307_box2.jpg,partner_raw/IMG_6307.jpeg,partner,zebra_danio,zebra_danio,2,betta,train
+male_guppy/IMG_6308_box1.jpg,partner_raw/IMG_6308.jpeg,partner,dumbo_guppy,male_guppy,1,male_guppy,test
+zebra_danio/IMG_6308_box2.jpg,partner_raw/IMG_6308.jpeg,partner,zebra_danio,zebra_danio,2,male_guppy,test
+betta/IMG_6308_box3.jpg,partner_raw/IMG_6308.jpeg,partner,betta,betta,3,male_guppy,test
+zebra_danio/IMG_6309_box1.jpg,partner_raw/IMG_6309.jpeg,partner,zebra_danio,zebra_danio,1,zebra_danio,val
+male_guppy/IMG_6309_box2.jpg,partner_raw/IMG_6309.jpeg,partner,male_guppy,male_guppy,2,zebra_danio,val
+neon_tetra/IMG_6309_box3.jpg,partner_raw/IMG_6309.jpeg,partner,neon_tetra,neon_tetra,3,zebra_danio,val
+male_guppy/IMG_6310_box1.jpg,partner_raw/IMG_6310.jpeg,partner,dumbo_guppy,male_guppy,1,male_guppy,train
+zebra_danio/IMG_6310_box2.jpg,partner_raw/IMG_6310.jpeg,partner,zebra_danio,zebra_danio,2,male_guppy,train
+zebra_danio/IMG_6311_box1.jpg,partner_raw/IMG_6311.jpeg,partner,zebra_danio,zebra_danio,1,zebra_danio,train
+female_guppy/IMG_6311_box2.jpg,partner_raw/IMG_6311.jpeg,partner,female_guppy,female_guppy,2,zebra_danio,train
+male_guppy/IMG_6311_box3.jpg,partner_raw/IMG_6311.jpeg,partner,dumbo_guppy,male_guppy,3,zebra_danio,train
+golden_tetra/IMG_6311_box4.jpg,partner_raw/IMG_6311.jpeg,partner,golden_tetra,golden_tetra,4,zebra_danio,train
+golden_tetra/IMG_6312_box1.jpg,partner_raw/IMG_6312.jpeg,partner,golden_tetra,golden_tetra,1,golden_tetra,test
+female_guppy/IMG_6312_box2.jpg,partner_raw/IMG_6312.jpeg,partner,female_guppy,female_guppy,2,golden_tetra,test
+betta/IMG_6312_box3.jpg,partner_raw/IMG_6312.jpeg,partner,betta,betta,3,golden_tetra,test
+male_guppy/IMG_6312_box4.jpg,partner_raw/IMG_6312.jpeg,partner,dumbo_guppy,male_guppy,4,golden_tetra,test
+zebra_danio/IMG_6313_box1.jpg,partner_raw/IMG_6313.jpeg,partner,zebra_danio,zebra_danio,1,zebra_danio,train
+african_dwarf_frog/IMG_6314_box1.jpg,partner_raw/IMG_6314.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+platy/IMG_6314_box2.jpg,partner_raw/IMG_6314.jpeg,partner,platy,platy,2,african_dwarf_frog,train
+endler_guppy/IMG_6315_box1.jpg,partner_raw/IMG_6315.jpeg,partner,endler_guppy,endler_guppy,1,endler_guppy,test
+female_guppy/IMG_6315_box2.jpg,partner_raw/IMG_6315.jpeg,partner,female_guppy,female_guppy,2,endler_guppy,test
+female_guppy/IMG_6316_box1.jpg,partner_raw/IMG_6316.jpeg,partner,female_guppy,female_guppy,1,female_guppy,train
+neon_tetra/IMG_6317_box1.jpg,partner_raw/IMG_6317.jpeg,partner,neon_tetra,neon_tetra,1,neon_tetra,val
+platy/IMG_6317_box2.jpg,partner_raw/IMG_6317.jpeg,partner,platy,platy,2,neon_tetra,val
+neon_tetra/IMG_6318_box1.jpg,partner_raw/IMG_6318.jpeg,partner,neon_tetra,neon_tetra,1,neon_tetra,train
+african_dwarf_frog/IMG_6319_box1.jpg,partner_raw/IMG_6319.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/IMG_6319_box2.jpg,partner_raw/IMG_6319.jpeg,partner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,train
+african_dwarf_frog/IMG_6320_box1.jpg,partner_raw/IMG_6320.jpeg,partner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
+african_dwarf_frog/IMG_6320_box2.jpg,partner_raw/IMG_6320.jpeg,partner,african_dwarf_frog,african_dwarf_frog,2,african_dwarf_frog,val
+platy/IMG_6321_box1.jpg,partner_raw/IMG_6321.jpeg,partner,platy,platy,1,platy,train
+male_guppy/IMG_6321_box2.jpg,partner_raw/IMG_6321.jpeg,partner,dumbo_guppy,male_guppy,2,platy,train
+platy/IMG_6322_box1.jpg,partner_raw/IMG_6322.jpeg,partner,platy,platy,1,platy,train

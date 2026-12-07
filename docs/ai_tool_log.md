@@ -51,3 +51,17 @@
 - Upgraded /label: per-box class, hotkeys 1-9/0/z/n/x, export crops with 10% padding (ml/export_label_crops.py).
 - Disclosure: AI assistant wrote ingest + label upgrades; team reviews.
 
+## 2026-12-07 (detection A1–A2)
+- Added ml/prepare_detection_dataset.py: owner + partner boxes → padded crops, classifierId labels, frame-grouped split (1300 crops, 11 classes).
+- Added ml/train_detect_hog_svm.py: classical HOG+SVM multi-class on those crops; val sweep; test metrics in ml/results/detect_hog_train.json.
+- Documented due-today plan, deferred items, and cut-scope backlog in docs/PRODUCT.md + TODO.md.
+- Disclosure: AI assistant implemented A1–A2; team reviews metrics and next steps (A3 deep / Scan wiring / report).
+
+## 2026-12-06–07 (label polish + showcase)
+- /label UX: outside-box tags, gallery overlay sync, gallery deselect, non-scrolling gallery, save hang fix, fit/nav layout.
+- Public /label showcase: mine + teammate resized frames, interactive demo edits (no server persist), export script + Pages deploy.
+- Owner boxes completed: 302/302 in ml/labels/boxes.json; showcase refreshed (421 frames with partner).
+- Product reframed in docs/PRODUCT.md: multi-species detection → standalone care guide (not frog-vs-shrimp product).
+- Saved course assignment + instructor Project_559 deck as docs/class_project_instructions.* and docs/project_559_guide.*.
+- Disclosure: AI assistant implemented showcase/demo/docs updates; team reviews.
+

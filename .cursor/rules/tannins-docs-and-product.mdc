@@ -1,0 +1,30 @@
+---
+description: Keep Tannins product clarifications and living docs in sync; showcase deploy habit
+alwaysApply: true
+---
+
+# Tannins — product memory & doc sync
+
+## Source of truth
+
+- Product goal, clarifications, and implementation plan: `docs/PRODUCT.md`
+- Checkbox backlog: `TODO.md`
+- Do **not** rewrite check-in responses for day-to-day tracking
+
+## When decisions or milestones happen
+
+Update in this order (skip files that truly did not change):
+
+1. `docs/PRODUCT.md` — append clarifications; adjust plan if the goal changed
+2. `TODO.md` — check off / add items
+3. `README.md` — keep the product one-liner and run instructions accurate
+4. `docs/ai_tool_log.md` — short dated note when AI helped with a chunk of work
+5. `ml/README.md` / `data/README.md` — only when pipeline or dataset facts change
+
+## Standing product facts (do not regress)
+
+- Product is **multi-species detection → standalone care guide**, not frog-vs-shrimp as the Scan product (Phase‑1 binary remains Lab history)
+- Ideal photo: one centered individual; multi-animal photos are expected and must be handled
+- Care guides open as **standalone destinations** (click/redirect), not embedded inside Scan
+- Taxonomy: Adelina’s classes in `src/data/labelClasses.json`; train on `classifierId` (dumbo → male_guppy); Endlers separate; preserve original ids on disk
+- After label/showcase changes: follow `.cursor/rules/label-showcase-deploy.mdc` — export, commit, **push/deploy** without waiting to be asked

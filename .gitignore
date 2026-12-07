@@ -24,6 +24,8 @@ data/incoming/**/*.tiff
 data/partner_raw/
 # Local crop exports from the /label tool
 data/crops/
+# Detection-pipeline padded crops (rebuilt by ml/prepare_detection_dataset.py)
+data/detect_crops/
 __pycache__/
 *.pyc
 
