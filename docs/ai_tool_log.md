@@ -51,6 +51,12 @@
 - Upgraded /label: per-box class, hotkeys 1-9/0/z/n/x, export crops with 10% padding (ml/export_label_crops.py).
 - Disclosure: AI assistant wrote ingest + label upgrades; team reviews.
 
+## 2026-12-07 (HA-style package + real PPTX)
+- Matched CS559 HA1–HA3 packaging: scripts/build_submission_package.py → Tannins_submission/ + Tannins_submission.zip; SUBMISSION_README explains layout.
+- Built real 8-slide PPTX with Lab figures/examples (scripts/build_presentation_pptx.py → docs/presentation/Tannins_CS559_presentation.pptx).
+- Guidance: do not commit course format.zip (template only); ship finished report PDF/DOCX like HAs.
+- Disclosure: AI assistant; team reviews package before Canvas upload.
+
 ## 2026-12-07 (A5 submission drafts)
 - Wrote IEEE-style report draft (docs/report/tannins_ieee.tex + .md) with Phase-1 Lab metrics and Phase-2 crop HOG vs ResNet comparison.
 - Wrote 6–8 slide outline (docs/presentation/slides.md) and statement_of_contributions.md (names/% TBD by team).

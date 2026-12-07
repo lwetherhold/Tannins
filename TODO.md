@@ -48,7 +48,10 @@ Order matches `docs/PRODUCT.md` (due-today section):
 - [x] **A4** Scan → standalone care-guide click-through (+ new tab)
 - [x] Multi-class crop CNN → ONNX on Scan (not frog/shrimp-only)
 - [x] **A5** Draft IEEE report (`docs/report/`), slides (`docs/presentation/slides.md`), contributions (`docs/statement_of_contributions.md`)
-- [ ] Fill author names / % in contributions; paste report into official IEEE `format.zip` template; export PPT from slides.md
+- [x] Real PPTX with figures (`docs/presentation/Tannins_CS559_presentation.pptx`)
+- [x] HA-style `Tannins_submission/` + zip builder (`scripts/build_submission_package.py`)
+- [ ] Fill author names / %; paste report into official IEEE template → final PDF/DOCX for Canvas
+- [ ] Do **not** commit/upload course `format.zip` (template only; same as HAs)
 
 ### Deferred if time dies
 

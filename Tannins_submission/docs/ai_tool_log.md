@@ -1,0 +1,79 @@
+# AI Tool Usage Log
+
+## 2026-10-29
+- Scaffolded the Tannins website as a Vite + React app (`package.json`, `vite.config.js`, `index.html`, `src/`).
+- Built a clickable prototype with a blackwater theme (dark brown gradient, round Sour Gummy and Fredoka type) and a tea-to-peat background.
+- Added pages for Home, Scan (staged sample detections with CNN, HOG + SVM, and YOLO toggles), Care guides, species detail, Microfauna, Lab, About, and 404.
+- Wrote draft species and care-guide copy and marked it as a draft to be checked against reputable sources.
+- Added staged sample detections and a placeholder metrics table so the flow can be clicked before any model exists.
+- Added placeholder photo slots and illustrated tank art for species and sample photos.
+- Ran the dev server and checked each page in the in-app browser.
+
+## 2026-10-30
+- Replaced the nav and favicon mark with a frog illustration based on the ADF preview art, then changed its color to dark brown.
+- Restarted the local dev server after it stopped.
+
+## 2026-11-19
+- Restarted the dev server on port 5173 with `--strictPort`.
+
+## 2026-11-20
+- Added placeholder panels to the Lab page for each rubric item: convergence curves, hyperparameter sensitivity, ablation table, data splits, and failure-case hypotheses.
+- Created `docs/project_checkin1/` with the check-in prompt, a Markdown draft, and a plain-text draft.
+- Added a Check-in route to the site and this AI tool log.
+- Chose the first build scope with the user: offline ML pipeline first, frog vs shrimp only, precomputed results shown on the site, images referenced from the HA1 folder and not copied into the repo.
+- Wrote `ml/` with four steps: `prepare_dataset.py` (labels from filenames, near-duplicate grouping, stratified 70/15/15 split), `train_hog_svm.py` (HOG + SVM sweeps, cell and orientation sensitivity, learning curve, validation only), `evaluate.py` (single test-split scoring, writes `src/data/labResults.json`), and `visualize.py` (report figures).
+- Ran the HOG + SVM pipeline on 302 HA1 photos (103 frogs, 199 shrimp). The first run gave 60% test accuracy; after adding a class-weight option to the sweep, the final HOG + SVM result is 68.9% test accuracy (95% CI 55.6–82.2%) and 0.602 macro F1 on 45 images. Results are reported as measured, not tuned to look better.
+- Wired the Lab page to the real results: comparison table, confusion matrix, learning and sensitivity curves, split counts, and the list of test errors. The CNN rows stay marked as pending.
+- Used an AI assistant to write the pipeline scripts, the Lab changes, and this log. The user reviewed the design choices. Labels come from filenames and were confirmed by the user, not checked image by image.
+- Made the project self-contained: added `ml/make_data.py`, which resizes the original photos (longest side 384 px) into `data/images/` (395 MB to 10 MB), and added `data/README.md` and `data/SOURCES.md`. Scripts now read from `data/images/` by default.
+- Added a class-weight option to the HOG + SVM sweep and reran it (validation macro F1 0.641 unbalanced vs 0.659 balanced).
+- Wrote the ResNet-18 pipeline: `ml/cnn_common.py`, `ml/train_cnn.py`, `ml/run_cnn_experiments.py` (learning-rate sweep and six ablations), and `ml/evaluate_cnn.py`. Ran it on CPU (nine runs, about 55 minutes). Learning rate and best epoch were chosen on validation macro F1. Test result: 91.1% accuracy (95% CI 82.2–97.8%), macro F1 0.900. Ablations are single runs on a 46-image validation and 45-image test set, so small differences are noise.
+- Rewrote the Lab page for both models (comparison, curves and tuning, ablation, splits, failure cases with example photos) and added `ml/export_site.py`, which writes `src/data/labResults.json` and copies thumbnails of our own test photos to `public/examples/`. Photos from iNaturalist and Roboflow are not shown on the site.
+- Built a local-only bounding-box labeling page at `/label` (draw, move, resize, undo, clear, save, no-animal flag) with a dev-server API that saves to `ml/labels/boxes.json`. The boxes are not used by any model yet.
+- Updated the check-in draft (sections 4, 5, 6, 8, 9, 10) with real data counts, results, and limitations, and regenerated `response1.txt` from the Markdown.
+- Disclosure: an AI assistant wrote the code in `ml/`, the site changes, and the docs. The user reviewed the design choices. Labels come from filenames and were confirmed by the user at the class level, not checked image by image.
+
+## 2026-11-21
+- Added partner species stubs on the site (danio, molly, guppy, kuhli loach; frogs already present as ADF) and updated the check-in candidate list.
+- Set up GitHub Pages: HashRouter, Vite base /Tannins/ under GitHub Actions, .github/workflows/deploy.yml, TODO.md, git init on main.
+- Disclosure: AI assistant wrote these changes; team reviews before submit.
+
+
+## 2026-11-30
+- Exported best ResNet-18 (lr_0.0003) to ONNX via ml/export_onnx.py (fp32 ~45 MB gitignored; int8 ~11 MB in public/models/).
+- Wired Scan page CNN uploads to live in-browser inference with onnxruntime-web from CDN.
+- Disclosure: AI assistant wrote the export script and Scan wiring; team reviews before submit.
+
+
+## 2026-12-06
+- Ingested Adelina805/fish-detect: 312 crops into data/images as adelina_<class>_*, partner_annotations.json, partner_raw gitignored.
+- Taxonomy in src/data/labelClasses.json; dumbo_guppy classifierId -> male_guppy; Endlers separate; original labels preserved in filenames.
+- Upgraded /label: per-box class, hotkeys 1-9/0/z/n/x, export crops with 10% padding (ml/export_label_crops.py).
+- Disclosure: AI assistant wrote ingest + label upgrades; team reviews.
+
+## 2026-12-07 (A5 submission drafts)
+- Wrote IEEE-style report draft (docs/report/tannins_ieee.tex + .md) with Phase-1 Lab metrics and Phase-2 crop HOG vs ResNet comparison.
+- Wrote 6–8 slide outline (docs/presentation/slides.md) and statement_of_contributions.md (names/% TBD by team).
+- Disclosure: AI drafted from repo metrics; team must edit authors, paste into official IEEE template, and agree contributions.
+
+## 2026-12-07 (multi-class Scan ONNX + species list)
+- Exported detect_cnn → public/models/resnet18_detect_multiclass(_int8).onnx + JSON; Scan cnnInfer uses argmax over 11 classes + top-5 + care-guide slug.
+- Added celestial pearl danio to labelClasses + Guides content + incoming folder; deferred ghost shrimp + pinocchio shrimp in PRODUCT/TODO.
+- Disclosure: AI assistant; team reviews live Scan behavior.
+
+## 2026-12-07 (detection A1–A4)
+- Added ml/prepare_detection_dataset.py: owner + partner boxes → padded crops, classifierId labels, frame-grouped split (1300 crops, 11 classes).
+- Added ml/train_detect_hog_svm.py: classical HOG+SVM multi-class; test ~0.57 acc / ~0.17 macro-F1.
+- Added ml/train_detect_cnn.py: ResNet-18 multi-class on same crops; best epoch 6; test ~0.87 acc / ~0.83 macro-F1 (beats HOG).
+- Scan: copy updated for detect → standalone care guide; “Open guide in new tab” to `#/guides/<slug>`.
+- Documented due-today plan, deferred items (incl. multi-class ONNX), and cut-scope backlog in docs/PRODUCT.md + TODO.md.
+- Disclosure: AI assistant implemented A1–A4; team reviews; next is A5 report/slides.
+
+## 2026-12-06–07 (label polish + showcase)
+- /label UX: outside-box tags, gallery overlay sync, gallery deselect, non-scrolling gallery, save hang fix, fit/nav layout.
+- Public /label showcase: mine + teammate resized frames, interactive demo edits (no server persist), export script + Pages deploy.
+- Owner boxes completed: 302/302 in ml/labels/boxes.json; showcase refreshed (421 frames with partner).
+- Product reframed in docs/PRODUCT.md: multi-species detection → standalone care guide (not frog-vs-shrimp product).
+- Saved course assignment + instructor Project_559 deck as docs/class_project_instructions.* and docs/project_559_guide.*.
+- Disclosure: AI assistant implemented showcase/demo/docs updates; team reviews.
+

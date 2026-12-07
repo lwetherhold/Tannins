@@ -1,0 +1,203 @@
+{
+  "learning_rates": [
+    {
+      "name": "lr_0.0001",
+      "config": {
+        "lr": 0.0001,
+        "epochs": 10,
+        "batch_size": 16,
+        "img_size": 224,
+        "pretrained": true,
+        "freeze_backbone": false,
+        "augment": true,
+        "color_jitter": true,
+        "class_weights": true,
+        "weight_decay": 0.0001,
+        "seed": 42
+      },
+      "best_epoch": 2,
+      "best_val_macro_f1": 0.9291217257318952,
+      "best_val_accuracy": 0.9347826086956522,
+      "best_val_loss": 0.2258581694053567,
+      "seconds": 284.7
+    },
+    {
+      "name": "lr_0.0003",
+      "config": {
+        "lr": 0.0003,
+        "epochs": 10,
+        "batch_size": 16,
+        "img_size": 224,
+        "pretrained": true,
+        "freeze_backbone": false,
+        "augment": true,
+        "color_jitter": true,
+        "class_weights": true,
+        "weight_decay": 0.0001,
+        "seed": 42
+      },
+      "best_epoch": 8,
+      "best_val_macro_f1": 0.9520833333333334,
+      "best_val_accuracy": 0.9565217391304348,
+      "best_val_loss": 0.1973846004061077,
+      "seconds": 276.6
+    },
+    {
+      "name": "lr_0.001",
+      "config": {
+        "lr": 0.001,
+        "epochs": 10,
+        "batch_size": 16,
+        "img_size": 224,
+        "pretrained": true,
+        "freeze_backbone": false,
+        "augment": true,
+        "color_jitter": true,
+        "class_weights": true,
+        "weight_decay": 0.0001,
+        "seed": 42
+      },
+      "best_epoch": 10,
+      "best_val_macro_f1": 0.8516129032258064,
+      "best_val_accuracy": 0.8695652173913043,
+      "best_val_loss": 0.40884817424027814,
+      "seconds": 331.5
+    }
+  ],
+  "full": "lr_0.0003",
+  "best_lr": 0.0003,
+  "ablations": {
+    "no_augmentation": {
+      "name": "abl_no_augmentation",
+      "change": "remove crop / flip / color jitter",
+      "config": {
+        "lr": 0.0003,
+        "epochs": 10,
+        "batch_size": 16,
+        "img_size": 224,
+        "pretrained": true,
+        "freeze_backbone": false,
+        "augment": false,
+        "color_jitter": false,
+        "class_weights": true,
+        "weight_decay": 0.0001,
+        "seed": 42
+      },
+      "best_epoch": 3,
+      "best_val_macro_f1": 0.9505376344086022,
+      "best_val_accuracy": 0.9565217391304348,
+      "best_val_loss": 0.229504124139962,
+      "seconds": 293.2
+    },
+    "no_color_jitter": {
+      "name": "abl_no_color_jitter",
+      "change": "keep crop + flip only",
+      "config": {
+        "lr": 0.0003,
+        "epochs": 10,
+        "batch_size": 16,
+        "img_size": 224,
+        "pretrained": true,
+        "freeze_backbone": false,
+        "augment": true,
+        "color_jitter": false,
+        "class_weights": true,
+        "weight_decay": 0.0001,
+        "seed": 42
+      },
+      "best_epoch": 9,
+      "best_val_macro_f1": 0.9270227392913801,
+      "best_val_accuracy": 0.9347826086956522,
+      "best_val_loss": 0.2856029346585274,
+      "seconds": 631.0
+    },
+    "frozen_backbone": {
+      "name": "abl_frozen_backbone",
+      "change": "train the final layer only",
+      "config": {
+        "lr": 0.0003,
+        "epochs": 10,
+        "batch_size": 16,
+        "img_size": 224,
+        "pretrained": true,
+        "freeze_backbone": true,
+        "augment": true,
+        "color_jitter": true,
+        "class_weights": true,
+        "weight_decay": 0.0001,
+        "seed": 42
+      },
+      "best_epoch": 6,
+      "best_val_macro_f1": 0.6247086247086246,
+      "best_val_accuracy": 0.6956521739130435,
+      "best_val_loss": 0.6343989851682083,
+      "seconds": 269.7
+    },
+    "from_scratch": {
+      "name": "abl_from_scratch",
+      "change": "random init instead of ImageNet weights",
+      "config": {
+        "lr": 0.0003,
+        "epochs": 10,
+        "batch_size": 16,
+        "img_size": 224,
+        "pretrained": false,
+        "freeze_backbone": false,
+        "augment": true,
+        "color_jitter": true,
+        "class_weights": true,
+        "weight_decay": 0.0001,
+        "seed": 42
+      },
+      "best_epoch": 10,
+      "best_val_macro_f1": 0.6645833333333333,
+      "best_val_accuracy": 0.6956521739130435,
+      "best_val_loss": 0.8132303434869518,
+      "seconds": 655.0
+    },
+    "smaller_input": {
+      "name": "abl_smaller_input",
+      "change": "112 px input instead of 224 px",
+      "config": {
+        "lr": 0.0003,
+        "epochs": 10,
+        "batch_size": 16,
+        "img_size": 112,
+        "pretrained": true,
+        "freeze_backbone": false,
+        "augment": true,
+        "color_jitter": true,
+        "class_weights": true,
+        "weight_decay": 0.0001,
+        "seed": 42
+      },
+      "best_epoch": 8,
+      "best_val_macro_f1": 0.8516129032258064,
+      "best_val_accuracy": 0.8695652173913043,
+      "best_val_loss": 0.6719817004126051,
+      "seconds": 178.8
+    },
+    "no_class_weights": {
+      "name": "abl_no_class_weights",
+      "change": "plain cross-entropy, no class weights",
+      "config": {
+        "lr": 0.0003,
+        "epochs": 10,
+        "batch_size": 16,
+        "img_size": 224,
+        "pretrained": true,
+        "freeze_backbone": false,
+        "augment": true,
+        "color_jitter": true,
+        "class_weights": false,
+        "weight_decay": 0.0001,
+        "seed": 42
+      },
+      "best_epoch": 7,
+      "best_val_macro_f1": 0.9010752688172043,
+      "best_val_accuracy": 0.9130434782608695,
+      "best_val_loss": 0.34039312439120334,
+      "seconds": 410.2
+    }
+  }
+}

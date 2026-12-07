@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "seed": 42,
+  "padding": 0.1,
+  "crops": 1300,
+  "frames": 421,
+  "skipped_frames": 0,
+  "skipped_boxes": 0,
+  "by_split": {
+    "test": 213,
+    "train": 905,
+    "val": 182
+  },
+  "by_label": {
+    "african_dwarf_frog": 196,
+    "betta": 32,
+    "endler_guppy": 11,
+    "female_guppy": 84,
+    "golden_tetra": 12,
+    "kuhli_loach": 12,
+    "male_guppy": 73,
+    "neocaridina": 809,
+    "neon_tetra": 26,
+    "platy": 30,
+    "zebra_danio": 15
+  },
+  "by_source": {
+    "owner": 988,
+    "partner": 312
+  },
+  "frames_by_split": {
+    "test": 64,
+    "val": 64,
+    "train": 293
+  },
+  "note": "Padded GT crops for classical crop\u2192HOG+SVM localization/ID baseline. classifierId merges dumbo\u2192male_guppy; Endlers separate."
+}
