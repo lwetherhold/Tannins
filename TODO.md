@@ -47,7 +47,8 @@ Order matches `docs/PRODUCT.md` (due-today section):
 - [x] **A3** `python ml/train_detect_cnn.py` — ResNet‑18 crops; test ~0.87 / F1 ~0.83 (`ml/results/detect_cnn_train.json`)
 - [x] **A4** Scan → standalone care-guide click-through (+ new tab)
 - [x] Multi-class crop CNN → ONNX on Scan (not frog/shrimp-only)
-- [ ] **A5** IEEE report + 6–8 slides + contributions statement
+- [x] **A5** Draft IEEE report (`docs/report/`), slides (`docs/presentation/slides.md`), contributions (`docs/statement_of_contributions.md`)
+- [ ] Fill author names / % in contributions; paste report into official IEEE `format.zip` template; export PPT from slides.md
 
 ### Deferred if time dies
 

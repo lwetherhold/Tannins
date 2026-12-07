@@ -75,7 +75,7 @@ Aligned with course guide: classical baseline + deep model, train/val/test, metr
 ### Due-today build order (active)
 
 1. ~~A1–A4 + multi-class Scan ONNX~~ done.  
-2. **A5** Report figures + IEEE draft + slides + contributions.  
+2. ~~**A5**~~ Draft IEEE report + 6–8 slides + contributions in `docs/report/`, `docs/presentation/`, `docs/statement_of_contributions.md` — **fill author names and paste TeX/MD into the official IEEE template before submit.**  
 
 ### Deferred if time dies (explicit)
 

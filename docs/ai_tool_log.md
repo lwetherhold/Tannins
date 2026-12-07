@@ -51,6 +51,11 @@
 - Upgraded /label: per-box class, hotkeys 1-9/0/z/n/x, export crops with 10% padding (ml/export_label_crops.py).
 - Disclosure: AI assistant wrote ingest + label upgrades; team reviews.
 
+## 2026-12-07 (A5 submission drafts)
+- Wrote IEEE-style report draft (docs/report/tannins_ieee.tex + .md) with Phase-1 Lab metrics and Phase-2 crop HOG vs ResNet comparison.
+- Wrote 6–8 slide outline (docs/presentation/slides.md) and statement_of_contributions.md (names/% TBD by team).
+- Disclosure: AI drafted from repo metrics; team must edit authors, paste into official IEEE template, and agree contributions.
+
 ## 2026-12-07 (multi-class Scan ONNX + species list)
 - Exported detect_cnn → public/models/resnet18_detect_multiclass(_int8).onnx + JSON; Scan cnnInfer uses argmax over 11 classes + top-5 + care-guide slug.
 - Added celestial pearl danio to labelClasses + Guides content + incoming folder; deferred ghost shrimp + pinocchio shrimp in PRODUCT/TODO.
