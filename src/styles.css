@@ -450,6 +450,7 @@ p {
   background: linear-gradient(180deg, #c99558, #4a2010 70%, #160806);
   border: 1px solid var(--line);
   min-height: 180px;
+  aspect-ratio: 400 / 260;
   box-shadow: var(--shadow);
 }
 
@@ -471,6 +472,13 @@ p {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .photo-slot figcaption,

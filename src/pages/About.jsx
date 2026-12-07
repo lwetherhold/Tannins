@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { allPhotoCredits } from "../data/guidePhotos.js";
 
 export default function About() {
   return (
@@ -62,6 +63,32 @@ export default function About() {
               Personal ADF and neo shrimp photos are planned in. Microfauna
               stays optional.
             </li>
+            <li>
+              Care-guide and Home animal photos are licensed online photographs,
+              credited below.
+            </li>
+          </ul>
+        </section>
+
+        <section className="section card">
+          <div className="kicker">photo credits</div>
+          <h3>Licensed online photographs</h3>
+          <p className="tiny">
+            These images come from Wikimedia Commons. Each credit lists the
+            animal, photographer, license, and source page. Full filenames are
+            in <code>public/guides/CREDITS.md</code>.
+          </p>
+          <ul className="sources">
+            {allPhotoCredits().map((item) => (
+              <li key={item.file}>
+                <b>{item.animal}</b> · {item.caption} · {item.photographer} ·{" "}
+                {item.license}
+                {" · "}
+                <a href={item.sourceUrl} target="_blank" rel="noreferrer">
+                  source
+                </a>
+              </li>
+            ))}
           </ul>
         </section>
 

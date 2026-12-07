@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import PhotoSlot from "../components/PhotoSlot.jsx";
 import { getSpecies, species } from "../data/content.js";
+import { assetUrl, photoCaption, speciesPhotos } from "../data/guidePhotos.js";
 
 const tabs = [
   { id: "wild", label: "In the wild" },
@@ -20,6 +21,7 @@ export default function SpeciesDetail() {
   if (!animal) return <Navigate to="/guides" replace />;
 
   const others = species.filter((s) => s.slug !== animal.slug).slice(0, 4);
+  const photos = speciesPhotos(animal.slug);
 
   return (
     <main className="page">
@@ -59,14 +61,30 @@ export default function SpeciesDetail() {
           </div>
           <div>
             <PhotoSlot
+              src={assetUrl(photos?.hero?.file)}
+              alt={photos?.hero?.alt || animal.commonName}
+              objectPosition={photos?.hero?.objectPosition}
               variant={animal.art}
-              empty={!animal.hasPhoto}
+              empty={!photos?.hero}
               emptyText="waiting on a public photo set"
-              caption="illustrated placeholder · real photos go here later"
+              caption={photos?.hero ? photoCaption(photos.hero) : "photo still needed"}
             />
             <div className="grid crops" style={{ marginTop: "0.8rem" }}>
-              <PhotoSlot empty emptyText="dataset crop A" />
-              <PhotoSlot empty emptyText="dataset crop B" />
+              {(photos?.crops || []).map((crop) => (
+                <PhotoSlot
+                  key={crop.file}
+                  src={assetUrl(crop.file)}
+                  alt={crop.alt}
+                  objectPosition={crop.objectPosition}
+                  caption={photoCaption(crop)}
+                />
+              ))}
+              {!photos?.crops?.length && (
+                <>
+                  <PhotoSlot empty emptyText="photo still needed" />
+                  <PhotoSlot empty emptyText="photo still needed" />
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -153,6 +171,23 @@ export default function SpeciesDetail() {
                 Links stay off until we verify the exact pages. Nothing here is
                 scraped from a pet shop.
               </p>
+              {photos && (
+                <>
+                  <h3>Photo credits</h3>
+                  <ul className="sources">
+                    {[photos.hero, ...photos.crops].map((item) => (
+                      <li key={item.file}>
+                        <b>{item.caption}</b> · {item.photographer} · {item.license}
+                        {" · "}
+                        <a href={item.sourceUrl} target="_blank" rel="noreferrer">
+                          source
+                        </a>
+                        {item.notes ? ` — ${item.notes}` : ""}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </>
           )}
         </section>

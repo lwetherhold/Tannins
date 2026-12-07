@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import PhotoSlot from "../components/PhotoSlot.jsx";
 import { groups, species } from "../data/content.js";
+import { assetUrl, speciesPhotos } from "../data/guidePhotos.js";
 
 export default function Guides() {
   const [group, setGroup] = useState("all");
@@ -55,9 +56,12 @@ export default function Guides() {
           {list.map((s) => (
             <Link className="card clickable" key={s.slug} to={`/guides/${s.slug}`}>
               <PhotoSlot
+                src={assetUrl(speciesPhotos(s.slug)?.hero.file)}
+                alt={speciesPhotos(s.slug)?.hero.alt || s.commonName}
+                objectPosition={speciesPhotos(s.slug)?.hero.objectPosition}
                 variant={s.art}
-                empty={!s.hasPhoto}
-                emptyText="dataset photo needed"
+                empty={!speciesPhotos(s.slug)?.hero}
+                emptyText="photo still needed"
               />
               <div className="kicker" style={{ marginTop: "0.85rem" }}>
                 {s.group} · {s.status === "have-dataset" ? "photos in hand" : "need public images"}
