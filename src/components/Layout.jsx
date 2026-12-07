@@ -9,8 +9,7 @@ const links = [
   { to: "/lab", label: "Lab" },
   { to: "/checkin", label: "Check-in" },
   { to: "/about", label: "About" },
-  // Box-labeling tool: only exists while the local dev server runs.
-  ...(import.meta.env.DEV ? [{ to: "/label", label: "Label" }] : []),
+  { to: "/label", label: "Label" },
 ];
 
 function Scene() {

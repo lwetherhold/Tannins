@@ -75,7 +75,12 @@ function resolveImage(id) {
 function listImages() {
   const out = [];
   if (fs.existsSync(IMAGES_DIR)) {
-    for (const filename of fs.readdirSync(IMAGES_DIR).filter((f) => IMAGE_EXT.test(f) && classFor(f)).sort()) {
+    // Skip adelina_* crops here — /label shows her raw frames + real boxes instead.
+    // Crops stay on disk for training.
+    for (const filename of fs
+      .readdirSync(IMAGES_DIR)
+      .filter((f) => IMAGE_EXT.test(f) && !f.startsWith("adelina_") && classFor(f))
+      .sort()) {
       out.push({
         id: `images/${filename}`,
         filename,
@@ -103,12 +108,12 @@ function listImages() {
 }
 
 function seedAnnotations(images, existing) {
-  // Prefill partner_raw boxes from Adelina's annotations if we have not saved our own yet.
+  // Prefill Adelina's real boxes onto partner raw full frames.
   const pann = readPartnerAnn();
   const merged = { ...existing };
   for (const img of images) {
-    if (img.source !== "partner_raw") continue;
     if (merged[img.id]) continue;
+    if (img.source !== "partner_raw") continue;
     const ann = pann[img.filename];
     if (!ann) continue;
     if (ann.status === "no_fish") {
@@ -248,19 +253,17 @@ function labelApi() {
               boxes: clean,
               updated: new Date().toISOString(),
               source: id.startsWith("partner_raw/") ? "partner_raw" : "images",
+              seeded: false,
             };
             data.images[id] = annotation;
             writeLabels(data);
 
-            let exportResult = null;
+            // Respond immediately — crop export can hang on missing python deps and
+            // used to block Save & next entirely.
             if (status === "labeled") {
-              try {
-                exportResult = await exportCrops(id);
-              } catch (e) {
-                exportResult = { error: String(e.message || e) };
-              }
+              exportCrops(id).catch(() => {});
             }
-            return send(res, 200, { annotation, export: exportResult });
+            return send(res, 200, { annotation, export: { pending: status === "labeled" } });
           }
 
           if (p === "/api/label/delete" && req.method === "POST") {
