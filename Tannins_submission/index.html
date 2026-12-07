@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tannins — CS 559 submission package</title>
+  <style>
+    :root {
+      --abyss: #090403; --depths: #160905; --tea: #f0d3a0; --foam: #f7ebd6;
+      --foam-dim: #d8c3a4; --amber: #c67a38; --wood: #3a1a0e; --line: rgba(255,214,160,.2);
+    }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; background:
+      radial-gradient(1200px 600px at 20% -10%, #3a1a0e 0%, transparent 55%),
+      linear-gradient(180deg, #160905, #090403); color: var(--foam); min-height:100vh; }
+    main { max-width: 720px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    .kicker { letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; color:var(--tea);
+      font-family: Calibri, sans-serif; }
+    h1 { font-size: clamp(2.4rem, 6vw, 3.4rem); margin:.35rem 0 0.6rem; font-weight:700; }
+    p { line-height:1.55; color:var(--foam-dim); }
+    .card { background: rgba(40,16,8,.55); border:1px solid var(--line); border-radius:1.2rem;
+      padding:1.1rem 1.2rem; margin:1rem 0; }
+    a.btn { display:inline-block; margin:.25rem .45rem .25rem 0; padding:.55rem 1rem;
+      border-radius:999px; text-decoration:none; font-family:Calibri,sans-serif; font-size:.95rem; }
+    a.primary { background:var(--foam); color:var(--abyss); font-weight:700; }
+    a.ghost { border:1px solid var(--line); color:var(--foam); }
+    code { color:var(--tea); }
+    ul { color:var(--foam-dim); line-height:1.6; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="kicker">CS 559 · submission package</div>
+    <h1>tannins</h1>
+    <p>Open the <strong>live site</strong> for the full untruncated package (report, slides, figures,
+      labeled dataset with boxes, code) — same role as HA <code>index.html</code> galleries.</p>
+    <p>
+      <a class="btn primary" href="https://lwetherhold.github.io/Tannins/#/submit">Open live Submit package</a>
+      <a class="btn ghost" href="https://lwetherhold.github.io/Tannins/">Tannins home</a>
+      <a class="btn ghost" href="https://github.com/lwetherhold/Tannins">GitHub repo</a>
+    </p>
+    <div class="card">
+      <div class="kicker">local files in this zip</div>
+      <ul>
+        <li><a href="docs/report/tannins_ieee.docx">Report (Word)</a> ·
+            <a href="docs/report/tannins_ieee.tex">LaTeX</a> ·
+            <a href="docs/report/tannins_ieee.md">Markdown</a></li>
+        <li><a href="docs/presentation/Tannins_CS559_presentation.pptx">Presentation (PPTX)</a></li>
+        <li><a href="docs/statement_of_contributions.md">Statement of contributions</a></li>
+        <li><a href="SUBMISSION_README.md">Package README</a></li>
+      </ul>
+    </div>
+    <p style="font-size:.9rem">Live: <a href="https://lwetherhold.github.io/Tannins/">https://lwetherhold.github.io/Tannins/</a><br/>
+      Submit tabs: <a href="https://lwetherhold.github.io/Tannins/#/submit">https://lwetherhold.github.io/Tannins/#/submit</a></p>
+  </main>
+</body>
+</html>

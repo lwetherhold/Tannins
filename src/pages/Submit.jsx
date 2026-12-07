@@ -49,10 +49,14 @@ const RESULT_FILES = [
   "labResults.json",
 ];
 
+const LIVE_SITE = "https://lwetherhold.github.io/Tannins/";
+const LIVE_SUBMIT = "https://lwetherhold.github.io/Tannins/#/submit";
+
 const PACKAGE_ITEMS = [
+  { name: "Live site / HTML entry", path: "index.html + live URL", note: "HA-style entry; full untruncated package on Pages" },
   { name: "Source code", path: "code/", note: "ML scripts + GitHub repo for the full React site" },
-  { name: "Written report", path: "report/tannins_ieee.md", note: "IEEE draft (paste into course template → PDF)" },
-  { name: "Presentation", path: "presentation/Tannins_CS559_presentation.pptx", note: "8 slides with figures" },
+  { name: "Written report", path: "report/tannins_ieee.docx (+ .tex / .md)", note: "Open Word draft; TeX for IEEE compile" },
+  { name: "Presentation", path: "presentation/Tannins_CS559_presentation.pptx", note: "Tannins-themed 8 slides" },
   {
     name: "Data / results",
     path: "results/ + figures/ + Dataset tab",
@@ -337,10 +341,26 @@ export default function Submit() {
               <strong>statement of contributions</strong>. Results JSON, Lab figures, and the labeled
               photo set with boxes are the data artifacts (full unlabeled raw dumps are not shipped).
             </p>
+            <p className="tiny muted">
+              Package entry HTML (also in the zip):{" "}
+              <a href={`${BASE}/index.html`} target="_blank" rel="noreferrer">
+                submission/index.html
+              </a>
+              {" · "}
+              <a href={LIVE_SITE} target="_blank" rel="noreferrer">
+                {LIVE_SITE}
+              </a>
+              {" · "}
+              <a href={LIVE_SUBMIT} target="_blank" rel="noreferrer">
+                Submit tabs
+              </a>
+            </p>
             <div className="row left" style={{ marginTop: "0.8rem", flexWrap: "wrap", gap: "0.5rem" }}>
               <FileLink href={`${BASE}/presentation/Tannins_CS559_presentation.pptx`}>Download PPTX</FileLink>
-              <FileLink href={`${BASE}/report/tannins_ieee.md`}>Report markdown</FileLink>
+              <FileLink href={`${BASE}/report/tannins_ieee.docx`}>Report Word (.docx)</FileLink>
               <FileLink href={`${BASE}/report/tannins_ieee.tex`}>Report TeX</FileLink>
+              <FileLink href={`${BASE}/report/tannins_ieee.md`}>Report markdown</FileLink>
+              <FileLink href={`${BASE}/index.html`}>Package index.html</FileLink>
               <FileLink href="https://github.com/lwetherhold/Tannins">GitHub repo</FileLink>
             </div>
           </section>
@@ -379,6 +399,17 @@ export default function Submit() {
         {tab === "report" && (
           <section className="card submit-panel">
             <div className="kicker">full report · untruncated</div>
+            <p className="tiny muted" style={{ marginBottom: "0.8rem" }}>
+              View here, or download{" "}
+              <a href={`${BASE}/report/tannins_ieee.docx`} target="_blank" rel="noreferrer">
+                Word (.docx)
+              </a>
+              ,{" "}
+              <a href={`${BASE}/report/tannins_ieee.tex`} target="_blank" rel="noreferrer">
+                LaTeX
+              </a>
+              , or markdown. Final Canvas PDF should still use the course IEEE template if required.
+            </p>
             {report.err ? (
               <p className="notice">{report.err}</p>
             ) : (

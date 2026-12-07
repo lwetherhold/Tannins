@@ -1,12 +1,11 @@
 # Tannins: Multi-Species Aquarium Animal Identification for Ethical Care Guidance
 
-**IEEE-style draft (edit authors, then paste into the course LaTeX/Word template).**  
-Companion TeX: `tannins_ieee.tex`. Keep ≤8 pages in the official template.
-
-**Templates (local, not in zip):** `docs/ieee_format/format/IEEEtran/bare_conf.tex` (LaTeX conference) and `docs/ieee_format/format/trans_jour.docx` (Word). Copy `IEEEtran.cls` beside the `.tex` (or set `TEXINPUTS`) before `pdflatex`.
+**How to view:** open `tannins_ieee.docx` in Word, read this markdown / the live **Submit → Full report** tab, or compile `tannins_ieee.tex`.  
+**Final graded PDF:** still use the course IEEE template under `docs/ieee_format/format/` (≤8 pages) if Canvas requires the official look.
 
 **Authors:** [Your full name], Adelina [Last name]  
 **Course:** CS 559 Visual Perception and Learning  
+**Live site:** https://lwetherhold.github.io/Tannins/ · Submit package: https://lwetherhold.github.io/Tannins/#/submit  
 
 ---
 
