@@ -38,8 +38,20 @@ def read_json(path: Path, fallback):
 
 
 def clear_out():
+    """Clear previous export. On Windows, OneDrive/dev servers can lock dirs — remove files best-effort."""
     if OUT_DIR.exists():
-        shutil.rmtree(OUT_DIR)
+        for path in sorted(OUT_DIR.rglob("*"), reverse=True):
+            try:
+                if path.is_file() or path.is_symlink():
+                    path.unlink()
+                elif path.is_dir():
+                    path.rmdir()
+            except OSError as err:
+                print(f"warn: could not remove {path.relative_to(REPO)}: {err}")
+        try:
+            OUT_DIR.rmdir()
+        except OSError:
+            pass
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 

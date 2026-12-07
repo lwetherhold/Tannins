@@ -8,6 +8,7 @@ dist
 ml/models/
 ml/labels/boxes.json
 ml/labels/boxes.json.tmp
+ml/labels/backups/
 # Keep the quantized browser model in git; skip the ~45 MB fp32 copy.
 public/models/resnet18_adf_neo.onnx
 # Partner/owner photo drop zone: keep folder structure, ignore the images themselves.
