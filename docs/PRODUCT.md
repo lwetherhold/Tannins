@@ -67,18 +67,18 @@ Aligned with course guide: classical baseline + deep model, train/val/test, metr
 - [x] `/label` tool; **302/302** owner frames boxed; showcase published  
 - [x] **A1** Detection crop dataset — 1300 crops / 421 frames / 11 `classifierId` classes → `detect_manifest.csv`  
 - [x] **A2** Classical crop→HOG+SVM — test ~0.57 acc / ~0.17 macro‑F1 (imbalance; neo-heavy); results in `ml/results/detect_hog_train.json`  
+- [x] **A3** ResNet‑18 multi-class on same crops — best epoch 6; **test acc ≈ 0.87 / macro‑F1 ≈ 0.83** (`ml/results/detect_cnn_train.json`); beats HOG on the same split  
+- [x] **A4** Scan copy + **Open care guide** / **Open guide in new tab** → `#/guides/<slug>` (standalone page; live multi-class ONNX still deferred)  
 
 ### Due-today build order (active)
 
-1. ~~**A1 Detection dataset**~~ done.  
-2. ~~**A2 Classical crop→HOG+SVM**~~ done.  
-3. **A3** Deep multi-class on same crops (ResNet) **or** thin YOLO if time — compare to A2.  
-4. **A4** Wire Scan: IDs → click → standalone `/guides/<slug>`.  
-5. **A5** Report figures + IEEE draft + slides + contributions.  
+1. ~~A1~~ ~~A2~~ ~~A3~~ ~~A4~~ done.  
+2. **A5** Report figures + IEEE draft + slides + contributions.  
 
 ### Deferred if time dies (explicit)
 
 - Full **YOLO polish** (long train, tuning, ONNX detector in browser)  
+- Export **multi-class crop CNN → ONNX** and wire Scan live (beyond Phase‑1 frog/shrimp)  
 - **More fish data** collection / public licensed sets  
 - Care-guide **fact-check** against primary sources  
 - **License deep-clean** (Roboflow + per-observation iNaturalist) before relying on a public dump  

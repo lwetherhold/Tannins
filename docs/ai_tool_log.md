@@ -51,11 +51,13 @@
 - Upgraded /label: per-box class, hotkeys 1-9/0/z/n/x, export crops with 10% padding (ml/export_label_crops.py).
 - Disclosure: AI assistant wrote ingest + label upgrades; team reviews.
 
-## 2026-12-07 (detection A1–A2)
+## 2026-12-07 (detection A1–A4)
 - Added ml/prepare_detection_dataset.py: owner + partner boxes → padded crops, classifierId labels, frame-grouped split (1300 crops, 11 classes).
-- Added ml/train_detect_hog_svm.py: classical HOG+SVM multi-class on those crops; val sweep; test metrics in ml/results/detect_hog_train.json.
-- Documented due-today plan, deferred items, and cut-scope backlog in docs/PRODUCT.md + TODO.md.
-- Disclosure: AI assistant implemented A1–A2; team reviews metrics and next steps (A3 deep / Scan wiring / report).
+- Added ml/train_detect_hog_svm.py: classical HOG+SVM multi-class; test ~0.57 acc / ~0.17 macro-F1.
+- Added ml/train_detect_cnn.py: ResNet-18 multi-class on same crops; best epoch 6; test ~0.87 acc / ~0.83 macro-F1 (beats HOG).
+- Scan: copy updated for detect → standalone care guide; “Open guide in new tab” to `#/guides/<slug>`.
+- Documented due-today plan, deferred items (incl. multi-class ONNX), and cut-scope backlog in docs/PRODUCT.md + TODO.md.
+- Disclosure: AI assistant implemented A1–A4; team reviews; next is A5 report/slides.
 
 ## 2026-12-06–07 (label polish + showcase)
 - /label UX: outside-box tags, gallery overlay sync, gallery deselect, non-scrolling gallery, save hang fix, fit/nav layout.

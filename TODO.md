@@ -44,13 +44,14 @@ Order matches `docs/PRODUCT.md` (due-today section):
 
 - [x] **A1** `python ml/prepare_detection_dataset.py` — 1300 crops + `detect_manifest.csv`
 - [x] **A2** `python ml/train_detect_hog_svm.py` — classical crop HOG+SVM (`ml/results/detect_hog_train.json`)
-- [ ] **A3** Deep multi-class on same crops (or thin YOLO if time)
-- [ ] **A4** Scan → standalone care-guide click-through
+- [x] **A3** `python ml/train_detect_cnn.py` — ResNet‑18 crops; test ~0.87 / F1 ~0.83 (`ml/results/detect_cnn_train.json`)
+- [x] **A4** Scan → standalone care-guide click-through (+ new tab)
 - [ ] **A5** IEEE report + 6–8 slides + contributions statement
 
 ### Deferred if time dies
 
 - [ ] Full YOLO polish
+- [ ] Multi-class crop CNN → ONNX on Scan (replace Phase‑1 2-class live path)
 - [ ] More fish data
 - [ ] Care-guide fact-check
 - [ ] License deep-clean

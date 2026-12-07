@@ -95,9 +95,10 @@ export default function Scan() {
           </span>
         </div>
         <p>
-          Upload a photo and run the CNN for a live ResNet-18 prediction (frog vs
-          shrimp). Sample tanks and HOG / YOLO still use staged detections so the
-          flow can be clicked without a photo.
+          Identify species in a photo, then open a <strong>standalone care guide</strong> for
+          what was found. Upload + CNN still runs the Phase‑1 frog/shrimp ONNX model until the
+          multi-species detector is exported. Sample tanks and HOG / YOLO use staged boxes so
+          you can click the full identify → guide flow without an upload.
         </p>
 
         <div className="tabs">
@@ -209,7 +210,7 @@ export default function Scan() {
                 >
                   <div>
                     <div className="kicker">or drop a file here</div>
-                    <p className="tiny">jpg, png · one frame · frog or shrimp</p>
+                    <p className="tiny">jpg, png · one animal centered is ideal; cluttered tanks are OK</p>
                   </div>
                 </div>
               </>
@@ -258,13 +259,27 @@ export default function Scan() {
                   </p>
                 )}
                 {active?.animal?.slug && active.animal.group !== "microfauna" ? (
-                  <Link
-                    className="btn"
-                    style={{ marginTop: "1rem", width: "100%" }}
-                    to={`/guides/${active.animal.slug}`}
-                  >
-                    Open {active.animal.commonName} guide
-                  </Link>
+                  <>
+                    <Link
+                      className="btn"
+                      style={{ marginTop: "1rem", width: "100%" }}
+                      to={`/guides/${active.animal.slug}`}
+                    >
+                      Open {active.animal.commonName} care guide
+                    </Link>
+                    <a
+                      className="btn ghost"
+                      style={{ marginTop: "0.55rem", width: "100%", display: "inline-block", textAlign: "center" }}
+                      href={`#/guides/${active.animal.slug}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Open guide in new tab
+                    </a>
+                    <p className="tiny muted" style={{ marginTop: "0.55rem" }}>
+                      Care guides are standalone pages — leave Scan to read them.
+                    </p>
+                  </>
                 ) : (
                   <Link
                     className="btn ghost"
@@ -277,8 +292,9 @@ export default function Scan() {
               </>
             ) : (
               <p className="tiny muted">
-                Results land here after you run a method. Upload + CNN uses the
-                real model; everything else is staged.
+                Results land here after you run a method. Then jump to that species&apos; care
+                guide as its own page. Upload + CNN uses the live Phase‑1 ONNX model; samples /
+                HOG / YOLO stay staged.
               </p>
             )}
           </aside>

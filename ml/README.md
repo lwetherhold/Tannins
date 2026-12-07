@@ -38,7 +38,9 @@ python ml/export_label_crops.py     # optional: export padded crops from ml/labe
 # Detection path (due-today): GT padded crops → classical HOG+SVM multi-class
 python ml/prepare_detection_dataset.py
 python ml/train_detect_hog_svm.py
+python ml/train_detect_cnn.py       # ResNet-18 multi-class on the same crops
 ```
+
 
 
 Steps 1 to 3 are enough for the baseline alone. `run_cnn_experiments.py` takes about 40 minutes on a CPU
