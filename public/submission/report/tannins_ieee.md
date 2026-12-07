@@ -3,6 +3,8 @@
 **IEEE-style draft (edit authors, then paste into the course LaTeX/Word template).**  
 Companion TeX: `tannins_ieee.tex`. Keep ≤8 pages in the official template.
 
+**Templates (local, not in zip):** `docs/ieee_format/format/IEEEtran/bare_conf.tex` (LaTeX conference) and `docs/ieee_format/format/trans_jour.docx` (Word). Copy `IEEEtran.cls` beside the `.tex` (or set `TEXINPUTS`) before `pdflatex`.
+
 **Authors:** [Your full name], Adelina [Last name]  
 **Course:** CS 559 Visual Perception and Learning  
 

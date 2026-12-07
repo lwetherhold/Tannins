@@ -75,7 +75,7 @@ Aligned with course guide: classical baseline + deep model, train/val/test, metr
 ### Due-today build order (active)
 
 1. ~~A1–A4 + multi-class Scan ONNX~~ done.  
-2. ~~**A5**~~ Report + real PPTX + contributions; HA-style package via `scripts/build_submission_package.py` → `Tannins_submission/` + `Tannins_submission.zip`. **Do not ship course `format.zip`** — use it locally to format the final PDF/DOCX. Fill author names before Canvas upload.  
+2. ~~**A5**~~ Report + real PPTX + contributions; HA-style package via `scripts/build_submission_package.py` → `Tannins_submission/` + `Tannins_submission.zip` + live mirror at `public/submission/` (site **Submit** tabs, `#/submit`). **Do not ship course `format.zip`** — unzip to `docs/ieee_format/` locally to format the final PDF/DOCX. Fill author names before Canvas upload.  
 
 ### Deferred if time dies (explicit)
 

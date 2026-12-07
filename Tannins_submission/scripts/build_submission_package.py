@@ -153,6 +153,27 @@ def sync_public_submission() -> None:
     for name in CODE_SCRIPTS:
         copy_file(ROOT / "ml" / name, PUBLIC / "code" / name)
 
+    # Dataset annotations (HA-style). Images stay in public/label-showcase/ (labeled + boxes only).
+    showcase = ROOT / "public" / "label-showcase" / "manifest.json"
+    if showcase.is_file():
+        import json
+
+        manifest = json.loads(showcase.read_text(encoding="utf-8"))
+        dataset = {
+            "note": (
+                "Labeled frames with bounding boxes only (no unlabeled raw dumps). "
+                "Browse overlays on the live Submit → Dataset tab; images under "
+                "public/label-showcase/."
+            ),
+            "frame_count": len(manifest.get("annotations") or {}),
+            "annotations": manifest.get("annotations") or {},
+            "classes": manifest.get("classes") or {},
+        }
+        dest = PUBLIC / "dataset" / "annotations.json"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(json.dumps(dataset, indent=2), encoding="utf-8")
+        copy_file(showcase, PUBLIC / "dataset" / "showcase_manifest.json")
+
     write_readme(PUBLIC / "SUBMISSION_README.md")
     print(f"Wrote {PUBLIC}")
 

@@ -1,3 +1,10 @@
+% Compile with the course IEEEtran class from:
+%   docs/ieee_format/format/IEEEtran/IEEEtran.cls
+% Option A (recommended): copy IEEEtran.cls next to this file, then pdflatex.
+% Option B: from docs/report/ run with TEXINPUTS:
+%   set TEXINPUTS=../ieee_format/format/IEEEtran//; pdflatex tannins_ieee.tex
+% Word path: paste content into docs/ieee_format/format/trans_jour.docx
+% Skeleton to mirror: docs/ieee_format/format/IEEEtran/bare_conf.tex
 \documentclass[conference]{IEEEtran}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
@@ -13,10 +20,15 @@
 \title{Tannins: Multi-Species Aquarium Animal Identification for Ethical Care Guidance}
 
 \author{
-\IEEEauthorblockN{[Author Name 1], Adelina [Last Name]}
+\IEEEauthorblockN{[Author Name 1]}
 \IEEEauthorblockA{CS 559 Visual Perception and Learning\\
 \textit{[Institution]}\\
-Email: [emails]}
+Email: [email]}
+\and
+\IEEEauthorblockN{Adelina [Last Name]}
+\IEEEauthorblockA{CS 559 Visual Perception and Learning\\
+\textit{[Institution]}\\
+Email: [email]}
 }
 
 \maketitle

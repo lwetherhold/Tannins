@@ -50,6 +50,8 @@ Order matches `docs/PRODUCT.md` (due-today section):
 - [x] **A5** Draft IEEE report (`docs/report/`), slides (`docs/presentation/slides.md`), contributions (`docs/statement_of_contributions.md`)
 - [x] Real PPTX with figures (`docs/presentation/Tannins_CS559_presentation.pptx`)
 - [x] HA-style `Tannins_submission/` + zip builder (`scripts/build_submission_package.py`)
+- [x] Live **Submit** page (`#/submit`) with untruncated package tabs + `public/submission/` mirror
+- [x] `docs/ieee_format/` home for course IEEE template (README tracked; files gitignored)
 - [ ] Fill author names / %; paste report into official IEEE template → final PDF/DOCX for Canvas
 - [ ] Do **not** commit/upload course `format.zip` (template only; same as HAs)
 

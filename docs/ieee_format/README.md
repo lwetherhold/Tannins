@@ -1,25 +1,28 @@
 # IEEE format templates (course `format.zip`)
 
-Put the unzipped course **IEEE format package** here:
+Unzipped course package lives here:
 
 ```
 docs/ieee_format/
-  README.md          ← this file (tracked)
-  …LaTeX / Word files from format.zip…   ← local only
+  README.md                 ← this file (tracked)
+  format/
+    trans_jour.docx         ← Word journal template
+    IEEEtran/
+      IEEEtran.cls
+      bare_conf.tex         ← use this skeleton for our conference-style report
+      bare_jrnl.tex         ← journal skeleton (optional)
+      …
 ```
 
-## Why here
+## How to finish the graded PDF/DOCX
 
-- Keeps the blank course template next to our report drafts in `docs/report/`.
-- Easy to find when pasting `docs/report/tannins_ieee.md` / `.tex` into the official template.
-- Not a graded deliverable — the assignment only requires the **finished** IEEE report (PDF/DOCX), not the blank `format.zip`.
+1. **LaTeX (preferred for our draft):** start from `format/IEEEtran/bare_conf.tex` structure. Our content is already in `docs/report/tannins_ieee.tex` (`\documentclass[conference]{IEEEtran}`). Copy `IEEEtran.cls` next to that file (or set `TEXINPUTS=../ieee_format/format/IEEEtran//;`), fill author names, then `pdflatex`.
+2. **Word:** open `format/trans_jour.docx` and paste from `docs/report/tannins_ieee.md` (tighten to ≤8 pages, 12 pt, single spacing, two-column as required).
 
-## Do not ship this in the submission zip
+## Do not ship this folder in Canvas zip
 
-`format.zip` / template files are **gitignored** (same policy as HAs: ship the finished report, not the blank template). Rebuild the student package with:
+Template files are gitignored except this README. Rebuild the student package with:
 
 ```bash
 python scripts/build_submission_package.py
 ```
-
-That writes `Tannins_submission.zip` and mirrors the reviewable package to `public/submission/` for the live **Submit** page.

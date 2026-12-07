@@ -1515,3 +1515,40 @@ select.chip option {
 a.submit-file {
   text-decoration: none;
 }
+
+.submit-boxed-frame {
+  position: relative;
+  display: block;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.submit-boxed-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.submit-box {
+  position: absolute;
+  border: 2px solid var(--tea);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.submit-box em {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  margin-bottom: 2px;
+  padding: 0.05rem 0.3rem;
+  font-style: normal;
+  font-size: 0.65rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  max-width: 140%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #1a0c06;
+  background: var(--tea);
+  border-radius: 0.2rem;
+}

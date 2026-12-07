@@ -7,10 +7,10 @@ const links = [
   { to: "/guides", label: "Care guides" },
   { to: "/microfauna", label: "Microfauna" },
   { to: "/lab", label: "Lab" },
+  { to: "/submit", label: "Submit" },
   { to: "/checkin", label: "Check-in" },
   { to: "/about", label: "About" },
   { to: "/label", label: "Label" },
-  { to: "/submit", label: "Submit" },
 ];
 
 function Scene() {
