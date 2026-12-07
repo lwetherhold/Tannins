@@ -1,28 +1,18 @@
-# Scan gallery (held-out test photos)
+# Scan test gallery
 
-Photos shown on **Scan** for picking a demo image. These must **not** be in the training set.
+Photos on **Scan → test gallery**. These should **not** be training images.
 
 ```
 public/scan-gallery/
-  mine/       ← your held-out photos
-  partner/    ← Adelina’s web / real photos (also held out)
+  personal/
+    critters/   ← your tank animals
+    random/     ← non-target stuff (birds, dog, …)
+  public/       ← partner web / public photos (later)
   manifest.json
 ```
 
-## Add a photo
+Rebuild from a local folder:
 
-1. Drop the image into `mine/` or `partner/`.
-2. Append an entry to `manifest.json`:
-
-```json
-{
-  "id": "mine/tank_01.jpg",
-  "source": "mine",
-  "caption": "optional short note",
-  "expected": null
-}
+```bash
+python scripts/build_scan_gallery.py "C:/path/to/Test Gallery"
 ```
-
-`id` is the path under `scan-gallery/` (same as the file path). Optional `expected` can be a `classifierId` later for scoring.
-
-3. Commit + push so Pages picks it up.

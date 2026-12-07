@@ -84,16 +84,18 @@ export default function Layout() {
           <div>
             <div className="wordmark">tannins</div>
             <p className="tiny">
-              Prototype. Lab results are real. Scan runs multi-class ResNet ONNX on
-              uploads → standalone care guide. Care text is a draft for layout, to be
-              sourced from ethical guides.
+              This site is still a prototype, but the Lab numbers come from real
+              experiments. Scan runs a trained image model in your browser and sends
+              you to a care guide page. The care writing is a draft and will be
+              checked against good sources later.
             </p>
           </div>
           <p className="tiny muted">
             Named for the tea-stained water that botanicals leave behind.
             <br />
-            Other names we liked: aquarist, fishkeeper, water change, new tank
-            syndrome.
+            Whether you call yourself aquarist, aquascaper, or fishkeeper, fix your
+            new tank syndrome with Tannins today! Your knowledge deserves a water
+            change, too!
           </p>
         </div>
       </footer>

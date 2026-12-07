@@ -1,5 +1,664 @@
 {
-  "version": 1,
-  "note": "Held-out Scan demo photos — NOT used in training. Add files under mine/ or partner/, then list them here (or run a small export script later).",
-  "images": []
+  "version": 2,
+  "note": "Personal test photos not used for training. Public reserved for partner web photos.",
+  "images": [
+    {
+      "id": "personal/critters/IMG_0465.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0465.HEIC",
+      "source_name": "IMG_0465.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0466.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0466.HEIC",
+      "source_name": "IMG_0466.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0467.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0467.HEIC",
+      "source_name": "IMG_0467.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0622.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0622.HEIC",
+      "source_name": "IMG_0622.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0624.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0624.HEIC",
+      "source_name": "IMG_0624.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0630.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0630.HEIC",
+      "source_name": "IMG_0630.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0640.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0640.HEIC",
+      "source_name": "IMG_0640.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0641.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0641.HEIC",
+      "source_name": "IMG_0641.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0644.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0644.HEIC",
+      "source_name": "IMG_0644.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0649.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0649.HEIC",
+      "source_name": "IMG_0649.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0651.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0651.HEIC",
+      "source_name": "IMG_0651.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0652.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0652.HEIC",
+      "source_name": "IMG_0652.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0667.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0667.HEIC",
+      "source_name": "IMG_0667.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0668.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0668.HEIC",
+      "source_name": "IMG_0668.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0677.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0677.HEIC",
+      "source_name": "IMG_0677.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0678.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0678.HEIC",
+      "source_name": "IMG_0678.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0679.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0679.HEIC",
+      "source_name": "IMG_0679.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0680.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0680.HEIC",
+      "source_name": "IMG_0680.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0681.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0681.HEIC",
+      "source_name": "IMG_0681.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0682.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0682.HEIC",
+      "source_name": "IMG_0682.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0683.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0683.HEIC",
+      "source_name": "IMG_0683.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0685.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0685.JPG",
+      "source_name": "IMG_0685.JPG"
+    },
+    {
+      "id": "personal/critters/IMG_0686.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0686.HEIC",
+      "source_name": "IMG_0686.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0847.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0847.HEIC",
+      "source_name": "IMG_0847.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0848.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0848.HEIC",
+      "source_name": "IMG_0848.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0858.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0858.HEIC",
+      "source_name": "IMG_0858.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0859.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0859.HEIC",
+      "source_name": "IMG_0859.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0877.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0877.HEIC",
+      "source_name": "IMG_0877.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0982.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0982.HEIC",
+      "source_name": "IMG_0982.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_0983.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_0983.HEIC",
+      "source_name": "IMG_0983.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1009.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1009.HEIC",
+      "source_name": "IMG_1009.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1010.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1010.HEIC",
+      "source_name": "IMG_1010.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1011.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1011.HEIC",
+      "source_name": "IMG_1011.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1012.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1012.HEIC",
+      "source_name": "IMG_1012.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1013.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1013.HEIC",
+      "source_name": "IMG_1013.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1014.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1014.HEIC",
+      "source_name": "IMG_1014.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1015.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1015.HEIC",
+      "source_name": "IMG_1015.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1016.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1016.HEIC",
+      "source_name": "IMG_1016.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1017.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1017.HEIC",
+      "source_name": "IMG_1017.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1018.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1018.HEIC",
+      "source_name": "IMG_1018.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1019.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1019.HEIC",
+      "source_name": "IMG_1019.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1020.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1020.HEIC",
+      "source_name": "IMG_1020.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1021.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1021.HEIC",
+      "source_name": "IMG_1021.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1025.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1025.HEIC",
+      "source_name": "IMG_1025.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1026.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1026.HEIC",
+      "source_name": "IMG_1026.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1027.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1027.HEIC",
+      "source_name": "IMG_1027.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1035.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1035.HEIC",
+      "source_name": "IMG_1035.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1038.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1038.HEIC",
+      "source_name": "IMG_1038.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1170.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1170.HEIC",
+      "source_name": "IMG_1170.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1190.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1190.HEIC",
+      "source_name": "IMG_1190.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1191.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1191.HEIC",
+      "source_name": "IMG_1191.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1223.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1223.HEIC",
+      "source_name": "IMG_1223.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1224.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1224.HEIC",
+      "source_name": "IMG_1224.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1262.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1262.HEIC",
+      "source_name": "IMG_1262.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1324.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1324.HEIC",
+      "source_name": "IMG_1324.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1341.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1341.HEIC",
+      "source_name": "IMG_1341.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1359.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1359.HEIC",
+      "source_name": "IMG_1359.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1375.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1375.HEIC",
+      "source_name": "IMG_1375.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1380.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1380.HEIC",
+      "source_name": "IMG_1380.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1399.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1399.HEIC",
+      "source_name": "IMG_1399.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1404.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1404.HEIC",
+      "source_name": "IMG_1404.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1408.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1408.HEIC",
+      "source_name": "IMG_1408.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1409.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1409.HEIC",
+      "source_name": "IMG_1409.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_1443.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1443.PNG",
+      "source_name": "IMG_1443.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1444.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1444.PNG",
+      "source_name": "IMG_1444.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1445.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1445.PNG",
+      "source_name": "IMG_1445.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1446.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1446.PNG",
+      "source_name": "IMG_1446.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1447.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1447.PNG",
+      "source_name": "IMG_1447.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1448.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1448.PNG",
+      "source_name": "IMG_1448.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1449.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1449.PNG",
+      "source_name": "IMG_1449.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1450.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1450.PNG",
+      "source_name": "IMG_1450.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1451.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1451.PNG",
+      "source_name": "IMG_1451.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1452.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1452.PNG",
+      "source_name": "IMG_1452.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1453.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1453.PNG",
+      "source_name": "IMG_1453.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1454.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1454.PNG",
+      "source_name": "IMG_1454.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1455.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1455.PNG",
+      "source_name": "IMG_1455.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1456.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1456.PNG",
+      "source_name": "IMG_1456.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1457.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1457.PNG",
+      "source_name": "IMG_1457.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1458.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1458.PNG",
+      "source_name": "IMG_1458.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1459.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1459.PNG",
+      "source_name": "IMG_1459.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1460.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1460.PNG",
+      "source_name": "IMG_1460.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1461.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1461.PNG",
+      "source_name": "IMG_1461.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1462.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1462.PNG",
+      "source_name": "IMG_1462.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1463.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1463.PNG",
+      "source_name": "IMG_1463.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1464.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1464.PNG",
+      "source_name": "IMG_1464.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1465.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1465.PNG",
+      "source_name": "IMG_1465.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1466.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1466.PNG",
+      "source_name": "IMG_1466.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_1467.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_1467.PNG",
+      "source_name": "IMG_1467.PNG"
+    },
+    {
+      "id": "personal/critters/IMG_2918.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_2918.HEIC",
+      "source_name": "IMG_2918.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_2997.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_2997.HEIC",
+      "source_name": "IMG_2997.HEIC"
+    },
+    {
+      "id": "personal/random/IMG_3463.jpg",
+      "group": "personal",
+      "subgroup": "random",
+      "caption": "IMG_3463.PNG",
+      "source_name": "IMG_3463.PNG"
+    },
+    {
+      "id": "personal/random/IMG_3464.jpg",
+      "group": "personal",
+      "subgroup": "random",
+      "caption": "IMG_3464.PNG",
+      "source_name": "IMG_3464.PNG"
+    },
+    {
+      "id": "personal/random/IMG_3624.jpg",
+      "group": "personal",
+      "subgroup": "random",
+      "caption": "IMG_3624.HEIC",
+      "source_name": "IMG_3624.HEIC"
+    },
+    {
+      "id": "personal/critters/IMG_6249.jpg",
+      "group": "personal",
+      "subgroup": "critters",
+      "caption": "IMG_6249.heic",
+      "source_name": "IMG_6249.heic"
+    }
+  ]
 }

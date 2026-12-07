@@ -88,3 +88,9 @@
 - Left `content.js` `hasPhoto: false` (training photos still collecting); Guides UI shows “care photo ready” from `speciesPhotos`.
 - Disclosure: AI assistant curated Commons files and wired the care set; team reviews.
 
+## 2026-12-07 (Scan test gallery + copy)
+- Built held-out Scan gallery from local Test Gallery zip (94 JPEGs) under `public/scan-gallery/personal/` with Critters (91) / Random (3); Public empty until partner photos.
+- `scripts/build_scan_gallery.py`; Scan filters Personal/Public + Critters/Random; simpler Scan + footer copy.
+- Drive Frogs & Shrimp overlap vs training: shrimp ≈ 146/148 matched; frogs ≈ 89/349 matched own_frog train set.
+- Disclosure: AI assistant; team reviews live Scan gallery.
+
