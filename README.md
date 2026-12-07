@@ -5,7 +5,8 @@ app, and the models are trained by the Python scripts in `ml/`.
 
 Phase 1 compares a classical baseline (HOG + SVM) with a fine-tuned ResNet-18 on African dwarf frog vs
 Neocaridina shrimp photos. The Lab page shows the real results. The Scan page still uses staged sample
-detections, and the care-guide text is draft copy.
+detections on licensed sample photos, and the care-guide text is draft copy. Care-guide, Home, Scan,
+and Microfauna photographs are credited in `public/guides/CREDITS.md`.
 
 ## Website
 

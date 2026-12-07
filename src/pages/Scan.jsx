@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import TankArt from "../components/TankArt.jsx";
 import { models, resolveDetection, sampleScans } from "../data/content.js";
+import { assetUrl, photoCaption, scanPhotos } from "../data/guidePhotos.js";
 import { classifyImage, warmupCnn } from "../lib/cnnInfer.js";
 
 export default function Scan() {
@@ -18,6 +19,7 @@ export default function Scan() {
   const [status, setStatus] = useState("");
 
   const sample = sampleScans.find((s) => s.id === sampleId) || sampleScans[0];
+  const samplePhoto = scanPhotos[sample.id];
   const stagedDetections = useMemo(() => {
     const raw = sample.detections[modelId] || [];
     return raw.map(resolveDetection);
@@ -141,6 +143,8 @@ export default function Scan() {
                 <div className="preview-wrap">
                   {uploadUrl ? (
                     <img src={uploadUrl} alt="Uploaded tank" />
+                  ) : samplePhoto ? (
+                    <img src={assetUrl(samplePhoto.file)} alt={samplePhoto.alt} />
                   ) : (
                     <div className="tank-fill">
                       <TankArt variant={sample.art} />
@@ -172,7 +176,9 @@ export default function Scan() {
                     ? liveDets
                       ? "Your upload · live ResNet-18 ONNX"
                       : "Your upload"
-                    : sample.note}
+                    : samplePhoto
+                      ? `${sample.note} · ${photoCaption(samplePhoto)}`
+                      : sample.note}
                 </p>
                 <div className="row left" style={{ marginTop: "0.8rem" }}>
                   <button className="btn" onClick={runIdentify}>

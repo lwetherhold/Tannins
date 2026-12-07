@@ -571,6 +571,137 @@ export const homeCommunityPhoto = photo({
   licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
 });
 
+export const scanPhotos = {
+  skittles: photo({
+    file: "scan/neo-skittles.jpg",
+    alt: "Mixed-color Neocaridina shrimp grazing on aquarium gravel",
+    caption: "Mixed-color Neocaridina shrimp",
+    animal: "Neocaridina shrimp / Neocaridina davidi",
+    commonsFile: "Cherry shrimps in freshwater aquarium.png",
+    photographer: "Hamid.Moghadam",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  }),
+  frogs: photo({
+    file: "scan/adf-planted.jpg",
+    alt: "African dwarf frog standing on gravel among aquarium plants",
+    caption: "African dwarf frog in a planted tank",
+    animal: "African dwarf frog / Hymenochirus",
+    commonsFile: "African dwarf frog -1.jpg",
+    photographer: "Julia Sumangil",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  }),
+  community: photo({
+    file: "scan/chili-nano.jpg",
+    alt: "Chili rasboras swimming in a planted nano aquarium",
+    caption: "Chili rasboras in a nano tank",
+    animal: "Chili rasbora / Boraras brigittae",
+    commonsFile: "Nano-Aquarium mit Boraras brigittae.JPG",
+    photographer: "VivienneHarper",
+    license: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+  }),
+  "betta-tank": photo({
+    file: "scan/betta-planted.jpg",
+    alt: "Male Betta splendens swimming in a planted aquarium",
+    caption: "Betta in a planted tank",
+    animal: "Betta / Betta splendens",
+    commonsFile: "Pez Betta.jpg",
+    photographer: "Jesús Ontiveros",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  }),
+};
+
+export const microfaunaPhotos = {
+  scuds: photo({
+    file: "microfauna/scuds.jpg",
+    alt: "Freshwater amphipods, Gammarus lacustris, in an aquarium",
+    caption: "Gammarus lacustris scuds",
+    animal: "Scuds / Amphipoda (Gammarus lacustris)",
+    commonsFile: "Gammarus lacustris aquarium.jpg",
+    photographer: "Vikte",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    objectPosition: "50% 62%",
+  }),
+  ramshorn: photo({
+    file: "microfauna/ramshorn.jpg",
+    alt: "Two Planorbella duryi ramshorn snails in an aquarium",
+    caption: "Planorbella duryi ramshorn snails",
+    animal: "Ramshorn snails / Planorbidae (Planorbella duryi)",
+    commonsFile: "Planorbella duryi 01.jpg",
+    photographer: "Dat doris",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  }),
+  copepods: photo({
+    file: "microfauna/copepods.jpg",
+    alt: "Cyclops copepod under a microscope",
+    caption: "Cyclops copepod",
+    animal: "Copepods / Copepoda (Cyclops)",
+    commonsFile: "Cyclops.jpg",
+    photographer: "U.S. Environmental Protection Agency",
+    license: "Public domain",
+    notes: "EPA Great Lakes Image Collection. Public domain as a U.S. federal government work.",
+  }),
+  limpets: photo({
+    file: "microfauna/limpets.jpg",
+    alt: "River limpet, Ancylus fluviatilis",
+    caption: "Ancylus fluviatilis river limpet",
+    animal: "Limpets / Ancylidae (Ancylus fluviatilis)",
+    commonsFile: "Ancylus fluviatilis.jpg",
+    photographer: "Diego González Dopico (diegodgd)",
+    license: "CC BY 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+    notes: "River limpet, not an aquarium-glass shot. Chosen because the source identifies Ancylus fluviatilis in Ancylidae.",
+  }),
+  "detritus-worms": photo({
+    file: "microfauna/detritus-worms.jpg",
+    alt: "Preserved Stylaria lacustris worm on a microscope slide",
+    caption: "Stylaria lacustris, preserved",
+    animal: "Detritus worms / Naididae (Stylaria lacustris)",
+    commonsFile: "Stylaria lacustris (YPM IZ 097990).jpeg",
+    photographer: "Daniel J. Drew",
+    license: "CC0",
+    licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/",
+    notes: "Preserved Yale Peabody Museum microslide, not a live aquarium worm.",
+    objectPosition: "70% 50%",
+  }),
+  blackworms: photo({
+    file: "microfauna/blackworms.jpg",
+    alt: "California blackworms burrowing in aquarium sand",
+    caption: "California blackworms in an aquarium",
+    animal: "California blackworms / Lumbriculus variegatus",
+    commonsFile: "Aquarium blackworms.jpg",
+    photographer: "Coughdrop12",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    objectPosition: "50% 38%",
+  }),
+  ostracods: photo({
+    file: "microfauna/ostracods.jpg",
+    alt: "Ostracod seed shrimp under a microscope",
+    caption: "Ostracod seed shrimp",
+    animal: "Seed shrimp / Ostracoda",
+    commonsFile: "Ostracod.JPG",
+    photographer: "Anna Syme",
+    license: "CC BY 2.5",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.5",
+  }),
+  "bladder-snails": photo({
+    file: "microfauna/bladder-snails.jpg",
+    alt: "Physella acuta bladder snail on an aquarium plant",
+    caption: "Physella acuta bladder snail",
+    animal: "Bladder snails / Physidae (Physella acuta)",
+    commonsFile: "Physella acuta on an aquarium plant.jpg",
+    photographer: "Barbalalaika",
+    license: "CC0",
+    licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/",
+  }),
+};
+
 export function assetUrl(file) {
   if (!file) return "";
   return `${import.meta.env.BASE_URL}${file}`;
@@ -590,5 +721,6 @@ export function allPhotoCredits() {
   for (const entry of Object.values(guidePhotos)) {
     rows.push(entry.hero, ...entry.crops);
   }
+  rows.push(...Object.values(scanPhotos), ...Object.values(microfaunaPhotos));
   return rows;
 }

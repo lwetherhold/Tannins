@@ -60,12 +60,9 @@ export default function About() {
               PlanetCatfish, keeper subs, and similar.
             </li>
             <li>
-              Personal ADF and neo shrimp photos are planned in. Microfauna
-              stays optional.
-            </li>
-            <li>
-              Care-guide and Home animal photos are licensed online photographs,
-              credited below.
+              Personal ADF and neo shrimp photos remain the training sets.
+              Care-guide, Home, Scan samples, and Microfauna cards use licensed
+              online photographs, credited below.
             </li>
           </ul>
         </section>

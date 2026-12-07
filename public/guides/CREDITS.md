@@ -1,8 +1,8 @@
-# Care-guide photo credits
+# Photo credits
 
-Online photographs used on Home, Guides, and species pages. Licenses were checked on each Wikimedia Commons file page. Personal tank photos, fish-detect images, training images, and dataset crops are not used here.
+Online photographs used on Home, Guides, species pages, Scan sample tanks, and Microfauna cards. Licenses were checked on each Wikimedia Commons file page. Personal tank photos, fish-detect images, training images, and dataset crops are not used here.
 
-Share-alike photos stay under their listed CC BY-SA licenses. Resized JPEGs in this folder are derivatives of those files.
+Share-alike photos stay under their listed CC BY-SA licenses. Resized JPEGs in `public/guides/`, `public/scan/`, and `public/microfauna/` are derivatives of those files.
 
 ## Name flags
 
@@ -16,6 +16,11 @@ Share-alike photos stay under their listed CC BY-SA licenses. Resized JPEGs in t
 - African dwarf frog photos are identified as African dwarf frogs / *Hymenochirus*. *Xenopus* and uncertain clawed-frog lookalikes were rejected.
 - Neon tetra photos are *Paracheirodon innesi*.
 - Sailfin molly photo `Poecilia latipinna IMG 3621 central america.JPG` has a thin description (“A specie of tropical aquarium fish from Central America”). Identification follows the filename and Commons category *Poecilia latipinna*.
+- Scan sample “Mixed-color Neocaridina” uses `File:Cherry shrimps in freshwater aquarium.png`. The source caption names cherry shrimp / Neocaridina in mixed colors.
+- Scan sample “Chili rasboras in a nano tank” shows *Boraras brigittae* only. Staged boxes stay on those fish; shrimp and panda cory boxes from the old placeholder were removed.
+- Microfauna limpet photo is *Ancylus fluviatilis*, a river limpet. Aquarium hitchhiker limpets are often *Ferrissia*; the card remains Ancylidae, and the caption names the photographed species.
+- Detritus-worm photo is a preserved *Stylaria lacustris* microslide (Naididae), not a live tank shot.
+- Copepod photo is a U.S. EPA *Cyclops* from the Great Lakes Image Collection, public domain.
 
 ## Photos
 
@@ -67,6 +72,18 @@ Share-alike photos stay under their listed CC BY-SA licenses. Resized JPEGs in t
 | African dwarf frog / Hymenochirus boettgeri | `guides/african-dwarf-frog/adf-young-male.jpg` | Young male DAF.jpg | Stuart Halliday | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Young_male_DAF.jpg |
 | African dwarf frog / Hymenochirus boettgeri | `guides/african-dwarf-frog/adf-amplexus.jpg` | Amplexus of ADF.jpg | Stuart Halliday | Public domain | https://commons.wikimedia.org/wiki/File:Amplexus_of_ADF.jpg |
 | Mixed community tank | `guides/home/community-tank.jpg` | Fish Aquarium with Vallisneria.jpg | Damitr | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Fish_Aquarium_with_Vallisneria.jpg |
+| Scan sample / Neocaridina shrimp | `scan/neo-skittles.jpg` | Cherry shrimps in freshwater aquarium.png | Hamid.Moghadam | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cherry_shrimps_in_freshwater_aquarium.png |
+| Scan sample / African dwarf frog | `scan/adf-planted.jpg` | African dwarf frog -1.jpg | Julia Sumangil | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:African_dwarf_frog_-1.jpg |
+| Scan sample / Chili rasbora | `scan/chili-nano.jpg` | Nano-Aquarium mit Boraras brigittae.JPG | VivienneHarper | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Nano-Aquarium_mit_Boraras_brigittae.JPG |
+| Scan sample / Betta | `scan/betta-planted.jpg` | Pez Betta.jpg | Jesús Ontiveros | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pez_Betta.jpg |
+| Scuds / Gammarus lacustris | `microfauna/scuds.jpg` | Gammarus lacustris aquarium.jpg | Vikte | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gammarus_lacustris_aquarium.jpg |
+| Ramshorn / Planorbella duryi | `microfauna/ramshorn.jpg` | Planorbella duryi 01.jpg | Dat doris | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Planorbella_duryi_01.jpg |
+| Copepods / Cyclops | `microfauna/copepods.jpg` | Cyclops.jpg | U.S. Environmental Protection Agency | Public domain | https://commons.wikimedia.org/wiki/File:Cyclops.jpg |
+| Limpets / Ancylus fluviatilis | `microfauna/limpets.jpg` | Ancylus fluviatilis.jpg | Diego González Dopico (diegodgd) | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Ancylus_fluviatilis.jpg |
+| Detritus worms / Stylaria lacustris | `microfauna/detritus-worms.jpg` | Stylaria lacustris (YPM IZ 097990).jpeg | Daniel J. Drew | CC0 | https://commons.wikimedia.org/wiki/File:Stylaria_lacustris_(YPM_IZ_097990).jpeg |
+| California blackworms / Lumbriculus variegatus | `microfauna/blackworms.jpg` | Aquarium blackworms.jpg | Coughdrop12 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Aquarium_blackworms.jpg |
+| Seed shrimp / Ostracoda | `microfauna/ostracods.jpg` | Ostracod.JPG | Anna Syme | CC BY 2.5 | https://commons.wikimedia.org/wiki/File:Ostracod.JPG |
+| Bladder snails / Physella acuta | `microfauna/bladder-snails.jpg` | Physella acuta on an aquarium plant.jpg | Barbalalaika | CC0 | https://commons.wikimedia.org/wiki/File:Physella_acuta_on_an_aquarium_plant.jpg |
 
 Kuhli notes: `File:Pangio.jpg` is GFDL-migrated and the Commons page shows CC BY-SA 3.0. `File:Kuhli loach.JPG`, `File:JugendlichesDornauge.jpg`, `File:Pangio kuhlii.jpg`, and `File:Acanthophtalamus khuli.jpg` were rejected after visual inspection because the animals look like clown loaches rather than Pangio, even where the source text says Pangio. `File:Kuhli loaches.jpg` and `File:Loaches-2.jpg` were skipped because the fish look thick-bodied and are used on Wikipedia for *Pangio myersi*. `File:Pregnant kuhli ovaries.jpg` is 512 px wide.
 
@@ -74,4 +91,6 @@ Albino bristlenose photo retains the photographer’s “Fish-Hed” watermark.
 
 Goldfish hero note: Commons has no machine-readable author and credits Heptagon from copyright claims.
 
-No photo slot was left empty. Home’s last bento tile remains an intentional visitor slot.
+No care-guide, Scan sample, or Microfauna photo slot was left empty. Home’s last bento tile remains an intentional visitor slot.
+
+Rejected Scan/Microfauna candidates after visual or license review: `File:Aquarium with red shrimps.JPG` (shrimp too small in a wide tank shot), `File:Karlik-szponiasty02.jpg` (the background animal is a newt-like salamander, not an ADF), `File:Vervelling1hb.JPG` (shed skin only), `File:Female bettas in community tank.jpg` (mixed community, incomplete author field), `File:Betta hmpk.jpg` (shop-cup photo with a URL watermark), `File:RamshornSnail.jpg` (source says unknown species), and `File:Acute Bladder Snail (Physella acuta) in Japan.jpg` (mudflat shot, weaker than the aquarium *Physella acuta* photo).
