@@ -41,6 +41,8 @@ from common import (
     load_label_classes,
 )
 
+# IMAGES_DIR already imported for inventory fallbacks
+
 PADDING = 0.10
 TARGET = {"train": 0.70, "val": 0.15, "test": 0.15}
 JPEG_QUALITY = 92
@@ -258,10 +260,20 @@ def assign_splits(
     return splits
 
 
+def load_prior_owner_partner_rows(path: Path = DETECT_MANIFEST) -> list[dict]:
+    """Keep prior owner/partner crop rows verbatim so eval splits stay byte-stable."""
+    if not path.is_file():
+        return []
+    with path.open(newline="", encoding="utf-8") as f:
+        return [r for r in csv.DictReader(f) if (r.get("source") or "") in {"owner", "partner"}]
+
+
 def main() -> None:
     rng = np.random.default_rng(SEED)
     known = {c["id"] for c in load_label_classes()["classes"] if c.get("classifierId")}
     frozen = load_frozen_splits()
+    prior_rows = load_prior_owner_partner_rows()
+    prior_frame_ids = {r["frame_id"] for r in prior_rows}
 
     if DETECT_CROPS_DIR.exists():
         shutil.rmtree(DETECT_CROPS_DIR)
@@ -273,25 +285,75 @@ def main() -> None:
     skipped_frames = 0
     skipped_boxes = 0
 
+    # Preserve existing owner/partner eval rows; only assign new splits to new sources.
+    for r in prior_rows:
+        rows.append(dict(r))
+        frame_box_labels[r["frame_id"]].append(r["label"])
+
+    entries_by_frame = {e["frame_id"]: e for e in entries}
+
+    def export_crop_for_row(row: dict) -> bool:
+        """Write detect_crops/<crop_path> for one manifest row. Returns ok."""
+        entry = entries_by_frame.get(row["frame_id"])
+        tid = row["taxonomy_id"]
+        cid = row["label"]
+        box_index = int(row["box_index"])
+        rel = row["crop_path"]
+        out_path = DETECT_CROPS_DIR / rel
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+
+        crop = None
+        if entry:
+            src = resolve_frame(entry["frame_id"], entry.get("filename_hint"))
+            full_img = None
+            if src:
+                try:
+                    full_img = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+                except OSError:
+                    full_img = None
+            boxes = entry.get("boxes") or []
+            same = [b for b in boxes if b.get("label") == tid]
+            box = same[box_index - 1] if len(same) >= box_index else (
+                boxes[box_index - 1] if len(boxes) >= box_index else None
+            )
+            if full_img is not None and box is not None:
+                crop = crop_box(full_img, box)
+            if crop is None and entry["source"] == "partner":
+                inv = partner_inventory_crop(str(tid), entry.get("filename_hint") or "", box_index)
+                if inv:
+                    try:
+                        crop = ImageOps.exif_transpose(Image.open(inv)).convert("RGB")
+                    except OSError:
+                        crop = None
+        if crop is None and row["source"] == "roboflow_ikan_hias":
+            # Inventory crops from ingest
+            stem_hint = Path(row["frame_id"]).stem
+            matches = sorted(IMAGES_DIR.glob(f"rf_ikan_{tid}_*_box{box_index}.jpg"))
+            matches = [p for p in matches if stem_hint.split(".")[0][:40] in p.name] or matches
+            if matches:
+                try:
+                    crop = ImageOps.exif_transpose(Image.open(matches[0])).convert("RGB")
+                except OSError:
+                    crop = None
+        if crop is None:
+            return False
+        crop.save(out_path, "JPEG", quality=JPEG_QUALITY)
+        return True
+
+    # Re-export crops for preserved rows (best-effort; missing local boxes.json can skip a few).
+    for row in prior_rows:
+        if not export_crop_for_row(row):
+            skipped_boxes += 1
+
     for entry in entries:
-        src = resolve_frame(entry["frame_id"], entry.get("filename_hint"))
+        if entry["source"] in {"owner", "partner"} and entry["frame_id"] in prior_frame_ids:
+            continue  # row already preserved
         frame_id = entry["frame_id"]
         hint_path = Path(entry.get("filename_hint") or frame_id)
         stem = hint_path.stem.replace(" ", "_")
-        # Disambiguate phase-1 .jpg/.jpeg pairs that share a stem.
         suf = hint_path.suffix.lower().lstrip(".")
         if suf and suf != "jpg":
             stem = f"{stem}_{suf}"
-        full_img = None
-        if src:
-            try:
-                full_img = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
-            except OSError:
-                full_img = None
-
-        if full_img is None and entry["source"] != "partner":
-            skipped_frames += 1
-            continue
 
         wrote_any = False
         for i, box in enumerate(entry["boxes"], start=1):
@@ -303,41 +365,23 @@ def main() -> None:
             if not cid:
                 skipped_boxes += 1
                 continue
-
-            crop = None
-            if full_img is not None:
-                crop = crop_box(full_img, box)
-            elif entry["source"] == "partner":
-                inv = partner_inventory_crop(str(tid), entry.get("filename_hint") or "", i)
-                if inv:
-                    try:
-                        crop = ImageOps.exif_transpose(Image.open(inv)).convert("RGB")
-                    except OSError:
-                        crop = None
-
-            if crop is None:
+            rel = f"{cid}/{stem}_box{i}.jpg"
+            row = {
+                "crop_path": rel.replace("\\", "/"),
+                "frame_id": frame_id,
+                "source": entry["source"],
+                "taxonomy_id": tid,
+                "label": cid,
+                "box_index": str(i),
+            }
+            if not export_crop_for_row(row):
                 skipped_boxes += 1
                 continue
-
-            out_dir = DETECT_CROPS_DIR / cid
-            out_dir.mkdir(parents=True, exist_ok=True)
-            rel = f"{cid}/{stem}_box{i}.jpg"
-            out_path = DETECT_CROPS_DIR / rel
-            crop.save(out_path, "JPEG", quality=JPEG_QUALITY)
-            rows.append(
-                {
-                    "crop_path": rel.replace("\\", "/"),
-                    "frame_id": frame_id,
-                    "source": entry["source"],
-                    "taxonomy_id": tid,
-                    "label": cid,
-                    "box_index": str(i),
-                }
-            )
+            rows.append(row)
             frame_box_labels[frame_id].append(cid)
             wrote_any = True
 
-        if not wrote_any:
+        if not wrote_any and entry["frame_id"] not in prior_frame_ids:
             skipped_frames += 1
 
     if not rows:
@@ -352,6 +396,10 @@ def main() -> None:
     split_of = assign_splits(frame_primary, rng, frozen=frozen)
     frozen_used = sum(1 for fid in frame_primary if fid in frozen)
     for row in rows:
+        if row["frame_id"] in prior_frame_ids and row.get("split") in TARGET:
+            # Keep historical split / frame_primary on preserved rows.
+            row["frame_primary"] = row.get("frame_primary") or frame_primary[row["frame_id"]]
+            continue
         row["split"] = split_of[row["frame_id"]]
         row["frame_primary"] = frame_primary[row["frame_id"]]
 
@@ -385,7 +433,7 @@ def main() -> None:
         "note": (
             "Padded GT crops for classical crop→HOG+SVM localization/ID baseline. "
             "classifierId merges male/female/dumbo/unsexed → guppy; Endlers separate. "
-            "Owner/partner frame splits frozen from prior detect_manifest when present."
+            "Owner/partner rows+splits preserved from prior detect_manifest; new sources appended."
         ),
     }
     (SPLITS_DIR / "detect_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

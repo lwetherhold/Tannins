@@ -106,3 +106,8 @@
 - Did **not** retrain or replace deployed Scan ONNX (still old male/female head).
 - Disclosure: AI assistant on branch `feat/ikan-hias-training-data`; teammate owns retrain + export.
 
+## 2026-12-07 (Ikan Hias v2 import completed)
+- Downloaded Ikan Hias **v2** COCO locally (gitignored raw); verified 1046 images / 732+209+105.
+- Ingested 2034 usable crops (guppy 280, neon_tetra 1103, platy 651) from 640 frames; excluded Angelfish/Ikan/junk labels.
+- detect_manifest now 3334 crops / 1061 frames; owner/partner splits preserved; Endlers separate; Scan ONNX untouched.
+- Disclosure: AI assistant; signed download URLs never committed.

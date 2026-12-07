@@ -339,10 +339,9 @@ Taxonomy kept as labeled (guppy subtypes separate; Endlers separate).
 
 ## Ikan Hias (Roboflow Universe)
 
-- Dataset: [Ikan Hias](https://universe.roboflow.com/aquarium-ikan-hias/ikan-hias) **v2** (COCO, no augmentations; CC BY 4.0)
-- Kept: Ikan Guppi → `guppy`, Ikan Neon Tatra → `neon_tetra`, Ikan Platy → `platy`
-- Excluded: Ikan (generic), Ikan Angelfish
+- Dataset: [Ikan Hias](https://universe.roboflow.com/aquarium-ikan-hias/ikan-hias) **v2** (COCO; 1046 images; 732/209/105; no augs; **CC BY 4.0**)
+- Kept: Ikan Guppi → `guppy` (218 images / 280 crops), Neon Tatra → `neon_tetra` (600 / 1103), Platy → `platy` (386 / 651)
+- Excluded boxes: Ikan Angelfish 1853, Ikan 39, junk `-`/`w` 4
 - Raw: `data/external/ikan-hias/` (gitignored); provenance: `ml/labels/ikan_hias_SOURCE.md`
-- Annotations (after ingest): `ml/labels/ikan_hias_annotations.json`
-- Inventory crops: `data/images/rf_ikan_*`
-- Reproduce: `python ml/fetch_ikan_hias.py && python ml/ingest_ikan_hias.py`
+- Annotations: `ml/labels/ikan_hias_annotations.json`; inventory crops: `data/images/rf_ikan_*`
+- Reproduce: `python ml/fetch_ikan_hias.py && python ml/ingest_ikan_hias.py && python ml/prepare_detection_dataset.py`

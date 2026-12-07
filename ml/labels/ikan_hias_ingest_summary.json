@@ -1,0 +1,164 @@
+{
+  "dataset": "ikan-hias",
+  "version": 2,
+  "coco_annotations": "data/external/ikan-hias/v2/test/_annotations.coco.json",
+  "frames_with_usable_boxes": 640,
+  "frames_excluded_only": 92,
+  "missing_or_unreadable_images": 0,
+  "skipped_boxes": 1896,
+  "original_images_per_taxonomy": {
+    "guppy": 218,
+    "neon_tetra": 600,
+    "platy": 386
+  },
+  "usable_crops_per_taxonomy": {
+    "guppy": 280,
+    "neon_tetra": 1103,
+    "platy": 651
+  },
+  "excluded_boxes_by_original_class": {
+    "-": 1,
+    "Ikan": 39,
+    "Ikan Angelfish": 1853,
+    "w": 3
+  },
+  "near_duplicate_hits_vs_existing_images": 21,
+  "near_duplicate_examples": [
+    {
+      "crop": "rf_ikan_neon_tetra_1118_mp4-1289_jpg.rf.f3ce6b82fc49984467a8c61f76191e4a_box42.jpg",
+      "matched_existing": "adelina_african_dwarf_frog_IMG_6263_2_box6_african_dwarf_frog.jpg",
+      "hamming": 5,
+      "taxonomy_id": "neon_tetra"
+    },
+    {
+      "crop": "rf_ikan_guppy_1118_mp4-0794_jpg.rf.9a4f87a7e6d3966b8b69fca5a9f5a5aa_box11.jpg",
+      "matched_existing": "adelina_betta_IMG_6201_2_box4_betta.jpg",
+      "hamming": 5,
+      "taxonomy_id": "guppy"
+    },
+    {
+      "crop": "rf_ikan_neon_tetra_1118_mp4-0727_jpg.rf.82f9c98728fdfbf4bef128b91ca7593b_box1.jpg",
+      "matched_existing": "adelina_african_dwarf_frog_IMG_6216_2_box1_african_dwarf_frog.jpg",
+      "hamming": 5,
+      "taxonomy_id": "neon_tetra"
+    },
+    {
+      "crop": "rf_ikan_neon_tetra_1118_mp4-0929_jpg.rf.0b507ce7eb6221c7fd4ce2e065384cec_box10.jpg",
+      "matched_existing": "adelina_kuhli_loach_IMG_6168_2_box2_kuhli_loach.jpg",
+      "hamming": 5,
+      "taxonomy_id": "neon_tetra"
+    },
+    {
+      "crop": "rf_ikan_neon_tetra_1118_mp4-0929_jpg.rf.0b507ce7eb6221c7fd4ce2e065384cec_box29.jpg",
+      "matched_existing": "adelina_female_guppy_IMG_6263_2_box1_female_guppy.jpg",
+      "hamming": 5,
+      "taxonomy_id": "neon_tetra"
+    },
+    {
+      "crop": "rf_ikan_neon_tetra_1118_mp4-0929_jpg.rf.0b507ce7eb6221c7fd4ce2e065384cec_box34.jpg",
+      "matched_existing": "adelina_golden_tetra_IMG_6230_2_box1_golden_tetra.jpg",
+      "hamming": 5,
+      "taxonomy_id": "neon_tetra"
+    },
+    {
+      "crop": "rf_ikan_platy_1118_mp4-0929_jpg.rf.0b507ce7eb6221c7fd4ce2e065384cec_box39.jpg",
+      "matched_existing": "adelina_female_guppy_IMG_6262_2_box7_female_guppy.jpg",
+      "hamming": 4,
+      "taxonomy_id": "platy"
+    },
+    {
+      "crop": "rf_ikan_platy_1118_mp4-1274_jpg.rf.c9dfd78d82aabdb329549281285456dd_box5.jpg",
+      "matched_existing": "adelina_african_dwarf_frog_IMG_6189_2_box1_african_dwarf_frog.jpg",
+      "hamming": 4,
+      "taxonomy_id": "platy"
+    },
+    {
+      "crop": "rf_ikan_guppy_1118_mp4-1167_jpg.rf.55afbc376123c83c0a8e9694069cb667_box11.jpg",
+      "matched_existing": "adelina_betta_IMG_6197_2_box3_betta.jpg",
+      "hamming": 5,
+      "taxonomy_id": "guppy"
+    },
+    {
+      "crop": "rf_ikan_platy_1118_mp4-0572_jpg.rf.95e1bac49d6d197da7358399c892cd49_box7.jpg",
+      "matched_existing": "adelina_betta_IMG_6253_2_box2_betta.jpg",
+      "hamming": 1,
+      "taxonomy_id": "platy"
+    },
+    {
+      "crop": "rf_ikan_neon_tetra_1118_mp4-0131_jpg.rf.9fd89efa36d87a056373f01c7587a69d_box3.jpg",
+      "matched_existing": "adelina_african_dwarf_frog_IMG_6225_2_box3_african_dwarf_frog.jpg",
+      "hamming": 5,
+      "taxonomy_id": "neon_tetra"
+    },
+    {
+      "crop": "rf_ikan_platy_1118_mp4-0542_jpg.rf.94556f508712f68c2255d6ad5860c253_box4.jpg",
+      "matched_existing": "adelina_african_dwarf_frog_IMG_6216_2_box1_african_dwarf_frog.jpg",
+      "hamming": 2,
+      "taxonomy_id": "platy"
+    },
+    {
+      "crop": "rf_ikan_platy_1118_mp4-0468_jpg.rf.eebd8f514ee02de9c14dc2b0399b3970_box5.jpg",
+      "matched_existing": "adelina_male_guppy_IMG_6243_2_box4_male_guppy.jpg",
+      "hamming": 5,
+      "taxonomy_id": "platy"
+    },
+    {
+      "crop": "rf_ikan_platy_1118_mp4-0038_jpg.rf.f1f6a31e673d7c78578a4a2b0ab85787_box7.jpg",
+      "matched_existing": "neo_inatg_001.jpeg",
+      "hamming": 4,
+      "taxonomy_id": "platy"
+    },
+    {
+      "crop": "rf_ikan_neon_tetra_1118_mp4-0034_jpg.rf.6f197deaea1e94dafb5775becbe17e8d_box2.jpg",
+      "matched_existing": "adelina_female_guppy_IMG_6261_2_box3_female_guppy.jpg",
+      "hamming": 5,
+      "taxonomy_id": "neon_tetra"
+    },
+    {
+      "crop": "rf_ikan_platy_1118_mp4-0146_jpg.rf.7ec1052d3ab10e5fe738ce2bf92430f8_box3.jpg",
+      "matched_existing": "adelina_golden_tetra_IMG_6236_2_box1_golden_tetra.jpg",
+      "hamming": 4,
+      "taxonomy_id": "platy"
+    },
+    {
+      "crop": "rf_ikan_platy_1118_mp4-1228_jpg.rf.773b6ff402f0543bd2181b5b6e4c51c8_box1.jpg",
+      "matched_existing": "neo_inatg_001.jpeg",
+      "hamming": 5,
+      "taxonomy_id": "platy"
+    },
+    {
+      "crop": "rf_ikan_platy_1118_mp4-0578_jpg.rf.e096e6f04db04018e87a4e00013cc6ee_box3.jpg",
+      "matched_existing": "adelina_betta_IMG_6201_2_box4_betta.jpg",
+      "hamming": 5,
+      "taxonomy_id": "platy"
+    },
+    {
+      "crop": "rf_ikan_platy_1118_mp4-0687_jpg.rf.a517c01f1e39d1647985ec73df107481_box3.jpg",
+      "matched_existing": "neo_inatg_001.jpeg",
+      "hamming": 5,
+      "taxonomy_id": "platy"
+    },
+    {
+      "crop": "rf_ikan_neon_tetra_1118_mp4-0797_jpg.rf.5fbae094aa9e84cb93565d915784542d_box4.jpg",
+      "matched_existing": "adelina_endler_guppy_IMG_6263_2_box2_endler_guppy.jpg",
+      "hamming": 5,
+      "taxonomy_id": "neon_tetra"
+    },
+    {
+      "crop": "rf_ikan_guppy_1118_mp4-0052_jpg.rf.4e5902387c522d6fabfb5c563444a202_box7.jpg",
+      "matched_existing": "adelina_kuhli_loach_IMG_6191_2_box3_kuhli_loach.jpg",
+      "hamming": 5,
+      "taxonomy_id": "guppy"
+    }
+  ],
+  "class_map": {
+    "ikan guppi": "guppy",
+    "ikan neon tatra": "neon_tetra",
+    "ikan platy": "platy"
+  },
+  "excluded_classes": [
+    "ikan",
+    "ikan angelfish"
+  ],
+  "note": "Ikan Guppi \u2192 taxonomy guppy (unsexed). Training merges male/female/dumbo/unsexed via classifierId=guppy; Endlers separate."
+}
