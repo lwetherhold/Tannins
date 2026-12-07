@@ -91,6 +91,6 @@ Albino bristlenose photo retains the photographer’s “Fish-Hed” watermark.
 
 Goldfish hero note: Commons has no machine-readable author and credits Heptagon from copyright claims.
 
-No care-guide, Scan sample, or Microfauna photo slot was left empty. Home’s last bento tile remains an intentional visitor slot.
+No care-guide, Scan sample, Microfauna, or Home bento photo slot was left empty. Home’s fifth bento tile uses the chili rasbora hero.
 
 Rejected Scan/Microfauna candidates after visual or license review: `File:Aquarium with red shrimps.JPG` (shrimp too small in a wide tank shot), `File:Karlik-szponiasty02.jpg` (the background animal is a newt-like salamander, not an ADF), `File:Vervelling1hb.JPG` (shed skin only), `File:Female bettas in community tank.jpg` (mixed community, incomplete author field), `File:Betta hmpk.jpg` (shop-cup photo with a URL watermark), `File:RamshornSnail.jpg` (source says unknown species), and `File:Acute Bladder Snail (Physella acuta) in Japan.jpg` (mudflat shot, weaker than the aquarium *Physella acuta* photo).

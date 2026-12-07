@@ -47,7 +47,13 @@ export default function SpeciesDetail() {
               </div>
               <div className="stat">
                 <span className="tiny muted">images</span>
-                <b>{animal.status === "have-dataset" ? "ours" : "todo"}</b>
+                <b>
+                  {animal.status === "have-dataset"
+                    ? "ours"
+                    : photos?.hero
+                      ? "care set"
+                      : "todo"}
+                </b>
               </div>
             </div>
             <div className="row left">

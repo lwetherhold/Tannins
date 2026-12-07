@@ -393,6 +393,12 @@ p {
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 }
 
+.grid.cards > .card {
+  overflow: hidden;
+  /* backdrop-filter on .card can stop overflow:hidden from clipping in Chromium */
+  clip-path: inset(0 round var(--radius));
+}
+
 .grid.two {
   grid-template-columns: 1.15fr 0.85fr;
 }
@@ -441,17 +447,24 @@ p {
 
 .photo-slot {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .photo-frame {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
+  clip-path: inset(0 round var(--radius-sm));
   background: linear-gradient(180deg, #c99558, #4a2010 70%, #160806);
   border: 1px solid var(--line);
-  min-height: 180px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   aspect-ratio: 400 / 260;
-  box-shadow: var(--shadow);
+  isolation: isolate;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
 }
 
 .photo-frame.empty {
@@ -470,15 +483,22 @@ p {
 
 .photo-frame svg {
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
+  max-width: none;
 }
 
 .photo-frame img {
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
+  border-radius: inherit;
 }
 
 .photo-slot figcaption,
@@ -909,15 +929,25 @@ p {
 
 .example-grid figure {
   margin: 0;
+  min-width: 0;
 }
 
-.example-grid img {
-  width: 100%;
+.example-thumb {
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 1;
-  object-fit: cover;
   border-radius: 0.8rem;
-  display: block;
   margin-bottom: 0.4rem;
+  background: rgba(8, 3, 2, 0.35);
+}
+
+.example-thumb img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ---- box labeling tool (/label, dev only) ---- */

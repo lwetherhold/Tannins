@@ -48,12 +48,13 @@ export default function About() {
 
         <section className="card">
           <div className="kicker">what is real in this build</div>
-          <h3>Clickable empty prototype</h3>
+          <h3>Working demo with real photos</h3>
           <ul>
             <li>Pages, tabs, sample scans, and species guides all route.</li>
             <li>
-              Detections are staged. Upload preview works. Models are not
-              loaded.
+              Upload a photo on Scan to run the live ResNet-18 ONNX model
+              (frog vs shrimp). Sample tanks and HOG / YOLO still use staged
+              boxes so the flow stays clickable without an upload.
             </li>
             <li>
               Care copy is a draft voice, to be sourced from Seriously Fish,

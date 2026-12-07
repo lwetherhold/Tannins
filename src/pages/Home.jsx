@@ -63,7 +63,12 @@ export default function Home() {
             objectPosition={speciesPhotos("betta").hero.objectPosition}
             caption={photoCaption(speciesPhotos("betta").hero)}
           />
-          <PhotoSlot empty emptyText="your tank photo could sit here" caption="empty slot" />
+          <PhotoSlot
+            src={assetUrl(speciesPhotos("chili-rasbora").hero.file)}
+            alt={speciesPhotos("chili-rasbora").hero.alt}
+            objectPosition={speciesPhotos("chili-rasbora").hero.objectPosition}
+            caption={photoCaption(speciesPhotos("chili-rasbora").hero)}
+          />
         </div>
 
         <section className="section">

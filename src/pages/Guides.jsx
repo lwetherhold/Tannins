@@ -28,9 +28,9 @@ export default function Guides() {
           </Link>
         </div>
         <p>
-          Placeholder pages for the animals we hope the models can name. Copy
-          will be checked against Seriously Fish, PlanetCatfish, keeper
-          communities, and similar — not against a 1-gallon bowl kit.
+          Care guides for the animals we hope the models can name. Copy is
+          checked against Seriously Fish, PlanetCatfish, keeper communities,
+          and similar — not against a 1-gallon bowl kit.
         </p>
 
         <input
@@ -64,7 +64,12 @@ export default function Guides() {
                 emptyText="photo still needed"
               />
               <div className="kicker" style={{ marginTop: "0.85rem" }}>
-                {s.group} · {s.status === "have-dataset" ? "photos in hand" : "need public images"}
+                {s.group}
+                {s.status === "have-dataset"
+                  ? " · training set in hand"
+                  : speciesPhotos(s.slug)?.hero
+                    ? " · care photo ready"
+                    : " · need public images"}
               </div>
               <h3>{s.commonName}</h3>
               <p className="tiny">{s.scientificName}</p>
