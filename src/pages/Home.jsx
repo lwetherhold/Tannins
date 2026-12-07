@@ -39,7 +39,6 @@ export default function Home() {
       <div className="wrap">
         <div className="bento">
           <PhotoSlot
-            className="wide"
             src={assetUrl(homeCommunityPhoto.file)}
             alt={homeCommunityPhoto.alt}
             objectPosition={homeCommunityPhoto.objectPosition}
@@ -68,6 +67,12 @@ export default function Home() {
             alt={speciesPhotos("chili-rasbora").hero.alt}
             objectPosition={speciesPhotos("chili-rasbora").hero.objectPosition}
             caption={photoCaption(speciesPhotos("chili-rasbora").hero)}
+          />
+          <PhotoSlot
+            src={assetUrl(speciesPhotos("neon-tetra").hero.file)}
+            alt={speciesPhotos("neon-tetra").hero.alt}
+            objectPosition={speciesPhotos("neon-tetra").hero.objectPosition}
+            caption={photoCaption(speciesPhotos("neon-tetra").hero)}
           />
         </div>
 
@@ -111,7 +116,20 @@ export default function Home() {
             </Link>
           </div>
           <div className="grid cards">
-            {species.slice(0, 6).map((s) => (
+            {species
+              .filter((s) =>
+                [
+                  "betta",
+                  "goldfish",
+                  "neon-tetra",
+                  "panda-cory",
+                  "chili-rasbora",
+                  "bristlenose",
+                  "neocaridina",
+                  "african-dwarf-frog",
+                ].includes(s.slug),
+              )
+              .map((s) => (
               <Link className="card clickable" key={s.slug} to={`/guides/${s.slug}`}>
                 <PhotoSlot
                   src={assetUrl(speciesPhotos(s.slug)?.hero.file)}
