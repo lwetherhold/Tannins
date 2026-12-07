@@ -24,11 +24,27 @@ MAX_SIDE = 960
 JPEG_QUALITY = 85
 IMG_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".heic"}
 
-# Known non-target personal photos in this dump (birds, dog, etc.)
+# Known non-target / odd personal photos in this dump (birds, dog, misc).
 RANDOM_STEMS = {
+    "img_0858",
+    "img_0859",
+    "img_0877",
+    "img_1035",
+    "img_1038",
+    "img_1170",
+    "img_1223",
+    "img_1224",
+    "img_1262",
+    "img_1324",
+    "img_1359",
+    "img_1375",
+    "img_1380",
+    "img_2918",
+    "img_2997",
     "img_3463",  # bird feeder
     "img_3464",  # bird feeder
     "img_3624",  # dog in tub
+    "img_6249",
 }
 
 

@@ -27,3 +27,14 @@ Raw partner frames sync to `partner_raw/` (gitignored). Taxonomy: `src/data/labe
 - The website publishes thumbnails of a few **own** photos only (`public/examples/`). Public photos are not shown.
 
 The original, full-size photos are not in this repository. `ml/make_data.py` rebuilds `images/` from them.
+
+## Drive “Frogs & Shrimp” folder vs training (2026-12-07)
+
+Perceptual aHash of the local Drive dump against HA1 + `data/images` frog/shrimp-related files:
+
+| Drive folder | Total | Matched training | Unmatched |
+| --- | ---: | ---: | ---: |
+| Frog Pictures | 349 | **89** | 260 |
+| Shrimp Pictures | 148 | **146** | 2 |
+
+Matched shrimp map almost entirely to `own_shrimp_*`. Matched frogs map mostly to `own_frog_*`. The unmatched frog HEICs/JPGs were not used in Phase‑1 training.

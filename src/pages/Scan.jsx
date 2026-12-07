@@ -145,9 +145,11 @@ export default function Scan() {
         </div>
         <p>
           Upload a photo or pick one from the test gallery, then open the care guide for what
-          shows up. The live model is a CNN (a neural net that looks at the image) running as
-          ONNX in your browser (same trained model, packaged so the site can run it without a
-          server). For how HOG stacks up against the CNN, see the <Link to="/lab">Lab</Link>.
+          shows up. The live model is a CNN — Convolutional Neural Network, a neural net that
+          looks at image patches — packaged as ONNX (Open Neural Network Exchange) so it can
+          run in your browser without a server. For how HOG (Histogram of Oriented Gradients, a
+          classical edge/shape feature) stacks up against the CNN, see the{" "}
+          <Link to="/lab">Lab</Link>.
         </p>
         {error && (
           <p className="tiny" style={{ color: "var(--blush)" }}>
@@ -300,7 +302,7 @@ export default function Scan() {
                 <p className="tiny muted">
                   1. Upload a photo or pick one below.
                   <br />
-                  2. Hit Run — the CNN (neural net) scores which animal it thinks it is.
+                  2. Hit Run — the CNN (Convolutional Neural Network) scores which animal it thinks it is.
                   <br />
                   3. Open the care guide for that animal.
                 </p>

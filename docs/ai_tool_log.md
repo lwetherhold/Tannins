@@ -89,8 +89,8 @@
 - Disclosure: AI assistant curated Commons files and wired the care set; team reviews.
 
 ## 2026-12-07 (Scan test gallery + copy)
-- Built held-out Scan gallery from local Test Gallery zip (94 JPEGs) under `public/scan-gallery/personal/` with Critters (91) / Random (3); Public empty until partner photos.
-- `scripts/build_scan_gallery.py`; Scan filters Personal/Public + Critters/Random; simpler Scan + footer copy.
-- Drive Frogs & Shrimp overlap vs training: shrimp ≈ 146/148 matched; frogs ≈ 89/349 matched own_frog train set.
+- Built held-out Scan gallery from local Test Gallery zip under `public/scan-gallery/personal/`; Scan filters Personal/Public + Critters/Random; simpler Scan + footer copy.
+- Drive Frogs & Shrimp overlap vs training (tracked in `docs/PRODUCT.md` + `data/README.md`): shrimp **146/148**; frogs **89/349**.
+- Gallery refresh: moved 16 stems to Random; copied 49 Commons care-guide JPGs into Critters; expanded CNN/HOG/ONNX acronyms on Scan.
 - Disclosure: AI assistant; team reviews live Scan gallery.
 
