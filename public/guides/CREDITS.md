@@ -47,6 +47,9 @@ Share-alike photos stay under their listed CC BY-SA licenses. Resized JPEGs in `
 | Zebra danio / Danio rerio | `guides/danio/danio-rerio-hero.jpg` | Danio rerio port.jpg | Soulkeeper | Public domain | https://commons.wikimedia.org/wiki/File:Danio_rerio_port.jpg |
 | Zebra danio / Danio rerio | `guides/danio/danio-rerio-aquarium.jpg` | Danio rerio.JPG | Pogrebnoj-Alexandroff | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Danio_rerio.JPG |
 | Zebra danio / Danio rerio | `guides/danio/danio-rerio-lab-school.jpg` | Zebrafish in aquarium lab.jpg | CSAR ACE | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Zebrafish_in_aquarium_lab.jpg |
+| Celestial pearl danio / Danio margaritatus | `guides/celestial-pearl-danio/cpd-hero.jpg` | Dánio perlové.jpg | Cassius Chaerea | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:D%C3%A1nio_perlov%C3%A9.jpg |
+| Celestial pearl danio / Danio margaritatus | `guides/celestial-pearl-danio/cpd-male.jpg` | Danio margaritatus.jpg | Cisamarc | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Danio_margaritatus.jpg |
+| Celestial pearl danio / Danio margaritatus | `guides/celestial-pearl-danio/cpd-planted.jpg` | Celestial Pearl Danio.jpg | Bread962 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Celestial_Pearl_Danio.jpg |
 | Molly / Poecilia sphenops | `guides/molly/molly-poecilia-sphenops-hero.jpg` | PoeciliaSphenops.jpg | Dnoerholm | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:PoeciliaSphenops.jpg |
 | Molly / Poecilia sphenops | `guides/molly/molly-poecilia-sphenops.jpg` | Poecilia sphenops.jpg | Hugo Torres | CC BY 2.5 es | https://commons.wikimedia.org/wiki/File:Poecilia_sphenops.jpg |
 | Molly / Poecilia latipinna | `guides/molly/molly-poecilia-latipinna.jpg` | Poecilia latipinna IMG 3621 central america.JPG | Bjoertvedt | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Poecilia_latipinna_IMG_3621_central_america.JPG |
@@ -88,6 +91,8 @@ Share-alike photos stay under their listed CC BY-SA licenses. Resized JPEGs in `
 Kuhli notes: `File:Pangio.jpg` is GFDL-migrated and the Commons page shows CC BY-SA 3.0. `File:Kuhli loach.JPG`, `File:JugendlichesDornauge.jpg`, `File:Pangio kuhlii.jpg`, and `File:Acanthophtalamus khuli.jpg` were rejected after visual inspection because the animals look like clown loaches rather than Pangio, even where the source text says Pangio. `File:Kuhli loaches.jpg` and `File:Loaches-2.jpg` were skipped because the fish look thick-bodied and are used on Wikipedia for *Pangio myersi*. `File:Pregnant kuhli ovaries.jpg` is 512 px wide.
 
 Albino bristlenose photo retains the photographer’s “Fish-Hed” watermark.
+
+Celestial pearl danio hero retains a faint “Cassius Chaerea” watermark in the lower left.
 
 Goldfish hero note: Commons has no machine-readable author and credits Heptagon from copyright claims.
 
