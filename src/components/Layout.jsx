@@ -84,8 +84,9 @@ export default function Layout() {
           <div>
             <div className="wordmark">tannins</div>
             <p className="tiny">
-              Prototype. Lab results are real. Scan CNN ONNX on uploads is multi-class species ID → standalone care guide. Samples/HOG/YOLO stay staged. Care text is a
-              draft for layout, to be sourced from ethical guides.
+              Prototype. Lab results are real. Scan runs multi-class ResNet ONNX on
+              uploads → standalone care guide. Care text is a draft for layout, to be
+              sourced from ethical guides.
             </p>
           </div>
           <p className="tiny muted">

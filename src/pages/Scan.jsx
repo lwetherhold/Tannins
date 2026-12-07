@@ -1,15 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import TankArt from "../components/TankArt.jsx";
-import { models, resolveDetection, sampleScans } from "../data/content.js";
+import { resolveDetection } from "../data/content.js";
 import { classifyImage, warmupCnn } from "../lib/cnnInfer.js";
 
 export default function Scan() {
   const inputRef = useRef(null);
-  const [sampleId, setSampleId] = useState("skittles");
-  const [modelId, setModelId] = useState("cnn");
   const [phase, setPhase] = useState("ready");
-  const [activeIndex, setActiveIndex] = useState(0);
   const [uploadUrl, setUploadUrl] = useState("");
   const [uploadFile, setUploadFile] = useState(null);
   const [hot, setHot] = useState(false);
@@ -17,15 +13,7 @@ export default function Scan() {
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
 
-  const sample = sampleScans.find((s) => s.id === sampleId) || sampleScans[0];
-  const stagedDetections = useMemo(() => {
-    const raw = sample.detections[modelId] || [];
-    return raw.map(resolveDetection);
-  }, [sample, modelId]);
-
-  const detections = liveDets ?? stagedDetections;
-  const active = detections[activeIndex] || detections[0];
-  const liveCnn = modelId === "cnn" && Boolean(uploadFile);
+  const active = liveDets?.[0];
 
   useEffect(() => {
     warmupCnn();
@@ -33,56 +21,55 @@ export default function Scan() {
 
   async function runIdentify() {
     setError("");
-    setActiveIndex(0);
-
-    if (modelId === "cnn" && uploadFile) {
-      setPhase("analyzing");
-      setStatus("Loading the ResNet-18 ONNX model…");
-      try {
-        const pred = await classifyImage(uploadFile);
-        setStatus("");
-        const det = resolveDetection({
-          slug: pred.slug,
-          conf: pred.confidence,
-          box: [8, 8, 84, 84],
-          live: true,
-        });
-        det.probs = pred.probs;
-        det.top = pred.top;
-        setLiveDets([det]);
-        setPhase("results");
-      } catch (err) {
-        setPhase("ready");
-        setStatus("");
-        setError(err?.message || String(err));
-      }
+    if (!uploadFile) {
+      setError("Upload a photo first.");
       return;
     }
-
-    setLiveDets(null);
     setPhase("analyzing");
-    window.setTimeout(() => setPhase("results"), 900);
-  }
-
-  function chooseSample(id) {
-    setSampleId(id);
-    setUploadUrl("");
-    setUploadFile(null);
-    setLiveDets(null);
-    setError("");
-    setPhase("ready");
-    setActiveIndex(0);
+    setStatus("Loading the ResNet-18 ONNX model…");
+    try {
+      const pred = await classifyImage(uploadFile);
+      setStatus("");
+      const det = resolveDetection({
+        slug: pred.slug,
+        conf: pred.confidence,
+        box: [8, 8, 84, 84],
+        live: true,
+      });
+      det.probs = pred.probs;
+      det.top = pred.top;
+      setLiveDets([det]);
+      setPhase("results");
+    } catch (err) {
+      setPhase("ready");
+      setStatus("");
+      setError(err?.message || String(err));
+    }
   }
 
   function onFile(file) {
     if (!file) return;
     const url = URL.createObjectURL(file);
-    setUploadUrl(url);
+    setUploadUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return url;
+    });
     setUploadFile(file);
     setLiveDets(null);
     setError("");
-    setSampleId("skittles");
     setPhase("ready");
+  }
+
+  function clearUpload() {
+    setUploadUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return "";
+    });
+    setUploadFile(null);
+    setLiveDets(null);
+    setError("");
+    setPhase("ready");
+    if (inputRef.current) inputRef.current.value = "";
   }
 
   return (
@@ -91,43 +78,19 @@ export default function Scan() {
         <div className="kicker">identify</div>
         <div className="split-head">
           <h2>Scan a tank photo.</h2>
-          <span className={`chip quiet ${liveCnn ? "tag-partial" : ""}`}>
-            {liveCnn ? "CNN · live ONNX" : "prototype · staged when no upload"}
-          </span>
+          <span className="chip quiet tag-partial">CNN · live ONNX</span>
         </div>
         <p>
-          Identify species in a photo, then open a <strong>standalone care guide</strong> for
-          what was found. Upload + CNN runs the <strong>multi-class</strong> ResNet ONNX (Adelina
-          taxonomy + shrimp/frog — not frog-vs-shrimp only). Ideal input is one centered animal;
-          cluttered tanks still work but are harder. Sample tanks and HOG / YOLO use staged boxes
-          so you can click identify → guide without an upload.
+          Upload a photo to run the multi-class ResNet in the browser, then open a{" "}
+          <strong>standalone care guide</strong> for what it found. Ideal input is one centered
+          animal; cluttered tanks are harder. Classical HOG+SVM vs deep comparison lives on the{" "}
+          <Link to="/lab">Lab</Link> page — Scan is the live product path only.
         </p>
-
-        <div className="tabs">
-          {models.map((m) => (
-            <button
-              key={m.id}
-              className={`chip ${modelId === m.id ? "active" : ""}`}
-              onClick={() => {
-                setModelId(m.id);
-                setLiveDets(null);
-                setActiveIndex(0);
-                setPhase("ready");
-                setError("");
-              }}
-            >
-              {m.name}
-            </button>
-          ))}
-        </div>
-        <p className="tiny muted">{models.find((m) => m.id === modelId)?.blurb}</p>
-        {modelId === "cnn" && !uploadFile && (
-          <p className="tiny muted">
-            Upload a photo to run the real ONNX model. Without an upload, the CNN
-            tab shows staged sample results.
+        {error && (
+          <p className="tiny" style={{ color: "var(--blush)" }}>
+            {error}
           </p>
         )}
-        {error && <p className="tiny" style={{ color: "var(--blush)" }}>{error}</p>}
 
         <div className="scan-layout">
           <section className="card">
@@ -145,48 +108,64 @@ export default function Scan() {
                   {uploadUrl ? (
                     <img src={uploadUrl} alt="Uploaded tank" />
                   ) : (
-                    <div className="tank-fill">
-                      <TankArt variant={sample.art} />
+                    <div
+                      className={`dropzone ${hot ? "hot" : ""}`}
+                      style={{ minHeight: 260, border: "none", borderRadius: 0 }}
+                      onClick={() => inputRef.current?.click()}
+                      onDragOver={(e) => {
+                        e.preventDefault();
+                        setHot(true);
+                      }}
+                      onDragLeave={() => setHot(false)}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        setHot(false);
+                        onFile(e.dataTransfer.files?.[0]);
+                      }}
+                    >
+                      <div>
+                        <div className="kicker">drop a photo</div>
+                        <p className="tiny">jpg, png · one centered animal works best</p>
+                      </div>
                     </div>
                   )}
                   {phase === "results" &&
-                    detections.map((det, i) => (
-                      <button
+                    liveDets?.map((det, i) => (
+                      <div
                         key={`${det.slug}-${i}`}
-                        className={`bbox ${det.limited ? "limited" : ""} ${
-                          i === activeIndex ? "active" : ""
-                        }`}
+                        className={`bbox ${det.limited ? "limited" : ""} active`}
                         style={{
                           left: `${det.box[0]}%`,
                           top: `${det.box[1]}%`,
                           width: `${det.box[2]}%`,
                           height: `${det.box[3]}%`,
                         }}
-                        onClick={() => setActiveIndex(i)}
                       >
                         <span>
                           {det.animal.commonName} {Math.round(det.conf * 100)}%
                         </span>
-                      </button>
+                      </div>
                     ))}
                 </div>
                 <p className="caption">
                   {uploadUrl
                     ? liveDets
-                      ? "Your upload · live ResNet-18 ONNX"
-                      : "Your upload"
-                    : sample.note}
+                      ? "Your upload · live multi-class ResNet-18 ONNX"
+                      : "Your upload · ready to identify"
+                    : "No photo yet"}
                 </p>
-                <div className="row left" style={{ marginTop: "0.8rem" }}>
-                  <button className="btn" onClick={runIdentify}>
+                <div className="row left" style={{ marginTop: "0.8rem", flexWrap: "wrap", gap: "0.5rem" }}>
+                  <button className="btn" onClick={runIdentify} disabled={!uploadFile}>
                     Run identification
                   </button>
-                  <button
-                    className="btn ghost"
-                    onClick={() => inputRef.current?.click()}
-                  >
-                    Upload a photo
+                  <button className="btn ghost" onClick={() => inputRef.current?.click()}>
+                    {uploadFile ? "Replace photo" : "Upload a photo"}
                   </button>
+                  {uploadFile && (
+                    <button className="btn ghost" onClick={clearUpload}>
+                      Clear
+                    </button>
+                  )}
                 </div>
                 <input
                   ref={inputRef}
@@ -195,75 +174,54 @@ export default function Scan() {
                   hidden
                   onChange={(e) => onFile(e.target.files?.[0])}
                 />
-                <div
-                  className={`dropzone ${hot ? "hot" : ""}`}
-                  style={{ marginTop: "1rem", minHeight: 120 }}
-                  onClick={() => inputRef.current?.click()}
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    setHot(true);
-                  }}
-                  onDragLeave={() => setHot(false)}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    setHot(false);
-                    onFile(e.dataTransfer.files?.[0]);
-                  }}
-                >
-                  <div>
-                    <div className="kicker">or drop a file here</div>
-                    <p className="tiny">jpg, png · one animal centered is ideal; cluttered tanks are OK</p>
+                {uploadUrl && (
+                  <div
+                    className={`dropzone ${hot ? "hot" : ""}`}
+                    style={{ marginTop: "1rem", minHeight: 100 }}
+                    onClick={() => inputRef.current?.click()}
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setHot(true);
+                    }}
+                    onDragLeave={() => setHot(false)}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      setHot(false);
+                      onFile(e.dataTransfer.files?.[0]);
+                    }}
+                  >
+                    <div>
+                      <div className="kicker">or drop another file</div>
+                      <p className="tiny">replaces the current upload</p>
+                    </div>
                   </div>
-                </div>
+                )}
               </>
             )}
           </section>
 
           <aside className="card">
-            <div className="kicker">sample tanks</div>
-            <div className="det-list" style={{ marginBottom: "1rem" }}>
-              {sampleScans.map((s) => (
-                <button
-                  key={s.id}
-                  className={`det-item ${sampleId === s.id && !uploadUrl ? "active" : ""}`}
-                  onClick={() => chooseSample(s.id)}
-                >
-                  <b>{s.title}</b>
-                  <div className="tiny muted">{s.caption}</div>
-                </button>
-              ))}
-            </div>
-
-            {phase === "results" ? (
+            {phase === "results" && active ? (
               <>
-                <div className="kicker">{liveDets ? "live prediction" : "detections"}</div>
+                <div className="kicker">live prediction</div>
                 <div className="det-list">
-                  {detections.map((det, i) => (
-                    <button
-                      key={`${det.slug}-${i}`}
-                      className={`det-item ${i === activeIndex ? "active" : ""}`}
-                      onClick={() => setActiveIndex(i)}
-                    >
-                      <b>{det.animal.commonName}</b>
-                      <div className="tiny muted">
-                        {Math.round(det.conf * 100)}% · {det.animal.scientificName}
-                        {det.live ? " · ONNX" : ""}
-                        {det.limited ? " · limited class" : ""}
-                        {det.falsePositive ? " · likely false positive" : ""}
-                      </div>
-                    </button>
-                  ))}
+                  <div className="det-item active">
+                    <b>{active.animal.commonName}</b>
+                    <div className="tiny muted">
+                      {Math.round(active.conf * 100)}% · {active.animal.scientificName} · ONNX
+                    </div>
+                  </div>
                 </div>
-                {liveDets?.[0]?.top && (
+                {active.top && (
                   <ul className="tiny muted" style={{ marginTop: "0.75rem", paddingLeft: "1.1rem" }}>
-                    {liveDets[0].top.slice(0, 5).map((t) => (
+                    {active.top.slice(0, 5).map((t) => (
                       <li key={t.classId}>
                         {t.label} {Math.round(t.confidence * 100)}%
                       </li>
                     ))}
                   </ul>
                 )}
-                {active?.animal?.slug && active.animal.group !== "microfauna" ? (
+                {active.animal?.slug && active.animal.group !== "microfauna" ? (
                   <>
                     <Link
                       className="btn"
@@ -274,7 +232,12 @@ export default function Scan() {
                     </Link>
                     <a
                       className="btn ghost"
-                      style={{ marginTop: "0.55rem", width: "100%", display: "inline-block", textAlign: "center" }}
+                      style={{
+                        marginTop: "0.55rem",
+                        width: "100%",
+                        display: "inline-block",
+                        textAlign: "center",
+                      }}
                       href={`#/guides/${active.animal.slug}`}
                       target="_blank"
                       rel="noreferrer"
@@ -296,11 +259,21 @@ export default function Scan() {
                 )}
               </>
             ) : (
-              <p className="tiny muted">
-                Results land here after you run a method. Then jump to that species&apos; care
-                guide as its own page. Upload + CNN uses the live multi-class ONNX model; samples /
-                HOG / YOLO stay staged.
-              </p>
+              <>
+                <div className="kicker">what happens</div>
+                <p className="tiny muted">
+                  1. Upload a tank / animal photo.
+                  <br />
+                  2. Run identification (multi-class ResNet ONNX).
+                  <br />
+                  3. Open the matching care guide as its own page.
+                </p>
+                <p className="tiny muted" style={{ marginTop: "0.8rem" }}>
+                  Tip: the model was trained on <em>tight padded crops</em>. Whole-tank clutter
+                  often confuses it — center one animal when you can. Method comparison (HOG vs
+                  CNN) is documented on Lab, not as fake Scan toggles.
+                </p>
+              </>
             )}
           </aside>
         </div>
