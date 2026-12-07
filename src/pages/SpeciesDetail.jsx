@@ -45,9 +45,16 @@ export default function SpeciesDetail() {
               </div>
               <div className="stat">
                 <span className="tiny muted">images</span>
-                <b>{animal.status === "have-dataset" ? "ours" : "todo"}</b>
+                <b>
+                  {animal.photos?.source === "own"
+                    ? "ours"
+                    : animal.photos?.source === "partner"
+                      ? "partner"
+                      : "todo"}
+                </b>
               </div>
             </div>
+            {animal.photoGap ? <div className="notice">{animal.photoGap}</div> : null}
             <div className="row left">
               <Link className="btn" to="/scan">
                 Try this in scan
@@ -59,14 +66,28 @@ export default function SpeciesDetail() {
           </div>
           <div>
             <PhotoSlot
+              src={animal.photos?.hero?.src}
+              alt={animal.photos?.hero?.alt}
               variant={animal.art}
-              empty={!animal.hasPhoto}
-              emptyText="waiting on a public photo set"
-              caption="illustrated placeholder · real photos go here later"
+              empty={!animal.photos?.hero}
+              emptyText={animal.photoGap || "photo still needed"}
+              caption={animal.photos?.hero?.caption || animal.photoGap || "photo still needed"}
             />
             <div className="grid crops" style={{ marginTop: "0.8rem" }}>
-              <PhotoSlot empty emptyText="dataset crop A" />
-              <PhotoSlot empty emptyText="dataset crop B" />
+              <PhotoSlot
+                src={animal.photos?.crops?.[0]?.src}
+                alt={animal.photos?.crops?.[0]?.alt}
+                empty={!animal.photos?.crops?.[0]}
+                emptyText={animal.photoGap || "crop still needed"}
+                caption={animal.photos?.crops?.[0]?.caption}
+              />
+              <PhotoSlot
+                src={animal.photos?.crops?.[1]?.src}
+                alt={animal.photos?.crops?.[1]?.alt}
+                empty={!animal.photos?.crops?.[1]}
+                emptyText={animal.photoGap || "crop still needed"}
+                caption={animal.photos?.crops?.[1]?.caption}
+              />
             </div>
           </div>
         </div>

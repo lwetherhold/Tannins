@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import PhotoSlot from "../components/PhotoSlot.jsx";
-import { groups, species } from "../data/content.js";
+import { groups, photoStatusLabel, species } from "../data/content.js";
 
 export default function Guides() {
   const [group, setGroup] = useState("all");
@@ -27,9 +27,10 @@ export default function Guides() {
           </Link>
         </div>
         <p>
-          Placeholder pages for the animals we hope the models can name. Copy
-          will be checked against Seriously Fish, PlanetCatfish, keeper
-          communities, and similar — not against a 1-gallon bowl kit.
+          Care pages for the animals in this project. Some guides now use our own
+          or partner tank photos. Animals without a confirmed photo stay as empty
+          frames. Copy still needs checking against Seriously Fish, PlanetCatfish,
+          and keeper communities — not a 1-gallon bowl kit.
         </p>
 
         <input
@@ -55,12 +56,14 @@ export default function Guides() {
           {list.map((s) => (
             <Link className="card clickable" key={s.slug} to={`/guides/${s.slug}`}>
               <PhotoSlot
+                src={s.photos?.hero?.src}
+                alt={s.photos?.hero?.alt}
                 variant={s.art}
-                empty={!s.hasPhoto}
-                emptyText="dataset photo needed"
+                empty={!s.photos?.hero}
+                emptyText={s.photoGap || "photo still needed"}
               />
               <div className="kicker" style={{ marginTop: "0.85rem" }}>
-                {s.group} · {s.status === "have-dataset" ? "photos in hand" : "need public images"}
+                {s.group} · {photoStatusLabel(s)}
               </div>
               <h3>{s.commonName}</h3>
               <p className="tiny">{s.scientificName}</p>

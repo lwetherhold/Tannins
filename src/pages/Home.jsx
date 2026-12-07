@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import PhotoSlot from "../components/PhotoSlot.jsx";
-import { species } from "../data/content.js";
+import { homePhotos, photoStatusLabel, species } from "../data/content.js";
 
 export default function Home() {
   return (
@@ -34,12 +34,25 @@ export default function Home() {
         <div className="bento">
           <PhotoSlot
             className="wide"
-            variant="community"
-            caption="placeholder · blackwater community tank"
+            src={homePhotos.community.src}
+            alt={homePhotos.community.alt}
+            caption={homePhotos.community.caption}
           />
-          <PhotoSlot variant="shrimp" caption="placeholder · neo skittles" />
-          <PhotoSlot variant="frog" caption="placeholder · African dwarf frog" />
-          <PhotoSlot variant="betta" caption="placeholder · betta in botanicals" />
+          <PhotoSlot
+            src={homePhotos.shrimp.src}
+            alt={homePhotos.shrimp.alt}
+            caption={homePhotos.shrimp.caption}
+          />
+          <PhotoSlot
+            src={homePhotos.frog.src}
+            alt={homePhotos.frog.alt}
+            caption={homePhotos.frog.caption}
+          />
+          <PhotoSlot
+            src={homePhotos.betta.src}
+            alt={homePhotos.betta.alt}
+            caption={homePhotos.betta.caption}
+          />
           <PhotoSlot empty emptyText="your tank photo could sit here" caption="empty slot" />
         </div>
 
@@ -86,12 +99,14 @@ export default function Home() {
             {species.slice(0, 6).map((s) => (
               <Link className="card clickable" key={s.slug} to={`/guides/${s.slug}`}>
                 <PhotoSlot
+                  src={s.photos?.hero?.src}
+                  alt={s.photos?.hero?.alt}
                   variant={s.art}
-                  empty={!s.hasPhoto}
-                  emptyText="dataset photo needed"
+                  empty={!s.photos?.hero}
+                  emptyText={s.photoGap || "photo still needed"}
                 />
                 <div className="kicker" style={{ marginTop: "0.8rem" }}>
-                  {s.group}
+                  {s.group} · {photoStatusLabel(s)}
                 </div>
                 <h3>{s.commonName}</h3>
                 <p className="tiny">{s.scientificName}</p>

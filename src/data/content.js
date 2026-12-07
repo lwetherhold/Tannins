@@ -756,6 +756,203 @@ export const labMetrics = {
   ],
 };
 
+const guidePhotos = {
+  betta: {
+    source: "partner",
+    hero: {
+      src: "guides/betta/betta-hero.jpg",
+      alt: "Dark betta facing a pale frog ornament in a planted tank",
+      caption: "partner photo · betta",
+    },
+    crops: [
+      {
+        src: "guides/betta/betta-crop-a.jpg",
+        alt: "Side view of a dark betta swimming past a pineapple ornament",
+        caption: "partner crop · betta",
+      },
+      {
+        src: "guides/betta/betta-crop-b.jpg",
+        alt: "Betta resting beside a terracotta dish on dark gravel",
+        caption: "partner crop · betta by a dish",
+      },
+    ],
+  },
+  "neon-tetra": {
+    source: "partner",
+    hero: {
+      src: "guides/neon-tetra/neon-hero.jpg",
+      alt: "Neon tetra with a blue stripe and red rear body",
+      caption: "partner photo · neon tetra",
+    },
+    crops: [
+      {
+        src: "guides/neon-tetra/neon-crop-a.jpg",
+        alt: "Neon tetra swimming above a tan ornament",
+        caption: "partner crop · neon tetra",
+      },
+      {
+        src: "guides/neon-tetra/neon-crop-b.jpg",
+        alt: "Softer neon tetra showing the red lower body among plants",
+        caption: "partner crop · neon tetra in plants",
+      },
+    ],
+  },
+  danio: {
+    source: "partner",
+    hero: {
+      src: "guides/danio/danio-hero.jpg",
+      alt: "Gray zebra danio with horizontal stripes and a forked tail",
+      caption: "partner photo · zebra danio",
+    },
+    crops: [
+      {
+        src: "guides/danio/danio-crop-a.jpg",
+        alt: "Striped zebra danio swimming in front of a green plant leaf",
+        caption: "partner crop · zebra danio",
+      },
+      {
+        src: "guides/danio/danio-crop-b.jpg",
+        alt: "Softer zebra danio with visible horizontal stripes",
+        caption: "partner crop · striped danio",
+      },
+    ],
+  },
+  guppy: {
+    source: "partner",
+    hero: {
+      src: "guides/guppy/guppy-hero.jpg",
+      alt: "Female guppy beside a patterned male guppy among plastic plants",
+      caption: "partner photo · female and male guppy",
+    },
+    crops: [
+      {
+        src: "guides/guppy/guppy-male.jpg",
+        alt: "Male guppy with a yellow-orange body and dark tail",
+        caption: "partner crop · male guppy",
+      },
+      {
+        src: "guides/guppy/guppy-female.jpg",
+        alt: "Female guppy under a patterned male guppy near a pineapple ornament",
+        caption: "partner crop · female guppy, with a neighboring male",
+      },
+    ],
+  },
+  "endler-guppy": {
+    source: "partner",
+    hero: {
+      src: "guides/endler-guppy/endler-hero.jpg",
+      alt: "Small colorful livebearer labeled as an Endler, next to a neon tetra",
+      caption: "partner photo · Endler, partner label",
+    },
+    crops: [
+      {
+        src: "guides/endler-guppy/endler-crop-a.jpg",
+        alt: "Small dark livebearer with an orange tail, partner-labeled as an Endler",
+        caption: "partner crop · Endler, partner label",
+      },
+      {
+        src: "guides/endler-guppy/endler-crop-b.jpg",
+        alt: "Small elongated livebearer with an orange tail, partner-labeled as an Endler",
+        caption: "partner crop · Endler, partner label",
+      },
+    ],
+  },
+  "kuhli-loach": {
+    source: "partner",
+    hero: {
+      src: "guides/kuhli-loach/kuhli-hero.jpg",
+      alt: "Banded kuhli loach curved along dark gravel",
+      caption: "partner photo · kuhli loach",
+    },
+    crops: [
+      {
+        src: "guides/kuhli-loach/kuhli-crop-a.jpg",
+        alt: "Banded kuhli loach resting on the tank floor",
+        caption: "partner crop · kuhli loach",
+      },
+      {
+        src: "guides/kuhli-loach/kuhli-crop-b.jpg",
+        alt: "Kuhli loach arched over gravel with bold dark bands",
+        caption: "partner crop · banded kuhli",
+      },
+    ],
+  },
+  neocaridina: {
+    source: "own",
+    hero: {
+      src: "guides/neocaridina/neo-hero.jpg",
+      alt: "Mixed-color Neocaridina shrimp in a plastic bag",
+      caption: "own photo · Neocaridina shrimp",
+    },
+    crops: [
+      {
+        src: "guides/neocaridina/neo-crop-a.jpg",
+        alt: "Several Neocaridina shrimp clustered in a clear bag",
+        caption: "own crop · neo group",
+      },
+      {
+        src: "guides/neocaridina/neo-crop-b.jpg",
+        alt: "Yellow and dark Neocaridina shrimp on aquarium glass and plants",
+        caption: "own crop · neo on glass",
+      },
+    ],
+  },
+  "african-dwarf-frog": {
+    source: "partner",
+    hero: {
+      src: "guides/african-dwarf-frog/adf-hero.jpg",
+      alt: "African dwarf frog clinging to the aquarium glass, seen from above",
+      caption: "partner photo · African dwarf frog",
+    },
+    crops: [
+      {
+        src: "guides/african-dwarf-frog/adf-crop-a.jpg",
+        alt: "Pale African dwarf frog resting across a broad plant leaf",
+        caption: "partner crop · frog on a leaf",
+      },
+      {
+        src: "guides/african-dwarf-frog/adf-crop-b.jpg",
+        alt: "African dwarf frog pressed to the waterline at the tank rim",
+        caption: "partner crop · frog at the waterline",
+      },
+    ],
+  },
+};
+
+const photoGaps = {
+  goldfish: "photo still needed · no own goldfish set yet",
+  "panda-cory": "photo still needed · no own panda cory set yet",
+  "chili-rasbora": "photo still needed · no own chili rasbora set yet",
+  bristlenose: "photo still needed · no own bristlenose set yet",
+  molly: "photo withheld · livebearer identity unconfirmed",
+  platy: "photo withheld · livebearer identity unconfirmed",
+  "golden-tetra": "photo withheld · labeled fish are not a confirmed golden tetra",
+};
+
+for (const animal of species) {
+  const photos = guidePhotos[animal.slug];
+  animal.hasPhoto = Boolean(photos?.hero);
+  animal.photos = photos || null;
+  animal.photoGap = photoGaps[animal.slug] || (photos ? "" : "photo still needed");
+}
+
+export const homePhotos = {
+  community: {
+    src: "guides/home/community-hero.jpg",
+    alt: "Mixed community tank with an African dwarf frog, guppies, and plants",
+    caption: "partner photo · mixed tank",
+  },
+  shrimp: guidePhotos.neocaridina.hero,
+  frog: guidePhotos["african-dwarf-frog"].hero,
+  betta: guidePhotos.betta.hero,
+};
+
+export function photoStatusLabel(animal) {
+  if (animal.photos?.source === "own") return "own photos";
+  if (animal.photos?.source === "partner") return "partner photos";
+  return animal.photoGap || "photo still needed";
+}
+
 export function getSpecies(slug) {
   return species.find((s) => s.slug === slug);
 }
