@@ -771,7 +771,9 @@ export default function Lab() {
               <div className="example-grid">
                 {lab.examples.map((ex) => (
                   <figure key={ex.file}>
-                    <img src={`${import.meta.env.BASE_URL}${ex.file}`} alt={ex.filename} loading="lazy" />
+                    <div className="example-thumb">
+                      <img src={`${import.meta.env.BASE_URL}${ex.file}`} alt={ex.filename} loading="lazy" />
+                    </div>
                     <figcaption className="tiny">
                       <b>{exampleLabels[ex.category]}</b>
                       <br />

@@ -1,6 +1,12 @@
 import { Link } from "react-router-dom";
 import PhotoSlot from "../components/PhotoSlot.jsx";
 import { species } from "../data/content.js";
+import {
+  assetUrl,
+  homeCommunityPhoto,
+  photoCaption,
+  speciesPhotos,
+} from "../data/guidePhotos.js";
 
 export default function Home() {
   return (
@@ -33,14 +39,41 @@ export default function Home() {
       <div className="wrap">
         <div className="bento">
           <PhotoSlot
-            className="wide"
-            variant="community"
-            caption="placeholder · blackwater community tank"
+            src={assetUrl(homeCommunityPhoto.file)}
+            alt={homeCommunityPhoto.alt}
+            objectPosition={homeCommunityPhoto.objectPosition}
+            caption={photoCaption(homeCommunityPhoto)}
           />
-          <PhotoSlot variant="shrimp" caption="placeholder · neo skittles" />
-          <PhotoSlot variant="frog" caption="placeholder · African dwarf frog" />
-          <PhotoSlot variant="betta" caption="placeholder · betta in botanicals" />
-          <PhotoSlot empty emptyText="your tank photo could sit here" caption="empty slot" />
+          <PhotoSlot
+            src={assetUrl(speciesPhotos("neocaridina").hero.file)}
+            alt={speciesPhotos("neocaridina").hero.alt}
+            objectPosition={speciesPhotos("neocaridina").hero.objectPosition}
+            caption={photoCaption(speciesPhotos("neocaridina").hero)}
+          />
+          <PhotoSlot
+            src={assetUrl(speciesPhotos("african-dwarf-frog").hero.file)}
+            alt={speciesPhotos("african-dwarf-frog").hero.alt}
+            objectPosition={speciesPhotos("african-dwarf-frog").hero.objectPosition}
+            caption={photoCaption(speciesPhotos("african-dwarf-frog").hero)}
+          />
+          <PhotoSlot
+            src={assetUrl(speciesPhotos("betta").hero.file)}
+            alt={speciesPhotos("betta").hero.alt}
+            objectPosition={speciesPhotos("betta").hero.objectPosition}
+            caption={photoCaption(speciesPhotos("betta").hero)}
+          />
+          <PhotoSlot
+            src={assetUrl(speciesPhotos("chili-rasbora").hero.file)}
+            alt={speciesPhotos("chili-rasbora").hero.alt}
+            objectPosition={speciesPhotos("chili-rasbora").hero.objectPosition}
+            caption={photoCaption(speciesPhotos("chili-rasbora").hero)}
+          />
+          <PhotoSlot
+            src={assetUrl(speciesPhotos("neon-tetra").hero.file)}
+            alt={speciesPhotos("neon-tetra").hero.alt}
+            objectPosition={speciesPhotos("neon-tetra").hero.objectPosition}
+            caption={photoCaption(speciesPhotos("neon-tetra").hero)}
+          />
         </div>
 
         <section className="section">
@@ -82,12 +115,28 @@ export default function Home() {
             </Link>
           </div>
           <div className="grid cards">
-            {species.slice(0, 6).map((s) => (
+            {species
+              .filter((s) =>
+                [
+                  "betta",
+                  "goldfish",
+                  "neon-tetra",
+                  "panda-cory",
+                  "chili-rasbora",
+                  "bristlenose",
+                  "neocaridina",
+                  "african-dwarf-frog",
+                ].includes(s.slug),
+              )
+              .map((s) => (
               <Link className="card clickable" key={s.slug} to={`/guides/${s.slug}`}>
                 <PhotoSlot
+                  src={assetUrl(speciesPhotos(s.slug)?.hero.file)}
+                  alt={speciesPhotos(s.slug)?.hero.alt || s.commonName}
+                  objectPosition={speciesPhotos(s.slug)?.hero.objectPosition}
                   variant={s.art}
-                  empty={!s.hasPhoto}
-                  emptyText="dataset photo needed"
+                  empty={!speciesPhotos(s.slug)?.hero}
+                  emptyText="photo still needed"
                 />
                 <div className="kicker" style={{ marginTop: "0.8rem" }}>
                   {s.group}

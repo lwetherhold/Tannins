@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { allPhotoCredits } from "../data/guidePhotos.js";
 
 export default function About() {
   return (
@@ -47,21 +48,45 @@ export default function About() {
 
         <section className="card">
           <div className="kicker">what is real in this build</div>
-          <h3>Clickable empty prototype</h3>
+          <h3>Working demo with real photos</h3>
           <ul>
             <li>Pages, tabs, sample scans, and species guides all route.</li>
             <li>
-              Detections are staged. Upload preview works. Models are not
-              loaded.
+              Upload a photo on Scan to run the live ResNet-18 ONNX model
+              (frog vs shrimp). Sample tanks and HOG / YOLO still use staged
+              boxes so the flow stays clickable without an upload.
             </li>
             <li>
               Care copy is a draft voice, to be sourced from Seriously Fish,
               PlanetCatfish, keeper subs, and similar.
             </li>
             <li>
-              Personal ADF and neo shrimp photos are planned in. Microfauna
-              stays optional.
+              Personal ADF and neo shrimp photos remain the training sets.
+              Care-guide, Home, Scan samples, and Microfauna cards use licensed
+              online photographs, credited below.
             </li>
+          </ul>
+        </section>
+
+        <section className="section card">
+          <div className="kicker">photo credits</div>
+          <h3>Licensed online photographs</h3>
+          <p className="tiny">
+            These images come from Wikimedia Commons. Each credit lists the
+            animal, photographer, license, and source page. Full filenames are
+            in <code>public/guides/CREDITS.md</code>.
+          </p>
+          <ul className="sources">
+            {allPhotoCredits().map((item) => (
+              <li key={item.file}>
+                <b>{item.animal}</b> · {item.caption} · {item.photographer} ·{" "}
+                {item.license}
+                {" · "}
+                <a href={item.sourceUrl} target="_blank" rel="noreferrer">
+                  source
+                </a>
+              </li>
+            ))}
           </ul>
         </section>
 

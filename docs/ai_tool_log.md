@@ -83,3 +83,8 @@
 - Saved course assignment + instructor Project_559 deck as docs/class_project_instructions.* and docs/project_559_guide.*.
 - Disclosure: AI assistant implemented showcase/demo/docs updates; team reviews.
 
+## 2026-12-07 (celestial pearl danio care photos)
+- Filled empty CPD guide photo slots: downloaded three Wikimedia Commons JPEGs into `public/guides/celestial-pearl-danio/`, wired hero + crops in `src/data/guidePhotos.js`, and credited them in `public/guides/CREDITS.md`.
+- Left `content.js` `hasPhoto: false` (training photos still collecting); Guides UI shows “care photo ready” from `speciesPhotos`.
+- Disclosure: AI assistant curated Commons files and wired the care set; team reviews.
+
