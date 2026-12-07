@@ -61,7 +61,7 @@ export default function Scan() {
       return;
     }
     setPhase("analyzing");
-    setStatus("Loading the model…");
+    setStatus("Scoring photo tiles…");
     try {
       const source = uploadFile || `${GALLERY_BASE}/${galleryId}`;
       const pred = await classifyImage(source);
@@ -69,7 +69,6 @@ export default function Scan() {
       const det = resolveDetection({
         slug: pred.slug,
         conf: pred.confidence,
-        box: [8, 8, 84, 84],
         live: true,
       });
       det.probs = pred.probs;
@@ -161,8 +160,10 @@ export default function Scan() {
           Upload a photo or pick one from the test gallery, then open the care guide for what
           shows up. The live model is a CNN (Convolutional Neural Network, a neural net that
           looks at image patches) packaged as ONNX (Open Neural Network Exchange) so it can run
-          in your browser without a server. For how HOG (Histogram of Oriented Gradients, a
-          classical edge/shape feature) stacks up against the CNN, see the{" "}
+          in your browser without a server. It scores the photo as a whole from a few square
+          crops (not a real detector), so it works best on one clear animal and can struggle
+          with busy tanks or many shrimp at once. For how HOG (Histogram of Oriented Gradients,
+          a classical edge/shape feature) stacks up against the CNN, see the{" "}
           <Link to="/lab">Lab</Link>.
         </p>
         {error && (
@@ -207,28 +208,13 @@ export default function Scan() {
                       </div>
                     </div>
                   )}
-                  {phase === "results" &&
-                    liveDets?.map((det, i) => (
-                      <div
-                        key={`${det.slug}-${i}`}
-                        className={`bbox ${det.limited ? "limited" : ""} active`}
-                        style={{
-                          left: `${det.box[0]}%`,
-                          top: `${det.box[1]}%`,
-                          width: `${det.box[2]}%`,
-                          height: `${det.box[3]}%`,
-                        }}
-                      >
-                        <span>
-                          {det.animal.commonName} {Math.round(det.conf * 100)}%
-                        </span>
-                      </div>
-                    ))}
                 </div>
                 {uploadUrl && (
                   <p className="caption">
                     {galleryId ? galleryId.split("/").pop() : "Your upload"}
-                    {liveDets ? " · result ready" : ""}
+                    {liveDets
+                      ? ` · ${active?.animal?.commonName || "result"} ${Math.round((active?.conf || 0) * 100)}%`
+                      : ""}
                   </p>
                 )}
                 <div className="row left" style={{ marginTop: "0.8rem", flexWrap: "wrap", gap: "0.5rem" }}>
@@ -258,12 +244,15 @@ export default function Scan() {
           <aside className="card">
             {phase === "results" && active ? (
               <>
-                <div className="kicker">result</div>
+                <div className="kicker">photo guess</div>
                 <div className="det-list">
                   <div className="det-item active">
                     <b>{active.animal.commonName}</b>
                     <div className="tiny muted">
                       {Math.round(active.conf * 100)}% · {active.animal.scientificName}
+                    </div>
+                    <div className="tiny muted" style={{ marginTop: "0.35rem" }}>
+                      Whole-photo ID from crop tiles. Not a bounding-box detector.
                     </div>
                   </div>
                 </div>
@@ -314,11 +303,11 @@ export default function Scan() {
               <>
                 <div className="kicker">quick steps</div>
                 <p className="tiny muted">
-                  1. Upload a photo or pick one below.
+                  1. Upload a photo or pick one below (one clear animal works best).
                   <br />
-                  2. Hit Run - the CNN scores which animal it thinks it is.
+                  2. Hit Run - the CNN scores the photo from a few square crops.
                   <br />
-                  3. Open the care guide for that animal.
+                  3. Open the care guide for that guess.
                 </p>
               </>
             )}

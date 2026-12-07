@@ -2,6 +2,9 @@ const META_URL = `${import.meta.env.BASE_URL}models/resnet18_detect_multiclass.j
 const ORT_SCRIPT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js";
 const ORT_WASM = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
 
+/** Fraction of the short side used for each square tile (cover crop). */
+const TILE_FRAC = 0.72;
+
 let metaPromise;
 let sessionPromise;
 let ortPromise;
@@ -62,19 +65,40 @@ function softmax(logits) {
   return exps.map((v) => v / sum);
 }
 
-/** Resize the image to size×size RGB and return a Float32 CHW tensor (ImageNet-normalized). */
-async function imageToTensor(source, size, mean, std) {
-  const bitmap =
-    source instanceof ImageBitmap
-      ? source
-      : await createImageBitmap(source instanceof Blob ? source : await fetch(source).then((r) => r.blob()));
+async function sourceToBitmap(source) {
+  if (source instanceof ImageBitmap) return { bitmap: source, owns: false };
+  const blob = source instanceof Blob ? source : await fetch(source).then((r) => r.blob());
+  const bitmap = await createImageBitmap(blob);
+  return { bitmap, owns: true };
+}
 
+/**
+ * Square cover-crop tiles: center + four corners.
+ * Each tile is TILE_FRAC of the short side so animals keep closer-to-training scale.
+ */
+function tileRects(width, height) {
+  const short = Math.min(width, height);
+  const side = Math.max(1, Math.round(short * TILE_FRAC));
+  const maxX = Math.max(0, width - side);
+  const maxY = Math.max(0, height - side);
+  const cx = Math.round(maxX / 2);
+  const cy = Math.round(maxY / 2);
+  return [
+    { sx: cx, sy: cy, sw: side, sh: side }, // center
+    { sx: 0, sy: 0, sw: side, sh: side }, // top-left
+    { sx: maxX, sy: 0, sw: side, sh: side }, // top-right
+    { sx: 0, sy: maxY, sw: side, sh: side }, // bottom-left
+    { sx: maxX, sy: maxY, sw: side, sh: side }, // bottom-right
+  ];
+}
+
+/** Cover-crop one square region to size×size RGB Float32 CHW (ImageNet-normalized). */
+function regionToTensor(bitmap, rect, size, mean, std) {
   const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  ctx.drawImage(bitmap, 0, 0, size, size);
-  bitmap.close?.();
+  ctx.drawImage(bitmap, rect.sx, rect.sy, rect.sw, rect.sh, 0, 0, size, size);
 
   const { data } = ctx.getImageData(0, 0, size, size);
   const out = new Float32Array(3 * size * size);
@@ -89,38 +113,54 @@ async function imageToTensor(source, size, mean, std) {
 
 /**
  * Run the multi-class ResNet-18 ONNX model on an image File, Blob, ImageBitmap, or URL.
- * Returns { classId, slug, label, confidence, probs, top }.
+ * Uses center + corner cover-crops and averages logits (crop-trained model, not a detector).
+ * Returns { classId, slug, label, confidence, probs, top, tiles }.
  */
 export async function classifyImage(source) {
   const { ort, session, meta } = await loadSession();
-  const tensorData = await imageToTensor(source, meta.imgSize, meta.mean, meta.std);
-  const input = new ort.Tensor("float32", tensorData, [1, 3, meta.imgSize, meta.imgSize]);
-  const results = await session.run({ [meta.inputName]: input });
-  const logits = Array.from(results[meta.outputName].data);
-  const probs = softmax(logits);
-  let idx = 0;
-  for (let i = 1; i < probs.length; i += 1) {
-    if (probs[i] > probs[idx]) idx = i;
-  }
-  const classId = meta.classes[idx];
-  const ranked = meta.classes
-    .map((c, i) => ({
-      classId: c,
-      slug: meta.slugs[c],
-      label: meta.labels[c],
-      confidence: probs[i],
-    }))
-    .sort((a, b) => b.confidence - a.confidence);
+  const { bitmap, owns } = await sourceToBitmap(source);
+  try {
+    const rects = tileRects(bitmap.width, bitmap.height);
+    const nClass = meta.classes.length;
+    const sumLogits = new Float32Array(nClass);
 
-  return {
-    classId,
-    slug: meta.slugs[classId],
-    label: meta.labels[classId],
-    confidence: probs[idx],
-    probs: Object.fromEntries(meta.classes.map((c, i) => [c, probs[i]])),
-    top: ranked.slice(0, 5),
-    meta,
-  };
+    for (const rect of rects) {
+      const tensorData = regionToTensor(bitmap, rect, meta.imgSize, meta.mean, meta.std);
+      const input = new ort.Tensor("float32", tensorData, [1, 3, meta.imgSize, meta.imgSize]);
+      const results = await session.run({ [meta.inputName]: input });
+      const logits = results[meta.outputName].data;
+      for (let i = 0; i < nClass; i += 1) sumLogits[i] += logits[i];
+    }
+
+    const avgLogits = Array.from(sumLogits, (v) => v / rects.length);
+    const probs = softmax(avgLogits);
+    let idx = 0;
+    for (let i = 1; i < probs.length; i += 1) {
+      if (probs[i] > probs[idx]) idx = i;
+    }
+    const classId = meta.classes[idx];
+    const ranked = meta.classes
+      .map((c, i) => ({
+        classId: c,
+        slug: meta.slugs[c],
+        label: meta.labels[c],
+        confidence: probs[i],
+      }))
+      .sort((a, b) => b.confidence - a.confidence);
+
+    return {
+      classId,
+      slug: meta.slugs[classId],
+      label: meta.labels[classId],
+      confidence: probs[idx],
+      probs: Object.fromEntries(meta.classes.map((c, i) => [c, probs[i]])),
+      top: ranked.slice(0, 5),
+      tiles: rects.length,
+      meta,
+    };
+  } finally {
+    if (owns) bitmap.close?.();
+  }
 }
 
 export function warmupCnn() {

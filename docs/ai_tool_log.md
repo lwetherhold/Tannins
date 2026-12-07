@@ -94,3 +94,9 @@
 - Gallery refresh: moved 16 stems to Random; copied 49 Commons care-guide JPGs into Critters; expanded CNN/HOG/ONNX acronyms on Scan.
 - Disclosure: AI assistant; team reviews live Scan gallery.
 
+## 2026-12-07 (Scan cover-crop + no fake bbox)
+- Replaced stretch-to-square inference with center + corner cover-crop tiles and averaged logits (`src/lib/cnnInfer.js`) to reduce full-frame frog bias from the crop-trained ONNX.
+- Removed hardcoded whole-tank bounding box on Scan; copy states whole-photo ID, best on one clear animal.
+- Documented domain gap + interim path in `docs/PRODUCT.md`.
+- Disclosure: AI assistant; team hard-refreshes live Scan after Pages deploy.
+
