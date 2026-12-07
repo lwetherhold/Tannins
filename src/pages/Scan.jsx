@@ -110,6 +110,20 @@ export default function Scan() {
     if (inputRef.current) inputRef.current.value = "";
   }
 
+  function pickRandomGallery() {
+    const pool = filteredGallery.length ? filteredGallery : gallery;
+    if (!pool.length) {
+      setError("The test gallery is empty for this filter.");
+      return;
+    }
+    let next = pool[Math.floor(Math.random() * pool.length)];
+    if (pool.length > 1) {
+      const others = pool.filter((item) => item.id !== galleryId);
+      if (others.length) next = others[Math.floor(Math.random() * others.length)];
+    }
+    pickGallery(next);
+  }
+
   function clearUpload() {
     setUploadUrl((prev) => {
       if (prev?.startsWith("blob:")) URL.revokeObjectURL(prev);
@@ -308,6 +322,15 @@ export default function Scan() {
                 </p>
               </>
             )}
+            <button
+              type="button"
+              className="btn ghost"
+              style={{ marginTop: "1rem", width: "100%" }}
+              onClick={pickRandomGallery}
+              disabled={!gallery.length}
+            >
+              Random gallery photo
+            </button>
           </aside>
         </div>
 
