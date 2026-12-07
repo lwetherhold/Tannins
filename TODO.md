@@ -46,13 +46,14 @@ Order matches `docs/PRODUCT.md` (due-today section):
 - [x] **A2** `python ml/train_detect_hog_svm.py` — classical crop HOG+SVM (`ml/results/detect_hog_train.json`)
 - [x] **A3** `python ml/train_detect_cnn.py` — ResNet‑18 crops; test ~0.87 / F1 ~0.83 (`ml/results/detect_cnn_train.json`)
 - [x] **A4** Scan → standalone care-guide click-through (+ new tab)
+- [x] Multi-class crop CNN → ONNX on Scan (not frog/shrimp-only)
 - [ ] **A5** IEEE report + 6–8 slides + contributions statement
 
 ### Deferred if time dies
 
-- [ ] Full YOLO polish
-- [ ] Multi-class crop CNN → ONNX on Scan (replace Phase‑1 2-class live path)
-- [ ] More fish data
+- [ ] Full YOLO polish / full-frame detector
+- [ ] More fish data (incl. celestial pearl danio photos for training)
+- [ ] Ghost shrimp + pinocchio shrimp (wishlist)
 - [ ] Care-guide fact-check
 - [ ] License deep-clean
 

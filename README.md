@@ -6,9 +6,8 @@ The site is a React app; models are trained by the Python scripts in `ml/`.
 Product decisions and clarifications: [`docs/PRODUCT.md`](docs/PRODUCT.md). Checklist: [`TODO.md`](TODO.md).
 
 **Phase 1 (done, Lab history):** classical HOG + SVM vs fine-tuned ResNet-18 on African dwarf frog vs
-Neocaridina (image classification). Live Scan CNN ONNX is still that 2-class model until the multi-species
-**detector** is trained and wired. Care-guide text is draft; guides are meant as click-through destinations,
-not an embed inside Scan.
+Neocaridina (image classification). **Live Scan** uses the multi-class crop ResNet ONNX (species ID →
+standalone care guide), not frog-vs-shrimp-only. Care-guide text is draft.
 
 ## Website
 

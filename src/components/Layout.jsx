@@ -83,7 +83,7 @@ export default function Layout() {
           <div>
             <div className="wordmark">tannins</div>
             <p className="tiny">
-              Prototype. Lab results are real. Scan CNN ONNX on uploads is still Phase‑1 frog/shrimp; product path is multi-species ID → standalone care guide. Samples/HOG/YOLO stay staged. Care text is a
+              Prototype. Lab results are real. Scan CNN ONNX on uploads is multi-class species ID → standalone care guide. Samples/HOG/YOLO stay staged. Care text is a
               draft for layout, to be sourced from ethical guides.
             </p>
           </div>

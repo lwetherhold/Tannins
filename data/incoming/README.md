@@ -8,8 +8,10 @@ as `adelina_<class>_…jpg`.
 | --- | --- |
 | `african-dwarf-frog/` | ADF (also in phase-1) |
 | `neocaridina/` | Neo shrimp (phase-1) |
-| `zebra_danio` / `danio/` | Zebra danio |
-| `platy/` | Platy |
+| `zebra_danio` / `danio/` | Gray zebra danio |
+| `celestial-pearl-danio/` | Celestial pearl danio (CPD) — taxonomy + guide added; photos needed |
+| `platy/` | Platy (orange/black for partner set) |
+| *(deferred)* | Ghost shrimp, pinocchio shrimp — wishlist only, not collecting yet |
 | `male_guppy` / `female_guppy` / `dumbo_guppy` | Guppies — **dumbo merges to male_guppy for training**; original label stays in the filename |
 | `endler_guppy` | Keep **separate** from common guppies |
 | `betta/`, `neon_tetra/`, `golden_tetra/`, `kuhli_loach/` | As labeled in fish-detect |

@@ -39,7 +39,9 @@ python ml/export_label_crops.py     # optional: export padded crops from ml/labe
 python ml/prepare_detection_dataset.py
 python ml/train_detect_hog_svm.py
 python ml/train_detect_cnn.py       # ResNet-18 multi-class on the same crops
+python ml/export_detect_onnx.py     # browser ONNX for Scan (multi-class)
 ```
+
 
 
 

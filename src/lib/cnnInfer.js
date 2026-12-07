@@ -1,4 +1,4 @@
-const META_URL = `${import.meta.env.BASE_URL}models/resnet18_adf_neo.json`;
+const META_URL = `${import.meta.env.BASE_URL}models/resnet18_detect_multiclass.json`;
 const ORT_SCRIPT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js";
 const ORT_WASM = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
 
@@ -88,8 +88,8 @@ async function imageToTensor(source, size, mean, std) {
 }
 
 /**
- * Run the ResNet-18 ONNX classifier on an image File, Blob, ImageBitmap, or URL.
- * Returns { classId, slug, label, confidence, probs }.
+ * Run the multi-class ResNet-18 ONNX model on an image File, Blob, ImageBitmap, or URL.
+ * Returns { classId, slug, label, confidence, probs, top }.
  */
 export async function classifyImage(source) {
   const { ort, session, meta } = await loadSession();
@@ -98,14 +98,27 @@ export async function classifyImage(source) {
   const results = await session.run({ [meta.inputName]: input });
   const logits = Array.from(results[meta.outputName].data);
   const probs = softmax(logits);
-  const idx = probs[0] >= probs[1] ? 0 : 1;
+  let idx = 0;
+  for (let i = 1; i < probs.length; i += 1) {
+    if (probs[i] > probs[idx]) idx = i;
+  }
   const classId = meta.classes[idx];
+  const ranked = meta.classes
+    .map((c, i) => ({
+      classId: c,
+      slug: meta.slugs[c],
+      label: meta.labels[c],
+      confidence: probs[i],
+    }))
+    .sort((a, b) => b.confidence - a.confidence);
+
   return {
     classId,
     slug: meta.slugs[classId],
     label: meta.labels[classId],
     confidence: probs[idx],
     probs: Object.fromEntries(meta.classes.map((c, i) => [c, probs[i]])),
+    top: ranked.slice(0, 5),
     meta,
   };
 }

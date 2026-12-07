@@ -261,7 +261,44 @@ export const species = [
     sources: [
       { name: "Seriously Fish", kind: "species profile" },
       { name: "FishBase", kind: "biology" },
-      { name: "Partner photos", kind: "images", note: "gray zebra danio only; not in the classifier yet" },
+      { name: "Partner photos", kind: "images", note: "gray zebra danio only" },
+    ],
+  },
+  {
+    slug: "celestial-pearl-danio",
+    commonName: "Celestial pearl danio",
+    scientificName: "Danio margaritatus",
+    group: "fish",
+    art: "danio",
+    hasPhoto: false,
+    status: "collecting",
+    minGal: "10+ shoal",
+    temp: "68–75°F",
+    summary:
+      "Tiny, jewel-like danios (CPDs / galaxy rasboras in the trade). They need a peaceful, planted tank and a real group — not a betta sidekick in a cup.",
+    ethics:
+      "Often sold as impulse nano fish. They still need stable, cycled water, cover, and companions of their own kind.",
+    wild: {
+      range: "Myanmar — small ponds and pools.",
+      water: "Soft to moderately hard; cooler end of tropical; hate sudden swings.",
+      notes: "On the Tannins taxonomy list; photos still being collected for the classifier.",
+    },
+    tank: {
+      volume: "10 gallons and up for a small shoal; planted and covered",
+      temp: "68–75°F (20–24°C)",
+      params: "Stable · gentle filtration · no aggressive tank mates",
+      scape: "Dense plants, open lanes for short dashes, fine substrate",
+      extras: "Tight lid. They are small and can be prey.",
+    },
+    diet: "Fine micro pellets/flakes, frozen baby brine, daphnia, microworms. They miss food that sinks past them too fast.",
+    behavior: "Shoaling midwater. Males flash when displaying. Skittish if the tank is bare or loud.",
+    compatibility:
+      "Other tiny peaceful fish and shrimp in a calm community. Avoid large mouths and hyperactive diggers.",
+    visual:
+      "Round body, red fins, pearl/galaxy spots on a dark body. Easy to confuse with other tiny barbs in a blurry phone photo.",
+    sources: [
+      { name: "Seriously Fish", kind: "species profile" },
+      { name: "FishBase", kind: "biology" },
     ],
   },
   {
@@ -719,21 +756,21 @@ export const models = [
     name: "CNN",
     kind: "Deep learning",
     blurb:
-      "ResNet-18 ONNX in the browser. Upload a photo for a live frog-vs-shrimp prediction. Sample tanks without an upload stay staged.",
+      "Multi-class ResNet-18 ONNX in the browser (species from the detection-crop model). Upload a photo for a live ID, then open that care guide. Sample tanks without an upload stay staged.",
   },
   {
     id: "hog",
     name: "HOG + SVM",
     kind: "Classical",
     blurb:
-      "Classical baseline used in the Lab comparison. Scan results for this toggle are still staged; real scores are on the Lab page.",
+      "Classical baseline (Phase‑1 Lab + multi-class crop HOG results). Scan toggle stays staged; real scores are on the Lab / results JSON.",
   },
   {
     id: "yolo",
     name: "YOLO",
     kind: "Detection",
     blurb:
-      "Optional detection extension. Not part of the graded HOG vs ResNet comparison; Scan results stay staged.",
+      "Full-frame detector still deferred. Scan results for this toggle stay staged.",
   },
 ];
 

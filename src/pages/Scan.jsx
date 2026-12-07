@@ -48,6 +48,7 @@ export default function Scan() {
           live: true,
         });
         det.probs = pred.probs;
+        det.top = pred.top;
         setLiveDets([det]);
         setPhase("results");
       } catch (err) {
@@ -96,9 +97,10 @@ export default function Scan() {
         </div>
         <p>
           Identify species in a photo, then open a <strong>standalone care guide</strong> for
-          what was found. Upload + CNN still runs the Phase‑1 frog/shrimp ONNX model until the
-          multi-species detector is exported. Sample tanks and HOG / YOLO use staged boxes so
-          you can click the full identify → guide flow without an upload.
+          what was found. Upload + CNN runs the <strong>multi-class</strong> ResNet ONNX (Adelina
+          taxonomy + shrimp/frog — not frog-vs-shrimp only). Ideal input is one centered animal;
+          cluttered tanks still work but are harder. Sample tanks and HOG / YOLO use staged boxes
+          so you can click identify → guide without an upload.
         </p>
 
         <div className="tabs">
@@ -252,11 +254,14 @@ export default function Scan() {
                     </button>
                   ))}
                 </div>
-                {liveDets?.[0]?.probs && (
-                  <p className="tiny muted" style={{ marginTop: "0.75rem" }}>
-                    Frog {Math.round(liveDets[0].probs.adf * 100)}% · Shrimp{" "}
-                    {Math.round(liveDets[0].probs.neo * 100)}%
-                  </p>
+                {liveDets?.[0]?.top && (
+                  <ul className="tiny muted" style={{ marginTop: "0.75rem", paddingLeft: "1.1rem" }}>
+                    {liveDets[0].top.slice(0, 5).map((t) => (
+                      <li key={t.classId}>
+                        {t.label} {Math.round(t.confidence * 100)}%
+                      </li>
+                    ))}
+                  </ul>
                 )}
                 {active?.animal?.slug && active.animal.group !== "microfauna" ? (
                   <>
@@ -293,7 +298,7 @@ export default function Scan() {
             ) : (
               <p className="tiny muted">
                 Results land here after you run a method. Then jump to that species&apos; care
-                guide as its own page. Upload + CNN uses the live Phase‑1 ONNX model; samples /
+                guide as its own page. Upload + CNN uses the live multi-class ONNX model; samples /
                 HOG / YOLO stay staged.
               </p>
             )}

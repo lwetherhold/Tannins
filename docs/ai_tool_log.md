@@ -51,6 +51,11 @@
 - Upgraded /label: per-box class, hotkeys 1-9/0/z/n/x, export crops with 10% padding (ml/export_label_crops.py).
 - Disclosure: AI assistant wrote ingest + label upgrades; team reviews.
 
+## 2026-12-07 (multi-class Scan ONNX + species list)
+- Exported detect_cnn → public/models/resnet18_detect_multiclass(_int8).onnx + JSON; Scan cnnInfer uses argmax over 11 classes + top-5 + care-guide slug.
+- Added celestial pearl danio to labelClasses + Guides content + incoming folder; deferred ghost shrimp + pinocchio shrimp in PRODUCT/TODO.
+- Disclosure: AI assistant; team reviews live Scan behavior.
+
 ## 2026-12-07 (detection A1–A4)
 - Added ml/prepare_detection_dataset.py: owner + partner boxes → padded crops, classifierId labels, frame-grouped split (1300 crops, 11 classes).
 - Added ml/train_detect_hog_svm.py: classical HOG+SVM multi-class; test ~0.57 acc / ~0.17 macro-F1.

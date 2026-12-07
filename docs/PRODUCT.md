@@ -41,6 +41,7 @@ Not the end goal anymore: binary frog-vs-shrimp classification as the product. P
 | 2026-12-06 | **Ops rule:** after labeling / showcase changes, always `npm run export:label-showcase`, commit, **push/deploy** (don’t wait to be asked). Enforced by `.cursor/rules/label-showcase-deploy.mdc`. |
 | 2026-12-07 | All **302** owner frames labeled in `ml/labels/boxes.json` (local + backup + published showcase snapshot). |
 | 2026-12-07 | Product is **multi-species detection → care guide**, not frog-vs-shrimp as the product. Phase‑1 binary models stay Lab history. |
+| 2026-12-07 | Live Scan ONNX switched to **multi-class** detect crop model (11 classifierIds). Celestial pearl danio added to taxonomy/guides; ghost + pinocchio shrimp deferred. |
 | 2026-12-07 | Ideal photo = one centered individual; multi-animal images still exist and must be handled. |
 | 2026-12-07 | Care guides = **standalone pages you redirect/click into**, not embedded inside Scan. |
 | 2026-12-07 | Course assignment brief → `docs/class_project_instructions.*`; instructor deck → `docs/project_559_guide.*`. |
@@ -68,18 +69,19 @@ Aligned with course guide: classical baseline + deep model, train/val/test, metr
 - [x] **A1** Detection crop dataset — 1300 crops / 421 frames / 11 `classifierId` classes → `detect_manifest.csv`  
 - [x] **A2** Classical crop→HOG+SVM — test ~0.57 acc / ~0.17 macro‑F1 (imbalance; neo-heavy); results in `ml/results/detect_hog_train.json`  
 - [x] **A3** ResNet‑18 multi-class on same crops — best epoch 6; **test acc ≈ 0.87 / macro‑F1 ≈ 0.83** (`ml/results/detect_cnn_train.json`); beats HOG on the same split  
-- [x] **A4** Scan copy + **Open care guide** / **Open guide in new tab** → `#/guides/<slug>` (standalone page; live multi-class ONNX still deferred)  
+- [x] **A4** Scan → standalone care guide click-through  
+- [x] **Live Scan = multi-class ONNX** (`resnet18_detect_multiclass_int8.onnx`) — not frog-vs-shrimp-only  
 
 ### Due-today build order (active)
 
-1. ~~A1~~ ~~A2~~ ~~A3~~ ~~A4~~ done.  
+1. ~~A1–A4 + multi-class Scan ONNX~~ done.  
 2. **A5** Report figures + IEEE draft + slides + contributions.  
 
 ### Deferred if time dies (explicit)
 
-- Full **YOLO polish** (long train, tuning, ONNX detector in browser)  
-- Export **multi-class crop CNN → ONNX** and wire Scan live (beyond Phase‑1 frog/shrimp)  
-- **More fish data** collection / public licensed sets  
+- Full **YOLO polish** (long train, tuning, true full-frame detector ONNX)  
+- **More fish data** collection / public licensed sets (incl. celestial pearl danio photos for training)  
+- **Ghost shrimp** and **pinocchio shrimp** (wishlist classes — not in taxonomy training yet)  
 - Care-guide **fact-check** against primary sources  
 - **License deep-clean** (Roboflow + per-observation iNaturalist) before relying on a public dump  
 
