@@ -1516,6 +1516,74 @@ a.submit-file {
   text-decoration: none;
 }
 
+.scan-gallery-panel {
+  margin-top: 1.2rem;
+}
+
+.scan-gallery-empty {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  padding: 1.4rem 1.1rem;
+  background: rgba(8, 3, 2, 0.28);
+  text-align: center;
+}
+
+.scan-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.7rem;
+}
+
+.scan-gallery-thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(8, 3, 2, 0.35);
+  color: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+}
+
+.scan-gallery-thumb:hover,
+.scan-gallery-thumb.active {
+  border-color: var(--tea);
+  box-shadow: 0 0 0 1px rgba(240, 211, 160, 0.25);
+}
+
+.scan-gallery-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.scan-gallery-thumb span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.35rem 0.5rem 0.55rem;
+}
+
+.scan-gallery-thumb b {
+  font-size: 0.72rem;
+  color: var(--tea);
+  font-weight: 600;
+}
+
+.scan-gallery-thumb em {
+  font-style: normal;
+  font-size: 0.78rem;
+  color: var(--foam-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .submit-boxed-frame {
   position: relative;
   display: block;

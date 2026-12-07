@@ -43,6 +43,7 @@ Not the end goal anymore: binary frog-vs-shrimp classification as the product. P
 | 2026-12-07 | Product is **multi-species detection → care guide**, not frog-vs-shrimp as the product. Phase‑1 binary models stay Lab history. |
 | 2026-12-07 | Live Scan ONNX switched to **multi-class** detect crop model (11 classifierIds). Celestial pearl danio added to taxonomy/guides; ghost + pinocchio shrimp deferred. |
 | 2026-12-07 | Scan UI: **upload-only** (no staged sample tanks; no HOG/YOLO toggles). Classical vs deep stays on Lab; YOLO remains deferred — course asks for classical + deep compare, not specifically YOLO on Scan. |
+| 2026-12-07 | Scan **held-out gallery** (`public/scan-gallery/`: `mine/` + `partner/`) for photos never used in training; empty until filled. |
 | 2026-12-07 | Ideal photo = one centered individual; multi-animal images still exist and must be handled. |
 | 2026-12-07 | Care guides = **standalone pages you redirect/click into**, not embedded inside Scan. |
 | 2026-12-07 | Course assignment brief → `docs/class_project_instructions.*`; instructor deck → `docs/project_559_guide.*`. |
