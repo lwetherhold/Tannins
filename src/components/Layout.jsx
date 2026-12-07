@@ -10,6 +10,7 @@ const links = [
   { to: "/checkin", label: "Check-in" },
   { to: "/about", label: "About" },
   { to: "/label", label: "Label" },
+  { to: "/submit", label: "Submit" },
 ];
 
 function Scene() {

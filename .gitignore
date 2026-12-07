@@ -12,9 +12,11 @@ ml/labels/backups/
 # Keep quantized browser models in git; skip large fp32 ONNX copies.
 public/models/resnet18_adf_neo.onnx
 public/models/resnet18_detect_multiclass.onnx
-# Course IEEE template — use locally; do not redistribute in the repo
+# Course IEEE template — use locally under docs/ieee_format/; do not redistribute
 format.zip
 **/format.zip
+docs/ieee_format/**
+!docs/ieee_format/README.md
 # Partner/owner photo drop zone: keep folder structure, ignore the images themselves.
 data/incoming/**/*.jpg
 data/incoming/**/*.jpeg

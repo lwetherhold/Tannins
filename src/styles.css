@@ -1390,3 +1390,128 @@ select.chip option {
   display: grid;
   gap: 0.35rem;
 }
+
+/* Submit package (HA-style tabs, Tannins chrome) */
+.submit-tabs {
+  margin-top: 0.4rem;
+}
+
+.submit-panel {
+  margin-top: 0.4rem;
+}
+
+.submit-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.7rem;
+  margin: 0.9rem 0 1.1rem;
+}
+
+.submit-stat {
+  background: rgba(8, 3, 2, 0.35);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+}
+
+.submit-stat b {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.45rem;
+  color: var(--foam);
+}
+
+.submit-stat span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.submit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.submit-table th,
+.submit-table td {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.submit-table th {
+  color: var(--foam);
+  font-weight: 600;
+  background: rgba(8, 3, 2, 0.28);
+}
+
+.submit-prose {
+  max-width: 52rem;
+}
+
+.submit-prose h1,
+.submit-prose h2,
+.submit-prose h3 {
+  margin: 1.1rem 0 0.45rem;
+}
+
+.submit-prose p,
+.submit-prose .md-item {
+  margin: 0.45rem 0;
+  line-height: 1.55;
+}
+
+.submit-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin: 0.8rem 0 1rem;
+}
+
+.submit-fig {
+  margin: 0;
+  background: rgba(8, 3, 2, 0.28);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.submit-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.submit-fig figcaption {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.submit-code {
+  max-height: min(70vh, 720px);
+  overflow: auto;
+  padding: 0.9rem 1rem;
+  margin: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: rgba(8, 3, 2, 0.55);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+a.submit-file {
+  text-decoration: none;
+}
