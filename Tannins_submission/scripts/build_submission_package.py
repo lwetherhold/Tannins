@@ -105,7 +105,8 @@ def write_index_html(dest: Path) -> None:
     <div class="card">
       <div class="kicker">local files in this zip</div>
       <ul>
-        <li><a href="docs/report/tannins_ieee.docx">Report (Word)</a> ·
+        <li><a href="docs/report/tannins_ieee.docx">Report (Word, IEEE 2-col)</a> ·
+            <a href="docs/report/tannins_ieee.pdf">PDF</a> ·
             <a href="docs/report/tannins_ieee.tex">LaTeX</a> ·
             <a href="docs/report/tannins_ieee.md">Markdown</a></li>
         <li><a href="docs/presentation/Tannins_CS559_presentation.pptx">Presentation (PPTX)</a></li>
@@ -135,7 +136,7 @@ contributions, metrics/figures, and runnable ML scripts.
 1. Open **`index.html`** (links to the live site + local files), or go straight to:
    - Live site: {LIVE}
    - Full untruncated package tabs: {SUBMIT}
-2. Report: `docs/report/tannins_ieee.docx` (open in Word) · `.tex` · `.md`
+2. Report (IEEE two-column): `docs/report/tannins_ieee.docx` (Word) · `.pdf` · `.tex` · `.md`
 3. Slides: `docs/presentation/Tannins_CS559_presentation.pptx`
 
 ## Contents
@@ -143,7 +144,7 @@ contributions, metrics/figures, and runnable ML scripts.
 | Path | What |
 | --- | --- |
 | `index.html` | Entry page with live-site links (HA-style) |
-| `docs/report/` | IEEE draft: **Word**, LaTeX, Markdown |
+| `docs/report/` | IEEE **two-column** draft: Word (from course template), PDF, LaTeX, Markdown |
 | `docs/presentation/Tannins_CS559_presentation.pptx` | Tannins-themed 8-slide deck |
 | `docs/statement_of_contributions.md` | Team contributions (fill names/%) |
 | `docs/class_project_instructions.*` | Official assignment text |
@@ -206,6 +207,7 @@ def sync_public_submission() -> None:
     copy_file(ROOT / "docs" / "report" / "tannins_ieee.md", PUBLIC / "report" / "tannins_ieee.md")
     copy_file(ROOT / "docs" / "report" / "tannins_ieee.tex", PUBLIC / "report" / "tannins_ieee.tex")
     copy_file(ROOT / "docs" / "report" / "tannins_ieee.docx", PUBLIC / "report" / "tannins_ieee.docx")
+    copy_file(ROOT / "docs" / "report" / "tannins_ieee.pdf", PUBLIC / "report" / "tannins_ieee.pdf")
     copy_file(
         ROOT / "docs" / "presentation" / "slides.md",
         PUBLIC / "presentation" / "slides.md",
@@ -276,6 +278,7 @@ def main() -> None:
         "docs/report/tannins_ieee.md",
         "docs/report/tannins_ieee.tex",
         "docs/report/tannins_ieee.docx",
+        "docs/report/tannins_ieee.pdf",
         "docs/presentation/slides.md",
         "docs/presentation/Tannins_CS559_presentation.pptx",
         "docs/statement_of_contributions.md",
@@ -320,6 +323,7 @@ def main() -> None:
     for rel in [
         "scripts/build_presentation_pptx.py",
         "scripts/build_report_docx.py",
+        "scripts/build_ieee_pdf.py",
         "scripts/build_submission_package.py",
         "package.json",
     ]:

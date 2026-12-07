@@ -1,7 +1,6 @@
 # Tannins: Multi-Species Aquarium Animal Identification for Ethical Care Guidance
 
-**How to view:** open `tannins_ieee.docx` in Word, read this markdown / the live **Submit → Full report** tab, or compile `tannins_ieee.tex`.  
-**Final graded PDF:** still use the course IEEE template under `docs/ieee_format/format/` (≤8 pages) if Canvas requires the official look.
+**Official IEEE two-column:** open `tannins_ieee.docx` (built from course `trans_jour.docx`) or `tannins_ieee.pdf` (from IEEEtran LaTeX). Also: this markdown / Submit → Full report. Rebuild with `python scripts/build_report_docx.py` and `python scripts/build_ieee_pdf.py`.
 
 **Authors:** [Your full name], Adelina [Last name]  
 **Course:** CS 559 Visual Perception and Learning  

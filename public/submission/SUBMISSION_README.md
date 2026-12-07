@@ -8,7 +8,7 @@ contributions, metrics/figures, and runnable ML scripts.
 1. Open **`index.html`** (links to the live site + local files), or go straight to:
    - Live site: https://lwetherhold.github.io/Tannins/
    - Full untruncated package tabs: https://lwetherhold.github.io/Tannins/#/submit
-2. Report: `docs/report/tannins_ieee.docx` (open in Word) · `.tex` · `.md`
+2. Report (IEEE two-column): `docs/report/tannins_ieee.docx` (Word) · `.pdf` · `.tex` · `.md`
 3. Slides: `docs/presentation/Tannins_CS559_presentation.pptx`
 
 ## Contents
@@ -16,7 +16,7 @@ contributions, metrics/figures, and runnable ML scripts.
 | Path | What |
 | --- | --- |
 | `index.html` | Entry page with live-site links (HA-style) |
-| `docs/report/` | IEEE draft: **Word**, LaTeX, Markdown |
+| `docs/report/` | IEEE **two-column** draft: Word (from course template), PDF, LaTeX, Markdown |
 | `docs/presentation/Tannins_CS559_presentation.pptx` | Tannins-themed 8-slide deck |
 | `docs/statement_of_contributions.md` | Team contributions (fill names/%) |
 | `docs/class_project_instructions.*` | Official assignment text |

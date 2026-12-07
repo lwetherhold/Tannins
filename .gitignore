@@ -17,6 +17,12 @@ format.zip
 **/format.zip
 docs/ieee_format/**
 !docs/ieee_format/README.md
+# LaTeX build junk next to the report
+docs/report/*.aux
+docs/report/*.log
+docs/report/*.out
+docs/report/*.synctex.gz
+docs/report/figures/
 # Partner/owner photo drop zone: keep folder structure, ignore the images themselves.
 data/incoming/**/*.jpg
 data/incoming/**/*.jpeg

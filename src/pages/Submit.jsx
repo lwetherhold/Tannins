@@ -55,7 +55,7 @@ const LIVE_SUBMIT = "https://lwetherhold.github.io/Tannins/#/submit";
 const PACKAGE_ITEMS = [
   { name: "Live site / HTML entry", path: "index.html + live URL", note: "HA-style entry; full untruncated package on Pages" },
   { name: "Source code", path: "code/", note: "ML scripts + GitHub repo for the full React site" },
-  { name: "Written report", path: "report/tannins_ieee.docx (+ .tex / .md)", note: "Open Word draft; TeX for IEEE compile" },
+  { name: "Written report", path: "report/tannins_ieee.docx (+ .pdf / .tex / .md)", note: "IEEE two-column Word + PDF from IEEEtran" },
   { name: "Presentation", path: "presentation/Tannins_CS559_presentation.pptx", note: "Tannins-themed 8 slides" },
   {
     name: "Data / results",
@@ -357,7 +357,8 @@ export default function Submit() {
             </p>
             <div className="row left" style={{ marginTop: "0.8rem", flexWrap: "wrap", gap: "0.5rem" }}>
               <FileLink href={`${BASE}/presentation/Tannins_CS559_presentation.pptx`}>Download PPTX</FileLink>
-              <FileLink href={`${BASE}/report/tannins_ieee.docx`}>Report Word (.docx)</FileLink>
+              <FileLink href={`${BASE}/report/tannins_ieee.docx`}>Report Word (2-col)</FileLink>
+              <FileLink href={`${BASE}/report/tannins_ieee.pdf`}>Report PDF</FileLink>
               <FileLink href={`${BASE}/report/tannins_ieee.tex`}>Report TeX</FileLink>
               <FileLink href={`${BASE}/report/tannins_ieee.md`}>Report markdown</FileLink>
               <FileLink href={`${BASE}/index.html`}>Package index.html</FileLink>
@@ -400,15 +401,19 @@ export default function Submit() {
           <section className="card submit-panel">
             <div className="kicker">full report · untruncated</div>
             <p className="tiny muted" style={{ marginBottom: "0.8rem" }}>
-              View here, or download{" "}
+              Official IEEE two-column look:{" "}
               <a href={`${BASE}/report/tannins_ieee.docx`} target="_blank" rel="noreferrer">
-                Word (.docx)
+                Word
               </a>
-              ,{" "}
+              {" · "}
+              <a href={`${BASE}/report/tannins_ieee.pdf`} target="_blank" rel="noreferrer">
+                PDF
+              </a>
+              {" · "}
               <a href={`${BASE}/report/tannins_ieee.tex`} target="_blank" rel="noreferrer">
                 LaTeX
               </a>
-              , or markdown. Final Canvas PDF should still use the course IEEE template if required.
+              . Fill author names before Canvas upload.
             </p>
             {report.err ? (
               <p className="notice">{report.err}</p>

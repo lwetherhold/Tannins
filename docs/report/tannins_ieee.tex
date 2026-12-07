@@ -1,23 +1,24 @@
-% Compile with the course IEEEtran class from:
-%   docs/ieee_format/format/IEEEtran/IEEEtran.cls
-% Option A (recommended): copy IEEEtran.cls next to this file, then pdflatex.
-% Option B: from docs/report/ run with TEXINPUTS:
-%   set TEXINPUTS=../ieee_format/format/IEEEtran//; pdflatex tannins_ieee.tex
-% Word path: paste content into docs/ieee_format/format/trans_jour.docx
-% Skeleton to mirror: docs/ieee_format/format/IEEEtran/bare_conf.tex
+% Tannins — IEEE conference two-column report (IEEEtran).
+% Compile from docs/report/:
+%   set TEXINPUTS=../ieee_format/format/IEEEtran//;
+%   pdflatex tannins_ieee.tex
+%   pdflatex tannins_ieee.tex
+% Or: python scripts/build_ieee_pdf.py
+%
 \documentclass[conference]{IEEEtran}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{textcomp}
-\usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{url}
-\usepackage{hyperref}
+\usepackage{array}
+
+\graphicspath{{../../ml/figures/}{../ml/figures/}{./figures/}}
 
 \begin{document}
 
-\title{Tannins: Multi-Species Aquarium Animal Identification for Ethical Care Guidance}
+\title{Tannins: Multi-Species Aquarium Animal Identification\\ for Ethical Care Guidance}
 
 \author{
 \IEEEauthorblockN{[Author Name 1]}
@@ -52,7 +53,8 @@ Misidentified livestock and shop-card husbandry contribute to poor welfare in ho
 Tannins aims to map a tank photograph to species identities and then to \emph{standalone} care-guide pages (not an embedded panel inside the scanner UI).
 Ideal inputs are single, centered individuals; real photos often contain clutter and multiple animals, so localization-aware modeling is required.
 
-This paper reports (i)~a graded Phase-1 frog-vs-shrimp baseline comparing HOG+SVM and ResNet-18, and (ii)~a due-date multi-species crop classification stage that supports live Scan predictions beyond binary frog/shrimp.
+This paper reports (i)~a graded Phase-1 frog-vs-shrimp baseline comparing HOG+SVM and ResNet-18, and (ii)~a multi-species crop classification stage that supports live Scan predictions beyond binary frog/shrimp.
+The live demo is at \url{https://lwetherhold.github.io/Tannins/}.
 
 \section{Task Description}
 \textbf{Input.} An RGB photograph of an aquarium animal or tank scene.\\
@@ -71,12 +73,12 @@ This paper reports (i)~a graded Phase-1 frog-vs-shrimp baseline comparing HOG+SV
 \end{itemize}
 
 \section{Method}
-\subsection{Phase 1: Whole-image frog vs.\ shrimp}
+\subsection{Phase 1: Whole-image Frog vs.\ Shrimp}
 Images ($384$\,px long side) are labeled from filename prefixes.
 HOG features feed a linear SVM selected on validation.
 ResNet-18 is ImageNet-initialized, fine-tuned with AdamW, cosine schedule, augmentation, and class weights; best epoch chosen by validation macro-F1.
 
-\subsection{Phase 2: Multi-species padded crops}
+\subsection{Phase 2: Multi-species Padded Crops}
 Owner \texttt{boxes.json} and partner annotations yield padded ($10\%$) crops.
 Frames are split $70/15/15$ so all crops from one frame share a split.
 Classical baseline: HOG+SVM over 11 \texttt{classifierId} classes.
@@ -97,7 +99,7 @@ Top-5 is not meaningful for binary Phase~1; detection mAP is deferred (GT-crop I
 \centering
 \caption{Held-out test comparison. Phase~1 is binary whole-image; Phase~2 is 11-class padded crops.}
 \label{tab:main}
-\begin{tabular}{@lcc}
+\begin{tabular}{lcc}
 \toprule
 Model & Accuracy & Macro-F1 \\
 \midrule
@@ -113,6 +115,20 @@ Phase~1 confirms a large classical--deep gap on the binary task.
 Phase~2 shows HOG fails to separate rare fish classes under imbalance, while ResNet-18 recovers strong macro-F1 (best epoch 6 of 8; validation macro-F1 peaked at 0.75 before the selected checkpoint's test evaluation).
 Qualitatively, failures concentrate on small/rare classes (e.g., Endler, golden tetra) and cluttered whole-frame uploads that are not tight crops.
 
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{confusion_cnn_test.png}
+\caption{Phase-1 ResNet-18 test confusion (frog vs.\ shrimp).}
+\label{fig:cnn_cm}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{cnn_curves.png}
+\caption{Phase-1 CNN training/validation curves.}
+\label{fig:curves}
+\end{figure}
+
 \subsection{Analysis}
 Transfer learning and class weighting matter when minority aquarium classes are scarce.
 GT crops simplify localization but inflate optimism relative to a true detector.
@@ -123,8 +139,8 @@ Tannins demonstrates a reproducible classical vs.\ deep Phase~1 baseline and a m
 Future work: full-frame detection with mAP, more balanced data (e.g., celestial pearl danio; deferred ghost/pinocchio shrimp), multi-seed evaluation, and care-guide fact-checking.
 
 \section*{Acknowledgment}
-Course project for CS~559. Partner annotations from Adelina's fish-detect dataset. AI coding assistance was used for engineering; the team reviews content and results.
-Live site: \url{https://lwetherhold.github.io/Tannins/}; submission package tabs: \url{https://lwetherhold.github.io/Tannins/\#/submit}.
+Course project for CS~559. Partner annotations from Adelina's fish-detect dataset.
+Live site: \url{https://lwetherhold.github.io/Tannins/}; submission package: \url{https://lwetherhold.github.io/Tannins/\#/submit}.
 
 \begin{thebibliography}{00}
 \bibitem{hog} N.~Dalal and B.~Triggs, ``Histograms of oriented gradients for human detection,'' CVPR, 2005.
