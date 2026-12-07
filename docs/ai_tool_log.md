@@ -51,3 +51,35 @@
 - Upgraded /label: per-box class, hotkeys 1-9/0/z/n/x, export crops with 10% padding (ml/export_label_crops.py).
 - Disclosure: AI assistant wrote ingest + label upgrades; team reviews.
 
+## 2026-12-07 (HA-style package + real PPTX)
+- Matched CS559 HA1–HA3 packaging: scripts/build_submission_package.py → Tannins_submission/ + Tannins_submission.zip; SUBMISSION_README explains layout.
+- Built real 8-slide PPTX with Lab figures/examples (scripts/build_presentation_pptx.py → docs/presentation/Tannins_CS559_presentation.pptx).
+- Guidance: do not commit course format.zip (template only); ship finished report PDF/DOCX like HAs.
+- Disclosure: AI assistant; team reviews package before Canvas upload.
+
+## 2026-12-07 (A5 submission drafts)
+- Wrote IEEE-style report draft (docs/report/tannins_ieee.tex + .md) with Phase-1 Lab metrics and Phase-2 crop HOG vs ResNet comparison.
+- Wrote 6–8 slide outline (docs/presentation/slides.md) and statement_of_contributions.md (names/% TBD by team).
+- Disclosure: AI drafted from repo metrics; team must edit authors, paste into official IEEE template, and agree contributions.
+
+## 2026-12-07 (multi-class Scan ONNX + species list)
+- Exported detect_cnn → public/models/resnet18_detect_multiclass(_int8).onnx + JSON; Scan cnnInfer uses argmax over 11 classes + top-5 + care-guide slug.
+- Added celestial pearl danio to labelClasses + Guides content + incoming folder; deferred ghost shrimp + pinocchio shrimp in PRODUCT/TODO.
+- Disclosure: AI assistant; team reviews live Scan behavior.
+
+## 2026-12-07 (detection A1–A4)
+- Added ml/prepare_detection_dataset.py: owner + partner boxes → padded crops, classifierId labels, frame-grouped split (1300 crops, 11 classes).
+- Added ml/train_detect_hog_svm.py: classical HOG+SVM multi-class; test ~0.57 acc / ~0.17 macro-F1.
+- Added ml/train_detect_cnn.py: ResNet-18 multi-class on same crops; best epoch 6; test ~0.87 acc / ~0.83 macro-F1 (beats HOG).
+- Scan: copy updated for detect → standalone care guide; “Open guide in new tab” to `#/guides/<slug>`.
+- Documented due-today plan, deferred items (incl. multi-class ONNX), and cut-scope backlog in docs/PRODUCT.md + TODO.md.
+- Disclosure: AI assistant implemented A1–A4; team reviews; next is A5 report/slides.
+
+## 2026-12-06–07 (label polish + showcase)
+- /label UX: outside-box tags, gallery overlay sync, gallery deselect, non-scrolling gallery, save hang fix, fit/nav layout.
+- Public /label showcase: mine + teammate resized frames, interactive demo edits (no server persist), export script + Pages deploy.
+- Owner boxes completed: 302/302 in ml/labels/boxes.json; showcase refreshed (421 frames with partner).
+- Product reframed in docs/PRODUCT.md: multi-species detection → standalone care guide (not frog-vs-shrimp product).
+- Saved course assignment + instructor Project_559 deck as docs/class_project_instructions.* and docs/project_559_guide.*.
+- Disclosure: AI assistant implemented showcase/demo/docs updates; team reviews.
+

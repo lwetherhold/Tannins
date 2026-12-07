@@ -8,8 +8,21 @@ dist
 ml/models/
 ml/labels/boxes.json
 ml/labels/boxes.json.tmp
-# Keep the quantized browser model in git; skip the ~45 MB fp32 copy.
+ml/labels/backups/
+# Keep quantized browser models in git; skip large fp32 ONNX copies.
 public/models/resnet18_adf_neo.onnx
+public/models/resnet18_detect_multiclass.onnx
+# Course IEEE template — use locally under docs/ieee_format/; do not redistribute
+format.zip
+**/format.zip
+docs/ieee_format/**
+!docs/ieee_format/README.md
+# LaTeX build junk next to the report
+docs/report/*.aux
+docs/report/*.log
+docs/report/*.out
+docs/report/*.synctex.gz
+docs/report/figures/
 # Partner/owner photo drop zone: keep folder structure, ignore the images themselves.
 data/incoming/**/*.jpg
 data/incoming/**/*.jpeg
@@ -23,6 +36,8 @@ data/incoming/**/*.tiff
 data/partner_raw/
 # Local crop exports from the /label tool
 data/crops/
+# Detection-pipeline padded crops (rebuilt by ml/prepare_detection_dataset.py)
+data/detect_crops/
 __pycache__/
 *.pyc
 

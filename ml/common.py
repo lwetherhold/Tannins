@@ -24,7 +24,12 @@ RESULTS_DIR = ML_DIR / "results"
 FIGURES_DIR = ML_DIR / "figures"
 MODELS_DIR = ML_DIR / "models"  # gitignored
 MANIFEST = SPLITS_DIR / "manifest.csv"
+DETECT_MANIFEST = SPLITS_DIR / "detect_manifest.csv"
+DETECT_CROPS_DIR = Path(os.environ.get("TANNINS_DETECT_CROPS_DIR", REPO_DIR / "data" / "detect_crops"))
 SITE_JSON = REPO_DIR / "src" / "data" / "labResults.json"
+LABELS_BOXES = ML_DIR / "labels" / "boxes.json"
+PARTNER_ANN = ML_DIR / "labels" / "partner_annotations.json"
+PARTNER_RAW_DIR = REPO_DIR / "data" / "partner_raw"
 
 SEED = 42
 IMG_SIZE = 128  # every image is resized to IMG_SIZE x IMG_SIZE before HOG
@@ -70,15 +75,19 @@ def taxonomy_id_for(filename: str) -> str | None:
     return None
 
 
-def classifier_id_for(filename: str) -> str | None:
-    """Taxonomy id after merge map (dumbo_guppy → male_guppy)."""
-    tid = taxonomy_id_for(filename)
+def classifier_id_for_taxonomy(tid: str | None) -> str | None:
+    """Map a taxonomy id through classifierId (dumbo_guppy → male_guppy)."""
     if not tid:
         return None
     for c in load_label_classes()["classes"]:
         if c["id"] == tid:
             return c.get("classifierId") or tid
     return tid
+
+
+def classifier_id_for(filename: str) -> str | None:
+    """Taxonomy id after merge map (dumbo_guppy → male_guppy)."""
+    return classifier_id_for_taxonomy(taxonomy_id_for(filename))
 
 
 def label_for(filename: str) -> str | None:
@@ -125,12 +134,29 @@ def hog_vector(
     )
 
 
-def read_manifest() -> list[dict]:
-    if not MANIFEST.exists():
-        raise SystemExit("No manifest found. Run `python ml/prepare_dataset.py` first.")
-    with MANIFEST.open(newline="", encoding="utf-8") as f:
+def read_manifest(path: Path | None = None) -> list[dict]:
+    manifest = path or MANIFEST
+    if not manifest.exists():
+        raise SystemExit(f"No manifest found at {manifest}. Run the matching prepare_* script first.")
+    with manifest.open(newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
 def rows_for(rows: list[dict], split: str) -> list[dict]:
     return [r for r in rows if r["split"] == split]
+
+
+def hog_vector_from_image(
+    img: Image.Image,
+    orientations: int = DEFAULT_HOG["orientations"],
+    pixels_per_cell: int = DEFAULT_HOG["pixels_per_cell"],
+    cells_per_block: int = DEFAULT_HOG["cells_per_block"],
+) -> np.ndarray:
+    gray = img.convert("L").resize((IMG_SIZE, IMG_SIZE), Image.Resampling.BILINEAR)
+    arr = np.asarray(gray, dtype=np.float32) / 255.0
+    return hog(
+        arr,
+        orientations=orientations,
+        pixels_per_cell=(pixels_per_cell, pixels_per_cell),
+        cells_per_block=(cells_per_block, cells_per_block),
+    )

@@ -34,7 +34,16 @@ python ml/visualize.py              # 7. figures for the report (ml/figures/)
 python ml/export_onnx.py            # 8. ONNX for the Scan page (public/models/, ~11 MB int8)
 python ml/ingest_partner.py         # optional: Adelina fish-detect crops -> data/images/
 python ml/export_label_crops.py     # optional: export padded crops from ml/labels/boxes.json
+
+# Detection path (due-today): GT padded crops → classical HOG+SVM multi-class
+python ml/prepare_detection_dataset.py
+python ml/train_detect_hog_svm.py
+python ml/train_detect_cnn.py       # ResNet-18 multi-class on the same crops
+python ml/export_detect_onnx.py     # browser ONNX for Scan (multi-class)
 ```
+
+
+
 
 Steps 1 to 3 are enough for the baseline alone. `run_cnn_experiments.py` takes about 40 minutes on a CPU
 (9 runs of 10 epochs). It skips runs that already finished, so you can stop and resume it. Use `--force` to retrain.
@@ -58,9 +67,9 @@ To train a single ResNet-18 configuration: `python ml/train_cnn.py --name demo -
 
 - Labels come from filename prefixes (`own_frog*`, `frog_inat*` are adf; `own_shrimp*`, `neo_inat*`, `rf_neo*` are neo).
   Frogs are confirmed as African dwarf frogs and shrimp as Neocaridina skittles. Nobody hand-checked every photo.
-- No bounding boxes exist yet, so this is classification only and mAP does not apply. Top-5 accuracy is
-  meaningless with 2 classes. The `/label` page in the website (dev server only) collects boxes into
-  `ml/labels/boxes.json` for later experiments.
+- Phase 1 here is **classification only** (frog vs shrimp); mAP does not apply. Top-5 is meaningless with 2 classes.
+  Bounding boxes now exist (`ml/labels/boxes.json` + partner annotations) for the **detection → care guide**
+  product path documented in `docs/PRODUCT.md`. The Lab scripts below still evaluate the Phase‑1 classifiers.
 - Near-duplicates (identical files, or 8x8 average hash within 5 bits) are grouped and kept in one split.
   The split is greedy and stratified at group level, seed 42, targeting 70 / 15 / 15.
 - Hyperparameters, the best epoch, and the final settings are chosen on validation only. The test split is read

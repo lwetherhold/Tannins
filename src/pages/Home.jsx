@@ -83,16 +83,15 @@ export default function Home() {
             <article className="card">
               <h3>Look at a picture</h3>
               <p>
-                Upload a photo or click one of the sample tanks. The prototype
-                is built for one frame, not a live camera yet.
+                Upload a tank photo on Scan. The live path runs a multi-class
+                ResNet in the browser, then opens a care guide.
               </p>
             </article>
             <article className="card">
               <h3>Compare methods</h3>
               <p>
-                Toggle HOG + SVM, a CNN, or YOLO. The research question is
-                which one actually sees shrimp, frogs, and fish in stained
-                water.
+                Classical HOG+SVM vs deep ResNet is compared on the Lab page.
+                Scan itself is the product demo: photo → species → care guide.
               </p>
             </article>
             <article className="card">

@@ -1,0 +1,158 @@
+Visual Perception and Learning: Final Project Guide
+===================================================
+
+Plain-text extract of Project_559.pptx (instructor how-to deck, 17 slides).
+NOT the team's own presentation — course guidance from Xiaobai Liu.
+
+
+SLIDE 1 — Title
+---------------
+Visual Perception and Learning: Final Project Guide
+Graduate Course — How-To
+Instructor: Xiaobai Liu
+
+
+SLIDE 2 — Outline
+-----------------
+1. Image Pre-processing and Feature Extraction
+2. Plan Your Project
+3. Algorithm Selection: From Classical to Deep Models
+4. Coding and Implementation
+5. Experiments: Diagnose and Compare Your Algorithms
+6. Writing Up Your Report: Make Solid Statements
+7. Remark Future Works
+
+
+SLIDE 3 — Image Pre-processing and Feature Extraction
+-----------------------------------------------------
+How to prepare your visual data
+- Image loading and normalization: resize to a consistent spatial resolution;
+  normalize pixel values to [0, 1] or zero-mean unit-variance
+- Color space conversion: RGB -> Grayscale, RGB -> HSV, RGB -> LAB for
+  illumination-invariant processing
+- Data augmentation: random crop, flip, rotation, color jitter — critical for
+  deep learning pipelines
+
+Classical hand-crafted features
+- Pixel-wise intensity and color histograms
+- Histogram of Oriented Gradients (HOG)
+- Scale-Invariant Feature Transform (SIFT) / SURF / ORB keypoints
+- Local Binary Patterns (LBP) for texture
+
+
+SLIDE 4 — Image Pre-processing (Cont.)
+--------------------------------------
+Implementation Tools & Libraries
+- cv2.imread(), cv2.cvtColor(), cv2.resize()
+- torchvision.transforms pipeline (Resize, Normalize)
+- PIL.Image, skimage for scientific processing
+- No limitations on libraries — use what fits best
+
+Three Major Feature Pre-processes
+1. Scaling — Normalize each dimension to [0, 1] or [-1, 1].
+2. Whitening / Normalization — Unit-norm feature vectors (L2 or L1).
+3. Dimensionality Reduction — PCA, Kernel PCA, t-SNE, or UMAP.
+
+
+SLIDE 5 — Plan Your Project
+---------------------------
+What visual perception problem are you solving?
+- Low-level: Filtering, Edge detection, Super-resolution
+- Mid-level: Segmentation, Optical flow, Depth estimation
+- High-level: Classification, Detection, Recognition, Generation
+
+Is it a learning problem? Supervised / Self-supervised / Unsupervised?
+Expected output? Class label, bounding box, mask, embedding, or reconstructed image?
+
+
+SLIDE 6 — Plan Your Project (Cont.)
+-----------------------------------
+Classical CV: Gaussian/Bilateral/Median filtering; Canny/Sobel/Laplacian;
+Hough; Watershed/GrabCut/Mean-Shift; SIFT+SVM / HOG+SVM
+
+Deep Learning: CNN (AlexNet, VGG, ResNet, EfficientNet); FCN, U-Net;
+Faster R-CNN, YOLO, SSD; ViT, Swin; GAN, VAE, Diffusion
+
+
+SLIDE 7 — Plan Your Project (Cont.)
+-----------------------------------
+Key hyperparameters for filtering, CNN, Transformer, segmentation.
+Comparative strategy: compare settings; ablations; quantitative + qualitative.
+
+
+SLIDE 8 — Algorithm Selection: Classical vs. Deep Models
+--------------------------------------------------------
+Filtering: Gaussian/Bilateral/Median vs DnCNN/FFDNet
+Edge: Canny/Sobel/LoG vs HED/DEXTR/BDCN
+Segmentation: Watershed/GrabCut/SLIC vs FCN/U-Net/Mask R-CNN/SAM
+Detection: Sliding window + HOG/SVM vs YOLO/Faster R-CNN/DETR
+Recognition: SVM+SIFT/HOG vs CNN/ViT/Swin
+Tracking: KLT/Kalman vs SORT/DeepSORT/TransTrack
+
+Recommendation: at least one classical baseline and one deep model; compare systematically.
+
+
+SLIDE 9 — Coding and Implementation
+-----------------------------------
+Not required to implement from scratch; encouraged for core components.
+Resources: homework code, PyTorch/TF tutorials, OpenCV, Hugging Face, torchvision,
+timm, Papers with Code.
+
+Submission: self-contained code; README.md; separate train/eval/visualize scripts.
+
+
+SLIDE 10 — Experiments
+----------------------
+Protocol: train/val/test (or k-fold); loss curves for deep models;
+hyperparameter plots for classical.
+
+Metrics: Classification (Acc, Top-5, F1, CM); Detection (mAP, IoU);
+Segmentation (pixel Acc, mIoU, Dice); Low-level (PSNR, SSIM, LPIPS).
+
+
+SLIDE 11 — Experiments (Cont.)
+-----------------------------
+Four result types: convergence curves; hyperparameter sensitivity;
+quantitative comparison table; qualitative success/failure visuals.
+
+
+SLIDE 12 — Experiments (Cont.)
+-----------------------------
+Ablation: remove/replace one component at a time; show each design choice helps.
+Failure cases: visualize failures; hypothesize why (occlusion, contrast, domain shift).
+
+
+SLIDE 13 — Writing Up Your Report
+---------------------------------
+Up to 8 pages excluding references; LaTeX preferred + Word template.
+Structure: Title, Abstract (150-300 words), Introduction, Related Work
+(cite >=5 papers), Method, Experiments, Conclusion, References.
+
+
+SLIDE 14 — Remark Future Works
+------------------------------
+Challenges overcome; long-term impact; promising directions (scale, learned
+replacements for classical parts, multimodal, self-supervised / few-shot).
+
+
+SLIDE 15 — Recommended Project Topics
+-------------------------------------
+Low-level: denoising, edge detection, super-resolution
+Mid-level: segmentation, optical flow, depth
+High-level: classification, detection, face/reid, pose, tracking, activity
+Generative: style transfer, GAN/diffusion, vision-language
+
+
+SLIDE 16 — Recommended Project Topics (Cont.)
+---------------------------------------------
+3D: calibration, SfM/SLAM, 3D detection, NeRF
+Emerging: ViT/Swin/DeiT/BEiT, MAE/SimMIM, CLIP/Flamingo/LLaVA,
+efficient inference, robustness / adversarial
+
+
+SLIDE 17 — Important Resources
+------------------------------
+Papers with Code; arXiv cs.CV; Semantic Scholar / Google Scholar
+Datasets: ImageNet, CIFAR, COCO, Cityscapes, ADE20K, KITTI, nuScenes,
+LFW, CelebA, Kaggle
+Frameworks: PyTorch (recommended), TensorFlow/Keras, Hugging Face, timm

@@ -13,6 +13,7 @@
     { "id": "kuhli_loach", "name": "Kuhli loach", "key": "9", "slug": "kuhli-loach", "group": "fish", "classifierId": "kuhli_loach" },
     { "id": "platy", "name": "Platy", "key": "0", "slug": "platy", "group": "fish", "classifierId": "platy" },
     { "id": "zebra_danio", "name": "Zebra danio", "key": "z", "slug": "danio", "group": "fish", "classifierId": "zebra_danio" },
+    { "id": "celestial_pearl_danio", "name": "Celestial pearl danio", "key": "c", "slug": "celestial-pearl-danio", "group": "fish", "classifierId": "celestial_pearl_danio", "note": "Added to taxonomy/care map; collect photos before training expects this class." },
     { "id": "neocaridina", "name": "Neocaridina shrimp", "key": "n", "slug": "neocaridina", "group": "shrimp", "classifierId": "neocaridina" },
     { "id": "no_fish", "name": "No fish / unusable", "key": "x", "slug": null, "group": null, "classifierId": null }
   ],
@@ -28,7 +29,12 @@
     "kuhli_loach": "kuhli-loach",
     "platy": "platy",
     "zebra_danio": "danio",
+    "celestial_pearl_danio": "celestial-pearl-danio",
     "neocaridina": "neocaridina"
+  },
+  "deferredSpecies": {
+    "ghost_shrimp": "Wishlist / deferred — not in training set yet",
+    "pinocchio_shrimp": "Wishlist / deferred — not in training set yet"
   },
   "phase1Map": {
     "african_dwarf_frog": "adf",

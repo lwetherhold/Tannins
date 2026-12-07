@@ -1,0 +1,2037 @@
+{
+  "generatedAt": "2026-11-20",
+  "seed": 42,
+  "dataset": {
+    "total": 302,
+    "groups": 244,
+    "largestGroup": 10,
+    "nearDupHamming": 5,
+    "targetFractions": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "classes": [
+      {
+        "key": "adf",
+        "name": "African dwarf frog",
+        "train": 72,
+        "val": 16,
+        "test": 15,
+        "sources": {
+          "inaturalist": 18,
+          "personal": 85
+        }
+      },
+      {
+        "key": "neo",
+        "name": "Neocaridina shrimp",
+        "train": 139,
+        "val": 30,
+        "test": 30,
+        "sources": {
+          "inaturalist": 27,
+          "personal": 147,
+          "roboflow": 25
+        }
+      }
+    ]
+  },
+  "models": [
+    {
+      "id": "hog_svm",
+      "name": "HOG + SVM",
+      "kind": "classical baseline",
+      "status": "trained",
+      "config": {
+        "hog": {
+          "orientations": 9,
+          "pixels_per_cell": 8,
+          "cells_per_block": 2
+        },
+        "kernel": "linear",
+        "C": 0.01,
+        "standardize": false,
+        "balanced": true,
+        "gamma": "scale"
+      },
+      "val": {
+        "accuracy": 0.717391304347826,
+        "macroF1": 0.6592592592592592
+      },
+      "test": {
+        "nImages": 45,
+        "accuracy": 0.6888888888888889,
+        "accuracyCI95": [
+          0.556,
+          0.822
+        ],
+        "macroF1": 0.6022727272727273,
+        "top5": null,
+        "map": null,
+        "perClass": {
+          "adf": {
+            "precision": 0.556,
+            "recall": 0.333,
+            "f1": 0.417,
+            "support": 15
+          },
+          "neo": {
+            "precision": 0.722,
+            "recall": 0.867,
+            "f1": 0.788,
+            "support": 30
+          }
+        },
+        "confusion": [
+          [
+            5,
+            10
+          ],
+          [
+            4,
+            26
+          ]
+        ],
+        "predictions": [
+          {
+            "filename": "frog_inat_008.jpg",
+            "source": "inaturalist",
+            "true": "adf",
+            "pred": "neo",
+            "correct": false,
+            "margin": 0.716
+          },
+          {
+            "filename": "frog_inat_014.jpeg",
+            "source": "inaturalist",
+            "true": "adf",
+            "pred": "neo",
+            "correct": false,
+            "margin": 0.049
+          },
+          {
+            "filename": "frog_inat_014.jpg",
+            "source": "inaturalist",
+            "true": "adf",
+            "pred": "neo",
+            "correct": false,
+            "margin": 0.502
+          },
+          {
+            "filename": "frog_inatg_003.jpg",
+            "source": "inaturalist",
+            "true": "adf",
+            "pred": "neo",
+            "correct": false,
+            "margin": 0.474
+          },
+          {
+            "filename": "frog_inatg_005.jpg",
+            "source": "inaturalist",
+            "true": "adf",
+            "pred": "neo",
+            "correct": false,
+            "margin": 0.464
+          },
+          {
+            "filename": "own_frog_002.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "margin": 0.117
+          },
+          {
+            "filename": "own_frog_038.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "neo",
+            "correct": false,
+            "margin": 0.282
+          },
+          {
+            "filename": "own_frog_049.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "margin": 0.001
+          },
+          {
+            "filename": "own_frog_057.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "neo",
+            "correct": false,
+            "margin": 0.563
+          },
+          {
+            "filename": "own_frog_058.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "margin": 0.046
+          },
+          {
+            "filename": "own_frog_061.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "margin": 0.769
+          },
+          {
+            "filename": "own_frog_069.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "margin": 0.077
+          },
+          {
+            "filename": "own_frog_071.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "neo",
+            "correct": false,
+            "margin": 0.663
+          },
+          {
+            "filename": "own_frog_079.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "neo",
+            "correct": false,
+            "margin": 0.454
+          },
+          {
+            "filename": "own_frog_082.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "neo",
+            "correct": false,
+            "margin": 0.248
+          },
+          {
+            "filename": "neo_inat_014.jpg",
+            "source": "inaturalist",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.992
+          },
+          {
+            "filename": "neo_inat_023.jpeg",
+            "source": "inaturalist",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.656
+          },
+          {
+            "filename": "neo_inat_024.jpg",
+            "source": "inaturalist",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.606
+          },
+          {
+            "filename": "neo_inat_025.jpg",
+            "source": "inaturalist",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.203
+          },
+          {
+            "filename": "neo_inatg_001.jpeg",
+            "source": "inaturalist",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.074
+          },
+          {
+            "filename": "neo_inatg_011.jpg",
+            "source": "inaturalist",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.581
+          },
+          {
+            "filename": "own_shrimp_013.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.471
+          },
+          {
+            "filename": "own_shrimp_034.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.404
+          },
+          {
+            "filename": "own_shrimp_038.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.461
+          },
+          {
+            "filename": "own_shrimp_042.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.813
+          },
+          {
+            "filename": "own_shrimp_050.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.376
+          },
+          {
+            "filename": "own_shrimp_053.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.79
+          },
+          {
+            "filename": "own_shrimp_055.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "adf",
+            "correct": false,
+            "margin": 0.941
+          },
+          {
+            "filename": "own_shrimp_069.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.247
+          },
+          {
+            "filename": "own_shrimp_071.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.847
+          },
+          {
+            "filename": "own_shrimp_074.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.252
+          },
+          {
+            "filename": "own_shrimp_076.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "adf",
+            "correct": false,
+            "margin": 0.653
+          },
+          {
+            "filename": "own_shrimp_079.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "adf",
+            "correct": false,
+            "margin": 0.196
+          },
+          {
+            "filename": "own_shrimp_086.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.494
+          },
+          {
+            "filename": "own_shrimp_097.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.994
+          },
+          {
+            "filename": "own_shrimp_102.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.647
+          },
+          {
+            "filename": "own_shrimp_106.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.08
+          },
+          {
+            "filename": "own_shrimp_108.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.468
+          },
+          {
+            "filename": "own_shrimp_118.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.224
+          },
+          {
+            "filename": "own_shrimp_143.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.473
+          },
+          {
+            "filename": "own_shrimp_144.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.606
+          },
+          {
+            "filename": "rf_neo_001.jpg",
+            "source": "roboflow",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.468
+          },
+          {
+            "filename": "rf_neo_007.jpg",
+            "source": "roboflow",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.196
+          },
+          {
+            "filename": "rf_neo_008.jpg",
+            "source": "roboflow",
+            "true": "neo",
+            "pred": "adf",
+            "correct": false,
+            "margin": 0.325
+          },
+          {
+            "filename": "rf_neo_022.jpg",
+            "source": "roboflow",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "margin": 0.827
+          }
+        ]
+      }
+    },
+    {
+      "id": "cnn",
+      "name": "ResNet-18 (fine-tuned)",
+      "kind": "deep model",
+      "status": "trained",
+      "config": {
+        "lr": 0.0003,
+        "epochs": 10,
+        "batch_size": 16,
+        "img_size": 224,
+        "pretrained": true,
+        "freeze_backbone": false,
+        "augment": true,
+        "color_jitter": true,
+        "class_weights": true,
+        "weight_decay": 0.0001,
+        "seed": 42,
+        "bestEpoch": 8
+      },
+      "val": {
+        "accuracy": 0.9565217391304348,
+        "macroF1": 0.9520833333333334
+      },
+      "test": {
+        "nImages": 45,
+        "accuracy": 0.9111111111111111,
+        "accuracyCI95": [
+          0.822,
+          0.978
+        ],
+        "macroF1": 0.9,
+        "top5": null,
+        "map": null,
+        "perClass": {
+          "adf": {
+            "precision": 0.867,
+            "recall": 0.867,
+            "f1": 0.867,
+            "support": 15
+          },
+          "neo": {
+            "precision": 0.933,
+            "recall": 0.933,
+            "f1": 0.933,
+            "support": 30
+          }
+        },
+        "confusion": [
+          [
+            13,
+            2
+          ],
+          [
+            2,
+            28
+          ]
+        ],
+        "predictions": [
+          {
+            "filename": "frog_inat_008.jpg",
+            "source": "inaturalist",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "confidence": 0.998
+          },
+          {
+            "filename": "frog_inat_014.jpeg",
+            "source": "inaturalist",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "frog_inat_014.jpg",
+            "source": "inaturalist",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "confidence": 0.991
+          },
+          {
+            "filename": "frog_inatg_003.jpg",
+            "source": "inaturalist",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "frog_inatg_005.jpg",
+            "source": "inaturalist",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "confidence": 0.996
+          },
+          {
+            "filename": "own_frog_002.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "neo",
+            "correct": false,
+            "confidence": 0.977
+          },
+          {
+            "filename": "own_frog_038.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "confidence": 0.788
+          },
+          {
+            "filename": "own_frog_049.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "confidence": 0.999
+          },
+          {
+            "filename": "own_frog_057.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "confidence": 0.843
+          },
+          {
+            "filename": "own_frog_058.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "own_frog_061.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "own_frog_069.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "own_frog_071.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "confidence": 0.857
+          },
+          {
+            "filename": "own_frog_079.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "adf",
+            "correct": true,
+            "confidence": 0.947
+          },
+          {
+            "filename": "own_frog_082.jpg",
+            "source": "personal",
+            "true": "adf",
+            "pred": "neo",
+            "correct": false,
+            "confidence": 0.595
+          },
+          {
+            "filename": "neo_inat_014.jpg",
+            "source": "inaturalist",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 0.998
+          },
+          {
+            "filename": "neo_inat_023.jpeg",
+            "source": "inaturalist",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 0.999
+          },
+          {
+            "filename": "neo_inat_024.jpg",
+            "source": "inaturalist",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 0.978
+          },
+          {
+            "filename": "neo_inat_025.jpg",
+            "source": "inaturalist",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 0.967
+          },
+          {
+            "filename": "neo_inatg_001.jpeg",
+            "source": "inaturalist",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 0.999
+          },
+          {
+            "filename": "neo_inatg_011.jpg",
+            "source": "inaturalist",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 0.935
+          },
+          {
+            "filename": "own_shrimp_013.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 0.999
+          },
+          {
+            "filename": "own_shrimp_034.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "own_shrimp_038.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "own_shrimp_042.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "own_shrimp_050.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 0.999
+          },
+          {
+            "filename": "own_shrimp_053.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 0.998
+          },
+          {
+            "filename": "own_shrimp_055.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 0.995
+          },
+          {
+            "filename": "own_shrimp_069.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "own_shrimp_071.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "own_shrimp_074.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 0.998
+          },
+          {
+            "filename": "own_shrimp_076.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "adf",
+            "correct": false,
+            "confidence": 0.924
+          },
+          {
+            "filename": "own_shrimp_079.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 0.797
+          },
+          {
+            "filename": "own_shrimp_086.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "own_shrimp_097.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "own_shrimp_102.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "own_shrimp_106.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "own_shrimp_108.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "own_shrimp_118.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "own_shrimp_143.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "adf",
+            "correct": false,
+            "confidence": 0.852
+          },
+          {
+            "filename": "own_shrimp_144.jpg",
+            "source": "personal",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 0.984
+          },
+          {
+            "filename": "rf_neo_001.jpg",
+            "source": "roboflow",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "rf_neo_007.jpg",
+            "source": "roboflow",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 1.0
+          },
+          {
+            "filename": "rf_neo_008.jpg",
+            "source": "roboflow",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 0.999
+          },
+          {
+            "filename": "rf_neo_022.jpg",
+            "source": "roboflow",
+            "true": "neo",
+            "pred": "neo",
+            "correct": true,
+            "confidence": 1.0
+          }
+        ]
+      }
+    }
+  ],
+  "tuning": {
+    "hog": {
+      "sweep": [
+        {
+          "kernel": "linear",
+          "C": 0.01,
+          "standardize": true,
+          "balanced": false,
+          "accuracy": 0.6739130434782609,
+          "macro_f1": 0.6068376068376069
+        },
+        {
+          "kernel": "linear",
+          "C": 0.1,
+          "standardize": true,
+          "balanced": false,
+          "accuracy": 0.6739130434782609,
+          "macro_f1": 0.6068376068376069
+        },
+        {
+          "kernel": "linear",
+          "C": 1.0,
+          "standardize": true,
+          "balanced": false,
+          "accuracy": 0.6739130434782609,
+          "macro_f1": 0.6068376068376069
+        },
+        {
+          "kernel": "linear",
+          "C": 10.0,
+          "standardize": true,
+          "balanced": false,
+          "accuracy": 0.6739130434782609,
+          "macro_f1": 0.6068376068376069
+        },
+        {
+          "kernel": "linear",
+          "C": 100.0,
+          "standardize": true,
+          "balanced": false,
+          "accuracy": 0.6739130434782609,
+          "macro_f1": 0.6068376068376069
+        },
+        {
+          "kernel": "rbf",
+          "C": 0.01,
+          "standardize": true,
+          "balanced": false,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.39473684210526316
+        },
+        {
+          "kernel": "rbf",
+          "C": 0.1,
+          "standardize": true,
+          "balanced": false,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.39473684210526316
+        },
+        {
+          "kernel": "rbf",
+          "C": 1.0,
+          "standardize": true,
+          "balanced": false,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.39473684210526316
+        },
+        {
+          "kernel": "rbf",
+          "C": 10.0,
+          "standardize": true,
+          "balanced": false,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.44744744744744747
+        },
+        {
+          "kernel": "rbf",
+          "C": 100.0,
+          "standardize": true,
+          "balanced": false,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.44744744744744747
+        },
+        {
+          "kernel": "linear",
+          "C": 0.01,
+          "standardize": false,
+          "balanced": false,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.5220779220779221
+        },
+        {
+          "kernel": "linear",
+          "C": 0.1,
+          "standardize": false,
+          "balanced": false,
+          "accuracy": 0.6956521739130435,
+          "macro_f1": 0.640625
+        },
+        {
+          "kernel": "linear",
+          "C": 1.0,
+          "standardize": false,
+          "balanced": false,
+          "accuracy": 0.6956521739130435,
+          "macro_f1": 0.640625
+        },
+        {
+          "kernel": "linear",
+          "C": 10.0,
+          "standardize": false,
+          "balanced": false,
+          "accuracy": 0.6956521739130435,
+          "macro_f1": 0.640625
+        },
+        {
+          "kernel": "linear",
+          "C": 100.0,
+          "standardize": false,
+          "balanced": false,
+          "accuracy": 0.6956521739130435,
+          "macro_f1": 0.640625
+        },
+        {
+          "kernel": "rbf",
+          "C": 0.01,
+          "standardize": false,
+          "balanced": false,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.39473684210526316
+        },
+        {
+          "kernel": "rbf",
+          "C": 0.1,
+          "standardize": false,
+          "balanced": false,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.39473684210526316
+        },
+        {
+          "kernel": "rbf",
+          "C": 1.0,
+          "standardize": false,
+          "balanced": false,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.39473684210526316
+        },
+        {
+          "kernel": "rbf",
+          "C": 10.0,
+          "standardize": false,
+          "balanced": false,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.44744744744744747
+        },
+        {
+          "kernel": "rbf",
+          "C": 100.0,
+          "standardize": false,
+          "balanced": false,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.44744744744744747
+        },
+        {
+          "kernel": "linear",
+          "C": 0.01,
+          "standardize": true,
+          "balanced": true,
+          "accuracy": 0.6739130434782609,
+          "macro_f1": 0.6068376068376069
+        },
+        {
+          "kernel": "linear",
+          "C": 0.1,
+          "standardize": true,
+          "balanced": true,
+          "accuracy": 0.6739130434782609,
+          "macro_f1": 0.6068376068376069
+        },
+        {
+          "kernel": "linear",
+          "C": 1.0,
+          "standardize": true,
+          "balanced": true,
+          "accuracy": 0.6739130434782609,
+          "macro_f1": 0.6068376068376069
+        },
+        {
+          "kernel": "linear",
+          "C": 10.0,
+          "standardize": true,
+          "balanced": true,
+          "accuracy": 0.6739130434782609,
+          "macro_f1": 0.6068376068376069
+        },
+        {
+          "kernel": "linear",
+          "C": 100.0,
+          "standardize": true,
+          "balanced": true,
+          "accuracy": 0.6739130434782609,
+          "macro_f1": 0.6068376068376069
+        },
+        {
+          "kernel": "rbf",
+          "C": 0.01,
+          "standardize": true,
+          "balanced": true,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.39473684210526316
+        },
+        {
+          "kernel": "rbf",
+          "C": 0.1,
+          "standardize": true,
+          "balanced": true,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.39473684210526316
+        },
+        {
+          "kernel": "rbf",
+          "C": 1.0,
+          "standardize": true,
+          "balanced": true,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.44744744744744747
+        },
+        {
+          "kernel": "rbf",
+          "C": 10.0,
+          "standardize": true,
+          "balanced": true,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.44744744744744747
+        },
+        {
+          "kernel": "rbf",
+          "C": 100.0,
+          "standardize": true,
+          "balanced": true,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.44744744744744747
+        },
+        {
+          "kernel": "linear",
+          "C": 0.01,
+          "standardize": false,
+          "balanced": true,
+          "accuracy": 0.717391304347826,
+          "macro_f1": 0.6592592592592592
+        },
+        {
+          "kernel": "linear",
+          "C": 0.1,
+          "standardize": false,
+          "balanced": true,
+          "accuracy": 0.6956521739130435,
+          "macro_f1": 0.640625
+        },
+        {
+          "kernel": "linear",
+          "C": 1.0,
+          "standardize": false,
+          "balanced": true,
+          "accuracy": 0.6956521739130435,
+          "macro_f1": 0.640625
+        },
+        {
+          "kernel": "linear",
+          "C": 10.0,
+          "standardize": false,
+          "balanced": true,
+          "accuracy": 0.6956521739130435,
+          "macro_f1": 0.640625
+        },
+        {
+          "kernel": "linear",
+          "C": 100.0,
+          "standardize": false,
+          "balanced": true,
+          "accuracy": 0.6956521739130435,
+          "macro_f1": 0.640625
+        },
+        {
+          "kernel": "rbf",
+          "C": 0.01,
+          "standardize": false,
+          "balanced": true,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.39473684210526316
+        },
+        {
+          "kernel": "rbf",
+          "C": 0.1,
+          "standardize": false,
+          "balanced": true,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.39473684210526316
+        },
+        {
+          "kernel": "rbf",
+          "C": 1.0,
+          "standardize": false,
+          "balanced": true,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.44744744744744747
+        },
+        {
+          "kernel": "rbf",
+          "C": 10.0,
+          "standardize": false,
+          "balanced": true,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.44744744744744747
+        },
+        {
+          "kernel": "rbf",
+          "C": 100.0,
+          "standardize": false,
+          "balanced": true,
+          "accuracy": 0.6521739130434783,
+          "macro_f1": 0.44744744744744747
+        }
+      ],
+      "cellSize": [
+        {
+          "pixels_per_cell": 4,
+          "dims": 34596,
+          "accuracy": 0.6956521739130435,
+          "macro_f1": 0.5818181818181818
+        },
+        {
+          "pixels_per_cell": 8,
+          "dims": 8100,
+          "accuracy": 0.717391304347826,
+          "macro_f1": 0.6592592592592592
+        },
+        {
+          "pixels_per_cell": 16,
+          "dims": 1764,
+          "accuracy": 0.6739130434782609,
+          "macro_f1": 0.5652173913043479
+        }
+      ],
+      "orientations": [
+        {
+          "orientations": 6,
+          "dims": 5400,
+          "accuracy": 0.6956521739130435,
+          "macro_f1": 0.6247086247086246
+        },
+        {
+          "orientations": 9,
+          "dims": 8100,
+          "accuracy": 0.717391304347826,
+          "macro_f1": 0.6592592592592592
+        },
+        {
+          "orientations": 12,
+          "dims": 10800,
+          "accuracy": 0.6956521739130435,
+          "macro_f1": 0.640625
+        }
+      ],
+      "learningCurve": [
+        {
+          "fraction": 0.2,
+          "n_train": 42,
+          "train_accuracy_mean": 1.0,
+          "val_macro_f1_mean": 0.5446398595670814,
+          "val_macro_f1_std": 0.06986297146819422,
+          "repeats": 5
+        },
+        {
+          "fraction": 0.4,
+          "n_train": 85,
+          "train_accuracy_mean": 0.9952941176470589,
+          "val_macro_f1_mean": 0.5742379475599393,
+          "val_macro_f1_std": 0.054766522040746037,
+          "repeats": 5
+        },
+        {
+          "fraction": 0.6,
+          "n_train": 126,
+          "train_accuracy_mean": 0.9952380952380953,
+          "val_macro_f1_mean": 0.5560759925860891,
+          "val_macro_f1_std": 0.040171466811342565,
+          "repeats": 5
+        },
+        {
+          "fraction": 0.8,
+          "n_train": 169,
+          "train_accuracy_mean": 0.9905325443786983,
+          "val_macro_f1_mean": 0.6015606729993254,
+          "val_macro_f1_std": 0.05597830248608686,
+          "repeats": 5
+        },
+        {
+          "fraction": 1.0,
+          "n_train": 211,
+          "train_accuracy_mean": 1.0,
+          "val_macro_f1_mean": 0.6592592592592592,
+          "val_macro_f1_std": 0.0,
+          "repeats": 1
+        }
+      ],
+      "balancedCheck": {
+        "unbalanced": {
+          "kernel": "linear",
+          "C": 0.1,
+          "standardize": false,
+          "macroF1": 0.640625
+        },
+        "balanced": {
+          "kernel": "linear",
+          "C": 0.01,
+          "standardize": false,
+          "macroF1": 0.6592592592592592
+        }
+      }
+    },
+    "cnn": {
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.42688963523408247,
+          "train_accuracy": 0.7677725118483413,
+          "val_loss": 1.3461356117876004,
+          "val_accuracy": 0.782608695652174,
+          "val_macro_f1": 0.7012987012987013
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.17168814763073673,
+          "train_accuracy": 0.919431279620853,
+          "val_loss": 0.6064925556597502,
+          "val_accuracy": 0.8478260869565217,
+          "val_macro_f1": 0.8385964912280701
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.2347273942418573,
+          "train_accuracy": 0.909952606635071,
+          "val_loss": 0.3754574967467267,
+          "val_accuracy": 0.8260869565217391,
+          "val_macro_f1": 0.8174603174603174
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.12682688630945205,
+          "train_accuracy": 0.9620853080568721,
+          "val_loss": 0.39882037950598676,
+          "val_accuracy": 0.8260869565217391,
+          "val_macro_f1": 0.8206627680311891
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.1074274429815305,
+          "train_accuracy": 0.95260663507109,
+          "val_loss": 0.27326004401497217,
+          "val_accuracy": 0.8913043478260869,
+          "val_macro_f1": 0.8847117794486214
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.16638684127991799,
+          "train_accuracy": 0.943127962085308,
+          "val_loss": 0.2022581819606864,
+          "val_accuracy": 0.9565217391304348,
+          "val_macro_f1": 0.9505376344086022
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.05824617365313367,
+          "train_accuracy": 0.981042654028436,
+          "val_loss": 0.2528317946454753,
+          "val_accuracy": 0.9347826086956522,
+          "val_macro_f1": 0.9270227392913801
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.05150777405189677,
+          "train_accuracy": 0.985781990521327,
+          "val_loss": 0.1973846004061077,
+          "val_accuracy": 0.9565217391304348,
+          "val_macro_f1": 0.9520833333333334
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.05584359981154943,
+          "train_accuracy": 0.9715639810426541,
+          "val_loss": 0.23118331380512402,
+          "val_accuracy": 0.9130434782608695,
+          "val_macro_f1": 0.9066937119675456
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.0493721221540547,
+          "train_accuracy": 0.981042654028436,
+          "val_loss": 0.20154546006866123,
+          "val_accuracy": 0.9347826086956522,
+          "val_macro_f1": 0.9270227392913801
+        }
+      ],
+      "bestEpoch": 8,
+      "lrSweep": [
+        {
+          "lr": 0.0001,
+          "valMacroF1": 0.9291217257318952,
+          "valAccuracy": 0.9347826086956522,
+          "bestEpoch": 2,
+          "selected": false
+        },
+        {
+          "lr": 0.0003,
+          "valMacroF1": 0.9520833333333334,
+          "valAccuracy": 0.9565217391304348,
+          "bestEpoch": 8,
+          "selected": true
+        },
+        {
+          "lr": 0.001,
+          "valMacroF1": 0.8516129032258064,
+          "valAccuracy": 0.8695652173913043,
+          "bestEpoch": 10,
+          "selected": false
+        }
+      ]
+    }
+  },
+  "ablation": [
+    {
+      "variant": "no_augmentation",
+      "change": "remove crop / flip / color jitter",
+      "valAccuracy": 0.9565217391304348,
+      "valMacroF1": 0.9505376344086022,
+      "testAccuracy": 0.8666666666666667,
+      "testMacroF1": 0.8377403846153846,
+      "deltaValF1": -0.0015456989247312203,
+      "deltaTestF1": -0.06225961538461544
+    },
+    {
+      "variant": "no_color_jitter",
+      "change": "keep crop + flip only",
+      "valAccuracy": 0.9347826086956522,
+      "valMacroF1": 0.9270227392913801,
+      "testAccuracy": 0.9555555555555556,
+      "testMacroF1": 0.9481566820276498,
+      "deltaValF1": -0.025060594041953266,
+      "deltaTestF1": 0.04815668202764978
+    },
+    {
+      "variant": "frozen_backbone",
+      "change": "train the final layer only",
+      "valAccuracy": 0.6956521739130435,
+      "valMacroF1": 0.6247086247086246,
+      "testAccuracy": 0.6,
+      "testMacroF1": 0.5132211538461539,
+      "deltaValF1": -0.32737470862470874,
+      "deltaTestF1": -0.38677884615384617
+    },
+    {
+      "variant": "from_scratch",
+      "change": "random init instead of ImageNet weights",
+      "valAccuracy": 0.6956521739130435,
+      "valMacroF1": 0.6645833333333333,
+      "testAccuracy": 0.7555555555555555,
+      "testMacroF1": 0.7201808931599774,
+      "deltaValF1": -0.2875000000000001,
+      "deltaTestF1": -0.17981910684002267
+    },
+    {
+      "variant": "smaller_input",
+      "change": "112 px input instead of 224 px",
+      "valAccuracy": 0.8695652173913043,
+      "valMacroF1": 0.8516129032258064,
+      "testAccuracy": 0.9333333333333333,
+      "testMacroF1": 0.9282296650717703,
+      "deltaValF1": -0.10047043010752699,
+      "deltaTestF1": 0.02822966507177027
+    },
+    {
+      "variant": "no_class_weights",
+      "change": "plain cross-entropy, no class weights",
+      "valAccuracy": 0.9130434782608695,
+      "valMacroF1": 0.9010752688172043,
+      "testAccuracy": 0.9111111111111111,
+      "testMacroF1": 0.8963133640552995,
+      "deltaValF1": -0.05100806451612905,
+      "deltaTestF1": -0.0036866359447005337
+    }
+  ],
+  "comparison": [
+    {
+      "filename": "frog_inat_008.jpg",
+      "source": "inaturalist",
+      "true": "adf",
+      "hogPred": "neo",
+      "hogCorrect": false,
+      "hogMargin": 0.716,
+      "cnnPred": "adf",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.998
+    },
+    {
+      "filename": "frog_inat_014.jpeg",
+      "source": "inaturalist",
+      "true": "adf",
+      "hogPred": "neo",
+      "hogCorrect": false,
+      "hogMargin": 0.049,
+      "cnnPred": "adf",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "frog_inat_014.jpg",
+      "source": "inaturalist",
+      "true": "adf",
+      "hogPred": "neo",
+      "hogCorrect": false,
+      "hogMargin": 0.502,
+      "cnnPred": "adf",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.991
+    },
+    {
+      "filename": "frog_inatg_003.jpg",
+      "source": "inaturalist",
+      "true": "adf",
+      "hogPred": "neo",
+      "hogCorrect": false,
+      "hogMargin": 0.474,
+      "cnnPred": "adf",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "frog_inatg_005.jpg",
+      "source": "inaturalist",
+      "true": "adf",
+      "hogPred": "neo",
+      "hogCorrect": false,
+      "hogMargin": 0.464,
+      "cnnPred": "adf",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.996
+    },
+    {
+      "filename": "own_frog_002.jpg",
+      "source": "personal",
+      "true": "adf",
+      "hogPred": "adf",
+      "hogCorrect": true,
+      "hogMargin": 0.117,
+      "cnnPred": "neo",
+      "cnnCorrect": false,
+      "cnnConfidence": 0.977
+    },
+    {
+      "filename": "own_frog_038.jpg",
+      "source": "personal",
+      "true": "adf",
+      "hogPred": "neo",
+      "hogCorrect": false,
+      "hogMargin": 0.282,
+      "cnnPred": "adf",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.788
+    },
+    {
+      "filename": "own_frog_049.jpg",
+      "source": "personal",
+      "true": "adf",
+      "hogPred": "adf",
+      "hogCorrect": true,
+      "hogMargin": 0.001,
+      "cnnPred": "adf",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.999
+    },
+    {
+      "filename": "own_frog_057.jpg",
+      "source": "personal",
+      "true": "adf",
+      "hogPred": "neo",
+      "hogCorrect": false,
+      "hogMargin": 0.563,
+      "cnnPred": "adf",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.843
+    },
+    {
+      "filename": "own_frog_058.jpg",
+      "source": "personal",
+      "true": "adf",
+      "hogPred": "adf",
+      "hogCorrect": true,
+      "hogMargin": 0.046,
+      "cnnPred": "adf",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "own_frog_061.jpg",
+      "source": "personal",
+      "true": "adf",
+      "hogPred": "adf",
+      "hogCorrect": true,
+      "hogMargin": 0.769,
+      "cnnPred": "adf",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "own_frog_069.jpg",
+      "source": "personal",
+      "true": "adf",
+      "hogPred": "adf",
+      "hogCorrect": true,
+      "hogMargin": 0.077,
+      "cnnPred": "adf",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "own_frog_071.jpg",
+      "source": "personal",
+      "true": "adf",
+      "hogPred": "neo",
+      "hogCorrect": false,
+      "hogMargin": 0.663,
+      "cnnPred": "adf",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.857
+    },
+    {
+      "filename": "own_frog_079.jpg",
+      "source": "personal",
+      "true": "adf",
+      "hogPred": "neo",
+      "hogCorrect": false,
+      "hogMargin": 0.454,
+      "cnnPred": "adf",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.947
+    },
+    {
+      "filename": "own_frog_082.jpg",
+      "source": "personal",
+      "true": "adf",
+      "hogPred": "neo",
+      "hogCorrect": false,
+      "hogMargin": 0.248,
+      "cnnPred": "neo",
+      "cnnCorrect": false,
+      "cnnConfidence": 0.595
+    },
+    {
+      "filename": "neo_inat_014.jpg",
+      "source": "inaturalist",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.992,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.998
+    },
+    {
+      "filename": "neo_inat_023.jpeg",
+      "source": "inaturalist",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.656,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.999
+    },
+    {
+      "filename": "neo_inat_024.jpg",
+      "source": "inaturalist",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.606,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.978
+    },
+    {
+      "filename": "neo_inat_025.jpg",
+      "source": "inaturalist",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.203,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.967
+    },
+    {
+      "filename": "neo_inatg_001.jpeg",
+      "source": "inaturalist",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.074,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.999
+    },
+    {
+      "filename": "neo_inatg_011.jpg",
+      "source": "inaturalist",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.581,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.935
+    },
+    {
+      "filename": "own_shrimp_013.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.471,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.999
+    },
+    {
+      "filename": "own_shrimp_034.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.404,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "own_shrimp_038.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.461,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "own_shrimp_042.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.813,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "own_shrimp_050.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.376,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.999
+    },
+    {
+      "filename": "own_shrimp_053.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.79,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.998
+    },
+    {
+      "filename": "own_shrimp_055.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "adf",
+      "hogCorrect": false,
+      "hogMargin": 0.941,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.995
+    },
+    {
+      "filename": "own_shrimp_069.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.247,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "own_shrimp_071.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.847,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "own_shrimp_074.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.252,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.998
+    },
+    {
+      "filename": "own_shrimp_076.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "adf",
+      "hogCorrect": false,
+      "hogMargin": 0.653,
+      "cnnPred": "adf",
+      "cnnCorrect": false,
+      "cnnConfidence": 0.924
+    },
+    {
+      "filename": "own_shrimp_079.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "adf",
+      "hogCorrect": false,
+      "hogMargin": 0.196,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.797
+    },
+    {
+      "filename": "own_shrimp_086.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.494,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "own_shrimp_097.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.994,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "own_shrimp_102.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.647,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "own_shrimp_106.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.08,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "own_shrimp_108.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.468,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "own_shrimp_118.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.224,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "own_shrimp_143.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.473,
+      "cnnPred": "adf",
+      "cnnCorrect": false,
+      "cnnConfidence": 0.852
+    },
+    {
+      "filename": "own_shrimp_144.jpg",
+      "source": "personal",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.606,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.984
+    },
+    {
+      "filename": "rf_neo_001.jpg",
+      "source": "roboflow",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.468,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "rf_neo_007.jpg",
+      "source": "roboflow",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.196,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    },
+    {
+      "filename": "rf_neo_008.jpg",
+      "source": "roboflow",
+      "true": "neo",
+      "hogPred": "adf",
+      "hogCorrect": false,
+      "hogMargin": 0.325,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 0.999
+    },
+    {
+      "filename": "rf_neo_022.jpg",
+      "source": "roboflow",
+      "true": "neo",
+      "hogPred": "neo",
+      "hogCorrect": true,
+      "hogMargin": 0.827,
+      "cnnPred": "neo",
+      "cnnCorrect": true,
+      "cnnConfidence": 1.0
+    }
+  ],
+  "examples": [
+    {
+      "category": "both_wrong",
+      "file": "examples/own_frog_082.jpg",
+      "filename": "own_frog_082.jpg",
+      "true": "adf",
+      "hogPred": "neo",
+      "cnnPred": "neo"
+    },
+    {
+      "category": "both_wrong",
+      "file": "examples/own_shrimp_076.jpg",
+      "filename": "own_shrimp_076.jpg",
+      "true": "neo",
+      "hogPred": "adf",
+      "cnnPred": "adf"
+    },
+    {
+      "category": "hog_only_wrong",
+      "file": "examples/own_frog_038.jpg",
+      "filename": "own_frog_038.jpg",
+      "true": "adf",
+      "hogPred": "neo",
+      "cnnPred": "adf"
+    },
+    {
+      "category": "hog_only_wrong",
+      "file": "examples/own_shrimp_055.jpg",
+      "filename": "own_shrimp_055.jpg",
+      "true": "neo",
+      "hogPred": "adf",
+      "cnnPred": "neo"
+    },
+    {
+      "category": "cnn_only_wrong",
+      "file": "examples/own_frog_002.jpg",
+      "filename": "own_frog_002.jpg",
+      "true": "adf",
+      "hogPred": "adf",
+      "cnnPred": "neo"
+    },
+    {
+      "category": "cnn_only_wrong",
+      "file": "examples/own_shrimp_143.jpg",
+      "filename": "own_shrimp_143.jpg",
+      "true": "neo",
+      "hogPred": "neo",
+      "cnnPred": "adf"
+    },
+    {
+      "category": "both_right",
+      "file": "examples/own_frog_049.jpg",
+      "filename": "own_frog_049.jpg",
+      "true": "adf",
+      "hogPred": "adf",
+      "cnnPred": "adf"
+    },
+    {
+      "category": "both_right",
+      "file": "examples/own_shrimp_013.jpg",
+      "filename": "own_shrimp_013.jpg",
+      "true": "neo",
+      "hogPred": "neo",
+      "cnnPred": "neo"
+    }
+  ]
+}

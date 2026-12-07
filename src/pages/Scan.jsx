@@ -1,90 +1,128 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import TankArt from "../components/TankArt.jsx";
-import { models, resolveDetection, sampleScans } from "../data/content.js";
-import { assetUrl, photoCaption, scanPhotos } from "../data/guidePhotos.js";
+import { resolveDetection } from "../data/content.js";
 import { classifyImage, warmupCnn } from "../lib/cnnInfer.js";
+
+const GALLERY_BASE = `${import.meta.env.BASE_URL}scan-gallery`;
 
 export default function Scan() {
   const inputRef = useRef(null);
-  const [sampleId, setSampleId] = useState("skittles");
-  const [modelId, setModelId] = useState("cnn");
   const [phase, setPhase] = useState("ready");
-  const [activeIndex, setActiveIndex] = useState(0);
   const [uploadUrl, setUploadUrl] = useState("");
   const [uploadFile, setUploadFile] = useState(null);
+  const [galleryId, setGalleryId] = useState("");
   const [hot, setHot] = useState(false);
   const [liveDets, setLiveDets] = useState(null);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
+  const [gallery, setGallery] = useState([]);
+  const [galleryFilter, setGalleryFilter] = useState("all");
 
-  const sample = sampleScans.find((s) => s.id === sampleId) || sampleScans[0];
-  const samplePhoto = scanPhotos[sample.id];
-  const stagedDetections = useMemo(() => {
-    const raw = sample.detections[modelId] || [];
-    return raw.map(resolveDetection);
-  }, [sample, modelId]);
-
-  const detections = liveDets ?? stagedDetections;
-  const active = detections[activeIndex] || detections[0];
-  const liveCnn = modelId === "cnn" && Boolean(uploadFile);
+  const active = liveDets?.[0];
+  const filteredGallery =
+    galleryFilter === "all" ? gallery : gallery.filter((g) => g.source === galleryFilter);
 
   useEffect(() => {
     warmupCnn();
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${GALLERY_BASE}/manifest.json`)
+      .then((r) => {
+        if (!r.ok) throw new Error(`gallery HTTP ${r.status}`);
+        return r.json();
+      })
+      .then((data) => {
+        if (!cancelled) setGallery(Array.isArray(data.images) ? data.images : []);
+      })
+      .catch(() => {
+        if (!cancelled) setGallery([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   async function runIdentify() {
     setError("");
-    setActiveIndex(0);
-
-    if (modelId === "cnn" && uploadFile) {
-      setPhase("analyzing");
-      setStatus("Loading the ResNet-18 ONNX model…");
-      try {
-        const pred = await classifyImage(uploadFile);
-        setStatus("");
-        const det = resolveDetection({
-          slug: pred.slug,
-          conf: pred.confidence,
-          box: [8, 8, 84, 84],
-          live: true,
-        });
-        det.probs = pred.probs;
-        setLiveDets([det]);
-        setPhase("results");
-      } catch (err) {
-        setPhase("ready");
-        setStatus("");
-        setError(err?.message || String(err));
-      }
+    if (!uploadFile && !galleryId) {
+      setError("Upload a photo or pick one from the held-out gallery.");
       return;
     }
-
-    setLiveDets(null);
     setPhase("analyzing");
-    window.setTimeout(() => setPhase("results"), 900);
-  }
-
-  function chooseSample(id) {
-    setSampleId(id);
-    setUploadUrl("");
-    setUploadFile(null);
-    setLiveDets(null);
-    setError("");
-    setPhase("ready");
-    setActiveIndex(0);
+    setStatus("Loading the ResNet-18 ONNX model…");
+    try {
+      const source = uploadFile || `${GALLERY_BASE}/${galleryId}`;
+      const pred = await classifyImage(source);
+      setStatus("");
+      const det = resolveDetection({
+        slug: pred.slug,
+        conf: pred.confidence,
+        box: [8, 8, 84, 84],
+        live: true,
+      });
+      det.probs = pred.probs;
+      det.top = pred.top;
+      setLiveDets([det]);
+      setPhase("results");
+    } catch (err) {
+      setPhase("ready");
+      setStatus("");
+      setError(err?.message || String(err));
+    }
   }
 
   function onFile(file) {
     if (!file) return;
     const url = URL.createObjectURL(file);
-    setUploadUrl(url);
+    setUploadUrl((prev) => {
+      if (prev?.startsWith("blob:")) URL.revokeObjectURL(prev);
+      return url;
+    });
     setUploadFile(file);
+    setGalleryId("");
     setLiveDets(null);
     setError("");
-    setSampleId("skittles");
     setPhase("ready");
   }
+
+  function pickGallery(item) {
+    setUploadUrl((prev) => {
+      if (prev?.startsWith("blob:")) URL.revokeObjectURL(prev);
+      return `${GALLERY_BASE}/${item.id}`;
+    });
+    setUploadFile(null);
+    setGalleryId(item.id);
+    setLiveDets(null);
+    setError("");
+    setPhase("ready");
+    if (inputRef.current) inputRef.current.value = "";
+  }
+
+  function clearUpload() {
+    setUploadUrl((prev) => {
+      if (prev?.startsWith("blob:")) URL.revokeObjectURL(prev);
+      return "";
+    });
+    setUploadFile(null);
+    setGalleryId("");
+    setLiveDets(null);
+    setError("");
+    setPhase("ready");
+    if (inputRef.current) inputRef.current.value = "";
+  }
+
+  const canRun = Boolean(uploadFile || galleryId);
+  const caption = uploadUrl
+    ? liveDets
+      ? galleryId
+        ? `Gallery · ${galleryId} · live ONNX`
+        : "Your upload · live multi-class ResNet-18 ONNX"
+      : galleryId
+        ? `Gallery · ${galleryId} · ready`
+        : "Your upload · ready to identify"
+    : "No photo yet";
 
   return (
     <main className="page">
@@ -92,41 +130,19 @@ export default function Scan() {
         <div className="kicker">identify</div>
         <div className="split-head">
           <h2>Scan a tank photo.</h2>
-          <span className={`chip quiet ${liveCnn ? "tag-partial" : ""}`}>
-            {liveCnn ? "CNN · live ONNX" : "prototype · staged when no upload"}
-          </span>
+          <span className="chip quiet tag-partial">CNN · live ONNX</span>
         </div>
         <p>
-          Upload a photo and run the CNN for a live ResNet-18 prediction (frog vs
-          shrimp). Sample tanks and HOG / YOLO still use staged detections so the
-          flow can be clicked without a photo.
+          Upload a photo or pick a <strong>held-out gallery</strong> image (not used in training —
+          yours and partner web photos). Then open a <strong>standalone care guide</strong>. Ideal
+          input is one centered animal. Classical vs deep comparison lives on the{" "}
+          <Link to="/lab">Lab</Link> page.
         </p>
-
-        <div className="tabs">
-          {models.map((m) => (
-            <button
-              key={m.id}
-              className={`chip ${modelId === m.id ? "active" : ""}`}
-              onClick={() => {
-                setModelId(m.id);
-                setLiveDets(null);
-                setActiveIndex(0);
-                setPhase("ready");
-                setError("");
-              }}
-            >
-              {m.name}
-            </button>
-          ))}
-        </div>
-        <p className="tiny muted">{models.find((m) => m.id === modelId)?.blurb}</p>
-        {modelId === "cnn" && !uploadFile && (
-          <p className="tiny muted">
-            Upload a photo to run the real ONNX model. Without an upload, the CNN
-            tab shows staged sample results.
+        {error && (
+          <p className="tiny" style={{ color: "var(--blush)" }}>
+            {error}
           </p>
         )}
-        {error && <p className="tiny" style={{ color: "var(--blush)" }}>{error}</p>}
 
         <div className="scan-layout">
           <section className="card">
@@ -142,54 +158,60 @@ export default function Scan() {
               <>
                 <div className="preview-wrap">
                   {uploadUrl ? (
-                    <img src={uploadUrl} alt="Uploaded tank" />
-                  ) : samplePhoto ? (
-                    <img src={assetUrl(samplePhoto.file)} alt={samplePhoto.alt} />
+                    <img src={uploadUrl} alt="Selected tank" />
                   ) : (
-                    <div className="tank-fill">
-                      <TankArt variant={sample.art} />
+                    <div
+                      className={`dropzone ${hot ? "hot" : ""}`}
+                      style={{ minHeight: 260, border: "none", borderRadius: 0 }}
+                      onClick={() => inputRef.current?.click()}
+                      onDragOver={(e) => {
+                        e.preventDefault();
+                        setHot(true);
+                      }}
+                      onDragLeave={() => setHot(false)}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        setHot(false);
+                        onFile(e.dataTransfer.files?.[0]);
+                      }}
+                    >
+                      <div>
+                        <div className="kicker">drop a photo</div>
+                        <p className="tiny">jpg, png · one centered animal works best</p>
+                      </div>
                     </div>
                   )}
                   {phase === "results" &&
-                    detections.map((det, i) => (
-                      <button
+                    liveDets?.map((det, i) => (
+                      <div
                         key={`${det.slug}-${i}`}
-                        className={`bbox ${det.limited ? "limited" : ""} ${
-                          i === activeIndex ? "active" : ""
-                        }`}
+                        className={`bbox ${det.limited ? "limited" : ""} active`}
                         style={{
                           left: `${det.box[0]}%`,
                           top: `${det.box[1]}%`,
                           width: `${det.box[2]}%`,
                           height: `${det.box[3]}%`,
                         }}
-                        onClick={() => setActiveIndex(i)}
                       >
                         <span>
                           {det.animal.commonName} {Math.round(det.conf * 100)}%
                         </span>
-                      </button>
+                      </div>
                     ))}
                 </div>
-                <p className="caption">
-                  {uploadUrl
-                    ? liveDets
-                      ? "Your upload · live ResNet-18 ONNX"
-                      : "Your upload"
-                    : samplePhoto
-                      ? `${sample.note} · ${photoCaption(samplePhoto)}`
-                      : sample.note}
-                </p>
-                <div className="row left" style={{ marginTop: "0.8rem" }}>
-                  <button className="btn" onClick={runIdentify}>
+                <p className="caption">{caption}</p>
+                <div className="row left" style={{ marginTop: "0.8rem", flexWrap: "wrap", gap: "0.5rem" }}>
+                  <button className="btn" onClick={runIdentify} disabled={!canRun}>
                     Run identification
                   </button>
-                  <button
-                    className="btn ghost"
-                    onClick={() => inputRef.current?.click()}
-                  >
-                    Upload a photo
+                  <button className="btn ghost" onClick={() => inputRef.current?.click()}>
+                    {canRun ? "Upload instead" : "Upload a photo"}
                   </button>
+                  {canRun && (
+                    <button className="btn ghost" onClick={clearUpload}>
+                      Clear
+                    </button>
+                  )}
                 </div>
                 <input
                   ref={inputRef}
@@ -198,79 +220,58 @@ export default function Scan() {
                   hidden
                   onChange={(e) => onFile(e.target.files?.[0])}
                 />
-                <div
-                  className={`dropzone ${hot ? "hot" : ""}`}
-                  style={{ marginTop: "1rem", minHeight: 120 }}
-                  onClick={() => inputRef.current?.click()}
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    setHot(true);
-                  }}
-                  onDragLeave={() => setHot(false)}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    setHot(false);
-                    onFile(e.dataTransfer.files?.[0]);
-                  }}
-                >
-                  <div>
-                    <div className="kicker">or drop a file here</div>
-                    <p className="tiny">jpg, png · one frame · frog or shrimp</p>
-                  </div>
-                </div>
               </>
             )}
           </section>
 
           <aside className="card">
-            <div className="kicker">sample tanks</div>
-            <div className="det-list" style={{ marginBottom: "1rem" }}>
-              {sampleScans.map((s) => (
-                <button
-                  key={s.id}
-                  className={`det-item ${sampleId === s.id && !uploadUrl ? "active" : ""}`}
-                  onClick={() => chooseSample(s.id)}
-                >
-                  <b>{s.title}</b>
-                  <div className="tiny muted">{s.caption}</div>
-                </button>
-              ))}
-            </div>
-
-            {phase === "results" ? (
+            {phase === "results" && active ? (
               <>
-                <div className="kicker">{liveDets ? "live prediction" : "detections"}</div>
+                <div className="kicker">live prediction</div>
                 <div className="det-list">
-                  {detections.map((det, i) => (
-                    <button
-                      key={`${det.slug}-${i}`}
-                      className={`det-item ${i === activeIndex ? "active" : ""}`}
-                      onClick={() => setActiveIndex(i)}
-                    >
-                      <b>{det.animal.commonName}</b>
-                      <div className="tiny muted">
-                        {Math.round(det.conf * 100)}% · {det.animal.scientificName}
-                        {det.live ? " · ONNX" : ""}
-                        {det.limited ? " · limited class" : ""}
-                        {det.falsePositive ? " · likely false positive" : ""}
-                      </div>
-                    </button>
-                  ))}
+                  <div className="det-item active">
+                    <b>{active.animal.commonName}</b>
+                    <div className="tiny muted">
+                      {Math.round(active.conf * 100)}% · {active.animal.scientificName} · ONNX
+                    </div>
+                  </div>
                 </div>
-                {liveDets?.[0]?.probs && (
-                  <p className="tiny muted" style={{ marginTop: "0.75rem" }}>
-                    Frog {Math.round(liveDets[0].probs.adf * 100)}% · Shrimp{" "}
-                    {Math.round(liveDets[0].probs.neo * 100)}%
-                  </p>
+                {active.top && (
+                  <ul className="tiny muted" style={{ marginTop: "0.75rem", paddingLeft: "1.1rem" }}>
+                    {active.top.slice(0, 5).map((t) => (
+                      <li key={t.classId}>
+                        {t.label} {Math.round(t.confidence * 100)}%
+                      </li>
+                    ))}
+                  </ul>
                 )}
-                {active?.animal?.slug && active.animal.group !== "microfauna" ? (
-                  <Link
-                    className="btn"
-                    style={{ marginTop: "1rem", width: "100%" }}
-                    to={`/guides/${active.animal.slug}`}
-                  >
-                    Open {active.animal.commonName} guide
-                  </Link>
+                {active.animal?.slug && active.animal.group !== "microfauna" ? (
+                  <>
+                    <Link
+                      className="btn"
+                      style={{ marginTop: "1rem", width: "100%" }}
+                      to={`/guides/${active.animal.slug}`}
+                    >
+                      Open {active.animal.commonName} care guide
+                    </Link>
+                    <a
+                      className="btn ghost"
+                      style={{
+                        marginTop: "0.55rem",
+                        width: "100%",
+                        display: "inline-block",
+                        textAlign: "center",
+                      }}
+                      href={`#/guides/${active.animal.slug}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Open guide in new tab
+                    </a>
+                    <p className="tiny muted" style={{ marginTop: "0.55rem" }}>
+                      Care guides are standalone pages — leave Scan to read them.
+                    </p>
+                  </>
                 ) : (
                   <Link
                     className="btn ghost"
@@ -282,13 +283,82 @@ export default function Scan() {
                 )}
               </>
             ) : (
-              <p className="tiny muted">
-                Results land here after you run a method. Upload + CNN uses the
-                real model; everything else is staged.
-              </p>
+              <>
+                <div className="kicker">what happens</div>
+                <p className="tiny muted">
+                  1. Upload or pick a held-out gallery photo.
+                  <br />
+                  2. Run identification (multi-class ResNet ONNX).
+                  <br />
+                  3. Open the matching care guide as its own page.
+                </p>
+              </>
             )}
           </aside>
         </div>
+
+        <section className="card scan-gallery-panel">
+          <div className="split-head">
+            <div>
+              <div className="kicker">held-out gallery</div>
+              <h3 style={{ margin: "0.2rem 0 0" }}>Choose a test photo</h3>
+            </div>
+            <span className="chip quiet">not in training</span>
+          </div>
+          <p className="tiny muted">
+            Yours go in <code>mine/</code>; partner web / real photos in <code>partner/</code>. Empty
+            until you add files + list them in <code>public/scan-gallery/manifest.json</code>.
+          </p>
+          <div className="tabs" style={{ marginBottom: "0.7rem" }}>
+            {[
+              { id: "all", label: `All (${gallery.length})` },
+              {
+                id: "mine",
+                label: `Mine (${gallery.filter((g) => g.source === "mine").length})`,
+              },
+              {
+                id: "partner",
+                label: `Partner (${gallery.filter((g) => g.source === "partner").length})`,
+              },
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                className={`chip quiet ${galleryFilter === t.id ? "active" : ""}`}
+                onClick={() => setGalleryFilter(t.id)}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+          {filteredGallery.length === 0 ? (
+            <div className="scan-gallery-empty">
+              <div className="kicker">gallery empty</div>
+              <p className="tiny muted">
+                Drop held-out jpgs into <code>public/scan-gallery/mine/</code> or{" "}
+                <code>partner/</code>, then add entries to the manifest. They will show up here for
+                one-click Scan tests.
+              </p>
+            </div>
+          ) : (
+            <div className="scan-gallery-grid">
+              {filteredGallery.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`scan-gallery-thumb ${galleryId === item.id ? "active" : ""}`}
+                  onClick={() => pickGallery(item)}
+                >
+                  <img src={`${GALLERY_BASE}/${item.id}`} alt={item.caption || item.id} loading="lazy" />
+                  <span>
+                    <b>{item.source === "partner" ? "Partner" : "Mine"}</b>
+                    <em>{item.caption || item.id.split("/").pop()}</em>
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
       </div>
     </main>
   );

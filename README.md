@@ -9,6 +9,14 @@ Phase 1 compares a classical baseline (HOG + SVM) with a fine-tuned ResNet-18 on
 Neocaridina shrimp photos. The Lab page shows the real results. The Scan page still uses staged sample
 detections on licensed sample photos, and the care-guide text is draft copy. Care-guide, Home, Scan,
 and Microfauna photographs are credited in `public/guides/CREDITS.md`.
+A CS 559 project: **detect which aquarium species are in a photo, then open a standalone ethical care guide.**
+The site is a React app; models are trained by the Python scripts in `ml/`.
+
+Product decisions and clarifications: [`docs/PRODUCT.md`](docs/PRODUCT.md). Checklist: [`TODO.md`](TODO.md).
+
+**Phase 1 (done, Lab history):** classical HOG + SVM vs fine-tuned ResNet-18 on African dwarf frog vs
+Neocaridina (image classification). **Live Scan** uses the multi-class crop ResNet ONNX (species ID →
+standalone care guide), not frog-vs-shrimp-only. Care-guide text is draft.
 
 ## Website
 
@@ -22,9 +30,11 @@ Opens at [http://localhost:5173](http://localhost:5173). Results on the Lab page
 you upload a photo (frog vs shrimp; ~11 MB int8 under `public/models/`). Client routes use a hash
 (`#/scan`, `#/lab`) so they work on GitHub Pages.
 
-When the dev server is running, a **Label** link appears in the nav. It opens a tool for drawing bounding boxes
-around animals. Boxes save to `ml/labels/boxes.json`. The tool works only on your own computer (the save API
-accepts local requests only) and is not part of the production build.
+The **Label** page is always in the nav. Locally (`npm run dev`) it is the editable box tool and saves to
+`ml/labels/boxes.json` (gitignored; save API is localhost-only). On the live site `/label` is an **interactive
+demo** of a published snapshot under `public/label-showcase/` (your labeled frames + Adelina’s). Try the
+controls there — changes stay in the browser tab only. Refresh the snapshot after labeling with
+`npm run export:label-showcase`, then commit and push so presentations show the latest boxes.
 
 ### GitHub Pages
 

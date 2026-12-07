@@ -1,0 +1,37 @@
+{
+  "seed": 42,
+  "near_dup_hamming": 5,
+  "target_fractions": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "total_images": 302,
+  "per_class_per_split": {
+    "adf": {
+      "train": 72,
+      "val": 16,
+      "test": 15
+    },
+    "neo": {
+      "train": 139,
+      "val": 30,
+      "test": 30
+    }
+  },
+  "per_class_sources": {
+    "adf": {
+      "inaturalist": 18,
+      "personal": 85
+    },
+    "neo": {
+      "inaturalist": 27,
+      "personal": 147,
+      "roboflow": 25
+    }
+  },
+  "groups": 244,
+  "images_in_multi_image_groups": 84,
+  "largest_group": 10,
+  "skipped_files": []
+}

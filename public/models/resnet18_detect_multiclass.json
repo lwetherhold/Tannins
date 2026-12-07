@@ -1,0 +1,61 @@
+{
+  "file": "resnet18_detect_multiclass_int8.onnx",
+  "fp32File": "resnet18_detect_multiclass.onnx",
+  "checkpoint": "detect_cnn",
+  "classes": [
+    "african_dwarf_frog",
+    "betta",
+    "endler_guppy",
+    "female_guppy",
+    "golden_tetra",
+    "kuhli_loach",
+    "male_guppy",
+    "neocaridina",
+    "neon_tetra",
+    "platy",
+    "zebra_danio"
+  ],
+  "labels": {
+    "african_dwarf_frog": "African dwarf frog",
+    "betta": "Betta",
+    "endler_guppy": "Endler guppy",
+    "female_guppy": "Female guppy",
+    "golden_tetra": "Golden tetra",
+    "kuhli_loach": "Kuhli loach",
+    "male_guppy": "Dumbo guppy",
+    "neocaridina": "Neocaridina shrimp",
+    "neon_tetra": "Neon tetra",
+    "platy": "Platy",
+    "zebra_danio": "Zebra danio"
+  },
+  "slugs": {
+    "african_dwarf_frog": "african-dwarf-frog",
+    "betta": "betta",
+    "endler_guppy": "endler-guppy",
+    "female_guppy": "guppy",
+    "golden_tetra": "golden-tetra",
+    "kuhli_loach": "kuhli-loach",
+    "male_guppy": "guppy",
+    "neocaridina": "neocaridina",
+    "neon_tetra": "neon-tetra",
+    "platy": "platy",
+    "zebra_danio": "danio"
+  },
+  "imgSize": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "seed": 42,
+  "inputName": "input",
+  "outputName": "logits",
+  "task": "multi-class species ID on a tank/animal photo (best used on a centered animal / crop)",
+  "note": "Softmax over classifierId classes from the detection-crop ResNet. Whole-frame upload is a practical demo until a full detector ships; ideal input is one centered individual.",
+  "taxonomyFile": "src/data/labelClasses.json"
+}

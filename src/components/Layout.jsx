@@ -7,10 +7,10 @@ const links = [
   { to: "/guides", label: "Care guides" },
   { to: "/microfauna", label: "Microfauna" },
   { to: "/lab", label: "Lab" },
+  { to: "/submit", label: "Submit" },
   { to: "/checkin", label: "Check-in" },
   { to: "/about", label: "About" },
-  // Box-labeling tool: only exists while the local dev server runs.
-  ...(import.meta.env.DEV ? [{ to: "/label", label: "Label" }] : []),
+  { to: "/label", label: "Label" },
 ];
 
 function Scene() {
@@ -84,8 +84,9 @@ export default function Layout() {
           <div>
             <div className="wordmark">tannins</div>
             <p className="tiny">
-              Prototype. Lab results are real. Scan CNN runs live ONNX on uploads (frog vs shrimp); samples and HOG/YOLO stay staged. Care text is a
-              draft for layout, to be sourced from ethical guides.
+              Prototype. Lab results are real. Scan runs multi-class ResNet ONNX on
+              uploads → standalone care guide. Care text is a draft for layout, to be
+              sourced from ethical guides.
             </p>
           </div>
           <p className="tiny muted">

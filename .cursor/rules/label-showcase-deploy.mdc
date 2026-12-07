@@ -1,0 +1,17 @@
+---
+description: Always refresh label showcase and push/deploy to GitHub without waiting to be asked
+alwaysApply: true
+---
+
+# Label showcase — refresh + push/deploy
+
+When the user updates labeling, boxes, partner showcase content, or anything under `/label` that should appear on the live site:
+
+1. Run `npm run export:label-showcase` (refreshes `public/label-showcase/`).
+2. Commit the relevant changes (showcase + related code/docs) when the user expects deploy, or when they already asked to always refresh + push.
+3. **`git push` to `origin`** so GitHub Pages deploys — do **not** only leave changes local.
+4. Do this **proactively** when finishing that work; do not wait for a separate “please deploy” if they already set the standing request to always refresh + push/deploy.
+
+Also apply after finishing a labeling milestone the user just completed (e.g. “I finished annotations”) when the public showcase would otherwise be stale.
+
+Do not force-push. Do not commit secrets or gitignored `ml/labels/boxes.json` unless the user explicitly asks.
