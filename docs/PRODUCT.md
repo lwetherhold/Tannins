@@ -35,7 +35,9 @@ Not the end goal anymore: binary frog-vs-shrimp classification as the product. P
 | 2026-10 (origin) | Website product: photo → species ID → ethical care guide; blackwater “Tannins” brand. |
 | 2026-12-06 | Use **Adelina’s taxonomy** (fish-detect). Ingest her crops into Tannins; keep original class in filenames (`adelina_<class>_…`). Prefer our `/label` tool (improved), not switching to hers. |
 | 2026-12-06 | **Per-box class** (frog / shrimp / guppy / …), not image-level frog-vs-shrimp. Number-key class hotkeys. Export padded crops (`ml/export_label_crops.py`, 10% padding). |
-| 2026-12-06 | **Guppy mapping:** keep `female_guppy` vs `male_guppy`; keep **Endlers separate** (look different). **Merge `dumbo_guppy` → `male_guppy` for training** via `classifierId` (same care / usually male morph). **Preserve** original `dumbo_guppy` id on disk / in annotations for later separation. Care guide slug for dumbo/male/female → `guppy`. |
+| 2026-12-06 | **Guppy mapping (initial):** keep `female_guppy` vs `male_guppy` on disk; keep **Endlers separate**. Merge `dumbo_guppy` via `classifierId`. Care guide slug for dumbo/male/female → `guppy`. |
+| 2026-12-07 | **Guppy training merge (v3):** shared `classifierId` **`guppy`** for `male_guppy`, `female_guppy`, `dumbo_guppy`, and unsexed/`guppy` (Ikan Hias *Ikan Guppi*). **Preserve** original sex/variety ids in annotations/filenames; never invent sex for imports. **Endler stays `endler_guppy`**. Deployed Scan ONNX still uses the old male/female head until teammate retrains + re-exports. |
+| 2026-12-07 | **Ikan Hias** ([Universe](https://universe.roboflow.com/aquarium-ikan-hias/ikan-hias) **v2**, COCO, no augs): import `Ikan Guppi`→`guppy`, `Ikan Neon Tatra`→`neon_tetra`, `Ikan Platy`→`platy`. Exclude generic `Ikan` and `Ikan Angelfish`. Raw under `data/external/ikan-hias/` (gitignored); annotations `ml/labels/ikan_hias_annotations.json`. Freeze prior detect frame splits when adding. |
 | 2026-12-06 | Partner **raw** frames live in `data/partner_raw/` (gitignored, large); annotations in `ml/labels/partner_annotations.json`; crops in `data/images/adelina_*`. |
 | 2026-12-06 | Public `/label` is interactive demo (controls on); lasting saves only via `npm run dev`. Showcase = **mine + teammate**. |
 | 2026-12-06 | **Ops rule:** after labeling / showcase changes, always `npm run export:label-showcase`, commit, **push/deploy** (don’t wait to be asked). Enforced by `.cursor/rules/label-showcase-deploy.mdc`. |
@@ -55,9 +57,10 @@ Not the end goal anymore: binary frog-vs-shrimp classification as the product. P
 
 Source of truth: `src/data/labelClasses.json`.
 
-- Label UI uses full `id`s (including `dumbo_guppy`).  
-- Training / detector heads should use `classifierId` (dumbo collapses to `male_guppy`; Endler stays `endler_guppy`).  
-- Care redirects use `careGuideSlug` (male/female/dumbo → shared `guppy` guide; Endler has its own slug).
+- Label UI uses full `id`s (including `dumbo_guppy`, sexed guppies, unsexed `guppy`).  
+- Training / detector heads should use `classifierId` (`male_guppy` / `female_guppy` / `dumbo_guppy` / unsexed `guppy` → shared **`guppy`**; Endler stays `endler_guppy`).  
+- Care redirects use `careGuideSlug` (male/female/dumbo/unsexed → shared `guppy` guide; Endler has its own slug).  
+- Live Scan ONNX class list is frozen in `public/models/resnet18_detect_multiclass.json` until a matching retrain + export.
 
 ---
 

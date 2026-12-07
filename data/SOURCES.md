@@ -20,7 +20,8 @@ CS559 HA1 test set: African dwarf frogs (*Hymenochirus*) + Neocaridina shrimp.
 
 No dedicated African dwarf frog object-detection dataset was found; frogs come from public photo sources + personal photos.
 
-Collector / ingest scripts: `collect_test_images.py`, `fetch_roboflow_neos.py`, `ingest_drive_images.py`
+Collector / ingest scripts: `collect_test_images.py`, `fetch_roboflow_neos.py`, `ingest_drive_images.py`,
+`ml/fetch_ikan_hias.py`, `ml/ingest_ikan_hias.py`
 
 ## Per-file list
 
@@ -335,3 +336,13 @@ Collector / ingest scripts: `collect_test_images.py`, `fetch_roboflow_neos.py`, 
 Ingested by `ml/ingest_partner.py`. Filenames: `adelina_<class>_<crop>.jpg`.
 Original annotations: `ml/labels/partner_annotations.json`.
 Taxonomy kept as labeled (guppy subtypes separate; Endlers separate).
+
+## Ikan Hias (Roboflow Universe)
+
+- Dataset: [Ikan Hias](https://universe.roboflow.com/aquarium-ikan-hias/ikan-hias) **v2** (COCO, no augmentations; CC BY 4.0)
+- Kept: Ikan Guppi → `guppy`, Ikan Neon Tatra → `neon_tetra`, Ikan Platy → `platy`
+- Excluded: Ikan (generic), Ikan Angelfish
+- Raw: `data/external/ikan-hias/` (gitignored); provenance: `ml/labels/ikan_hias_SOURCE.md`
+- Annotations (after ingest): `ml/labels/ikan_hias_annotations.json`
+- Inventory crops: `data/images/rf_ikan_*`
+- Reproduce: `python ml/fetch_ikan_hias.py && python ml/ingest_ikan_hias.py`

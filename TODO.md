@@ -77,9 +77,11 @@ Phase-1 frog/shrimp remains Lab history. Product path is **multi-species detect 
 
 - [x] Set up species-level drop folders + Adelina taxonomy (`src/data/labelClasses.json`).
 - [x] Ingest Adelina fish-detect crops (312) + annotations into Tannins (`ml/ingest_partner.py`).
-- [ ] Train multi-species **detector** (keep Endlers separate; merge dumbo → male_guppy via classifierId).
+- [ ] Train multi-species **detector** (Endlers separate; common guppies → shared `classifierId` `guppy`; then re-export Scan ONNX).
+- [x] Import **Ikan Hias v2** (guppy / neon tetra / platy) via `ml/fetch_ikan_hias.py` + `ml/ingest_ikan_hias.py` (raw gitignored; annotations committed).
 - [ ] Collect any remaining gaps (e.g. molly — not in her set).
 - [ ] Find **public fish datasets** with checked licenses for remaining site species as needed.
+- [ ] Verify **Ikan Hias** Roboflow license before redistributing raw images.
 - [ ] Wire Scan to real detections + care-guide redirects.
 - [ ] Optional: morph / species labels within shrimp or frogs (not needed while all frogs are ADF and all shrimp are neo).
 

@@ -412,7 +412,7 @@ export const species = [
     sources: [
       { name: "Seriously Fish", kind: "species profile" },
       { name: "r/guppies", kind: "community" },
-      { name: "Partner photos (Adelina)", kind: "images", note: "male/female/dumbo crops; dumbo merges to male_guppy for training" },
+      { name: "Partner photos (Adelina)", kind: "images", note: "male/female/dumbo crops; common guppies merge to shared guppy classifierId for training" },
     ],
   },
 

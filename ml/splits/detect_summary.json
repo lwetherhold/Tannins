@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "seed": 42,
   "padding": 0.1,
   "crops": 1300,
@@ -15,10 +15,9 @@
     "african_dwarf_frog": 196,
     "betta": 32,
     "endler_guppy": 11,
-    "female_guppy": 84,
     "golden_tetra": 12,
+    "guppy": 157,
     "kuhli_loach": 12,
-    "male_guppy": 73,
     "neocaridina": 809,
     "neon_tetra": 26,
     "platy": 30,
@@ -30,8 +29,24 @@
   },
   "frames_by_split": {
     "test": 64,
-    "val": 64,
-    "train": 293
+    "train": 293,
+    "val": 64
   },
-  "note": "Padded GT crops for classical crop\u2192HOG+SVM localization/ID baseline. classifierId merges dumbo\u2192male_guppy; Endlers separate."
+  "note": "Padded GT crops for classical crop\u2192HOG+SVM localization/ID baseline. classifierId merges male/female/dumbo/unsexed \u2192 guppy; Endlers separate. Owner/partner frame splits frozen from prior detect_manifest when present. Label remap applied to existing 1300-crop manifest; re-run prepare after Ikan ingest.",
+  "by_taxonomy_id": {
+    "african_dwarf_frog": 196,
+    "betta": 32,
+    "dumbo_guppy": 47,
+    "endler_guppy": 11,
+    "female_guppy": 84,
+    "golden_tetra": 12,
+    "kuhli_loach": 12,
+    "male_guppy": 26,
+    "neocaridina": 809,
+    "neon_tetra": 26,
+    "platy": 30,
+    "zebra_danio": 15
+  },
+  "frozen_frames_reused": 421,
+  "frozen_split_pool": 421
 }

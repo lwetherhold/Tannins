@@ -100,3 +100,9 @@
 - Documented domain gap + interim path in `docs/PRODUCT.md`.
 - Disclosure: AI assistant; team hard-refreshes live Scan after Pages deploy.
 
+## 2026-12-07 (Ikan Hias training data)
+- Added Roboflow **Ikan Hias v2** fetch/ingest (`ml/fetch_ikan_hias.py`, `ml/ingest_ikan_hias.py`); raw under gitignored `data/external/ikan-hias/`; annotations in `ml/labels/ikan_hias_annotations.json`.
+- Training taxonomy v3: shared `classifierId` **`guppy`** for male/female/dumbo/unsexed; Endlers separate. Wired into `prepare_detection_dataset.py` with frozen prior frame splits.
+- Did **not** retrain or replace deployed Scan ONNX (still old male/female head).
+- Disclosure: AI assistant on branch `feat/ikan-hias-training-data`; teammate owns retrain + export.
+
