@@ -1,5 +1,7 @@
 # Tannins
 
+https://lwetherhold.github.io/Tannins/#/
+
 A CS 559 project: identify aquarium animals from a photo, then open an ethical care guide. The site is a React
 app, and the models are trained by the Python scripts in `ml/`.
 
