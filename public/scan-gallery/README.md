@@ -5,9 +5,9 @@ Photos on **Scan → test gallery**. Held-out tank photos should **not** be trai
 ```
 public/scan-gallery/
   personal/
-    critters/   ← tank animals + guide_* Commons care photos
+    critters/   ← held-out tank animals
     random/     ← non-target / odd shots (birds, dog, misc)
-  public/       ← partner web dumps (later)
+  public/       ← Commons care-guide stills (guide_*)
   manifest.json
 ```
 

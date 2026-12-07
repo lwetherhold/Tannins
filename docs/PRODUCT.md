@@ -44,7 +44,7 @@ Not the end goal anymore: binary frog-vs-shrimp classification as the product. P
 | 2026-12-07 | Live Scan ONNX switched to **multi-class** detect crop model (11 classifierIds). Celestial pearl danio added to taxonomy/guides; ghost + pinocchio shrimp deferred. |
 | 2026-12-07 | Scan UI: **upload-only** (no staged sample tanks; no HOG/YOLO toggles). Classical vs deep stays on Lab; YOLO remains deferred — course asks for classical + deep compare, not specifically YOLO on Scan. |
 | 2026-12-07 | Scan **held-out gallery** (`public/scan-gallery/`: `mine/` + `partner/`) for photos never used in training; empty until filled. |
-| 2026-12-07 | Test gallery categories: **Personal** (Critters / Random) and **Public**. Personal held-out tank dump + Commons care-guide stills in Critters; Random for non-target shots. |
+| 2026-12-07 | Test gallery categories: **Personal** (Critters / Random) and **Public**. Personal = held-out tank dump; Random = non-target; Public = Commons care-guide stills. |
 | 2026-12-07 | **Drive Frogs & Shrimp vs training (aHash):** shrimp **146/148** matched HA1/train; frogs **89/349** matched (mostly `own_frog_*`). Unmatched frogs ≈ unused for Phase‑1. Also noted in `data/README.md` + `docs/ai_tool_log.md`. |
 | 2026-12-07 | Ideal photo = one centered individual; multi-animal images still exist and must be handled. |
 | 2026-12-07 | Care guides = **standalone pages you redirect/click into**, not embedded inside Scan. |

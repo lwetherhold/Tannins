@@ -57,7 +57,7 @@ export default function Scan() {
   async function runIdentify() {
     setError("");
     if (!uploadFile && !galleryId) {
-      setError("Add a photo first — upload one or pick from the test gallery.");
+      setError("Add a photo first - upload one or pick from the test gallery.");
       return;
     }
     setPhase("analyzing");
@@ -145,9 +145,9 @@ export default function Scan() {
         </div>
         <p>
           Upload a photo or pick one from the test gallery, then open the care guide for what
-          shows up. The live model is a CNN — Convolutional Neural Network, a neural net that
-          looks at image patches — packaged as ONNX (Open Neural Network Exchange) so it can
-          run in your browser without a server. For how HOG (Histogram of Oriented Gradients, a
+          shows up. The live model is a CNN (Convolutional Neural Network, a neural net that
+          looks at image patches) packaged as ONNX (Open Neural Network Exchange) so it can run
+          in your browser without a server. For how HOG (Histogram of Oriented Gradients, a
           classical edge/shape feature) stacks up against the CNN, see the{" "}
           <Link to="/lab">Lab</Link>.
         </p>
@@ -302,7 +302,7 @@ export default function Scan() {
                 <p className="tiny muted">
                   1. Upload a photo or pick one below.
                   <br />
-                  2. Hit Run — the CNN (Convolutional Neural Network) scores which animal it thinks it is.
+                  2. Hit Run - the CNN scores which animal it thinks it is.
                   <br />
                   3. Open the care guide for that animal.
                 </p>

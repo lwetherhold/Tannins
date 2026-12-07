@@ -1,350 +1,7 @@
 {
   "version": 2,
-  "note": "Personal = held-out tank test photos + Commons care-guide stills in Critters. Random = non-target / odd shots. Public reserved for partner web dumps.",
+  "note": "Personal Critters/Random = held-out tank photos. Public = Commons care-guide stills for Scan testing.",
   "images": [
-    {
-      "id": "personal/critters/guide_african-dwarf-frog__adf-amplexus.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_african-dwarf-frog__adf-amplexus",
-      "source_name": "guide_african-dwarf-frog__adf-amplexus.jpg"
-    },
-    {
-      "id": "personal/critters/guide_african-dwarf-frog__adf-hero.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_african-dwarf-frog__adf-hero",
-      "source_name": "guide_african-dwarf-frog__adf-hero.jpg"
-    },
-    {
-      "id": "personal/critters/guide_african-dwarf-frog__adf-young-male.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_african-dwarf-frog__adf-young-male",
-      "source_name": "guide_african-dwarf-frog__adf-young-male.jpg"
-    },
-    {
-      "id": "personal/critters/guide_betta__betta-splendens-bubble-nest.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_betta__betta-splendens-bubble-nest",
-      "source_name": "guide_betta__betta-splendens-bubble-nest.jpg"
-    },
-    {
-      "id": "personal/critters/guide_betta__betta-splendens-hero.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_betta__betta-splendens-hero",
-      "source_name": "guide_betta__betta-splendens-hero.jpg"
-    },
-    {
-      "id": "personal/critters/guide_betta__betta-splendens-male.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_betta__betta-splendens-male",
-      "source_name": "guide_betta__betta-splendens-male.jpg"
-    },
-    {
-      "id": "personal/critters/guide_bristlenose__bristlenose-albino.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_bristlenose__bristlenose-albino",
-      "source_name": "guide_bristlenose__bristlenose-albino.jpg"
-    },
-    {
-      "id": "personal/critters/guide_bristlenose__bristlenose-ancistrus.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_bristlenose__bristlenose-ancistrus",
-      "source_name": "guide_bristlenose__bristlenose-ancistrus.jpg"
-    },
-    {
-      "id": "personal/critters/guide_bristlenose__bristlenose-hero.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_bristlenose__bristlenose-hero",
-      "source_name": "guide_bristlenose__bristlenose-hero.jpg"
-    },
-    {
-      "id": "personal/critters/guide_celestial-pearl-danio__cpd-hero.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_celestial-pearl-danio__cpd-hero",
-      "source_name": "guide_celestial-pearl-danio__cpd-hero.jpg"
-    },
-    {
-      "id": "personal/critters/guide_celestial-pearl-danio__cpd-male.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_celestial-pearl-danio__cpd-male",
-      "source_name": "guide_celestial-pearl-danio__cpd-male.jpg"
-    },
-    {
-      "id": "personal/critters/guide_celestial-pearl-danio__cpd-planted.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_celestial-pearl-danio__cpd-planted",
-      "source_name": "guide_celestial-pearl-danio__cpd-planted.jpg"
-    },
-    {
-      "id": "personal/critters/guide_chili-rasbora__chili-rasbora-hero.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_chili-rasbora__chili-rasbora-hero",
-      "source_name": "guide_chili-rasbora__chili-rasbora-hero.jpg"
-    },
-    {
-      "id": "personal/critters/guide_chili-rasbora__chili-rasbora-male.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_chili-rasbora__chili-rasbora-male",
-      "source_name": "guide_chili-rasbora__chili-rasbora-male.jpg"
-    },
-    {
-      "id": "personal/critters/guide_chili-rasbora__chili-rasbora-planted.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_chili-rasbora__chili-rasbora-planted",
-      "source_name": "guide_chili-rasbora__chili-rasbora-planted.jpg"
-    },
-    {
-      "id": "personal/critters/guide_danio__danio-rerio-aquarium.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_danio__danio-rerio-aquarium",
-      "source_name": "guide_danio__danio-rerio-aquarium.jpg"
-    },
-    {
-      "id": "personal/critters/guide_danio__danio-rerio-hero.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_danio__danio-rerio-hero",
-      "source_name": "guide_danio__danio-rerio-hero.jpg"
-    },
-    {
-      "id": "personal/critters/guide_danio__danio-rerio-lab-school.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_danio__danio-rerio-lab-school",
-      "source_name": "guide_danio__danio-rerio-lab-school.jpg"
-    },
-    {
-      "id": "personal/critters/guide_endler-guppy__endler-cologne-zoo.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_endler-guppy__endler-cologne-zoo",
-      "source_name": "guide_endler-guppy__endler-cologne-zoo.jpg"
-    },
-    {
-      "id": "personal/critters/guide_endler-guppy__endler-female.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_endler-guppy__endler-female",
-      "source_name": "guide_endler-guppy__endler-female.jpg"
-    },
-    {
-      "id": "personal/critters/guide_endler-guppy__endler-wingei-hero.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_endler-guppy__endler-wingei-hero",
-      "source_name": "guide_endler-guppy__endler-wingei-hero.jpg"
-    },
-    {
-      "id": "personal/critters/guide_golden-tetra__golden-tetra-hero.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_golden-tetra__golden-tetra-hero",
-      "source_name": "guide_golden-tetra__golden-tetra-hero.jpg"
-    },
-    {
-      "id": "personal/critters/guide_golden-tetra__golden-tetra-specimen.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_golden-tetra__golden-tetra-specimen",
-      "source_name": "guide_golden-tetra__golden-tetra-specimen.jpg"
-    },
-    {
-      "id": "personal/critters/guide_golden-tetra__golden-tetra-wild.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_golden-tetra__golden-tetra-wild",
-      "source_name": "guide_golden-tetra__golden-tetra-wild.jpg"
-    },
-    {
-      "id": "personal/critters/guide_goldfish__goldfish-aquarium.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_goldfish__goldfish-aquarium",
-      "source_name": "guide_goldfish__goldfish-aquarium.jpg"
-    },
-    {
-      "id": "personal/critters/guide_goldfish__goldfish-carassius-auratus-hero.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_goldfish__goldfish-carassius-auratus-hero",
-      "source_name": "guide_goldfish__goldfish-carassius-auratus-hero.jpg"
-    },
-    {
-      "id": "personal/critters/guide_goldfish__goldfish-fantail.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_goldfish__goldfish-fantail",
-      "source_name": "guide_goldfish__goldfish-fantail.jpg"
-    },
-    {
-      "id": "personal/critters/guide_guppy__guppy-female.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_guppy__guppy-female",
-      "source_name": "guide_guppy__guppy-female.jpg"
-    },
-    {
-      "id": "personal/critters/guide_guppy__guppy-pregnant.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_guppy__guppy-pregnant",
-      "source_name": "guide_guppy__guppy-pregnant.jpg"
-    },
-    {
-      "id": "personal/critters/guide_guppy__guppy-reticulata-hero.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_guppy__guppy-reticulata-hero",
-      "source_name": "guide_guppy__guppy-reticulata-hero.jpg"
-    },
-    {
-      "id": "personal/critters/guide_home__community-tank.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_home__community-tank",
-      "source_name": "guide_home__community-tank.jpg"
-    },
-    {
-      "id": "personal/critters/guide_kuhli-loach__kuhli-aquarium.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_kuhli-loach__kuhli-aquarium",
-      "source_name": "guide_kuhli-loach__kuhli-aquarium.jpg"
-    },
-    {
-      "id": "personal/critters/guide_kuhli-loach__kuhli-hero.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_kuhli-loach__kuhli-hero",
-      "source_name": "guide_kuhli-loach__kuhli-hero.jpg"
-    },
-    {
-      "id": "personal/critters/guide_kuhli-loach__kuhli-pregnant.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_kuhli-loach__kuhli-pregnant",
-      "source_name": "guide_kuhli-loach__kuhli-pregnant.jpg"
-    },
-    {
-      "id": "personal/critters/guide_molly__molly-poecilia-latipinna.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_molly__molly-poecilia-latipinna",
-      "source_name": "guide_molly__molly-poecilia-latipinna.jpg"
-    },
-    {
-      "id": "personal/critters/guide_molly__molly-poecilia-sphenops-hero.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_molly__molly-poecilia-sphenops-hero",
-      "source_name": "guide_molly__molly-poecilia-sphenops-hero.jpg"
-    },
-    {
-      "id": "personal/critters/guide_molly__molly-poecilia-sphenops.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_molly__molly-poecilia-sphenops",
-      "source_name": "guide_molly__molly-poecilia-sphenops.jpg"
-    },
-    {
-      "id": "personal/critters/guide_neocaridina__neocaridina-blue-dream.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_neocaridina__neocaridina-blue-dream",
-      "source_name": "guide_neocaridina__neocaridina-blue-dream.jpg"
-    },
-    {
-      "id": "personal/critters/guide_neocaridina__neocaridina-eggs.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_neocaridina__neocaridina-eggs",
-      "source_name": "guide_neocaridina__neocaridina-eggs.jpg"
-    },
-    {
-      "id": "personal/critters/guide_neocaridina__neocaridina-hero.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_neocaridina__neocaridina-hero",
-      "source_name": "guide_neocaridina__neocaridina-hero.jpg"
-    },
-    {
-      "id": "personal/critters/guide_neon-tetra__neon-tetra-group.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_neon-tetra__neon-tetra-group",
-      "source_name": "guide_neon-tetra__neon-tetra-group.jpg"
-    },
-    {
-      "id": "personal/critters/guide_neon-tetra__neon-tetra-hero.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_neon-tetra__neon-tetra-hero",
-      "source_name": "guide_neon-tetra__neon-tetra-hero.jpg"
-    },
-    {
-      "id": "personal/critters/guide_neon-tetra__neon-tetra-side.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_neon-tetra__neon-tetra-side",
-      "source_name": "guide_neon-tetra__neon-tetra-side.jpg"
-    },
-    {
-      "id": "personal/critters/guide_panda-cory__panda-cory-gravel.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_panda-cory__panda-cory-gravel",
-      "source_name": "guide_panda-cory__panda-cory-gravel.jpg"
-    },
-    {
-      "id": "personal/critters/guide_panda-cory__panda-cory-hero.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_panda-cory__panda-cory-hero",
-      "source_name": "guide_panda-cory__panda-cory-hero.jpg"
-    },
-    {
-      "id": "personal/critters/guide_panda-cory__panda-cory-pair.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_panda-cory__panda-cory-pair",
-      "source_name": "guide_panda-cory__panda-cory-pair.jpg"
-    },
-    {
-      "id": "personal/critters/guide_platy__platy-maculatus-females.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_platy__platy-maculatus-females",
-      "source_name": "guide_platy__platy-maculatus-females.jpg"
-    },
-    {
-      "id": "personal/critters/guide_platy__platy-maculatus-hero.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_platy__platy-maculatus-hero",
-      "source_name": "guide_platy__platy-maculatus-hero.jpg"
-    },
-    {
-      "id": "personal/critters/guide_platy__platy-variatus.jpg",
-      "group": "personal",
-      "subgroup": "critters",
-      "caption": "guide_platy__platy-variatus",
-      "source_name": "guide_platy__platy-variatus.jpg"
-    },
     {
       "id": "personal/critters/IMG_0465.jpg",
       "group": "personal",
@@ -1002,6 +659,349 @@
       "subgroup": "random",
       "caption": "IMG_6249",
       "source_name": "IMG_6249.jpg"
+    },
+    {
+      "id": "public/guide_african-dwarf-frog__adf-amplexus.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_african-dwarf-frog__adf-amplexus",
+      "source_name": "guide_african-dwarf-frog__adf-amplexus.jpg"
+    },
+    {
+      "id": "public/guide_african-dwarf-frog__adf-hero.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_african-dwarf-frog__adf-hero",
+      "source_name": "guide_african-dwarf-frog__adf-hero.jpg"
+    },
+    {
+      "id": "public/guide_african-dwarf-frog__adf-young-male.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_african-dwarf-frog__adf-young-male",
+      "source_name": "guide_african-dwarf-frog__adf-young-male.jpg"
+    },
+    {
+      "id": "public/guide_betta__betta-splendens-bubble-nest.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_betta__betta-splendens-bubble-nest",
+      "source_name": "guide_betta__betta-splendens-bubble-nest.jpg"
+    },
+    {
+      "id": "public/guide_betta__betta-splendens-hero.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_betta__betta-splendens-hero",
+      "source_name": "guide_betta__betta-splendens-hero.jpg"
+    },
+    {
+      "id": "public/guide_betta__betta-splendens-male.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_betta__betta-splendens-male",
+      "source_name": "guide_betta__betta-splendens-male.jpg"
+    },
+    {
+      "id": "public/guide_bristlenose__bristlenose-albino.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_bristlenose__bristlenose-albino",
+      "source_name": "guide_bristlenose__bristlenose-albino.jpg"
+    },
+    {
+      "id": "public/guide_bristlenose__bristlenose-ancistrus.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_bristlenose__bristlenose-ancistrus",
+      "source_name": "guide_bristlenose__bristlenose-ancistrus.jpg"
+    },
+    {
+      "id": "public/guide_bristlenose__bristlenose-hero.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_bristlenose__bristlenose-hero",
+      "source_name": "guide_bristlenose__bristlenose-hero.jpg"
+    },
+    {
+      "id": "public/guide_celestial-pearl-danio__cpd-hero.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_celestial-pearl-danio__cpd-hero",
+      "source_name": "guide_celestial-pearl-danio__cpd-hero.jpg"
+    },
+    {
+      "id": "public/guide_celestial-pearl-danio__cpd-male.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_celestial-pearl-danio__cpd-male",
+      "source_name": "guide_celestial-pearl-danio__cpd-male.jpg"
+    },
+    {
+      "id": "public/guide_celestial-pearl-danio__cpd-planted.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_celestial-pearl-danio__cpd-planted",
+      "source_name": "guide_celestial-pearl-danio__cpd-planted.jpg"
+    },
+    {
+      "id": "public/guide_chili-rasbora__chili-rasbora-hero.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_chili-rasbora__chili-rasbora-hero",
+      "source_name": "guide_chili-rasbora__chili-rasbora-hero.jpg"
+    },
+    {
+      "id": "public/guide_chili-rasbora__chili-rasbora-male.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_chili-rasbora__chili-rasbora-male",
+      "source_name": "guide_chili-rasbora__chili-rasbora-male.jpg"
+    },
+    {
+      "id": "public/guide_chili-rasbora__chili-rasbora-planted.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_chili-rasbora__chili-rasbora-planted",
+      "source_name": "guide_chili-rasbora__chili-rasbora-planted.jpg"
+    },
+    {
+      "id": "public/guide_danio__danio-rerio-aquarium.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_danio__danio-rerio-aquarium",
+      "source_name": "guide_danio__danio-rerio-aquarium.jpg"
+    },
+    {
+      "id": "public/guide_danio__danio-rerio-hero.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_danio__danio-rerio-hero",
+      "source_name": "guide_danio__danio-rerio-hero.jpg"
+    },
+    {
+      "id": "public/guide_danio__danio-rerio-lab-school.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_danio__danio-rerio-lab-school",
+      "source_name": "guide_danio__danio-rerio-lab-school.jpg"
+    },
+    {
+      "id": "public/guide_endler-guppy__endler-cologne-zoo.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_endler-guppy__endler-cologne-zoo",
+      "source_name": "guide_endler-guppy__endler-cologne-zoo.jpg"
+    },
+    {
+      "id": "public/guide_endler-guppy__endler-female.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_endler-guppy__endler-female",
+      "source_name": "guide_endler-guppy__endler-female.jpg"
+    },
+    {
+      "id": "public/guide_endler-guppy__endler-wingei-hero.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_endler-guppy__endler-wingei-hero",
+      "source_name": "guide_endler-guppy__endler-wingei-hero.jpg"
+    },
+    {
+      "id": "public/guide_golden-tetra__golden-tetra-hero.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_golden-tetra__golden-tetra-hero",
+      "source_name": "guide_golden-tetra__golden-tetra-hero.jpg"
+    },
+    {
+      "id": "public/guide_golden-tetra__golden-tetra-specimen.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_golden-tetra__golden-tetra-specimen",
+      "source_name": "guide_golden-tetra__golden-tetra-specimen.jpg"
+    },
+    {
+      "id": "public/guide_golden-tetra__golden-tetra-wild.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_golden-tetra__golden-tetra-wild",
+      "source_name": "guide_golden-tetra__golden-tetra-wild.jpg"
+    },
+    {
+      "id": "public/guide_goldfish__goldfish-aquarium.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_goldfish__goldfish-aquarium",
+      "source_name": "guide_goldfish__goldfish-aquarium.jpg"
+    },
+    {
+      "id": "public/guide_goldfish__goldfish-carassius-auratus-hero.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_goldfish__goldfish-carassius-auratus-hero",
+      "source_name": "guide_goldfish__goldfish-carassius-auratus-hero.jpg"
+    },
+    {
+      "id": "public/guide_goldfish__goldfish-fantail.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_goldfish__goldfish-fantail",
+      "source_name": "guide_goldfish__goldfish-fantail.jpg"
+    },
+    {
+      "id": "public/guide_guppy__guppy-female.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_guppy__guppy-female",
+      "source_name": "guide_guppy__guppy-female.jpg"
+    },
+    {
+      "id": "public/guide_guppy__guppy-pregnant.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_guppy__guppy-pregnant",
+      "source_name": "guide_guppy__guppy-pregnant.jpg"
+    },
+    {
+      "id": "public/guide_guppy__guppy-reticulata-hero.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_guppy__guppy-reticulata-hero",
+      "source_name": "guide_guppy__guppy-reticulata-hero.jpg"
+    },
+    {
+      "id": "public/guide_home__community-tank.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_home__community-tank",
+      "source_name": "guide_home__community-tank.jpg"
+    },
+    {
+      "id": "public/guide_kuhli-loach__kuhli-aquarium.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_kuhli-loach__kuhli-aquarium",
+      "source_name": "guide_kuhli-loach__kuhli-aquarium.jpg"
+    },
+    {
+      "id": "public/guide_kuhli-loach__kuhli-hero.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_kuhli-loach__kuhli-hero",
+      "source_name": "guide_kuhli-loach__kuhli-hero.jpg"
+    },
+    {
+      "id": "public/guide_kuhli-loach__kuhli-pregnant.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_kuhli-loach__kuhli-pregnant",
+      "source_name": "guide_kuhli-loach__kuhli-pregnant.jpg"
+    },
+    {
+      "id": "public/guide_molly__molly-poecilia-latipinna.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_molly__molly-poecilia-latipinna",
+      "source_name": "guide_molly__molly-poecilia-latipinna.jpg"
+    },
+    {
+      "id": "public/guide_molly__molly-poecilia-sphenops-hero.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_molly__molly-poecilia-sphenops-hero",
+      "source_name": "guide_molly__molly-poecilia-sphenops-hero.jpg"
+    },
+    {
+      "id": "public/guide_molly__molly-poecilia-sphenops.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_molly__molly-poecilia-sphenops",
+      "source_name": "guide_molly__molly-poecilia-sphenops.jpg"
+    },
+    {
+      "id": "public/guide_neocaridina__neocaridina-blue-dream.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_neocaridina__neocaridina-blue-dream",
+      "source_name": "guide_neocaridina__neocaridina-blue-dream.jpg"
+    },
+    {
+      "id": "public/guide_neocaridina__neocaridina-eggs.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_neocaridina__neocaridina-eggs",
+      "source_name": "guide_neocaridina__neocaridina-eggs.jpg"
+    },
+    {
+      "id": "public/guide_neocaridina__neocaridina-hero.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_neocaridina__neocaridina-hero",
+      "source_name": "guide_neocaridina__neocaridina-hero.jpg"
+    },
+    {
+      "id": "public/guide_neon-tetra__neon-tetra-group.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_neon-tetra__neon-tetra-group",
+      "source_name": "guide_neon-tetra__neon-tetra-group.jpg"
+    },
+    {
+      "id": "public/guide_neon-tetra__neon-tetra-hero.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_neon-tetra__neon-tetra-hero",
+      "source_name": "guide_neon-tetra__neon-tetra-hero.jpg"
+    },
+    {
+      "id": "public/guide_neon-tetra__neon-tetra-side.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_neon-tetra__neon-tetra-side",
+      "source_name": "guide_neon-tetra__neon-tetra-side.jpg"
+    },
+    {
+      "id": "public/guide_panda-cory__panda-cory-gravel.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_panda-cory__panda-cory-gravel",
+      "source_name": "guide_panda-cory__panda-cory-gravel.jpg"
+    },
+    {
+      "id": "public/guide_panda-cory__panda-cory-hero.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_panda-cory__panda-cory-hero",
+      "source_name": "guide_panda-cory__panda-cory-hero.jpg"
+    },
+    {
+      "id": "public/guide_panda-cory__panda-cory-pair.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_panda-cory__panda-cory-pair",
+      "source_name": "guide_panda-cory__panda-cory-pair.jpg"
+    },
+    {
+      "id": "public/guide_platy__platy-maculatus-females.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_platy__platy-maculatus-females",
+      "source_name": "guide_platy__platy-maculatus-females.jpg"
+    },
+    {
+      "id": "public/guide_platy__platy-maculatus-hero.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_platy__platy-maculatus-hero",
+      "source_name": "guide_platy__platy-maculatus-hero.jpg"
+    },
+    {
+      "id": "public/guide_platy__platy-variatus.jpg",
+      "group": "public",
+      "subgroup": "",
+      "caption": "guide_platy__platy-variatus",
+      "source_name": "guide_platy__platy-variatus.jpg"
     }
   ]
 }
