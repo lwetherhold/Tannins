@@ -1,0 +1,165 @@
+{
+  "generatedAt": "2026-12-07",
+  "status": "partial",
+  "note": "Scan full-photo scores on scorable external_pilot images only. Crop Lab metrics stay separate.",
+  "protocol": "full-photo cover-crop tile average (5 tiles, frac=0.72) matching cnnInfer.js",
+  "model": {
+    "file": "public/models/resnet18_detect_multiclass_int8.onnx",
+    "meta": "public/models/resnet18_detect_multiclass.json",
+    "role": "deployed_browser_onnx",
+    "checkpoint": "detect_cnn"
+  },
+  "sets": {
+    "external_pilot": {
+      "status": "evaluated",
+      "nImages": 24,
+      "accuracy": 0.2083,
+      "macroF1": 0.0917,
+      "supportByClass": {
+        "african_dwarf_frog": 2,
+        "betta": 1,
+        "endler_guppy": 4,
+        "golden_tetra": 1,
+        "guppy": 4,
+        "kuhli_loach": 2,
+        "neocaridina": 4,
+        "neon_tetra": 2,
+        "platy": 3,
+        "zebra_danio": 1
+      },
+      "perClass": {
+        "african_dwarf_frog": {
+          "precision": 0.143,
+          "recall": 1.0,
+          "f1": 0.25,
+          "support": 2
+        },
+        "betta": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "endler_guppy": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        },
+        "golden_tetra": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "guppy": {
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.333,
+          "support": 4
+        },
+        "kuhli_loach": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "neocaridina": {
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1": 0.333,
+          "support": 4
+        },
+        "neon_tetra": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "platy": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "zebra_danio": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        }
+      }
+    },
+    "held_out": {
+      "status": "unevaluated",
+      "note": "Personal candidates lack verified labels \u2014 not scored."
+    },
+    "challenge": {
+      "status": "exploratory_only",
+      "note": "Not scored with single-label accuracy."
+    },
+    "demo_reference": {
+      "status": "not_formal_test",
+      "note": "Care-guide stills are demonstration/reference only."
+    }
+  },
+  "externalPilot": {
+    "coverage": {
+      "african_dwarf_frog": {
+        "target": "3-5",
+        "downloaded": 2,
+        "status": "partial"
+      },
+      "betta": {
+        "target": "3-5",
+        "downloaded": 1,
+        "status": "partial"
+      },
+      "endler_guppy": {
+        "target": "3-5",
+        "downloaded": 4,
+        "status": "ok"
+      },
+      "golden_tetra": {
+        "target": "3-5",
+        "downloaded": 1,
+        "status": "partial"
+      },
+      "guppy": {
+        "target": "3-5",
+        "downloaded": 4,
+        "status": "ok"
+      },
+      "kuhli_loach": {
+        "target": "3-5",
+        "downloaded": 2,
+        "status": "partial"
+      },
+      "neocaridina": {
+        "target": "3-5",
+        "downloaded": 4,
+        "status": "ok"
+      },
+      "neon_tetra": {
+        "target": "3-5",
+        "downloaded": 2,
+        "status": "partial"
+      },
+      "platy": {
+        "target": "3-5",
+        "downloaded": 3,
+        "status": "ok"
+      },
+      "zebra_danio": {
+        "target": "3-5",
+        "downloaded": 1,
+        "status": "partial"
+      }
+    }
+  },
+  "cropEvalSeparate": {
+    "artifact": "src/data/detectLabResults.json",
+    "note": "Phase-2 crop CNN/HOG numbers are not Scan full-photo scores."
+  },
+  "artifact": "ml/results/scan_gallery_eval.json"
+}

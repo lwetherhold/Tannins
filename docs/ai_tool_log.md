@@ -118,3 +118,11 @@
 - Held-out test: CNN **0.752 acc / 0.424 macro-F1**; HOG **0.512 / 0.225**. Endler 11 crops (7/2/2); test F1 0.
 - Exported matching ONNX int8 + meta (10 classes, shared `guppy`); Python/ONNX agree 12/12 samples; local Scan loads head (care-guide redirect OK). Artifacts on branch only — no Pages deploy / no merge.
 - Disclosure: AI assistant on `feat/ikan-hias-training-data`.
+
+## 2026-12-07 (Scan + Lab evaluation updates)
+- Branch/worktree `feat/scan-lab-evaluation-updates` from merged `origin/main` (PR #4).
+- Lab: Phase‑1 history kept; Phase‑2 multiclass crop UI from `ml/export_detect_site.py` → `detectLabResults.json` + figures under `public/examples/detect/`.
+- Scan gallery v3: overlap audit, readable names, filters (set/animal/source), loading state, expected vs predicted; removed global “not used for training.”
+- Added small Commons external pilot + challenge downloads (`scripts/finalize_eval_gallery.py`); visual cleanup of bad search hits; partial class coverage left explicit.
+- Evaluated deployed ONNX tile protocol on scorable pilot only (`ml/evaluate_scan_gallery.py` → ~0.208 acc / 0.092 macro-F1 on n=24). No retrain / no weight replace.
+- Disclosure: AI assistant; user reviews PR (no merge/deploy).

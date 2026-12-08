@@ -1,20 +1,41 @@
 # Scan test gallery
 
-Photos on **Scan → test gallery**. Held-out tank photos should **not** be training images. Commons care-guide stills are also listed under Critters so you can try Scan on clear species shots.
+Photos on **Scan → test gallery**. Independence from training is **per image** (`overlapStatus`), not a global claim.
 
 ```
 public/scan-gallery/
   personal/
-    critters/   ← held-out tank animals
-    random/     ← non-target / odd shots (birds, dog, misc)
-  public/       ← Commons care-guide stills (guide_*)
-  manifest.json
+    critters/        ← candidate held-out tank photos (often unlabeled)
+    random/          ← non-target challenge shots
+  public/            ← care-guide Commons stills (demo_reference only)
+  external_pilot/    ← small licensed Commons pilot for supported classes
+  challenge/         ← exploratory difficulty / unsupported examples
+  manifest.json      ← v3 metadata
+  CREDITS_EVAL.md    ← licenses for pilot / challenge downloads
 ```
 
-Rebuild personal tank photos from a local Test Gallery folder:
+## Sets
+
+| `set` | Role | Formal single-label score? |
+| --- | --- | --- |
+| `held_out` | Personal candidates | No until verified labels + clean overlap |
+| `external_pilot` | Licensed Commons pilot | Yes when `scorable` and not multi/ambiguous |
+| `challenge` | Reflections, blur, multi-animal, unsupported, random | No (exploratory) |
+| `demo_reference` | Care-guide stills | No |
+
+## Rebuild
+
+Enrich / finalize (preferred after visual review):
 
 ```bash
-python scripts/build_scan_gallery.py "C:/path/to/Test Gallery"
+python scripts/finalize_eval_gallery.py
+python ml/evaluate_scan_gallery.py
 ```
 
-Then re-copy care-guide stills / re-apply Random moves if needed (see gallery update notes in `docs/PRODUCT.md`).
+Personal tank rebuild from a local folder (destructive to `personal/` + `public/`):
+
+```bash
+python scripts/build_scan_gallery.py "/path/to/Test Gallery"
+```
+
+Then re-run finalize so Commons pilot / challenge folders are not wiped without restore.

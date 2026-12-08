@@ -1,0 +1,1044 @@
+{
+  "generatedAt": "2026-12-07",
+  "status": "evaluated",
+  "protocol": "full-photo cover-crop tile average (5 tiles, frac=0.72) matching cnnInfer.js",
+  "model": {
+    "file": "public/models/resnet18_detect_multiclass_int8.onnx",
+    "meta": "public/models/resnet18_detect_multiclass.json",
+    "role": "deployed_browser_onnx",
+    "checkpoint": "detect_cnn"
+  },
+  "set": "external_pilot",
+  "nImages": 24,
+  "accuracy": 0.2083,
+  "macroF1": 0.0917,
+  "perClass": {
+    "african_dwarf_frog": {
+      "precision": 0.143,
+      "recall": 1.0,
+      "f1": 0.25,
+      "support": 2
+    },
+    "betta": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "endler_guppy": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 4
+    },
+    "golden_tetra": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "guppy": {
+      "precision": 0.5,
+      "recall": 0.25,
+      "f1": 0.333,
+      "support": 4
+    },
+    "kuhli_loach": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+    },
+    "neocaridina": {
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1": 0.333,
+      "support": 4
+    },
+    "neon_tetra": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+    },
+    "platy": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 3
+    },
+    "zebra_danio": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    }
+  },
+  "supportByClass": {
+    "african_dwarf_frog": 2,
+    "betta": 1,
+    "endler_guppy": 4,
+    "golden_tetra": 1,
+    "guppy": 4,
+    "kuhli_loach": 2,
+    "neocaridina": 4,
+    "neon_tetra": 2,
+    "platy": 3,
+    "zebra_danio": 1
+  },
+  "confusion": {
+    "labels": [
+      "african_dwarf_frog",
+      "betta",
+      "endler_guppy",
+      "golden_tetra",
+      "guppy",
+      "kuhli_loach",
+      "neocaridina",
+      "neon_tetra",
+      "platy",
+      "zebra_danio"
+    ],
+    "matrix": [
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "predictions": [
+    {
+      "id": "external_pilot/african_dwarf_frog/african_dwarf_frog__03.jpg",
+      "true": "african_dwarf_frog",
+      "pred": "african_dwarf_frog",
+      "confidence": 0.9322,
+      "correct": true,
+      "top": [
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.9321576356887817
+        },
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.051732126623392105
+        },
+        {
+          "classId": "zebra_danio",
+          "label": "Zebra danio",
+          "confidence": 0.004120484460145235
+        },
+        {
+          "classId": "endler_guppy",
+          "label": "Endler guppy",
+          "confidence": 0.0039706602692604065
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.003922079224139452
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/african_dwarf_frog/african_dwarf_frog__04.jpg",
+      "true": "african_dwarf_frog",
+      "pred": "african_dwarf_frog",
+      "confidence": 1.0,
+      "correct": true,
+      "top": [
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.9999963045120239
+        },
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 3.657300112536177e-06
+        },
+        {
+          "classId": "zebra_danio",
+          "label": "Zebra danio",
+          "confidence": 2.1116361992312704e-08
+        },
+        {
+          "classId": "neon_tetra",
+          "label": "Neon tetra",
+          "confidence": 5.956881654611834e-09
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 3.674249793306217e-09
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/betta/betta__02.jpg",
+      "true": "betta",
+      "pred": "african_dwarf_frog",
+      "confidence": 0.5357,
+      "correct": false,
+      "top": [
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.5356755256652832
+        },
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.24691878259181976
+        },
+        {
+          "classId": "endler_guppy",
+          "label": "Endler guppy",
+          "confidence": 0.07006622850894928
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.041582588106393814
+        },
+        {
+          "classId": "betta",
+          "label": "Betta",
+          "confidence": 0.03889178857207298
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/endler_guppy/endler_guppy__01.jpg",
+      "true": "endler_guppy",
+      "pred": "african_dwarf_frog",
+      "confidence": 0.4899,
+      "correct": false,
+      "top": [
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.48987066745758057
+        },
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.4197903275489807
+        },
+        {
+          "classId": "endler_guppy",
+          "label": "Endler guppy",
+          "confidence": 0.03956464305520058
+        },
+        {
+          "classId": "platy",
+          "label": "Platy",
+          "confidence": 0.017537275329232216
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.012436976656317711
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/endler_guppy/endler_guppy__02.jpg",
+      "true": "endler_guppy",
+      "pred": "african_dwarf_frog",
+      "confidence": 0.6114,
+      "correct": false,
+      "top": [
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.611384391784668
+        },
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.23791971802711487
+        },
+        {
+          "classId": "endler_guppy",
+          "label": "Endler guppy",
+          "confidence": 0.05897863581776619
+        },
+        {
+          "classId": "platy",
+          "label": "Platy",
+          "confidence": 0.03569384291768074
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.02379947155714035
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/endler_guppy/endler_guppy__03.jpg",
+      "true": "endler_guppy",
+      "pred": "african_dwarf_frog",
+      "confidence": 0.2716,
+      "correct": false,
+      "top": [
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.27159592509269714
+        },
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.21424104273319244
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.18740680813789368
+        },
+        {
+          "classId": "zebra_danio",
+          "label": "Zebra danio",
+          "confidence": 0.11852291971445084
+        },
+        {
+          "classId": "betta",
+          "label": "Betta",
+          "confidence": 0.0679730623960495
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/endler_guppy/endler_guppy__04.jpg",
+      "true": "endler_guppy",
+      "pred": "african_dwarf_frog",
+      "confidence": 0.93,
+      "correct": false,
+      "top": [
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.92999666929245
+        },
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.03248640149831772
+        },
+        {
+          "classId": "zebra_danio",
+          "label": "Zebra danio",
+          "confidence": 0.013777037151157856
+        },
+        {
+          "classId": "betta",
+          "label": "Betta",
+          "confidence": 0.006371361203491688
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.00568055734038353
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/golden_tetra/golden_tetra__01.jpg",
+      "true": "golden_tetra",
+      "pred": "african_dwarf_frog",
+      "confidence": 0.8021,
+      "correct": false,
+      "top": [
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.8020684123039246
+        },
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.06173358112573624
+        },
+        {
+          "classId": "zebra_danio",
+          "label": "Zebra danio",
+          "confidence": 0.05517502874135971
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.02937067113816738
+        },
+        {
+          "classId": "endler_guppy",
+          "label": "Endler guppy",
+          "confidence": 0.022279566153883934
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/guppy/guppy__01.jpg",
+      "true": "guppy",
+      "pred": "neocaridina",
+      "confidence": 0.492,
+      "correct": false,
+      "top": [
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.4919959604740143
+        },
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.34170159697532654
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.06408821791410446
+        },
+        {
+          "classId": "betta",
+          "label": "Betta",
+          "confidence": 0.041155893355607986
+        },
+        {
+          "classId": "neon_tetra",
+          "label": "Neon tetra",
+          "confidence": 0.018061188980937004
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/guppy/guppy__02.jpg",
+      "true": "guppy",
+      "pred": "guppy",
+      "confidence": 0.2613,
+      "correct": true,
+      "top": [
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.2613299489021301
+        },
+        {
+          "classId": "zebra_danio",
+          "label": "Zebra danio",
+          "confidence": 0.22394439578056335
+        },
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.19419781863689423
+        },
+        {
+          "classId": "platy",
+          "label": "Platy",
+          "confidence": 0.09415703266859055
+        },
+        {
+          "classId": "neon_tetra",
+          "label": "Neon tetra",
+          "confidence": 0.07980749011039734
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/guppy/guppy__03.jpg",
+      "true": "guppy",
+      "pred": "african_dwarf_frog",
+      "confidence": 0.7824,
+      "correct": false,
+      "top": [
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.7824305295944214
+        },
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.09863093495368958
+        },
+        {
+          "classId": "endler_guppy",
+          "label": "Endler guppy",
+          "confidence": 0.038543231785297394
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.02598113752901554
+        },
+        {
+          "classId": "zebra_danio",
+          "label": "Zebra danio",
+          "confidence": 0.024156678467988968
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/guppy/guppy__04.jpg",
+      "true": "guppy",
+      "pred": "african_dwarf_frog",
+      "confidence": 0.9593,
+      "correct": false,
+      "top": [
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.9592984318733215
+        },
+        {
+          "classId": "zebra_danio",
+          "label": "Zebra danio",
+          "confidence": 0.01857863739132881
+        },
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.016005095094442368
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.0033524832688272
+        },
+        {
+          "classId": "betta",
+          "label": "Betta",
+          "confidence": 0.0009174291626550257
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/kuhli_loach/kuhli_loach__02.jpg",
+      "true": "kuhli_loach",
+      "pred": "neocaridina",
+      "confidence": 0.885,
+      "correct": false,
+      "top": [
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.8850482106208801
+        },
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.05960535258054733
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.03249427303671837
+        },
+        {
+          "classId": "endler_guppy",
+          "label": "Endler guppy",
+          "confidence": 0.005320711061358452
+        },
+        {
+          "classId": "betta",
+          "label": "Betta",
+          "confidence": 0.004124472849071026
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/kuhli_loach/kuhli_loach__03.jpg",
+      "true": "kuhli_loach",
+      "pred": "african_dwarf_frog",
+      "confidence": 0.5403,
+      "correct": false,
+      "top": [
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.5403265953063965
+        },
+        {
+          "classId": "zebra_danio",
+          "label": "Zebra danio",
+          "confidence": 0.20139312744140625
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.0767473354935646
+        },
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.07387872785329819
+        },
+        {
+          "classId": "betta",
+          "label": "Betta",
+          "confidence": 0.03014676831662655
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/neocaridina/neocaridina__01.jpg",
+      "true": "neocaridina",
+      "pred": "african_dwarf_frog",
+      "confidence": 0.3252,
+      "correct": false,
+      "top": [
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.325223833322525
+        },
+        {
+          "classId": "zebra_danio",
+          "label": "Zebra danio",
+          "confidence": 0.21783804893493652
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.1295631378889084
+        },
+        {
+          "classId": "betta",
+          "label": "Betta",
+          "confidence": 0.0981220155954361
+        },
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.08925394713878632
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/neocaridina/neocaridina__02.jpg",
+      "true": "neocaridina",
+      "pred": "neocaridina",
+      "confidence": 0.4841,
+      "correct": true,
+      "top": [
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.4841482937335968
+        },
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.35374394059181213
+        },
+        {
+          "classId": "betta",
+          "label": "Betta",
+          "confidence": 0.04205130785703659
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.04058114066720009
+        },
+        {
+          "classId": "zebra_danio",
+          "label": "Zebra danio",
+          "confidence": 0.026385216042399406
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/neocaridina/neocaridina__03.jpg",
+      "true": "neocaridina",
+      "pred": "neocaridina",
+      "confidence": 0.2888,
+      "correct": true,
+      "top": [
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.2887696921825409
+        },
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.24706493318080902
+        },
+        {
+          "classId": "zebra_danio",
+          "label": "Zebra danio",
+          "confidence": 0.12580570578575134
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.10045843571424484
+        },
+        {
+          "classId": "betta",
+          "label": "Betta",
+          "confidence": 0.08864164352416992
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/neocaridina/neocaridina__04.jpg",
+      "true": "neocaridina",
+      "pred": "african_dwarf_frog",
+      "confidence": 0.9263,
+      "correct": false,
+      "top": [
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.9262549877166748
+        },
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.029254021123051643
+        },
+        {
+          "classId": "zebra_danio",
+          "label": "Zebra danio",
+          "confidence": 0.02364536188542843
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.008334537036716938
+        },
+        {
+          "classId": "betta",
+          "label": "Betta",
+          "confidence": 0.004209013190120459
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/neon_tetra/neon_tetra__01.jpg",
+      "true": "neon_tetra",
+      "pred": "neocaridina",
+      "confidence": 0.2689,
+      "correct": false,
+      "top": [
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.26885202527046204
+        },
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.2572057843208313
+        },
+        {
+          "classId": "endler_guppy",
+          "label": "Endler guppy",
+          "confidence": 0.13667745888233185
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.1213027834892273
+        },
+        {
+          "classId": "betta",
+          "label": "Betta",
+          "confidence": 0.09137570112943649
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/neon_tetra/neon_tetra__03.jpg",
+      "true": "neon_tetra",
+      "pred": "neocaridina",
+      "confidence": 0.3091,
+      "correct": false,
+      "top": [
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.3090774714946747
+        },
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.2603711187839508
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.11339796334505081
+        },
+        {
+          "classId": "betta",
+          "label": "Betta",
+          "confidence": 0.10594659298658371
+        },
+        {
+          "classId": "endler_guppy",
+          "label": "Endler guppy",
+          "confidence": 0.08681951463222504
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/platy/platy__01.jpg",
+      "true": "platy",
+      "pred": "neocaridina",
+      "confidence": 0.5338,
+      "correct": false,
+      "top": [
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.5338419675827026
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.2024858444929123
+        },
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.07795347273349762
+        },
+        {
+          "classId": "endler_guppy",
+          "label": "Endler guppy",
+          "confidence": 0.06250587105751038
+        },
+        {
+          "classId": "zebra_danio",
+          "label": "Zebra danio",
+          "confidence": 0.039391301572322845
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/platy/platy__02.jpg",
+      "true": "platy",
+      "pred": "neocaridina",
+      "confidence": 0.5573,
+      "correct": false,
+      "top": [
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.557277500629425
+        },
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.1934143602848053
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.08680722117424011
+        },
+        {
+          "classId": "platy",
+          "label": "Platy",
+          "confidence": 0.06868026405572891
+        },
+        {
+          "classId": "endler_guppy",
+          "label": "Endler guppy",
+          "confidence": 0.056331172585487366
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/platy/platy__03.jpg",
+      "true": "platy",
+      "pred": "guppy",
+      "confidence": 0.2646,
+      "correct": false,
+      "top": [
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.26457276940345764
+        },
+        {
+          "classId": "endler_guppy",
+          "label": "Endler guppy",
+          "confidence": 0.1572086215019226
+        },
+        {
+          "classId": "platy",
+          "label": "Platy",
+          "confidence": 0.13870973885059357
+        },
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.13139869272708893
+        },
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.10650147497653961
+        }
+      ]
+    },
+    {
+      "id": "external_pilot/zebra_danio/zebra_danio__02.jpg",
+      "true": "zebra_danio",
+      "pred": "african_dwarf_frog",
+      "confidence": 0.587,
+      "correct": false,
+      "top": [
+        {
+          "classId": "african_dwarf_frog",
+          "label": "African dwarf frog",
+          "confidence": 0.5870258212089539
+        },
+        {
+          "classId": "zebra_danio",
+          "label": "Zebra danio",
+          "confidence": 0.16986531019210815
+        },
+        {
+          "classId": "betta",
+          "label": "Betta",
+          "confidence": 0.07890530675649643
+        },
+        {
+          "classId": "neocaridina",
+          "label": "Neocaridina shrimp",
+          "confidence": 0.06547649949789047
+        },
+        {
+          "classId": "guppy",
+          "label": "Guppy",
+          "confidence": 0.048832349479198456
+        }
+      ]
+    }
+  ],
+  "note": "Small pilot set only. Partial class coverage remains unfilled. Do not compare to crop-test Lab numbers as the same task."
+}

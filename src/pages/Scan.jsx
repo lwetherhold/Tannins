@@ -2,8 +2,31 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { resolveDetection } from "../data/content.js";
 import { classifyImage, warmupCnn } from "../lib/cnnInfer.js";
+import scanEval from "../data/scanEvalResults.json";
 
 const GALLERY_BASE = `${import.meta.env.BASE_URL}scan-gallery`;
+
+const SET_LABELS = {
+  held_out: "Held-out",
+  external_pilot: "External pilot",
+  challenge: "Challenge",
+  demo_reference: "Demo / reference",
+};
+
+const OVERLAP_LABELS = {
+  verified_held_out: "verified held-out",
+  training_seen: "training-seen",
+  unknown: "overlap unknown",
+};
+
+function groupBadge(item) {
+  if (item.set === "external_pilot") return "Pilot";
+  if (item.set === "challenge") return "Challenge";
+  if (item.set === "demo_reference") return "Demo";
+  if (item.subgroup === "random") return "Random";
+  if (item.group === "personal") return "Personal";
+  return item.group || "Gallery";
+}
 
 export default function Scan() {
   const inputRef = useRef(null);
@@ -16,21 +39,27 @@ export default function Scan() {
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [gallery, setGallery] = useState([]);
-  const [topFilter, setTopFilter] = useState("all");
-  const [personalFilter, setPersonalFilter] = useState("all");
+  const [galleryMeta, setGalleryMeta] = useState(null);
+  const [galleryLoading, setGalleryLoading] = useState(true);
+  const [setFilter, setSetFilter] = useState("all");
+  const [animalFilter, setAnimalFilter] = useState("all");
+  const [sourceFilter, setSourceFilter] = useState("all");
 
   const active = liveDets?.[0];
+  const selected = useMemo(() => gallery.find((g) => g.id === galleryId) || null, [gallery, galleryId]);
 
   const filteredGallery = useMemo(() => {
     return gallery.filter((g) => {
-      if (topFilter === "personal" && g.group !== "personal") return false;
-      if (topFilter === "public" && g.group !== "public") return false;
-      if (topFilter === "personal" && personalFilter !== "all") {
-        if (g.subgroup !== personalFilter) return false;
+      if (setFilter !== "all" && (g.set || "") !== setFilter) return false;
+      if (animalFilter === "supported" && !g.supported) return false;
+      if (animalFilter === "unsupported" && g.supported) return false;
+      if (animalFilter !== "all" && animalFilter !== "supported" && animalFilter !== "unsupported") {
+        if ((g.expectedClassifierId || g.expectedSlug || "") !== animalFilter) return false;
       }
+      if (sourceFilter !== "all" && (g.source || "") !== sourceFilter) return false;
       return true;
     });
-  }, [gallery, topFilter, personalFilter]);
+  }, [gallery, setFilter, animalFilter, sourceFilter]);
 
   useEffect(() => {
     warmupCnn();
@@ -38,16 +67,23 @@ export default function Scan() {
 
   useEffect(() => {
     let cancelled = false;
+    setGalleryLoading(true);
     fetch(`${GALLERY_BASE}/manifest.json`)
       .then((r) => {
         if (!r.ok) throw new Error(`gallery HTTP ${r.status}`);
         return r.json();
       })
       .then((data) => {
-        if (!cancelled) setGallery(Array.isArray(data.images) ? data.images : []);
+        if (cancelled) return;
+        setGallery(Array.isArray(data.images) ? data.images : []);
+        setGalleryMeta(data);
+        setGalleryLoading(false);
       })
       .catch(() => {
-        if (!cancelled) setGallery([]);
+        if (cancelled) return;
+        setGallery([]);
+        setGalleryMeta(null);
+        setGalleryLoading(false);
       });
     return () => {
       cancelled = true;
@@ -73,6 +109,7 @@ export default function Scan() {
       });
       det.probs = pred.probs;
       det.top = pred.top;
+      det.classId = pred.classId;
       setLiveDets([det]);
       setPhase("results");
     } catch (err) {
@@ -137,16 +174,45 @@ export default function Scan() {
   }
 
   const canRun = Boolean(uploadFile || galleryId);
+
   const counts = useMemo(() => {
-    const personal = gallery.filter((g) => g.group === "personal");
-    return {
+    const bySet = {
       all: gallery.length,
-      personal: personal.length,
-      public: gallery.filter((g) => g.group === "public").length,
-      critters: personal.filter((g) => g.subgroup === "critters").length,
-      random: personal.filter((g) => g.subgroup === "random").length,
+      held_out: 0,
+      external_pilot: 0,
+      challenge: 0,
+      demo_reference: 0,
     };
+    for (const g of gallery) {
+      if (bySet[g.set] != null) bySet[g.set] += 1;
+    }
+    return bySet;
   }, [gallery]);
+
+  const animalOptions = useMemo(() => {
+    const labels = galleryMeta?.labels || {};
+    const ids = galleryMeta?.supportedClasses || [];
+    return ids.map((id) => ({ id, label: labels[id] || id }));
+  }, [galleryMeta]);
+
+  const sourceOptions = useMemo(() => {
+    const set = new Set(gallery.map((g) => g.source).filter(Boolean));
+    return [...set].sort();
+  }, [gallery]);
+
+  const expectedMatch = useMemo(() => {
+    if (!selected || !active) return null;
+    if (!selected.expectedClassifierId && !selected.expectedSlug) return null;
+    const predId = active.classId;
+    const predSlug = active.animal?.slug;
+    const idOk = selected.expectedClassifierId ? selected.expectedClassifierId === predId : null;
+    const slugOk = selected.expectedSlug ? selected.expectedSlug === predSlug : null;
+    const ok = idOk === true || (idOk == null && slugOk === true);
+    const wrong = idOk === false || (idOk == null && slugOk === false);
+    return { ok, wrong, idOk, slugOk };
+  }, [selected, active]);
+
+  const pilotCoverage = galleryMeta?.externalPilotCoverage || scanEval?.externalPilot?.coverage || {};
 
   return (
     <main className="page">
@@ -157,14 +223,10 @@ export default function Scan() {
           <span className="chip quiet tag-partial">live CNN</span>
         </div>
         <p>
-          Upload a photo or pick one from the test gallery, then open the care guide for what
-          shows up. The live model is a CNN (Convolutional Neural Network, a neural net that
-          looks at image patches) packaged as ONNX (Open Neural Network Exchange) so it can run
-          in your browser without a server. It scores the photo as a whole from a few square
-          crops (not a real detector), so it works best on one clear animal and can struggle
-          with busy tanks or many shrimp at once. For how HOG (Histogram of Oriented Gradients,
-          a classical edge/shape feature) stacks up against the CNN, see the{" "}
-          <Link to="/lab">Lab</Link>.
+          Upload a photo or pick one from the test gallery, then open the care guide for what shows up. The live model
+          is a multiclass crop CNN packaged as ONNX and scored from a few square tiles (not a bounding-box detector).
+          Confidence is not proof of correctness. Crop-test metrics live on the <Link to="/lab">Lab</Link> Phase&nbsp;2
+          view and use a different protocol.
         </p>
         {error && (
           <p className="tiny" style={{ color: "var(--blush)" }}>
@@ -211,9 +273,9 @@ export default function Scan() {
                 </div>
                 {uploadUrl && (
                   <p className="caption">
-                    {galleryId ? galleryId.split("/").pop() : "Your upload"}
+                    {selected?.displayName || (galleryId ? galleryId.split("/").pop() : "Your upload")}
                     {liveDets
-                      ? ` · ${active?.animal?.commonName || "result"} ${Math.round((active?.conf || 0) * 100)}%`
+                      ? ` · predicted ${active?.animal?.commonName || "result"} ${Math.round((active?.conf || 0) * 100)}%`
                       : ""}
                   </p>
                 )}
@@ -249,13 +311,38 @@ export default function Scan() {
                   <div className="det-item active">
                     <b>{active.animal.commonName}</b>
                     <div className="tiny muted">
-                      {Math.round(active.conf * 100)}% · {active.animal.scientificName}
+                      {Math.round(active.conf * 100)}% confidence · {active.animal.scientificName}
                     </div>
                     <div className="tiny muted" style={{ marginTop: "0.35rem" }}>
-                      Whole-photo ID from crop tiles. Not a bounding-box detector.
+                      Whole-photo ID from crop tiles. Confidence is not a correctness check.
                     </div>
                   </div>
                 </div>
+                {selected && (
+                  <div className="notice" style={{ marginTop: "0.85rem" }}>
+                    <div className="tiny muted">Selected gallery label</div>
+                    <b>{selected.displayName}</b>
+                    <div className="tiny muted">
+                      set: {SET_LABELS[selected.set] || selected.set || "—"} ·{" "}
+                      {OVERLAP_LABELS[selected.overlapStatus] || selected.overlapStatus || "—"}
+                      {selected.expectedClassifierId || selected.expectedSlug
+                        ? ` · expected ${selected.expectedClassifierId || selected.expectedSlug}`
+                        : " · no verified expected class"}
+                    </div>
+                    {expectedMatch && (
+                      <div className="tiny" style={{ marginTop: "0.35rem" }}>
+                        {expectedMatch.ok && "Prediction matches the verified expected label."}
+                        {expectedMatch.wrong && "Prediction differs from the verified expected label."}
+                        {!selected.scorable && " This image is not part of formal single-label scoring."}
+                      </div>
+                    )}
+                    {!selected.supported && (
+                      <div className="tiny" style={{ marginTop: "0.35rem" }}>
+                        Unsupported / exploratory for the current 10-class Scan head.
+                      </div>
+                    )}
+                  </div>
+                )}
                 {active.top && (
                   <ul className="tiny muted" style={{ marginTop: "0.75rem", paddingLeft: "1.1rem" }}>
                     {active.top.slice(0, 5).map((t) => (
@@ -290,11 +377,7 @@ export default function Scan() {
                     </a>
                   </>
                 ) : (
-                  <Link
-                    className="btn ghost"
-                    style={{ marginTop: "1rem", width: "100%" }}
-                    to="/microfauna"
-                  >
+                  <Link className="btn ghost" style={{ marginTop: "1rem", width: "100%" }} to="/microfauna">
                     See the microfauna list
                   </Link>
                 )}
@@ -305,10 +388,19 @@ export default function Scan() {
                 <p className="tiny muted">
                   1. Upload a photo or pick one below (one clear animal works best).
                   <br />
-                  2. Hit Run - the CNN scores the photo from a few square crops.
+                  2. Hit Run — the CNN scores the photo from a few square crops.
                   <br />
-                  3. Open the care guide for that guess.
+                  3. Compare any verified expected label to the prediction, then open a care guide if useful.
                 </p>
+                {selected && (
+                  <div className="notice" style={{ marginTop: "0.75rem" }}>
+                    <b>{selected.displayName}</b>
+                    <div className="tiny muted">
+                      {SET_LABELS[selected.set] || selected.set} ·{" "}
+                      {OVERLAP_LABELS[selected.overlapStatus] || "overlap unknown"}
+                    </div>
+                  </div>
+                )}
               </>
             )}
             <button
@@ -316,12 +408,45 @@ export default function Scan() {
               className="btn ghost"
               style={{ marginTop: "1rem", width: "100%" }}
               onClick={pickRandomGallery}
-              disabled={!gallery.length}
+              disabled={galleryLoading || !filteredGallery.length}
             >
               Random gallery photo
             </button>
           </aside>
         </div>
+
+        <section className="card" style={{ marginTop: "1rem" }}>
+          <div className="kicker">evaluation coverage</div>
+          <h3 style={{ margin: "0.2rem 0 0.55rem" }}>Small external pilot + honest gaps</h3>
+          <p className="tiny muted">
+            Formal single-label Scan scoring only uses scorable single-animal images with verified labels and clean
+            overlap status. Crop Lab metrics are separate.{" "}
+            {scanEval?.status === "partial"
+              ? "Some Scan-set scores are still marked unevaluated in scanEvalResults.json."
+              : null}
+          </p>
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Supported class</th>
+                <th>Pilot photos</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(galleryMeta?.supportedClasses || Object.keys(pilotCoverage)).map((id) => {
+                const row = pilotCoverage[id] || {};
+                return (
+                  <tr key={id}>
+                    <td>{galleryMeta?.labels?.[id] || id}</td>
+                    <td>{row.downloaded ?? "—"}</td>
+                    <td>{row.status || "unfilled"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </section>
 
         <section className="card scan-gallery-panel">
           <div className="split-head">
@@ -329,46 +454,66 @@ export default function Scan() {
               <div className="kicker">test gallery</div>
               <h3 style={{ margin: "0.2rem 0 0" }}>Pick a photo</h3>
             </div>
-            <span className="chip quiet">not used for training</span>
+            <span className="chip quiet">overlap checked per image</span>
           </div>
-          <div className="tabs" style={{ marginBottom: "0.55rem" }}>
+          <p className="tiny muted" style={{ marginTop: 0 }}>
+            Independence from training is not a global claim. Demo care-guide stills and training-seen / unknown
+            overlap photos stay out of formal metrics. Challenge images (blur, multi-animal, unsupported species) are
+            exploratory.
+          </p>
+
+          <div className="tabs" style={{ marginBottom: "0.55rem", flexWrap: "wrap" }}>
             {[
               { id: "all", label: `All (${counts.all})` },
-              { id: "personal", label: `Personal (${counts.personal})` },
-              { id: "public", label: `Public (${counts.public})` },
+              { id: "held_out", label: `Held-out (${counts.held_out})` },
+              { id: "external_pilot", label: `External pilot (${counts.external_pilot})` },
+              { id: "challenge", label: `Challenge (${counts.challenge})` },
+              { id: "demo_reference", label: `Demo (${counts.demo_reference})` },
             ].map((t) => (
               <button
                 key={t.id}
                 type="button"
-                className={`chip quiet ${topFilter === t.id ? "active" : ""}`}
-                onClick={() => {
-                  setTopFilter(t.id);
-                  if (t.id !== "personal") setPersonalFilter("all");
-                }}
+                className={`chip quiet ${setFilter === t.id ? "active" : ""}`}
+                onClick={() => setSetFilter(t.id)}
               >
                 {t.label}
               </button>
             ))}
           </div>
-          {topFilter === "personal" && (
-            <div className="tabs" style={{ marginBottom: "0.7rem" }}>
-              {[
-                { id: "all", label: `All personal (${counts.personal})` },
-                { id: "critters", label: `Critters (${counts.critters})` },
-                { id: "random", label: `Random (${counts.random})` },
-              ].map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  className={`chip quiet ${personalFilter === t.id ? "active" : ""}`}
-                  onClick={() => setPersonalFilter(t.id)}
-                >
-                  {t.label}
-                </button>
-              ))}
+
+          <div className="row left" style={{ gap: "0.55rem", flexWrap: "wrap", marginBottom: "0.7rem" }}>
+            <label className="tiny muted">
+              Animal{" "}
+              <select value={animalFilter} onChange={(e) => setAnimalFilter(e.target.value)}>
+                <option value="all">All</option>
+                <option value="supported">Supported only</option>
+                <option value="unsupported">Unsupported / non-target</option>
+                {animalOptions.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="tiny muted">
+              Source{" "}
+              <select value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)}>
+                <option value="all">All sources</option>
+                {sourceOptions.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          {galleryLoading ? (
+            <div className="scan-gallery-empty">
+              <div className="spinner" style={{ margin: "0 auto 0.6rem" }} />
+              <p className="tiny muted">Loading gallery…</p>
             </div>
-          )}
-          {filteredGallery.length === 0 ? (
+          ) : filteredGallery.length === 0 ? (
             <div className="scan-gallery-empty">
               <p className="tiny muted">No photos in this filter yet.</p>
             </div>
@@ -381,16 +526,14 @@ export default function Scan() {
                   className={`scan-gallery-thumb ${galleryId === item.id ? "active" : ""}`}
                   onClick={() => pickGallery(item)}
                 >
-                  <img src={`${GALLERY_BASE}/${item.id}`} alt={item.caption || item.id} loading="lazy" />
+                  <img
+                    src={`${GALLERY_BASE}/${item.id}`}
+                    alt={item.displayName || item.caption || item.id}
+                    loading="lazy"
+                  />
                   <span>
-                    <b>
-                      {item.group === "public"
-                        ? "Public"
-                        : item.subgroup === "random"
-                          ? "Random"
-                          : "Critters"}
-                    </b>
-                    <em>{item.caption || item.id.split("/").pop()}</em>
+                    <b>{groupBadge(item)}</b>
+                    <em>{item.displayName || item.caption || item.id.split("/").pop()}</em>
                   </span>
                 </button>
               ))}

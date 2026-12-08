@@ -1,0 +1,810 @@
+{
+  "generatedAt": "2026-12-07",
+  "experiment": {
+    "id": "phase2_multiclass_crops",
+    "title": "Phase 2 \u00b7 multiclass padded crops",
+    "task": "multi-class padded GT crops \u2192 ResNet-18 (deep localization/ID baseline)",
+    "note": "Crop-level classical vs deep comparison on GT padded boxes. This is NOT the same protocol as Scan (full-photo tile averaging). Do not compare Phase-1 whole-image frog/shrimp scores to these numbers as an improvement.",
+    "seed": 42
+  },
+  "dataset": {
+    "snapshot": "ml/splits/detect_summary.json + detect_manifest.csv",
+    "crops": 3297,
+    "frames": 1054,
+    "classes": 10,
+    "bySplit": {
+      "test": 463,
+      "train": 2357,
+      "val": 477
+    },
+    "framesBySplit": {
+      "test": 159,
+      "train": 736,
+      "val": 159
+    },
+    "byLabel": {
+      "african_dwarf_frog": 196,
+      "betta": 32,
+      "endler_guppy": 11,
+      "golden_tetra": 12,
+      "guppy": 433,
+      "kuhli_loach": 12,
+      "neocaridina": 806,
+      "neon_tetra": 1116,
+      "platy": 664,
+      "zebra_danio": 15
+    },
+    "bySource": {
+      "owner": 985,
+      "partner": 312,
+      "roboflow_ikan_hias": 2000
+    },
+    "padding": 0.1,
+    "nearDupExclusions": {
+      "excluded_frames": [
+        "external/ikan-hias/v2/train/1118_mp4-0038_jpg.rf.f1f6a31e673d7c78578a4a2b0ab85787.jpg",
+        "external/ikan-hias/v2/train/1118_mp4-0052_jpg.rf.4e5902387c522d6fabfb5c563444a202.jpg",
+        "external/ikan-hias/v2/train/1118_mp4-0146_jpg.rf.7ec1052d3ab10e5fe738ce2bf92430f8.jpg",
+        "external/ikan-hias/v2/train/1118_mp4-0578_jpg.rf.e096e6f04db04018e87a4e00013cc6ee.jpg",
+        "external/ikan-hias/v2/train/1118_mp4-0687_jpg.rf.a517c01f1e39d1647985ec73df107481.jpg",
+        "external/ikan-hias/v2/valid/1118_mp4-0468_jpg.rf.eebd8f514ee02de9c14dc2b0399b3970.jpg",
+        "external/ikan-hias/v2/valid/1118_mp4-0727_jpg.rf.82f9c98728fdfbf4bef128b91ca7593b.jpg"
+      ],
+      "excluded_frame_count": 7,
+      "excluded_crops": 34,
+      "reason": "Ikan near-dup aHash hits vs existing inventory crossed splits; excluded new Ikan frames only.",
+      "audit_file": "ml/results/ikan_near_dup_audit.json"
+    },
+    "ikanHias": {
+      "version": 2,
+      "dataset_images_total": 1046,
+      "license": "CC BY 4.0",
+      "universe_url": "https://universe.roboflow.com/aquarium-ikan-hias/ikan-hias",
+      "original_images_per_taxonomy": {
+        "guppy": 218,
+        "neon_tetra": 600,
+        "platy": 386
+      },
+      "usable_crops_per_taxonomy_before_exclusion": {
+        "guppy": 280,
+        "neon_tetra": 1103,
+        "platy": 651
+      },
+      "crops_after_near_dup_exclusion": 2000,
+      "frames_after_near_dup_exclusion": 633,
+      "excluded_boxes_by_original_class": {
+        "-": 1,
+        "Ikan": 39,
+        "Ikan Angelfish": 1853,
+        "w": 3
+      }
+    },
+    "classList": [
+      {
+        "id": "african_dwarf_frog",
+        "name": "African dwarf frog",
+        "crops": 196
+      },
+      {
+        "id": "betta",
+        "name": "Betta",
+        "crops": 32
+      },
+      {
+        "id": "endler_guppy",
+        "name": "Endler guppy",
+        "crops": 11
+      },
+      {
+        "id": "golden_tetra",
+        "name": "Golden tetra",
+        "crops": 12
+      },
+      {
+        "id": "guppy",
+        "name": "Guppy",
+        "crops": 433
+      },
+      {
+        "id": "kuhli_loach",
+        "name": "Kuhli loach",
+        "crops": 12
+      },
+      {
+        "id": "neocaridina",
+        "name": "Neocaridina shrimp",
+        "crops": 806
+      },
+      {
+        "id": "neon_tetra",
+        "name": "Neon tetra",
+        "crops": 1116
+      },
+      {
+        "id": "platy",
+        "name": "Platy",
+        "crops": 664
+      },
+      {
+        "id": "zebra_danio",
+        "name": "Zebra danio",
+        "crops": 15
+      }
+    ]
+  },
+  "models": [
+    {
+      "id": "detect_hog_svm",
+      "name": "HOG + SVM",
+      "kind": "classical crop baseline",
+      "role": "candidate_crop_eval",
+      "status": "trained",
+      "artifact": "ml/results/detect_hog_train.json",
+      "nTrain": 2357,
+      "nVal": 477,
+      "nTest": 463,
+      "config": {
+        "orientations": 9,
+        "pixels_per_cell": 8,
+        "cells_per_block": 2
+      },
+      "test": {
+        "nCrops": 463,
+        "accuracy": 0.5119,
+        "macroF1": 0.2246,
+        "perClass": {
+          "african_dwarf_frog": {
+            "precision": 0.28,
+            "recall": 0.241,
+            "f1": 0.259,
+            "support": 29
+          },
+          "betta": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          },
+          "endler_guppy": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "golden_tetra": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "guppy": {
+            "precision": 0.29,
+            "recall": 0.317,
+            "f1": 0.303,
+            "support": 63
+          },
+          "kuhli_loach": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "neocaridina": {
+            "precision": 0.709,
+            "recall": 0.643,
+            "f1": 0.674,
+            "support": 140
+          },
+          "neon_tetra": {
+            "precision": 0.593,
+            "recall": 0.664,
+            "f1": 0.626,
+            "support": 125
+          },
+          "platy": {
+            "precision": 0.363,
+            "recall": 0.407,
+            "f1": 0.383,
+            "support": 91
+          },
+          "zebra_danio": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          }
+        },
+        "confusion": [
+          [
+            7,
+            0,
+            0,
+            0,
+            3,
+            0,
+            9,
+            4,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            20,
+            0,
+            8,
+            12,
+            21,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            16,
+            0,
+            90,
+            14,
+            12,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            15,
+            0,
+            2,
+            83,
+            25,
+            0
+          ],
+          [
+            7,
+            0,
+            0,
+            0,
+            10,
+            0,
+            18,
+            19,
+            37,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        "confusionLabels": [
+          "african_dwarf_frog",
+          "betta",
+          "endler_guppy",
+          "golden_tetra",
+          "guppy",
+          "kuhli_loach",
+          "neocaridina",
+          "neon_tetra",
+          "platy",
+          "zebra_danio"
+        ]
+      }
+    },
+    {
+      "id": "detect_cnn",
+      "name": "ResNet-18 (crop)",
+      "kind": "deep crop model",
+      "role": "candidate_crop_eval",
+      "status": "trained",
+      "artifact": "ml/results/detect_cnn_train.json",
+      "checkpoint": "ml/models/detect_cnn.pt",
+      "nTrain": 2357,
+      "nVal": 477,
+      "nTest": 463,
+      "config": {
+        "lr": 0.0003,
+        "epochs": 8,
+        "bestEpoch": 5
+      },
+      "val": {
+        "bestEpoch": 5,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.572257072681788,
+            "train_accuracy": 0.6075519728468392,
+            "val_loss": 2.186714912610484,
+            "val_accuracy": 0.40041928721174,
+            "val_macro_f1": 0.24502712284755016
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.4131839078616732,
+            "train_accuracy": 0.6376750106067034,
+            "val_loss": 1.075804169947746,
+            "val_accuracy": 0.6666666666666666,
+            "val_macro_f1": 0.3275483375539968
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.2335841862084151,
+            "train_accuracy": 0.6919813322019517,
+            "val_loss": 0.9505312662704436,
+            "val_accuracy": 0.7358490566037735,
+            "val_macro_f1": 0.3909947838464462
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.0756567512774398,
+            "train_accuracy": 0.7301654645736105,
+            "val_loss": 0.8571035594560316,
+            "val_accuracy": 0.689727463312369,
+            "val_macro_f1": 0.39247426942932323
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.922528821025099,
+            "train_accuracy": 0.7598642341960119,
+            "val_loss": 1.0135253657834835,
+            "val_accuracy": 0.7127882599580713,
+            "val_macro_f1": 0.44881770568330664
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.7623067323591024,
+            "train_accuracy": 0.7840475180313958,
+            "val_loss": 0.9721907452217438,
+            "val_accuracy": 0.7253668763102725,
+            "val_macro_f1": 0.4265959909336753
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.5591215341967144,
+            "train_accuracy": 0.824777259227832,
+            "val_loss": 0.9699870892790629,
+            "val_accuracy": 0.7526205450733753,
+            "val_macro_f1": 0.43399961099100404
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.48162295168923985,
+            "train_accuracy": 0.8510818837505303,
+            "val_loss": 0.951082910006901,
+            "val_accuracy": 0.7568134171907757,
+            "val_macro_f1": 0.4335151508014115
+          }
+        ]
+      },
+      "test": {
+        "nCrops": 463,
+        "accuracy": 0.7516,
+        "macroF1": 0.4244,
+        "perClass": {
+          "african_dwarf_frog": {
+            "precision": 0.475,
+            "recall": 0.655,
+            "f1": 0.551,
+            "support": 29
+          },
+          "betta": {
+            "precision": 0.25,
+            "recall": 0.167,
+            "f1": 0.2,
+            "support": 6
+          },
+          "endler_guppy": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "golden_tetra": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "guppy": {
+            "precision": 0.51,
+            "recall": 0.397,
+            "f1": 0.446,
+            "support": 63
+          },
+          "kuhli_loach": {
+            "precision": 0.5,
+            "recall": 0.333,
+            "f1": 0.4,
+            "support": 3
+          },
+          "neocaridina": {
+            "precision": 0.897,
+            "recall": 0.871,
+            "f1": 0.884,
+            "support": 140
+          },
+          "neon_tetra": {
+            "precision": 0.887,
+            "recall": 0.88,
+            "f1": 0.884,
+            "support": 125
+          },
+          "platy": {
+            "precision": 0.802,
+            "recall": 0.758,
+            "f1": 0.78,
+            "support": 91
+          },
+          "zebra_danio": {
+            "precision": 0.056,
+            "recall": 0.5,
+            "f1": 0.1,
+            "support": 2
+          }
+        },
+        "confusion": [
+          [
+            19,
+            0,
+            0,
+            0,
+            4,
+            0,
+            3,
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            1,
+            2,
+            0,
+            25,
+            0,
+            8,
+            6,
+            15,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            7,
+            0,
+            0,
+            0,
+            2,
+            0,
+            122,
+            2,
+            1,
+            6
+          ],
+          [
+            8,
+            1,
+            0,
+            0,
+            1,
+            0,
+            3,
+            110,
+            1,
+            1
+          ],
+          [
+            2,
+            0,
+            1,
+            0,
+            11,
+            0,
+            0,
+            5,
+            69,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "confusionLabels": [
+          "african_dwarf_frog",
+          "betta",
+          "endler_guppy",
+          "golden_tetra",
+          "guppy",
+          "kuhli_loach",
+          "neocaridina",
+          "neon_tetra",
+          "platy",
+          "zebra_danio"
+        ]
+      }
+    }
+  ],
+  "deployedScan": {
+    "role": "deployed_browser_onnx",
+    "file": "resnet18_detect_multiclass_int8.onnx",
+    "metaFile": "public/models/resnet18_detect_multiclass.json",
+    "checkpoint": "detect_cnn",
+    "classes": [
+      "african_dwarf_frog",
+      "betta",
+      "endler_guppy",
+      "golden_tetra",
+      "guppy",
+      "kuhli_loach",
+      "neocaridina",
+      "neon_tetra",
+      "platy",
+      "zebra_danio"
+    ],
+    "protocol": "full-photo cover-crop tile average (cnnInfer.js) \u2014 not single-crop test eval",
+    "cropTestArtifact": "ml/results/detect_cnn_train.json",
+    "onnxParity": {
+      "status": "sampled",
+      "artifact": "ml/results/detect_onnx_parity.json",
+      "note": "Small PT vs ONNX crop parity check only; not a full Scan-gallery score."
+    },
+    "scanGalleryEval": {
+      "status": "partial",
+      "artifact": "ml/results/scan_gallery_eval.json",
+      "externalPilotAccuracy": 0.2083,
+      "externalPilotMacroF1": 0.0917,
+      "nImages": 24
+    }
+  },
+  "limitations": {
+    "tinyTestSupport": [
+      "betta",
+      "endler_guppy",
+      "golden_tetra",
+      "kuhli_loach",
+      "zebra_danio"
+    ],
+    "tinySupportThreshold": 10,
+    "note": "Classes with fewer than 10 test crops have unstable precision/recall/F1. Macro-F1 is dragged down by rare classes even when accuracy looks decent on majority classes."
+  },
+  "figures": {
+    "confusion": "examples/detect/detect_cnn_confusion.png",
+    "curves": "examples/detect/detect_cnn_curves.png",
+    "correct": "examples/detect/detect_cnn_correct.png",
+    "incorrect": "examples/detect/detect_cnn_incorrect.png"
+  },
+  "examples": {
+    "correct": [
+      {
+        "crop_path": "african_dwarf_frog/frog_inat_005_box1.jpg",
+        "true": "african_dwarf_frog",
+        "pred": "african_dwarf_frog",
+        "confidence": 1.0,
+        "taxonomy_id": "african_dwarf_frog",
+        "source": "owner",
+        "frame_id": "images/frog_inat_005.jpg"
+      },
+      {
+        "crop_path": "neocaridina/own_shrimp_045_box2.jpg",
+        "true": "neocaridina",
+        "pred": "neocaridina",
+        "confidence": 1.0,
+        "taxonomy_id": "neocaridina",
+        "source": "owner",
+        "frame_id": "images/own_shrimp_045.jpg"
+      },
+      {
+        "crop_path": "neon_tetra/1118_mp4-0404_jpg.rf.b46f46d8d15b5394adb9e9825b91b1f9_box2.jpg",
+        "true": "neon_tetra",
+        "pred": "neon_tetra",
+        "confidence": 1.0,
+        "taxonomy_id": "neon_tetra",
+        "source": "roboflow_ikan_hias",
+        "frame_id": "external/ikan-hias/v2/valid/1118_mp4-0404_jpg.rf.b46f46d8d15b5394adb9e9825b91b1f9.jpg"
+      },
+      {
+        "crop_path": "neon_tetra/1118_mp4-0836_jpg.rf.a121e45e6ef72da600afd8dfac708aff_box1.jpg",
+        "true": "neon_tetra",
+        "pred": "neon_tetra",
+        "confidence": 1.0,
+        "taxonomy_id": "neon_tetra",
+        "source": "roboflow_ikan_hias",
+        "frame_id": "external/ikan-hias/v2/train/1118_mp4-0836_jpg.rf.a121e45e6ef72da600afd8dfac708aff.jpg"
+      },
+      {
+        "crop_path": "neocaridina/own_shrimp_042_box1.jpg",
+        "true": "neocaridina",
+        "pred": "neocaridina",
+        "confidence": 0.9999,
+        "taxonomy_id": "neocaridina",
+        "source": "owner",
+        "frame_id": "images/own_shrimp_042.jpg"
+      },
+      {
+        "crop_path": "african_dwarf_frog/own_frog_066_box1.jpg",
+        "true": "african_dwarf_frog",
+        "pred": "african_dwarf_frog",
+        "confidence": 0.9998,
+        "taxonomy_id": "african_dwarf_frog",
+        "source": "owner",
+        "frame_id": "images/own_frog_066.jpg"
+      }
+    ],
+    "incorrect": [
+      {
+        "crop_path": "platy/1118_mp4-0173_jpg.rf.72557bfc903987e9dcaf8f032c6eba15_box4.jpg",
+        "true": "platy",
+        "pred": "african_dwarf_frog",
+        "confidence": 0.9888,
+        "taxonomy_id": "platy",
+        "source": "roboflow_ikan_hias",
+        "frame_id": "external/ikan-hias/v2/valid/1118_mp4-0173_jpg.rf.72557bfc903987e9dcaf8f032c6eba15.jpg"
+      },
+      {
+        "crop_path": "platy/1118_mp4-0082_jpg.rf.3faff61b368ec1d4727e198edc65d2fb_box2.jpg",
+        "true": "platy",
+        "pred": "neon_tetra",
+        "confidence": 0.9473,
+        "taxonomy_id": "platy",
+        "source": "roboflow_ikan_hias",
+        "frame_id": "external/ikan-hias/v2/valid/1118_mp4-0082_jpg.rf.3faff61b368ec1d4727e198edc65d2fb.jpg"
+      },
+      {
+        "crop_path": "neon_tetra/1118_mp4-0239_jpg.rf.f9c5abba06ce662adddef5dccac7a0cd_box1.jpg",
+        "true": "neon_tetra",
+        "pred": "african_dwarf_frog",
+        "confidence": 0.8767,
+        "taxonomy_id": "neon_tetra",
+        "source": "roboflow_ikan_hias",
+        "frame_id": "external/ikan-hias/v2/train/1118_mp4-0239_jpg.rf.f9c5abba06ce662adddef5dccac7a0cd.jpg"
+      },
+      {
+        "crop_path": "neon_tetra/1118_mp4-0711_jpg.rf.401faf5624f3ca1fda34dda963aa5e70_box1.jpg",
+        "true": "neon_tetra",
+        "pred": "african_dwarf_frog",
+        "confidence": 0.8456,
+        "taxonomy_id": "neon_tetra",
+        "source": "roboflow_ikan_hias",
+        "frame_id": "external/ikan-hias/v2/train/1118_mp4-0711_jpg.rf.401faf5624f3ca1fda34dda963aa5e70.jpg"
+      },
+      {
+        "crop_path": "guppy/1118_mp4-0796_jpg.rf.c78c1856c66cba32ccf60bf65aedd200_box3.jpg",
+        "true": "guppy",
+        "pred": "platy",
+        "confidence": 0.7928,
+        "taxonomy_id": "guppy",
+        "source": "roboflow_ikan_hias",
+        "frame_id": "external/ikan-hias/v2/valid/1118_mp4-0796_jpg.rf.c78c1856c66cba32ccf60bf65aedd200.jpg"
+      },
+      {
+        "crop_path": "guppy/1118_mp4-0901_jpg.rf.6522394b75903140703eef3720b2ffe3_box2.jpg",
+        "true": "guppy",
+        "pred": "platy",
+        "confidence": 0.7652,
+        "taxonomy_id": "guppy",
+        "source": "roboflow_ikan_hias",
+        "frame_id": "external/ikan-hias/v2/train/1118_mp4-0901_jpg.rf.6522394b75903140703eef3720b2ffe3.jpg"
+      }
+    ],
+    "counts": {
+      "test": 463,
+      "correct": 348,
+      "incorrect": 115
+    },
+    "note": "Representative crop paths from detect_cnn_examples.json (not republished as individual thumbs)."
+  }
+}
