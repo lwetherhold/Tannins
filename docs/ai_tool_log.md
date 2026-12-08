@@ -182,3 +182,15 @@
 - Backfilled: rubric-without-detector note; Scan UX prefs (acronyms once, no em dashes, Random + responsive buttons); Drive 146/148 & 89/349 + overlap 0/94 already present — checked off in TODO; primary detect→guide marked done; partner “teammate retrain” wording updated.
 - Strengthened `.cursor/rules/tannins-docs-and-product.mdc`: sync **same turn** as decisions; include DATASETS tracker.
 - Disclosure: AI assistant; user correct that standing rule was not followed tightly enough.
+
+## 2026-12-08 (voice prefs + deliverable clarifications)
+- Logged standing **voice/copy** prefs in PRODUCT (no em dashes; de-sloppify; no AI-isms; brief/plain/digestible; acronym once + short gloss) from Scan messages 12/7 + today’s restatement; applies to site, slides, and report.
+- Clarified IEEE two-column already comes from `build_report_docx.py` / `build_ieee_pdf.py`; slides are themed but **frog mark not embedded yet** (TODO).
+- Noted HA1–HA3 paths/links help the submission parity spot-check.
+
+## 2026-12-08 (Phase-2 HOG+SVM retrain on full detect_manifest)
+- Confirmed `data/detect_crops` matches `ml/splits/detect_manifest.csv` (5270/5270 present; prepare not re-run). AquaAI ADF remains held out.
+- Ran `python ml/train_detect_hog_svm.py` only (no YOLO, no crop CNN, no Phase-1 binary). Best: RBF C=10 balanced → test **acc ≈ 0.703 / macro-F1 ≈ 0.555** (11 classes, n_test=760).
+- Wrote `ml/models/detect_hog_svm.joblib` + `ml/results/detect_hog_train.json`. Left `*_INCOMPLETE` HOG artifacts quarantined.
+- Skipped `export_detect_site.py` because `detect_cnn_train.json` is still post-Ikan; Lab Phase-2 joint refresh waits for CNN chat.
+- Disclosure: AI assistant; Scan primary remains YOLO.

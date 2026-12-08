@@ -363,11 +363,6 @@ def main() -> None:
     skipped_frames = 0
     skipped_boxes = 0
 
-    for r in prior_rows:
-        rows.append(dict(r))
-        frame_box_labels[r["frame_id"]].append(r["label"])
-        frame_to_split_key[r["frame_id"]] = r["frame_id"]
-
     entries_by_frame = {e["frame_id"]: e for e in entries}
 
     def export_crop_for_row(row: dict) -> bool:
@@ -428,8 +423,13 @@ def main() -> None:
         crop.save(out_path, "JPEG", quality=JPEG_QUALITY)
         return True
 
+    # Only keep prior rows whose crops actually write (avoid orphaned manifest paths).
     for row in prior_rows:
-        if not export_crop_for_row(row):
+        if export_crop_for_row(row):
+            rows.append(dict(row))
+            frame_box_labels[row["frame_id"]].append(row["label"])
+            frame_to_split_key[row["frame_id"]] = row["frame_id"]
+        else:
             skipped_boxes += 1
 
     for entry in entries:

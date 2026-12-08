@@ -42,9 +42,9 @@ Course deliverables: [`docs/class_project_instructions.md`](docs/class_project_i
 
 Order matches `docs/PRODUCT.md` (due-today section):
 
-- [x] **A1** `python ml/prepare_detection_dataset.py` — was 3297/1054 post-Ikan; after AquariumAI+AquaAI FW **~5286 crops / ~2233 frames** / **11** `classifierId`s (`detect_manifest.csv`; AquaAI ADF held out)
-- [x] **A2** `python ml/train_detect_hog_svm.py` — classical crop HOG+SVM; **published still post-Ikan** (~0.512 / F1 ~0.225) until HOG retrain chat finishes
-- [x] **A3** `python ml/train_detect_cnn.py` — ResNet‑18 crops; **published still post-Ikan** (~0.752 / F1 ~0.424) until CNN retrain chat finishes (target **11-class** head incl. CPD)
+- [x] **A1** `python ml/prepare_detection_dataset.py` — was 3297/1054 post-Ikan; after AquariumAI+AquaAI FW **5270 crops / 2232 frames** / **11** `classifierId`s (`detect_manifest.csv`; AquaAI ADF held out)
+- [x] **A2** `python ml/train_detect_hog_svm.py` — full post-AquaAI HOG+SVM retrain: test **≈0.703 / F1 ≈0.555** (`detect_hog_train.json`); Lab classical baseline only
+- [x] **A3** `python ml/train_detect_cnn.py` — ResNet‑18 crops; **published still post-Ikan** (~0.752 / F1 ~0.424) until CNN retrain chat finishes (target **11-class** head incl. CPD); then `export_detect_site`
 - [x] **A4** Scan → standalone care-guide click-through (+ new tab)
 - [x] Multi-class crop CNN → ONNX (Lab / Scan fallback); Scan **primary** is YOLO as of 2026-12-08
 - [x] Lab Phase‑2 multiclass crop results on site (`detectLabResults.json` from verified artifacts) — refresh after CNN+HOG retrain
@@ -57,12 +57,14 @@ Order matches `docs/PRODUCT.md` (due-today section):
 - [ ] Label personal held-out critters for formal Scan scoring
 - [x] **A5** Draft IEEE report (`docs/report/`), slides (`docs/presentation/slides.md`), contributions (`docs/statement_of_contributions.md`)
 - [x] Real PPTX with figures (`docs/presentation/Tannins_CS559_presentation.pptx`)
-- [ ] Polish PPTX to fully **Tannins-themed** look if current deck still feels generic
+- [ ] Polish PPTX theme + **embed frog mark / logo** (site `FrogMark` / `public/favicon.svg`) on title (and maybe footer) slides
+- [ ] Pass site + slides copy through **voice prefs** in PRODUCT (no em dashes, no AI-isms, brief/plain/digestible; acronym once + short gloss)
+- [ ] Same voice pass on report draft (anti-slop; keep IEEE clarity, drop AI filler)
 - [x] HA-style `Tannins_submission/` + zip builder (`scripts/build_submission_package.py`)
 - [x] Live **Submit** page (`#/submit`) with untruncated package tabs + `public/submission/` mirror
-- [ ] Spot-check submission package vs HA1–HA3 index (figures/examples/box visuals present like the HAs)
+- [ ] Spot-check submission package vs HA1–HA3 index (figures/examples/box visuals) — **need HA folder links/paths** if not already local
 - [x] `docs/ieee_format/` home for course IEEE template (README tracked; files gitignored)
-- [x] IEEE draft in LaTeX + Word/PDF rebuild scripts (`docs/report/tannins_ieee.*`)
+- [x] IEEE draft in LaTeX + Word/PDF rebuild scripts (`docs/report/tannins_ieee.*`) — two-column via those scripts
 - [ ] Fill author names / %; paste report into official IEEE template → final PDF/DOCX for Canvas
 - [ ] Do **not** commit/upload course `format.zip` (template only; same as HAs)
 
@@ -78,8 +80,8 @@ Order matches `docs/PRODUCT.md` (due-today section):
 
 ### Phase‑2 retrain (parallel chats — in flight)
 
-- [ ] **Crop CNN retrain** on full post-AquaAI manifest → new `detect_cnn_train.json` + Lab/fallback ONNX (**11 classes**). Separate agent chat.
-- [ ] **Crop HOG+SVM retrain** on same manifest → new `detect_hog_train.json`. Separate agent chat; `export_detect_site` after both.
+- [ ] **Crop CNN retrain** on full post-AquaAI manifest → new `detect_cnn_train.json` + Lab/fallback ONNX (**11 classes**). Separate agent chat; then `export_detect_site` for joint Lab Phase‑2.
+- [x] **Crop HOG+SVM retrain** on same manifest → `detect_hog_train.json` (test ≈0.703 / F1 ≈0.555; 11 classes). Done 2026-12-08.
 - [ ] Fetch **raw** Ikan + AquariumAI + AquaAI COCO locally (`data/external/…`) for YOLO — needs `ROBOFLOW_API_KEY` or ZIPs (crops already in-repo).
 - [ ] **YOLO retrain** on owner+partner+Ikan+AquariumAI+AquaAI full frames (**exclude AquaAI ADF**). After CNN/HOG + raw fetch. Do not parallelize on same CPU as CNN/HOG.
 
