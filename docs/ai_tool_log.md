@@ -185,8 +185,20 @@
 
 ## 2026-12-08 (voice prefs + deliverable clarifications)
 - Logged standing **voice/copy** prefs in PRODUCT (no em dashes; de-sloppify; no AI-isms; brief/plain/digestible; acronym once + short gloss) from Scan messages 12/7 + today’s restatement; applies to site, slides, and report.
-- Clarified IEEE two-column already comes from `build_report_docx.py` / `build_ieee_pdf.py`; slides are themed but **frog mark not embedded yet** (TODO).
+- Clarified IEEE two-column already comes from `build_report_docx.py` / `build_ieee_pdf.py`.
 - Noted HA1–HA3 paths/links help the submission parity spot-check.
+
+## 2026-12-08 (slides + report voice/logo pass)
+- Embedded site frog mark into PPTX builder; rewrote slide/report copy (plain language, no em dashes); noted live YOLO Scan in report Method.
+- Documented sibling HA1–HA3 repo paths in PRODUCT for submission parity.
+- Rebuild: `build_presentation_pptx.py`, `build_report_docx.py`, `build_ieee_pdf.py`, then submission package sync.
+- Disclosure: AI assistant under voice prefs; team still fills authors.
+
+## 2026-12-08 (8-page report + blackwater deck + package cleanup)
+- Expanded IEEE report toward ≤8 pages / ~300-word abstract; added Related Work + Method and guide experiment types (curves, sensitivity, quantitative, qualitative, ablation, failures).
+- Rebuilt PPTX as 6 timed sections with blackwater gradient/caustics and large cover logo.
+- Removed assignment instruction files from submission package and Submit “Assignment text” tab.
+- Disclosure: AI assistant; authors still placeholders; confirm page count after PDF rebuild.
 
 ## 2026-12-08 (Phase-2 HOG+SVM retrain on full detect_manifest)
 - Confirmed `data/detect_crops` matches `ml/splits/detect_manifest.csv` (5270/5270 present; prepare not re-run). AquaAI ADF remains held out.
@@ -194,3 +206,10 @@
 - Wrote `ml/models/detect_hog_svm.joblib` + `ml/results/detect_hog_train.json`. Left `*_INCOMPLETE` HOG artifacts quarantined.
 - Skipped `export_detect_site.py` because `detect_cnn_train.json` is still post-Ikan; Lab Phase-2 joint refresh waits for CNN chat.
 - Disclosure: AI assistant; Scan primary remains YOLO.
+
+## 2026-12-08 (Phase-2 crop ResNet retrain + Lab/fallback ONNX)
+- Crops were stale (1294 on disk vs 5286-row prior manifest). Re-ran `prepare_detection_dataset.py` with inventory fallbacks (raw externals absent); dropped 16 unrecoverable prior boxes → **5270 / 2232 / 11** (CPD included; AquaAI ADF still held out). Prepare only keeps prior rows whose crops write.
+- Trained `ml/train_detect_cnn.py` on CPU (seed 42, 8 epochs): best ep 8 → test **acc ≈ 0.880 / macro-F1 ≈ 0.826**.
+- Exported `resnet18_detect_multiclass*` + JSON meta (11-class head); refreshed figures, examples, `export_detect_site.py` → `detectLabResults.json`.
+- No YOLO retrain. Scan primary remains YOLO; crop ONNX is Lab + fallback only.
+- Disclosure: AI assistant; commit/push for Pages deploy.

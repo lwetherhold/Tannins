@@ -5,6 +5,7 @@
   "classes": [
     "african_dwarf_frog",
     "betta",
+    "celestial_pearl_danio",
     "endler_guppy",
     "golden_tetra",
     "guppy",
@@ -17,6 +18,7 @@
   "labels": {
     "african_dwarf_frog": "African dwarf frog",
     "betta": "Betta",
+    "celestial_pearl_danio": "Celestial pearl danio",
     "endler_guppy": "Endler guppy",
     "golden_tetra": "Golden tetra",
     "guppy": "Guppy",
@@ -29,6 +31,7 @@
   "slugs": {
     "african_dwarf_frog": "african-dwarf-frog",
     "betta": "betta",
+    "celestial_pearl_danio": "celestial-pearl-danio",
     "endler_guppy": "endler-guppy",
     "golden_tetra": "golden-tetra",
     "guppy": "guppy",
@@ -53,6 +56,6 @@
   "inputName": "input",
   "outputName": "logits",
   "task": "multi-class species ID on a tank/animal photo (best used on a centered animal / crop)",
-  "note": "Softmax over classifierId classes from the detection-crop ResNet. Whole-frame upload is a practical demo until a full detector ships; ideal input is one centered individual.",
+  "note": "Softmax over classifierId classes from the detection-crop ResNet (Lab + Scan fallback). Live Scan primary path is YOLOv8n; ideal input for this crop head is one centered individual.",
   "taxonomyFile": "src/data/labelClasses.json"
 }

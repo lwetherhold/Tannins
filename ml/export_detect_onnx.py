@@ -30,10 +30,16 @@ def care_slug(class_id: str) -> str:
 
 
 def display_name(class_id: str) -> str:
-    for c in load_label_classes()["classes"]:
-        if c["id"] == class_id or c.get("classifierId") == class_id:
+    if class_id == "guppy":
+        return "Guppy"
+    classes = load_label_classes()["classes"]
+    for c in classes:
+        if c["id"] == class_id:
             return c["name"]
-    return class_id
+    for c in classes:
+        if c.get("classifierId") == class_id:
+            return c["name"]
+    return class_id.replace("_", " ").title()
 
 
 def main() -> None:
@@ -90,9 +96,9 @@ def main() -> None:
         "outputName": "logits",
         "task": "multi-class species ID on a tank/animal photo (best used on a centered animal / crop)",
         "note": (
-            "Softmax over classifierId classes from the detection-crop ResNet. "
-            "Whole-frame upload is a practical demo until a full detector ships; "
-            "ideal input is one centered individual."
+            "Softmax over classifierId classes from the detection-crop ResNet "
+            "(Lab + Scan fallback). Live Scan primary path is YOLOv8n; "
+            "ideal input for this crop head is one centered individual."
         ),
         "taxonomyFile": str(LABEL_CLASSES_PATH.relative_to(REPO_DIR)).replace("\\", "/"),
     }

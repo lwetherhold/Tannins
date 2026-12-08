@@ -59,7 +59,7 @@ Common guppies train as shared `classifierId` `guppy` (male/female/dumbo/unsexed
 `prepare_detection_dataset.py` freezes prior owner/partner/**ikan**/**aquariumai** rows+splits when AquaAI Fresh Water is added;
 AquaAI Fresh Water variants share one `original_group_id` split unit.
 **Live Scan** uses the YOLO detector ONNX; crop ResNet stays Lab history (+ Scan fallback if YOLO fails to load).
-Do not replace Lab crop ONNX until a matching retrain + export.
+Current Lab/fallback crop head is the **11-class** post-AquaAI ResNet (`resnet18_detect_multiclass*`; shared `guppy`, Endler separate, CPD included).
 
 
 

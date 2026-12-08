@@ -44,10 +44,10 @@ Order matches `docs/PRODUCT.md` (due-today section):
 
 - [x] **A1** `python ml/prepare_detection_dataset.py` — was 3297/1054 post-Ikan; after AquariumAI+AquaAI FW **5270 crops / 2232 frames** / **11** `classifierId`s (`detect_manifest.csv`; AquaAI ADF held out)
 - [x] **A2** `python ml/train_detect_hog_svm.py` — full post-AquaAI HOG+SVM retrain: test **≈0.703 / F1 ≈0.555** (`detect_hog_train.json`); Lab classical baseline only
-- [x] **A3** `python ml/train_detect_cnn.py` — ResNet‑18 crops; **published still post-Ikan** (~0.752 / F1 ~0.424) until CNN retrain chat finishes (target **11-class** head incl. CPD); then `export_detect_site`
+- [x] **A3** `python ml/train_detect_cnn.py` — full post-AquaAI ResNet‑18: test **≈0.880 / F1 ≈0.826** (11 classes incl. CPD; `detect_cnn_train.json`)
 - [x] **A4** Scan → standalone care-guide click-through (+ new tab)
-- [x] Multi-class crop CNN → ONNX (Lab / Scan fallback); Scan **primary** is YOLO as of 2026-12-08
-- [x] Lab Phase‑2 multiclass crop results on site (`detectLabResults.json` from verified artifacts) — refresh after CNN+HOG retrain
+- [x] Multi-class crop CNN → ONNX (Lab / Scan fallback); **11-class** head deployed 2026-12-08; Scan **primary** remains YOLO
+- [x] Lab Phase‑2 multiclass crop results on site (`detectLabResults.json` from HOG+CNN retrain artifacts)
 - [x] Scan gallery v3: sets, filters, expected labels, loading state, honest overlap claims
 - [x] External pilot + challenge galleries + Scan tile eval on scorable pilot only (`scan_gallery_eval.json`)
 - [x] Personal/Public + Critters/Random gallery; Random gallery button; responsive Run/Upload/Clear vs Random placement
@@ -57,15 +57,16 @@ Order matches `docs/PRODUCT.md` (due-today section):
 - [ ] Label personal held-out critters for formal Scan scoring
 - [x] **A5** Draft IEEE report (`docs/report/`), slides (`docs/presentation/slides.md`), contributions (`docs/statement_of_contributions.md`)
 - [x] Real PPTX with figures (`docs/presentation/Tannins_CS559_presentation.pptx`)
-- [ ] Polish PPTX theme + **embed frog mark / logo** (site `FrogMark` / `public/favicon.svg`) on title (and maybe footer) slides
-- [ ] Pass site + slides copy through **voice prefs** in PRODUCT (no em dashes, no AI-isms, brief/plain/digestible; acronym once + short gloss)
-- [ ] Same voice pass on report draft (anti-slop; keep IEEE clarity, drop AI filler)
+- [x] Blackwater PPTX + big frog mark + 6 timed talk sections (`build_presentation_pptx.py`)
+- [x] Report expanded (~300w abstract, required sections + guide Method/Related Work/4 result types)
+- [x] Drop assignment instruction md/txt from submission package + Submit tab
+- [ ] Optional later: same voice pass on remaining site pages beyond Scan
 - [x] HA-style `Tannins_submission/` + zip builder (`scripts/build_submission_package.py`)
 - [x] Live **Submit** page (`#/submit`) with untruncated package tabs + `public/submission/` mirror
-- [ ] Spot-check submission package vs HA1–HA3 index (figures/examples/box visuals) — **need HA folder links/paths** if not already local
+- [ ] Spot-check submission package vs HA1–HA3 (`../CS559_HA1_*`, `../CS559_HA2_*`, `../CS559_HA3_*` — see PRODUCT)
 - [x] `docs/ieee_format/` home for course IEEE template (README tracked; files gitignored)
 - [x] IEEE draft in LaTeX + Word/PDF rebuild scripts (`docs/report/tannins_ieee.*`) — two-column via those scripts
-- [ ] Fill author names / %; paste report into official IEEE template → final PDF/DOCX for Canvas
+- [ ] Fill author names / %; confirm final PDF is ≤8 pages after Canvas polish
 - [ ] Do **not** commit/upload course `format.zip` (template only; same as HAs)
 
 ### Detector → care guide (Scan path)
