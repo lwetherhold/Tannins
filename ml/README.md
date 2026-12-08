@@ -34,6 +34,8 @@ python ml/visualize.py              # 7. figures for the report (ml/figures/)
 python ml/export_onnx.py            # 8. ONNX for the Scan page (public/models/, ~11 MB int8)
 python ml/ingest_partner.py         # optional: Adelina fish-detect crops -> data/images/
 python ml/export_label_crops.py     # optional: export padded crops from ml/labels/boxes.json
+python ml/fetch_ikan_hias.py        # optional: Roboflow Ikan Hias v2 COCO -> data/external/ikan-hias/
+python ml/ingest_ikan_hias.py       # optional: boxes + rf_ikan_* crops (guppy/neon_tetra/platy)
 
 # Detection path (due-today): GT padded crops → classical HOG+SVM multi-class
 python ml/prepare_detection_dataset.py
@@ -41,6 +43,10 @@ python ml/train_detect_hog_svm.py
 python ml/train_detect_cnn.py       # ResNet-18 multi-class on the same crops
 python ml/export_detect_onnx.py     # browser ONNX for Scan (multi-class)
 ```
+
+Common guppies train as shared `classifierId` `guppy` (male/female/dumbo/unsexed); Endlers stay separate.
+`prepare_detection_dataset.py` freezes prior owner/partner frame splits when Ikan frames are added.
+Do not replace the live Scan ONNX until a matching retrain + export.
 
 
 

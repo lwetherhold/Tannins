@@ -1,0 +1,13 @@
+[detect_cnn] device=mps
+[detect_cnn] epoch 1/8  train acc 0.608  val acc 0.400 F1 0.245  (67s)
+[detect_cnn] epoch 2/8  train acc 0.638  val acc 0.667 F1 0.328  (129s)
+[detect_cnn] epoch 3/8  train acc 0.692  val acc 0.736 F1 0.391  (191s)
+[detect_cnn] epoch 4/8  train acc 0.730  val acc 0.690 F1 0.392  (253s)
+[detect_cnn] epoch 5/8  train acc 0.760  val acc 0.713 F1 0.449  (315s)
+[detect_cnn] epoch 6/8  train acc 0.784  val acc 0.725 F1 0.427  (379s)
+[detect_cnn] epoch 7/8  train acc 0.825  val acc 0.753 F1 0.434  (444s)
+[detect_cnn] epoch 8/8  train acc 0.851  val acc 0.757 F1 0.434  (475s)
+BEST epoch 5 → test acc=0.752 macro_f1=0.424
+HOG test was acc=0.5118790496760259 macro_f1=0.22462816491191423
+Wrote /Users/adelinamartinez/Tannins/ml/models/detect_cnn.pt
+Wrote /Users/adelinamartinez/Tannins/ml/results/detect_cnn_train.json

@@ -1,37 +1,98 @@
 {
-  "version": 1,
+  "version": 2,
   "seed": 42,
   "padding": 0.1,
-  "crops": 1300,
-  "frames": 421,
+  "crops": 3297,
+  "frames": 1054,
   "skipped_frames": 0,
-  "skipped_boxes": 0,
+  "skipped_boxes": 988,
+  "frozen_frames_reused": 421,
+  "frozen_split_pool": 421,
   "by_split": {
-    "test": 213,
-    "train": 905,
-    "val": 182
+    "test": 463,
+    "train": 2357,
+    "val": 477
   },
   "by_label": {
     "african_dwarf_frog": 196,
     "betta": 32,
     "endler_guppy": 11,
+    "golden_tetra": 12,
+    "guppy": 433,
+    "kuhli_loach": 12,
+    "neocaridina": 806,
+    "neon_tetra": 1116,
+    "platy": 664,
+    "zebra_danio": 15
+  },
+  "by_taxonomy_id": {
+    "african_dwarf_frog": 196,
+    "betta": 32,
+    "dumbo_guppy": 47,
+    "endler_guppy": 11,
     "female_guppy": 84,
     "golden_tetra": 12,
+    "guppy": 276,
     "kuhli_loach": 12,
-    "male_guppy": 73,
+    "male_guppy": 26,
     "neocaridina": 809,
-    "neon_tetra": 26,
-    "platy": 30,
+    "neon_tetra": 1116,
+    "platy": 664,
     "zebra_danio": 15
   },
   "by_source": {
-    "owner": 988,
-    "partner": 312
+    "owner": 985,
+    "partner": 312,
+    "roboflow_ikan_hias": 2000
   },
   "frames_by_split": {
-    "test": 64,
-    "val": 64,
-    "train": 293
+    "test": 159,
+    "train": 736,
+    "val": 159
   },
-  "note": "Padded GT crops for classical crop\u2192HOG+SVM localization/ID baseline. classifierId merges dumbo\u2192male_guppy; Endlers separate."
+  "note": "Padded GT crops for classical crop\u2192HOG+SVM localization/ID baseline. classifierId merges male/female/dumbo/unsexed \u2192 guppy; Endlers separate. Owner/partner rows+splits preserved from prior detect_manifest; new sources appended. Dropped 3 owner neo_inat_*_box2 crops lacking boxes in local boxes.json.",
+  "near_dup_exclusions": {
+    "excluded_frames": [
+      "external/ikan-hias/v2/train/1118_mp4-0038_jpg.rf.f1f6a31e673d7c78578a4a2b0ab85787.jpg",
+      "external/ikan-hias/v2/train/1118_mp4-0052_jpg.rf.4e5902387c522d6fabfb5c563444a202.jpg",
+      "external/ikan-hias/v2/train/1118_mp4-0146_jpg.rf.7ec1052d3ab10e5fe738ce2bf92430f8.jpg",
+      "external/ikan-hias/v2/train/1118_mp4-0578_jpg.rf.e096e6f04db04018e87a4e00013cc6ee.jpg",
+      "external/ikan-hias/v2/train/1118_mp4-0687_jpg.rf.a517c01f1e39d1647985ec73df107481.jpg",
+      "external/ikan-hias/v2/valid/1118_mp4-0468_jpg.rf.eebd8f514ee02de9c14dc2b0399b3970.jpg",
+      "external/ikan-hias/v2/valid/1118_mp4-0727_jpg.rf.82f9c98728fdfbf4bef128b91ca7593b.jpg"
+    ],
+    "excluded_frame_count": 7,
+    "excluded_crops": 34,
+    "reason": "Ikan near-dup aHash hits vs existing inventory crossed splits; excluded new Ikan frames only.",
+    "audit_file": "ml/results/ikan_near_dup_audit.json"
+  },
+  "ikan_hias": {
+    "version": 2,
+    "dataset_images_total": 1046,
+    "license": "CC BY 4.0",
+    "universe_url": "https://universe.roboflow.com/aquarium-ikan-hias/ikan-hias",
+    "original_images_per_taxonomy": {
+      "guppy": 218,
+      "neon_tetra": 600,
+      "platy": 386
+    },
+    "usable_crops_per_taxonomy_before_exclusion": {
+      "guppy": 280,
+      "neon_tetra": 1103,
+      "platy": 651
+    },
+    "crops_after_near_dup_exclusion": 2000,
+    "frames_after_near_dup_exclusion": 633,
+    "excluded_boxes_by_original_class": {
+      "-": 1,
+      "Ikan": 39,
+      "Ikan Angelfish": 1853,
+      "w": 3
+    }
+  },
+  "unrecoverable_owner_box2_dropped": [
+    "neocaridina/neo_inat_015_box2.jpg",
+    "neocaridina/neo_inat_016_box2.jpg",
+    "neocaridina/neo_inat_017_box2.jpg"
+  ]
 }

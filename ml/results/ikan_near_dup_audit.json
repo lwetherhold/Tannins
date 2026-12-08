@@ -1,0 +1,103 @@
+{
+  "reported_hits": 21,
+  "examples_audited": 21,
+  "same_split": 13,
+  "conflicts": [
+    {
+      "crop": "rf_ikan_neon_tetra_1118_mp4-0727_jpg.rf.82f9c98728fdfbf4bef128b91ca7593b_box1.jpg",
+      "matched_existing": "adelina_african_dwarf_frog_IMG_6216_2_box1_african_dwarf_frog.jpg",
+      "hamming": 5,
+      "taxonomy_id": "neon_tetra",
+      "ikan_frame": "external/ikan-hias/v2/valid/1118_mp4-0727_jpg.rf.82f9c98728fdfbf4bef128b91ca7593b.jpg",
+      "exist_frame": "partner_raw/IMG_6216 2.jpeg",
+      "split_ikan": "test",
+      "split_existing": "train"
+    },
+    {
+      "crop": "rf_ikan_platy_1118_mp4-0468_jpg.rf.eebd8f514ee02de9c14dc2b0399b3970_box5.jpg",
+      "matched_existing": "adelina_male_guppy_IMG_6243_2_box4_male_guppy.jpg",
+      "hamming": 5,
+      "taxonomy_id": "platy",
+      "ikan_frame": "external/ikan-hias/v2/valid/1118_mp4-0468_jpg.rf.eebd8f514ee02de9c14dc2b0399b3970.jpg",
+      "exist_frame": "partner_raw/IMG_6243 2.jpeg",
+      "split_ikan": "train",
+      "split_existing": "test"
+    },
+    {
+      "crop": "rf_ikan_platy_1118_mp4-0146_jpg.rf.7ec1052d3ab10e5fe738ce2bf92430f8_box3.jpg",
+      "matched_existing": "adelina_golden_tetra_IMG_6236_2_box1_golden_tetra.jpg",
+      "hamming": 4,
+      "taxonomy_id": "platy",
+      "ikan_frame": "external/ikan-hias/v2/train/1118_mp4-0146_jpg.rf.7ec1052d3ab10e5fe738ce2bf92430f8.jpg",
+      "exist_frame": "partner_raw/IMG_6236 2.jpeg",
+      "split_ikan": "train",
+      "split_existing": "val"
+    },
+    {
+      "crop": "rf_ikan_platy_1118_mp4-0578_jpg.rf.e096e6f04db04018e87a4e00013cc6ee_box3.jpg",
+      "matched_existing": "adelina_betta_IMG_6201_2_box4_betta.jpg",
+      "hamming": 5,
+      "taxonomy_id": "platy",
+      "ikan_frame": "external/ikan-hias/v2/train/1118_mp4-0578_jpg.rf.e096e6f04db04018e87a4e00013cc6ee.jpg",
+      "exist_frame": "partner_raw/IMG_6201 2.jpeg",
+      "split_ikan": "test",
+      "split_existing": "train"
+    },
+    {
+      "crop": "rf_ikan_guppy_1118_mp4-0052_jpg.rf.4e5902387c522d6fabfb5c563444a202_box7.jpg",
+      "matched_existing": "adelina_kuhli_loach_IMG_6191_2_box3_kuhli_loach.jpg",
+      "hamming": 5,
+      "taxonomy_id": "guppy",
+      "ikan_frame": "external/ikan-hias/v2/train/1118_mp4-0052_jpg.rf.4e5902387c522d6fabfb5c563444a202.jpg",
+      "exist_frame": "partner_raw/IMG_6191 2.jpeg",
+      "split_ikan": "train",
+      "split_existing": "test"
+    }
+  ],
+  "unresolved": [
+    {
+      "crop": "rf_ikan_platy_1118_mp4-0038_jpg.rf.f1f6a31e673d7c78578a4a2b0ab85787_box7.jpg",
+      "matched_existing": "neo_inatg_001.jpeg",
+      "hamming": 4,
+      "taxonomy_id": "platy",
+      "ikan_frame": "external/ikan-hias/v2/train/1118_mp4-0038_jpg.rf.f1f6a31e673d7c78578a4a2b0ab85787.jpg",
+      "exist_frame": null
+    },
+    {
+      "crop": "rf_ikan_platy_1118_mp4-1228_jpg.rf.773b6ff402f0543bd2181b5b6e4c51c8_box1.jpg",
+      "matched_existing": "neo_inatg_001.jpeg",
+      "hamming": 5,
+      "taxonomy_id": "platy",
+      "ikan_frame": "external/ikan-hias/v2/train/1118_mp4-1228_jpg.rf.773b6ff402f0543bd2181b5b6e4c51c8.jpg",
+      "exist_frame": null
+    },
+    {
+      "crop": "rf_ikan_platy_1118_mp4-0687_jpg.rf.a517c01f1e39d1647985ec73df107481_box3.jpg",
+      "matched_existing": "neo_inatg_001.jpeg",
+      "hamming": 5,
+      "taxonomy_id": "platy",
+      "ikan_frame": "external/ikan-hias/v2/train/1118_mp4-0687_jpg.rf.a517c01f1e39d1647985ec73df107481.jpg",
+      "exist_frame": null
+    }
+  ],
+  "exclude_frames": [
+    "external/ikan-hias/v2/train/1118_mp4-0052_jpg.rf.4e5902387c522d6fabfb5c563444a202.jpg",
+    "external/ikan-hias/v2/train/1118_mp4-0146_jpg.rf.7ec1052d3ab10e5fe738ce2bf92430f8.jpg",
+    "external/ikan-hias/v2/train/1118_mp4-0578_jpg.rf.e096e6f04db04018e87a4e00013cc6ee.jpg",
+    "external/ikan-hias/v2/valid/1118_mp4-0468_jpg.rf.eebd8f514ee02de9c14dc2b0399b3970.jpg",
+    "external/ikan-hias/v2/valid/1118_mp4-0727_jpg.rf.82f9c98728fdfbf4bef128b91ca7593b.jpg"
+  ],
+  "note": "Cross-split near-dup leakage audit between Ikan inventory crops and existing adelina inventory.",
+  "excluded_frames_applied": [
+    "external/ikan-hias/v2/train/1118_mp4-0038_jpg.rf.f1f6a31e673d7c78578a4a2b0ab85787.jpg",
+    "external/ikan-hias/v2/train/1118_mp4-0052_jpg.rf.4e5902387c522d6fabfb5c563444a202.jpg",
+    "external/ikan-hias/v2/train/1118_mp4-0146_jpg.rf.7ec1052d3ab10e5fe738ce2bf92430f8.jpg",
+    "external/ikan-hias/v2/train/1118_mp4-0578_jpg.rf.e096e6f04db04018e87a4e00013cc6ee.jpg",
+    "external/ikan-hias/v2/train/1118_mp4-0687_jpg.rf.a517c01f1e39d1647985ec73df107481.jpg",
+    "external/ikan-hias/v2/valid/1118_mp4-0468_jpg.rf.eebd8f514ee02de9c14dc2b0399b3970.jpg",
+    "external/ikan-hias/v2/valid/1118_mp4-0727_jpg.rf.82f9c98728fdfbf4bef128b91ca7593b.jpg"
+  ],
+  "excluded_crops": 34,
+  "manifest_crops_after": 3300,
+  "manifest_frames_after": 1054
+}

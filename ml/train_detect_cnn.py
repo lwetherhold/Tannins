@@ -82,15 +82,25 @@ def class_weights(rows: list[dict], classes: list[str]) -> torch.Tensor:
     return torch.tensor(w, dtype=torch.float32)
 
 
-def run_eval(model, loader, criterion, n_classes: int):
+def pick_device() -> torch.device:
+    if torch.cuda.is_available():
+        return torch.device("cuda")
+    if getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available():
+        return torch.device("mps")
+    return torch.device("cpu")
+
+
+def run_eval(model, loader, criterion, n_classes: int, device: torch.device):
     model.eval()
     loss_sum, preds, targets = 0.0, [], []
     with torch.no_grad():
         for x, y in loader:
+            x = x.to(device)
+            y = y.to(device)
             out = model(x)
             loss_sum += criterion(out, y).item() * len(y)
-            preds.extend(out.argmax(1).tolist())
-            targets.extend(y.tolist())
+            preds.extend(out.argmax(1).cpu().tolist())
+            targets.extend(y.cpu().tolist())
     n = max(len(targets), 1)
     acc = float(np.mean(np.array(preds) == np.array(targets)))
     f1 = float(f1_score(targets, preds, labels=list(range(n_classes)), average="macro", zero_division=0))
@@ -100,6 +110,8 @@ def run_eval(model, loader, criterion, n_classes: int):
 def main() -> None:
     t0 = time.time()
     seed_everything(SEED)
+    device = pick_device()
+    print(f"[detect_cnn] device={device}", flush=True)
     rows = read_manifest(DETECT_MANIFEST)
     train_rows = rows_for(rows, "train")
     val_rows = rows_for(rows, "val")
@@ -114,7 +126,8 @@ def main() -> None:
 
     model = models.resnet18(weights=models.ResNet18_Weights.IMAGENET1K_V1)
     model.fc = nn.Linear(model.fc.in_features, n_classes)
-    weights = class_weights(train_rows, classes)
+    model = model.to(device)
+    weights = class_weights(train_rows, classes).to(device)
     criterion = nn.CrossEntropyLoss(weight=weights)
     optimizer = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=EPOCHS)
@@ -125,6 +138,8 @@ def main() -> None:
         model.train()
         loss_sum, correct, seen = 0.0, 0, 0
         for x, y in train_loader:
+            x = x.to(device)
+            y = y.to(device)
             optimizer.zero_grad()
             out = model(x)
             loss = criterion(out, y)
@@ -134,7 +149,7 @@ def main() -> None:
             correct += int((out.argmax(1) == y).sum())
             seen += len(y)
         scheduler.step()
-        val_loss, val_acc, val_f1, _, _ = run_eval(model, val_loader, criterion, n_classes)
+        val_loss, val_acc, val_f1, _, _ = run_eval(model, val_loader, criterion, n_classes, device)
         row = {
             "epoch": epoch,
             "train_loss": loss_sum / max(seen, 1),
@@ -165,13 +180,17 @@ def main() -> None:
             "best_epoch": best_epoch,
             "lr": LR,
             "epochs": EPOCHS,
+            "device": str(device),
+            "seed": SEED,
         },
         ckpt,
     )
 
     # Test once with best weights
     criterion_eval = nn.CrossEntropyLoss()
-    _, test_acc, test_f1, test_pred, test_true = run_eval(model, test_loader, criterion_eval, n_classes)
+    _, test_acc, test_f1, test_pred, test_true = run_eval(
+        model, test_loader, criterion_eval, n_classes, device
+    )
     # Also load HOG numbers for a side-by-side note if present
     hog_path = RESULTS_DIR / "detect_hog_train.json"
     hog_test = None
@@ -189,6 +208,7 @@ def main() -> None:
         "epochs": EPOCHS,
         "lr": LR,
         "best_epoch": best_epoch,
+        "device": str(device),
         "history": history,
         "test": {
             "accuracy": test_acc,

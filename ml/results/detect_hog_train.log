@@ -1,0 +1,16 @@
+train (2357, 8100) val (477, 8100) test (463, 8100) classes=10
+  bal=True  linear C=0.1  acc=0.444 f1=0.194
+  bal=True  linear C=1    acc=0.444 f1=0.194
+  bal=True  linear C=10   acc=0.444 f1=0.194
+  bal=True  rbf    C=0.1  acc=0.212 f1=0.071
+  bal=True  rbf    C=1    acc=0.470 f1=0.213
+  bal=True  rbf    C=10   acc=0.509 f1=0.197
+  bal=False linear C=0.1  acc=0.444 f1=0.194
+  bal=False linear C=1    acc=0.444 f1=0.194
+  bal=False linear C=10   acc=0.444 f1=0.194
+  bal=False rbf    C=0.1  acc=0.382 f1=0.094
+  bal=False rbf    C=1    acc=0.474 f1=0.153
+  bal=False rbf    C=10   acc=0.509 f1=0.197
+BEST {'kernel': 'rbf', 'C': 1.0, 'balanced': True, 'val_accuracy': 0.469601677148847, 'val_macro_f1': 0.21337191578146478} → test acc=0.512 macro_f1=0.225
+Wrote /Users/adelinamartinez/Tannins/ml/models/detect_hog_svm.joblib
+Wrote /Users/adelinamartinez/Tannins/ml/results/detect_hog_train.json

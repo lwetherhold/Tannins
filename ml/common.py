@@ -12,7 +12,6 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageOps
-from skimage.feature import hog
 
 ML_DIR = Path(__file__).resolve().parent
 REPO_DIR = ML_DIR.parent
@@ -30,6 +29,8 @@ SITE_JSON = REPO_DIR / "src" / "data" / "labResults.json"
 LABELS_BOXES = ML_DIR / "labels" / "boxes.json"
 PARTNER_ANN = ML_DIR / "labels" / "partner_annotations.json"
 PARTNER_RAW_DIR = REPO_DIR / "data" / "partner_raw"
+IKAN_HIAS_ANN = ML_DIR / "labels" / "ikan_hias_annotations.json"
+IKAN_HIAS_RAW_DIR = REPO_DIR / "data" / "external" / "ikan-hias"
 
 SEED = 42
 IMG_SIZE = 128  # every image is resized to IMG_SIZE x IMG_SIZE before HOG
@@ -55,23 +56,32 @@ def load_label_classes() -> dict:
     return _LABEL_CLASSES_CACHE
 
 
+def _match_taxonomy_prefix(rest: str, known: set[str]) -> str | None:
+    """Longest-id match for `<class>_<rest>` or bare `<class>` stems."""
+    lower = rest.lower()
+    for cid in sorted(known, key=len, reverse=True):
+        c = cid.lower()
+        if lower.startswith(c + "_") or lower.startswith(c + "."):
+            return cid
+        if lower == c or Path(rest).stem.lower() == c:
+            return cid
+    return None
+
+
 def taxonomy_id_for(filename: str) -> str | None:
     """Return the preserved taxonomy id (e.g. dumbo_guppy, african_dwarf_frog)."""
     name = filename.lower()
     if name.startswith(("own_frog", "frog_inat")):
         return "african_dwarf_frog"
-    if name.startswith(("own_shrimp", "neo_inat", "rf_neo")):
+    if name.startswith(("own_shrimp", "neo_inat", "rf_neo")) and not name.startswith("rf_ikan_"):
         return "neocaridina"
+    known = {c["id"] for c in load_label_classes()["classes"] if c["id"] != "no_fish"}
     if name.startswith("adelina_"):
         # adelina_<class>_<rest>.jpg — class may itself contain underscores
-        rest = filename[len("adelina_") :]
-        known = {c["id"] for c in load_label_classes()["classes"] if c["id"] != "no_fish"}
-        # longest match first so male_guppy wins over hypothetical male_
-        for cid in sorted(known, key=len, reverse=True):
-            if rest.lower().startswith(cid.lower() + "_") or rest.lower().startswith(cid.lower() + "."):
-                return cid
-            if rest.lower() == cid.lower() or Path(rest).stem.lower() == cid.lower():
-                return cid
+        return _match_taxonomy_prefix(filename[len("adelina_") :], known)
+    if name.startswith("rf_ikan_"):
+        # rf_ikan_<class>_<rest>.jpg (Ikan Hias inventory crops)
+        return _match_taxonomy_prefix(filename[len("rf_ikan_") :], known)
     return None
 
 
@@ -106,6 +116,8 @@ def source_for(filename: str) -> str:
         return "partner"
     if name.startswith("own_"):
         return "personal"
+    if name.startswith("rf_ikan_"):
+        return "roboflow_ikan_hias"
     if name.startswith("rf_"):
         return "roboflow"
     return "inaturalist"
@@ -124,6 +136,8 @@ def hog_vector(
     pixels_per_cell: int = DEFAULT_HOG["pixels_per_cell"],
     cells_per_block: int = DEFAULT_HOG["cells_per_block"],
 ) -> np.ndarray:
+    from skimage.feature import hog
+
     gray = load_image(path).convert("L").resize((IMG_SIZE, IMG_SIZE), Image.Resampling.BILINEAR)
     arr = np.asarray(gray, dtype=np.float32) / 255.0
     return hog(
@@ -152,6 +166,8 @@ def hog_vector_from_image(
     pixels_per_cell: int = DEFAULT_HOG["pixels_per_cell"],
     cells_per_block: int = DEFAULT_HOG["cells_per_block"],
 ) -> np.ndarray:
+    from skimage.feature import hog
+
     gray = img.convert("L").resize((IMG_SIZE, IMG_SIZE), Image.Resampling.BILINEAR)
     arr = np.asarray(gray, dtype=np.float32) / 255.0
     return hog(

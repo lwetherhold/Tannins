@@ -1,0 +1,102 @@
+{
+  "samples": [
+    {
+      "crop": "platy/1118_mp4-0446_jpg.rf.854e51838e7755f36a258b375f1b114b_box3.jpg",
+      "pt": "guppy",
+      "onnx": "guppy",
+      "agree": true,
+      "max_abs_prob_diff": 0.022203832864761353
+    },
+    {
+      "crop": "neocaridina/own_shrimp_034_box3.jpg",
+      "pt": "neocaridina",
+      "onnx": "neocaridina",
+      "agree": true,
+      "max_abs_prob_diff": 0.0028834939002990723
+    },
+    {
+      "crop": "neocaridina/neo_inat_012_box10.jpg",
+      "pt": "neocaridina",
+      "onnx": "neocaridina",
+      "agree": true,
+      "max_abs_prob_diff": 0.027639269828796387
+    },
+    {
+      "crop": "neon_tetra/1118_mp4-0476_jpg.rf.f4ab4f86ee15a31e9e113cbd716e504e_box3.jpg",
+      "pt": "neon_tetra",
+      "onnx": "neon_tetra",
+      "agree": true,
+      "max_abs_prob_diff": 0.0011780615895986557
+    },
+    {
+      "crop": "neocaridina/neo_inat_013_box2.jpg",
+      "pt": "zebra_danio",
+      "onnx": "zebra_danio",
+      "agree": true,
+      "max_abs_prob_diff": 0.009442731738090515
+    },
+    {
+      "crop": "neocaridina/own_shrimp_127_box2.jpg",
+      "pt": "neocaridina",
+      "onnx": "neocaridina",
+      "agree": true,
+      "max_abs_prob_diff": 0.037641942501068115
+    },
+    {
+      "crop": "neocaridina/own_shrimp_077_box15.jpg",
+      "pt": "neocaridina",
+      "onnx": "neocaridina",
+      "agree": true,
+      "max_abs_prob_diff": 0.006034303456544876
+    },
+    {
+      "crop": "neocaridina/own_shrimp_036_box7.jpg",
+      "pt": "neocaridina",
+      "onnx": "neocaridina",
+      "agree": true,
+      "max_abs_prob_diff": 0.012834392488002777
+    },
+    {
+      "crop": "platy/1118_mp4-0476_jpg.rf.f4ab4f86ee15a31e9e113cbd716e504e_box1.jpg",
+      "pt": "guppy",
+      "onnx": "guppy",
+      "agree": true,
+      "max_abs_prob_diff": 0.04249298572540283
+    },
+    {
+      "crop": "neocaridina/own_shrimp_031_box1.jpg",
+      "pt": "neocaridina",
+      "onnx": "neocaridina",
+      "agree": true,
+      "max_abs_prob_diff": 0.05546128749847412
+    },
+    {
+      "crop": "platy/1118_mp4-0148_jpg.rf.35fff3b0b75347e4f4e7105a4e7e2500_box2.jpg",
+      "pt": "guppy",
+      "onnx": "guppy",
+      "agree": true,
+      "max_abs_prob_diff": 0.03603619337081909
+    },
+    {
+      "crop": "guppy/1118_mp4-0496_jpg.rf.cc5f837abde7602b9ef50f80ce4defe0_box1.jpg",
+      "pt": "platy",
+      "onnx": "platy",
+      "agree": true,
+      "max_abs_prob_diff": 0.01989275962114334
+    }
+  ],
+  "agree": 12,
+  "n": 12,
+  "classes": [
+    "african_dwarf_frog",
+    "betta",
+    "endler_guppy",
+    "golden_tetra",
+    "guppy",
+    "kuhli_loach",
+    "neocaridina",
+    "neon_tetra",
+    "platy",
+    "zebra_danio"
+  ]
+}

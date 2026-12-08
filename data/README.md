@@ -7,7 +7,7 @@ Labels come from filename prefixes. Full per-file origins are in `SOURCES.md`.
 Partner crops from Adelina’s [fish-detect](https://github.com/Adelina805/fish-detect) are ingested into `images/`
 as `adelina_<class>_*.jpg` (312 crops). Original box annotations: `ml/labels/partner_annotations.json`.
 Raw partner frames sync to `partner_raw/` (gitignored). Taxonomy: `src/data/labelClasses.json`
-(`dumbo_guppy` → `male_guppy` for training; Endlers stay separate).
+(common guppies → shared `classifierId` `guppy`; Endlers stay separate).
 
 | Prefix | Class | Count | Origin |
 | --- | --- | --- | --- |
@@ -16,14 +16,25 @@ Raw partner frames sync to `partner_raw/` (gitignored). Taxonomy: `src/data/labe
 | `frog_inat*` | African dwarf frog | 18 | iNaturalist observations |
 | `neo_inat*` | Neocaridina shrimp | 27 | iNaturalist observations |
 | `rf_neo_*` | Neocaridina shrimp | 25 | Roboflow Universe, "Dwarf-Shrimp Detection Dataset" |
+| `rf_ikan_*` | guppy / neon_tetra / platy | see ingest | Roboflow Universe, [Ikan Hias](https://universe.roboflow.com/aquarium-ikan-hias/ikan-hias) **v2** |
+
+Ikan Hias raw COCO export lives in `external/ikan-hias/` (gitignored). Reproduce with:
+
+```bash
+python ml/fetch_ikan_hias.py   # needs ROBOFLOW_API_KEY, or --zip path
+python ml/ingest_ikan_hias.py
+python ml/prepare_detection_dataset.py
+```
+
+Annotations: `ml/labels/ikan_hias_annotations.json`. Excludes generic `Ikan` and `Ikan Angelfish`.
 
 ## Before making this repository public
 
 - **Own photos:** fine to share if you are comfortable with it. Check that no people or faces appear in the background.
 - **iNaturalist:** photos carry per-observer licenses (some are non-commercial or require attribution). Verify each
   observation's license and credit the observers before redistributing the images.
-- **Roboflow:** the license of the dwarf-shrimp dataset has not been verified. Check it before redistributing, or
-  remove the `rf_neo_*` files (the pipeline will simply use fewer images).
+- **Roboflow:** licenses for the dwarf-shrimp dataset and **Ikan Hias** have not been verified. Check before
+  redistributing, or remove the `rf_neo_*` / `rf_ikan_*` files (and skip the Ikan external download).
 - The website publishes thumbnails of a few **own** photos only (`public/examples/`). Public photos are not shown.
 
 The original, full-size photos are not in this repository. `ml/make_data.py` rebuilds `images/` from them.
