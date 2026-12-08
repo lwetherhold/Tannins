@@ -42,11 +42,11 @@ Course deliverables: [`docs/class_project_instructions.md`](docs/class_project_i
 
 Order matches `docs/PRODUCT.md` (due-today section):
 
-- [x] **A1** `python ml/prepare_detection_dataset.py` — 1300 crops + `detect_manifest.csv`
-- [x] **A2** `python ml/train_detect_hog_svm.py` — classical crop HOG+SVM (`ml/results/detect_hog_train.json`)
-- [x] **A3** `python ml/train_detect_cnn.py` — ResNet‑18 crops; test ~0.87 / F1 ~0.83 (`ml/results/detect_cnn_train.json`)
+- [x] **A1** `python ml/prepare_detection_dataset.py` — 3297 crops / 1054 frames after Ikan + near-dup exclusions (`detect_manifest.csv`)
+- [x] **A2** `python ml/train_detect_hog_svm.py` — classical crop HOG+SVM; post-Ikan test ~0.512 / F1 ~0.225 (`ml/results/detect_hog_train.json`)
+- [x] **A3** `python ml/train_detect_cnn.py` — ResNet‑18 crops; post-Ikan test ~0.752 / F1 ~0.424 (`ml/results/detect_cnn_train.json`)
 - [x] **A4** Scan → standalone care-guide click-through (+ new tab)
-- [x] Multi-class crop CNN → ONNX on Scan (not frog/shrimp-only)
+- [x] Multi-class crop CNN → ONNX on Scan (not frog/shrimp-only); Ikan 10-class head on `feat/ikan-hias-training-data`
 - [x] **A5** Draft IEEE report (`docs/report/`), slides (`docs/presentation/slides.md`), contributions (`docs/statement_of_contributions.md`)
 - [x] Real PPTX with figures (`docs/presentation/Tannins_CS559_presentation.pptx`)
 - [x] HA-style `Tannins_submission/` + zip builder (`scripts/build_submission_package.py`)

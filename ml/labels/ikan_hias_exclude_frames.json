@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "reason": "Near-dup aHash vs existing inventory crossed train/val/test; exclude Ikan frames only.",
+  "frames": [
+    "external/ikan-hias/v2/train/1118_mp4-0038_jpg.rf.f1f6a31e673d7c78578a4a2b0ab85787.jpg",
+    "external/ikan-hias/v2/train/1118_mp4-0052_jpg.rf.4e5902387c522d6fabfb5c563444a202.jpg",
+    "external/ikan-hias/v2/train/1118_mp4-0146_jpg.rf.7ec1052d3ab10e5fe738ce2bf92430f8.jpg",
+    "external/ikan-hias/v2/train/1118_mp4-0578_jpg.rf.e096e6f04db04018e87a4e00013cc6ee.jpg",
+    "external/ikan-hias/v2/train/1118_mp4-0687_jpg.rf.a517c01f1e39d1647985ec73df107481.jpg",
+    "external/ikan-hias/v2/valid/1118_mp4-0468_jpg.rf.eebd8f514ee02de9c14dc2b0399b3970.jpg",
+    "external/ikan-hias/v2/valid/1118_mp4-0727_jpg.rf.82f9c98728fdfbf4bef128b91ca7593b.jpg"
+  ]
+}

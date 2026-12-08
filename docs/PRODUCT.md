@@ -36,14 +36,15 @@ Not the end goal anymore: binary frog-vs-shrimp classification as the product. P
 | 2026-12-06 | Use **Adelina’s taxonomy** (fish-detect). Ingest her crops into Tannins; keep original class in filenames (`adelina_<class>_…`). Prefer our `/label` tool (improved), not switching to hers. |
 | 2026-12-06 | **Per-box class** (frog / shrimp / guppy / …), not image-level frog-vs-shrimp. Number-key class hotkeys. Export padded crops (`ml/export_label_crops.py`, 10% padding). |
 | 2026-12-06 | **Guppy mapping (initial):** keep `female_guppy` vs `male_guppy` on disk; keep **Endlers separate**. Merge `dumbo_guppy` via `classifierId`. Care guide slug for dumbo/male/female → `guppy`. |
-| 2026-12-07 | **Guppy training merge (v3):** shared `classifierId` **`guppy`** for `male_guppy`, `female_guppy`, `dumbo_guppy`, and unsexed/`guppy` (Ikan Hias *Ikan Guppi*). **Preserve** original sex/variety ids in annotations/filenames; never invent sex for imports. **Endler stays `endler_guppy`**. Deployed Scan ONNX still uses the old male/female head until teammate retrains + re-exports. |
+| 2026-12-07 | **Guppy training merge (v3):** shared `classifierId` **`guppy`** for `male_guppy`, `female_guppy`, `dumbo_guppy`, and unsexed/`guppy` (Ikan Hias *Ikan Guppi*). **Preserve** original sex/variety ids in annotations/filenames; never invent sex for imports. **Endler stays `endler_guppy`**. |
 | 2026-12-07 | **Ikan Hias** ([Universe](https://universe.roboflow.com/aquarium-ikan-hias/ikan-hias) **v2**, COCO, no augs): import `Ikan Guppi`→`guppy`, `Ikan Neon Tatra`→`neon_tetra`, `Ikan Platy`→`platy`. Exclude generic `Ikan` and `Ikan Angelfish`. Raw under `data/external/ikan-hias/` (gitignored); annotations `ml/labels/ikan_hias_annotations.json`. Freeze prior detect frame splits when adding. |
+| 2026-12-07 | **Ikan retrain (PR #4 branch):** near-dup audit excluded 7 conflicting Ikan frames (−34 crops) + 3 unrecoverable owner `neo_inat_*_box2` → **3297 crops / 1054 frames** (10 `classifierId`s with shared `guppy`). ResNet-18 best val epoch 5 → test **acc ≈ 0.752 / macro-F1 ≈ 0.424**; HOG+SVM test **≈ 0.512 / 0.225**. ONNX int8 re-exported on branch (not merged/deployed). Endler remains 11 crops (train7/val2/test2); test F1 = 0. |
 | 2026-12-06 | Partner **raw** frames live in `data/partner_raw/` (gitignored, large); annotations in `ml/labels/partner_annotations.json`; crops in `data/images/adelina_*`. |
 | 2026-12-06 | Public `/label` is interactive demo (controls on); lasting saves only via `npm run dev`. Showcase = **mine + teammate**. |
 | 2026-12-06 | **Ops rule:** after labeling / showcase changes, always `npm run export:label-showcase`, commit, **push/deploy** (don’t wait to be asked). Enforced by `.cursor/rules/label-showcase-deploy.mdc`. |
 | 2026-12-07 | All **302** owner frames labeled in `ml/labels/boxes.json` (local + backup + published showcase snapshot). |
 | 2026-12-07 | Product is **multi-species detection → care guide**, not frog-vs-shrimp as the product. Phase‑1 binary models stay Lab history. |
-| 2026-12-07 | Live Scan ONNX switched to **multi-class** detect crop model (11 classifierIds). Celestial pearl danio added to taxonomy/guides; ghost + pinocchio shrimp deferred. |
+| 2026-12-07 | Live Scan ONNX switched to **multi-class** detect crop model. Celestial pearl danio added to taxonomy/guides; ghost + pinocchio shrimp deferred. Post-Ikan head uses **10** `classifierId`s (shared `guppy`). |
 | 2026-12-07 | Scan UI: **upload-only** (no staged sample tanks; no HOG/YOLO toggles). Classical vs deep stays on Lab; YOLO remains deferred — course asks for classical + deep compare, not specifically YOLO on Scan. |
 | 2026-12-07 | Scan **held-out gallery** (`public/scan-gallery/`: `mine/` + `partner/`) for photos never used in training; empty until filled. |
 | 2026-12-07 | Test gallery categories: **Personal** (Critters / Random) and **Public**. Personal = held-out tank dump; Random = non-target; Public = Commons care-guide stills. |
@@ -60,7 +61,7 @@ Source of truth: `src/data/labelClasses.json`.
 - Label UI uses full `id`s (including `dumbo_guppy`, sexed guppies, unsexed `guppy`).  
 - Training / detector heads should use `classifierId` (`male_guppy` / `female_guppy` / `dumbo_guppy` / unsexed `guppy` → shared **`guppy`**; Endler stays `endler_guppy`).  
 - Care redirects use `careGuideSlug` (male/female/dumbo/unsexed → shared `guppy` guide; Endler has its own slug).  
-- Live Scan ONNX class list is frozen in `public/models/resnet18_detect_multiclass.json` until a matching retrain + export.
+- Live Scan ONNX class list lives in `public/models/resnet18_detect_multiclass.json` (must match the exported checkpoint). Ikan retrain artifacts stay on `feat/ikan-hias-training-data` until merge.
 
 ---
 
@@ -74,11 +75,11 @@ Aligned with course guide: classical baseline + deep model, train/val/test, metr
 - [x] Phase‑1 frog vs shrimp: HOG+SVM + ResNet‑18, ONNX Scan (2-class)  
 - [x] Partner ingest (Adelina taxonomy + boxes)  
 - [x] `/label` tool; **302/302** owner frames boxed; showcase published  
-- [x] **A1** Detection crop dataset — 1300 crops / 421 frames / 11 `classifierId` classes → `detect_manifest.csv`  
-- [x] **A2** Classical crop→HOG+SVM — test ~0.57 acc / ~0.17 macro‑F1 (imbalance; neo-heavy); results in `ml/results/detect_hog_train.json`  
-- [x] **A3** ResNet‑18 multi-class on same crops — best epoch 6; **test acc ≈ 0.87 / macro‑F1 ≈ 0.83** (`ml/results/detect_cnn_train.json`); beats HOG on the same split  
+- [x] **A1** Detection crop dataset — was 1300 / 421 / 11 classes; after Ikan + near-dup cleanup **3297 / 1054 / 10** shared-`guppy` classes → `detect_manifest.csv`  
+- [x] **A2** Classical crop→HOG+SVM — post-Ikan test ~0.512 acc / ~0.225 macro‑F1 (`ml/results/detect_hog_train.json`); Phase‑1 frog/shrimp stays Lab-only  
+- [x] **A3** ResNet‑18 multi-class on same crops — post-Ikan best epoch 5 (MPS, seed 42); **test acc ≈ 0.752 / macro‑F1 ≈ 0.424** (`ml/results/detect_cnn_train.json`); beats HOG on the same split  
 - [x] **A4** Scan → standalone care guide click-through  
-- [x] **Live Scan = multi-class ONNX** (`resnet18_detect_multiclass_int8.onnx`) — not frog-vs-shrimp-only  
+- [x] **Live Scan = multi-class ONNX** (`resnet18_detect_multiclass_int8.onnx`) — not frog-vs-shrimp-only; Ikan-updated head on PR branch pending merge  
 
 ### Due-today build order (active)
 

@@ -41,11 +41,17 @@ from common import (
     load_label_classes,
 )
 
-# IMAGES_DIR already imported for inventory fallbacks
-
 PADDING = 0.10
 TARGET = {"train": 0.70, "val": 0.15, "test": 0.15}
 JPEG_QUALITY = 92
+IKAN_EXCLUDE_FRAMES = REPO_DIR / "ml" / "labels" / "ikan_hias_exclude_frames.json"
+
+
+def load_ikan_exclude_frames() -> set[str]:
+    if not IKAN_EXCLUDE_FRAMES.is_file():
+        return set()
+    data = json.loads(IKAN_EXCLUDE_FRAMES.read_text(encoding="utf-8"))
+    return {str(x) for x in (data.get("frames") or [])}
 
 
 def crop_box(img: Image.Image, box: dict, padding: float = PADDING) -> Image.Image | None:
@@ -187,14 +193,18 @@ def collect_entries(frozen: dict[str, str] | None = None) -> list[dict]:
                 }
             )
     if IKAN_HIAS_ANN.is_file():
+        exclude = load_ikan_exclude_frames()
         ikan = json.loads(IKAN_HIAS_ANN.read_text(encoding="utf-8"))
         for frame_id, ann in ikan.items():
             boxes = (ann or {}).get("boxes") or []
             if not boxes:
                 continue
+            fid = frame_id if frame_id.startswith("external/") else f"external/{frame_id}"
+            if fid in exclude:
+                continue
             entries.append(
                 {
-                    "frame_id": frame_id if frame_id.startswith("external/") else f"external/{frame_id}",
+                    "frame_id": fid,
                     "source": "roboflow_ikan_hias",
                     "boxes": boxes,
                     "filename_hint": (ann or {}).get("file_name") or Path(frame_id).name,

@@ -109,5 +109,12 @@
 ## 2026-12-07 (Ikan Hias v2 import completed)
 - Downloaded Ikan Hias **v2** COCO locally (gitignored raw); verified 1046 images / 732+209+105.
 - Ingested 2034 usable crops (guppy 280, neon_tetra 1103, platy 651) from 640 frames; excluded Angelfish/Ikan/junk labels.
-- detect_manifest now 3334 crops / 1061 frames; owner/partner splits preserved; Endlers separate; Scan ONNX untouched.
+- detect_manifest initially 3334 crops / 1061 frames; owner/partner splits preserved; Endlers separate; Scan ONNX untouched.
 - Disclosure: AI assistant; signed download URLs never committed.
+
+## 2026-12-07 (Ikan retrain + eval on PR #4)
+- Audited 21 near-dup aHash hits: 13 same-split kept; cross-split / unresolved Ikan frames excluded (7 frames / 34 crops). Dropped 3 unrecoverable owner `neo_inat_*_box2` → **3297 / 1054**.
+- Retrained detect HOG+SVM (seed 42; best val RBF C=1 balanced) and ResNet-18 (seed 42, lr 3e-4, 8 epochs, MPS, ~477s; best val macro-F1 epoch 5).
+- Held-out test: CNN **0.752 acc / 0.424 macro-F1**; HOG **0.512 / 0.225**. Endler 11 crops (7/2/2); test F1 0.
+- Exported matching ONNX int8 + meta (10 classes, shared `guppy`); Python/ONNX agree 12/12 samples; local Scan loads head (care-guide redirect OK). Artifacts on branch only — no Pages deploy / no merge.
+- Disclosure: AI assistant on `feat/ikan-hias-training-data`.

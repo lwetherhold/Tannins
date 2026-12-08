@@ -1,0 +1,166 @@
+{
+  "correct": [
+    {
+      "crop_path": "african_dwarf_frog/frog_inat_005_box1.jpg",
+      "true": "african_dwarf_frog",
+      "pred": "african_dwarf_frog",
+      "confidence": 1.0,
+      "taxonomy_id": "african_dwarf_frog",
+      "source": "owner",
+      "frame_id": "images/frog_inat_005.jpg"
+    },
+    {
+      "crop_path": "neocaridina/own_shrimp_045_box2.jpg",
+      "true": "neocaridina",
+      "pred": "neocaridina",
+      "confidence": 1.0,
+      "taxonomy_id": "neocaridina",
+      "source": "owner",
+      "frame_id": "images/own_shrimp_045.jpg"
+    },
+    {
+      "crop_path": "neon_tetra/1118_mp4-0404_jpg.rf.b46f46d8d15b5394adb9e9825b91b1f9_box2.jpg",
+      "true": "neon_tetra",
+      "pred": "neon_tetra",
+      "confidence": 1.0,
+      "taxonomy_id": "neon_tetra",
+      "source": "roboflow_ikan_hias",
+      "frame_id": "external/ikan-hias/v2/valid/1118_mp4-0404_jpg.rf.b46f46d8d15b5394adb9e9825b91b1f9.jpg"
+    },
+    {
+      "crop_path": "neon_tetra/1118_mp4-0836_jpg.rf.a121e45e6ef72da600afd8dfac708aff_box1.jpg",
+      "true": "neon_tetra",
+      "pred": "neon_tetra",
+      "confidence": 1.0,
+      "taxonomy_id": "neon_tetra",
+      "source": "roboflow_ikan_hias",
+      "frame_id": "external/ikan-hias/v2/train/1118_mp4-0836_jpg.rf.a121e45e6ef72da600afd8dfac708aff.jpg"
+    },
+    {
+      "crop_path": "neocaridina/own_shrimp_042_box1.jpg",
+      "true": "neocaridina",
+      "pred": "neocaridina",
+      "confidence": 0.9999,
+      "taxonomy_id": "neocaridina",
+      "source": "owner",
+      "frame_id": "images/own_shrimp_042.jpg"
+    },
+    {
+      "crop_path": "african_dwarf_frog/own_frog_066_box1.jpg",
+      "true": "african_dwarf_frog",
+      "pred": "african_dwarf_frog",
+      "confidence": 0.9998,
+      "taxonomy_id": "african_dwarf_frog",
+      "source": "owner",
+      "frame_id": "images/own_frog_066.jpg"
+    }
+  ],
+  "incorrect": [
+    {
+      "crop_path": "platy/1118_mp4-0173_jpg.rf.72557bfc903987e9dcaf8f032c6eba15_box4.jpg",
+      "true": "platy",
+      "pred": "african_dwarf_frog",
+      "confidence": 0.9888,
+      "taxonomy_id": "platy",
+      "source": "roboflow_ikan_hias",
+      "frame_id": "external/ikan-hias/v2/valid/1118_mp4-0173_jpg.rf.72557bfc903987e9dcaf8f032c6eba15.jpg"
+    },
+    {
+      "crop_path": "platy/1118_mp4-0082_jpg.rf.3faff61b368ec1d4727e198edc65d2fb_box2.jpg",
+      "true": "platy",
+      "pred": "neon_tetra",
+      "confidence": 0.9473,
+      "taxonomy_id": "platy",
+      "source": "roboflow_ikan_hias",
+      "frame_id": "external/ikan-hias/v2/valid/1118_mp4-0082_jpg.rf.3faff61b368ec1d4727e198edc65d2fb.jpg"
+    },
+    {
+      "crop_path": "neon_tetra/1118_mp4-0239_jpg.rf.f9c5abba06ce662adddef5dccac7a0cd_box1.jpg",
+      "true": "neon_tetra",
+      "pred": "african_dwarf_frog",
+      "confidence": 0.8767,
+      "taxonomy_id": "neon_tetra",
+      "source": "roboflow_ikan_hias",
+      "frame_id": "external/ikan-hias/v2/train/1118_mp4-0239_jpg.rf.f9c5abba06ce662adddef5dccac7a0cd.jpg"
+    },
+    {
+      "crop_path": "neon_tetra/1118_mp4-0711_jpg.rf.401faf5624f3ca1fda34dda963aa5e70_box1.jpg",
+      "true": "neon_tetra",
+      "pred": "african_dwarf_frog",
+      "confidence": 0.8456,
+      "taxonomy_id": "neon_tetra",
+      "source": "roboflow_ikan_hias",
+      "frame_id": "external/ikan-hias/v2/train/1118_mp4-0711_jpg.rf.401faf5624f3ca1fda34dda963aa5e70.jpg"
+    },
+    {
+      "crop_path": "guppy/1118_mp4-0796_jpg.rf.c78c1856c66cba32ccf60bf65aedd200_box3.jpg",
+      "true": "guppy",
+      "pred": "platy",
+      "confidence": 0.7928,
+      "taxonomy_id": "guppy",
+      "source": "roboflow_ikan_hias",
+      "frame_id": "external/ikan-hias/v2/valid/1118_mp4-0796_jpg.rf.c78c1856c66cba32ccf60bf65aedd200.jpg"
+    },
+    {
+      "crop_path": "guppy/1118_mp4-0901_jpg.rf.6522394b75903140703eef3720b2ffe3_box2.jpg",
+      "true": "guppy",
+      "pred": "platy",
+      "confidence": 0.7652,
+      "taxonomy_id": "guppy",
+      "source": "roboflow_ikan_hias",
+      "frame_id": "external/ikan-hias/v2/train/1118_mp4-0901_jpg.rf.6522394b75903140703eef3720b2ffe3.jpg"
+    }
+  ],
+  "endler_test_rows": [
+    {
+      "crop_path": "endler_guppy/IMG_6243_2_box3.jpg",
+      "true": "endler_guppy",
+      "pred": "betta",
+      "confidence": 0.5366,
+      "taxonomy_id": "endler_guppy",
+      "source": "partner",
+      "frame_id": "partner_raw/IMG_6243 2.jpeg"
+    },
+    {
+      "crop_path": "female_guppy/IMG_6243_2_box2.jpg",
+      "true": "guppy",
+      "pred": "endler_guppy",
+      "confidence": 0.2914,
+      "taxonomy_id": "female_guppy",
+      "source": "partner",
+      "frame_id": "partner_raw/IMG_6243 2.jpeg"
+    },
+    {
+      "crop_path": "endler_guppy/IMG_6315_box1.jpg",
+      "true": "endler_guppy",
+      "pred": "guppy",
+      "confidence": 0.2515,
+      "taxonomy_id": "endler_guppy",
+      "source": "partner",
+      "frame_id": "partner_raw/IMG_6315.jpeg"
+    },
+    {
+      "crop_path": "female_guppy/IMG_6259_2_box1.jpg",
+      "true": "guppy",
+      "pred": "endler_guppy",
+      "confidence": 0.2407,
+      "taxonomy_id": "female_guppy",
+      "source": "partner",
+      "frame_id": "partner_raw/IMG_6259 2.jpeg"
+    },
+    {
+      "crop_path": "platy/1118_mp4-0432_jpg.rf.3e3e98a9647fad23f69772f8468e81de_box5.jpg",
+      "true": "platy",
+      "pred": "endler_guppy",
+      "confidence": 0.2103,
+      "taxonomy_id": "platy",
+      "source": "roboflow_ikan_hias",
+      "frame_id": "external/ikan-hias/v2/train/1118_mp4-0432_jpg.rf.3e3e98a9647fad23f69772f8468e81de.jpg"
+    }
+  ],
+  "counts": {
+    "test": 463,
+    "correct": 348,
+    "incorrect": 115
+  }
+}
