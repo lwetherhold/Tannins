@@ -606,6 +606,37 @@ p {
   align-items: start;
 }
 
+.scan-preview-actions {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.scan-run-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.scan-run-desktop {
+  margin-top: 1rem;
+}
+
+.scan-random-desktop {
+  margin-top: 0.55rem;
+  width: 100%;
+}
+
+/* Desktop: Run/Upload/Clear + Random live under quick steps. */
+.scan-run-mobile,
+.scan-random-mobile {
+  display: none;
+}
+
 .dropzone {
   border: 1.5px dashed rgba(255, 214, 160, 0.35);
   border-radius: var(--radius);
@@ -1333,6 +1364,25 @@ select.chip option {
   .species-hero,
   .grid.two {
     grid-template-columns: 1fr;
+  }
+
+  /* Mobile: Run/Upload/Clear + right-aligned Random in the image card. */
+  .scan-preview-actions {
+    display: flex;
+  }
+
+  .scan-run-mobile {
+    display: flex;
+  }
+
+  .scan-random-mobile {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .scan-run-desktop,
+  .scan-random-desktop {
+    display: none;
   }
 
   .nav-links {

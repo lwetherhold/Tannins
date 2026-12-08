@@ -378,18 +378,28 @@ export default function Scan() {
                       : ""}
                   </p>
                 )}
-                <div className="row left" style={{ marginTop: "0.8rem", flexWrap: "wrap", gap: "0.5rem" }}>
-                  <button className="btn" onClick={runIdentify} disabled={!canRun}>
-                    Run
-                  </button>
-                  <button className="btn ghost" onClick={() => inputRef.current?.click()}>
-                    Upload
-                  </button>
-                  {canRun && (
-                    <button className="btn ghost" onClick={clearUpload}>
-                      Clear
+                <div className="scan-preview-actions">
+                  <div className="scan-run-group scan-run-mobile">
+                    <button className="btn" onClick={runIdentify} disabled={!canRun}>
+                      Run
                     </button>
-                  )}
+                    <button className="btn ghost" onClick={() => inputRef.current?.click()}>
+                      Upload
+                    </button>
+                    {canRun && (
+                      <button className="btn ghost" onClick={clearUpload}>
+                        Clear
+                      </button>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    className="btn ghost scan-random-mobile"
+                    onClick={pickRandomGallery}
+                    disabled={galleryLoading || !filteredGallery.length}
+                  >
+                    Random gallery photo
+                  </button>
                 </div>
                 <input
                   ref={inputRef}
@@ -504,10 +514,22 @@ export default function Scan() {
                 )}
               </>
             )}
+            <div className="scan-run-group scan-run-desktop">
+              <button className="btn" onClick={runIdentify} disabled={!canRun}>
+                Run
+              </button>
+              <button className="btn ghost" onClick={() => inputRef.current?.click()}>
+                Upload
+              </button>
+              {canRun && (
+                <button className="btn ghost" onClick={clearUpload}>
+                  Clear
+                </button>
+              )}
+            </div>
             <button
               type="button"
-              className="btn ghost"
-              style={{ marginTop: "1rem", width: "100%" }}
+              className="btn ghost scan-random-desktop"
               onClick={pickRandomGallery}
               disabled={galleryLoading || !filteredGallery.length}
             >
