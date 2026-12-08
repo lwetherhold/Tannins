@@ -1,0 +1,335 @@
+{
+  "task": "multi-class padded GT crops \u2192 HOG + SVM (classical localization/ID baseline)",
+  "seed": 42,
+  "hog": {
+    "orientations": 9,
+    "pixels_per_cell": 8,
+    "cells_per_block": 2
+  },
+  "classes": [
+    "african_dwarf_frog",
+    "betta",
+    "endler_guppy",
+    "golden_tetra",
+    "guppy",
+    "kuhli_loach",
+    "neocaridina",
+    "neon_tetra",
+    "platy",
+    "zebra_danio"
+  ],
+  "n_train": 2357,
+  "n_val": 477,
+  "n_test": 463,
+  "sweep": [
+    {
+      "kernel": "linear",
+      "C": 0.1,
+      "balanced": true,
+      "val_accuracy": 0.4444444444444444,
+      "val_macro_f1": 0.19376796829509746
+    },
+    {
+      "kernel": "linear",
+      "C": 1.0,
+      "balanced": true,
+      "val_accuracy": 0.4444444444444444,
+      "val_macro_f1": 0.19376796829509746
+    },
+    {
+      "kernel": "linear",
+      "C": 10.0,
+      "balanced": true,
+      "val_accuracy": 0.4444444444444444,
+      "val_macro_f1": 0.19376796829509746
+    },
+    {
+      "kernel": "rbf",
+      "C": 0.1,
+      "balanced": true,
+      "val_accuracy": 0.21174004192872117,
+      "val_macro_f1": 0.07069957167096941
+    },
+    {
+      "kernel": "rbf",
+      "C": 1.0,
+      "balanced": true,
+      "val_accuracy": 0.469601677148847,
+      "val_macro_f1": 0.21337191578146478
+    },
+    {
+      "kernel": "rbf",
+      "C": 10.0,
+      "balanced": true,
+      "val_accuracy": 0.5094339622641509,
+      "val_macro_f1": 0.19675562026625854
+    },
+    {
+      "kernel": "linear",
+      "C": 0.1,
+      "balanced": false,
+      "val_accuracy": 0.4444444444444444,
+      "val_macro_f1": 0.19376796829509746
+    },
+    {
+      "kernel": "linear",
+      "C": 1.0,
+      "balanced": false,
+      "val_accuracy": 0.4444444444444444,
+      "val_macro_f1": 0.19376796829509746
+    },
+    {
+      "kernel": "linear",
+      "C": 10.0,
+      "balanced": false,
+      "val_accuracy": 0.4444444444444444,
+      "val_macro_f1": 0.19376796829509746
+    },
+    {
+      "kernel": "rbf",
+      "C": 0.1,
+      "balanced": false,
+      "val_accuracy": 0.38155136268343814,
+      "val_macro_f1": 0.0943113060963349
+    },
+    {
+      "kernel": "rbf",
+      "C": 1.0,
+      "balanced": false,
+      "val_accuracy": 0.47379454926624737,
+      "val_macro_f1": 0.15295513586577192
+    },
+    {
+      "kernel": "rbf",
+      "C": 10.0,
+      "balanced": false,
+      "val_accuracy": 0.5094339622641509,
+      "val_macro_f1": 0.19675562026625854
+    }
+  ],
+  "best": {
+    "kernel": "rbf",
+    "C": 1.0,
+    "balanced": true,
+    "val_accuracy": 0.469601677148847,
+    "val_macro_f1": 0.21337191578146478
+  },
+  "test": {
+    "accuracy": 0.5118790496760259,
+    "macro_f1": 0.22462816491191423,
+    "per_class": {
+      "african_dwarf_frog": {
+        "precision": 0.28,
+        "recall": 0.2413793103448276,
+        "f1-score": 0.25925925925925924,
+        "support": 29.0
+      },
+      "betta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 6.0
+      },
+      "endler_guppy": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "golden_tetra": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "guppy": {
+        "precision": 0.2898550724637681,
+        "recall": 0.31746031746031744,
+        "f1-score": 0.30303030303030304,
+        "support": 63.0
+      },
+      "kuhli_loach": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "neocaridina": {
+        "precision": 0.7086614173228346,
+        "recall": 0.6428571428571429,
+        "f1-score": 0.6741573033707865,
+        "support": 140.0
+      },
+      "neon_tetra": {
+        "precision": 0.5928571428571429,
+        "recall": 0.664,
+        "f1-score": 0.6264150943396226,
+        "support": 125.0
+      },
+      "platy": {
+        "precision": 0.3627450980392157,
+        "recall": 0.4065934065934066,
+        "f1-score": 0.38341968911917096,
+        "support": 91.0
+      },
+      "zebra_danio": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "accuracy": 0.5118790496760259,
+      "macro avg": {
+        "precision": 0.22341187306829613,
+        "recall": 0.22722901772556944,
+        "f1-score": 0.22462816491191423,
+        "support": 463.0
+      },
+      "weighted avg": {
+        "precision": 0.5026142867583708,
+        "recall": 0.5118790496760259,
+        "f1-score": 0.5057981178912205,
+        "support": 463.0
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "african_dwarf_frog",
+        "betta",
+        "endler_guppy",
+        "golden_tetra",
+        "guppy",
+        "kuhli_loach",
+        "neocaridina",
+        "neon_tetra",
+        "platy",
+        "zebra_danio"
+      ],
+      "matrix": [
+        [
+          7,
+          0,
+          0,
+          0,
+          3,
+          0,
+          9,
+          4,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          20,
+          0,
+          8,
+          12,
+          21,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0,
+          16,
+          0,
+          90,
+          14,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          2,
+          83,
+          25,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          10,
+          0,
+          18,
+          19,
+          37,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "model": "ml/models/detect_hog_svm.joblib",
+  "seconds": 360.0,
+  "note": "This is a crop-classification baseline on ground-truth boxes (with padding), not a full sliding-window detector. It supports the due-today detection story alongside Phase-1 full-frame frog/shrimp models."
+}

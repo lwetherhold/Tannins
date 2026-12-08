@@ -1,0 +1,6 @@
+{
+  "frames": [],
+  "original_groups": [],
+  "reasons": {},
+  "policy": "Exclude AquariumAI frames/groups that near-dup reserved Scan eval or conflict across prior detect splits. Prior splits untouched."
+}

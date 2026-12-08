@@ -1,0 +1,152 @@
+{
+  "ingest_near_dup_reported": 16,
+  "audit_hits": [
+    {
+      "frame_id": "external/aquariumai/v2/train/IMG_9232_jpg.rf.60a70d45216f4073a9154965e378b789.jpg",
+      "original_group_id": "IMG_9232_jpg",
+      "crop": "rf_aquariumai_guppy_IMG_9232_jpg.rf.60a70d45216f4073a9154965e378b789_box6.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-0443_jpg.rf.f24487181d44be4e0ea4dcbe24626579_box4.jpg",
+      "hamming": 4,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquariumai/v2/train/IMG_9153_jpg.rf.c965d8a5c98168b32e6b0d65f648ddba.jpg",
+      "original_group_id": "IMG_9153_jpg",
+      "crop": "rf_aquariumai_guppy_IMG_9153_jpg.rf.c965d8a5c98168b32e6b0d65f648ddba_box4.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-0088_jpg.rf.2b4e7b05903cccb6c1f30e197b3deb32_box4.jpg",
+      "hamming": 4,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquariumai/v2/train/IMG_9231_jpg.rf.1983a96248f3d0ccb11baf3ad8232921.jpg",
+      "original_group_id": "IMG_9231_jpg",
+      "crop": "rf_aquariumai_guppy_IMG_9231_jpg.rf.1983a96248f3d0ccb11baf3ad8232921_box5.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-0442_jpg.rf.8e7f611821bb0c0bbe6bf6d3541821a1_box2.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquariumai/v2/train/IMG_9231_jpg.rf.1983a96248f3d0ccb11baf3ad8232921.jpg",
+      "original_group_id": "IMG_9231_jpg",
+      "crop": "rf_aquariumai_guppy_IMG_9231_jpg.rf.1983a96248f3d0ccb11baf3ad8232921_box7.jpg",
+      "matched": "rf_ikan_guppy_1118_mp4-0759_jpg.rf.3acfae7a184ef96ce470f2814125d197_box8.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquariumai/v2/train/IMG_9125_jpg.rf.50e714d890326c5e59d2e78ae8f28797.jpg",
+      "original_group_id": "IMG_9125_jpg",
+      "crop": "rf_aquariumai_guppy_IMG_9125_jpg.rf.50e714d890326c5e59d2e78ae8f28797_box4.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-0438_jpg.rf.06699a2a12ab8158cfa00012b8c4db70_box2.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquariumai/v2/train/IMG_9233_jpg.rf.f8c961d6ac2152cdcd7cd760c6c532c5.jpg",
+      "original_group_id": "IMG_9233_jpg",
+      "crop": "rf_aquariumai_guppy_IMG_9233_jpg.rf.f8c961d6ac2152cdcd7cd760c6c532c5_box2.jpg",
+      "matched": "rf_ikan_neon_tetra_1118_mp4-0274_jpg.rf.cdf82fdbfe94ae1495385d040d37deae_box4.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquariumai/v2/train/IMG_9125_jpg.rf.a9631b039c57bc669b059049492c6f7e.jpg",
+      "original_group_id": "IMG_9125_jpg",
+      "crop": "rf_aquariumai_guppy_IMG_9125_jpg.rf.a9631b039c57bc669b059049492c6f7e_box4.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-0438_jpg.rf.06699a2a12ab8158cfa00012b8c4db70_box2.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquariumai/v2/train/IMG_9232_jpg.rf.55b25abeaa8e5c4b4fba3187f7306256.jpg",
+      "original_group_id": "IMG_9232_jpg",
+      "crop": "rf_aquariumai_guppy_IMG_9232_jpg.rf.55b25abeaa8e5c4b4fba3187f7306256_box6.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-0443_jpg.rf.f24487181d44be4e0ea4dcbe24626579_box4.jpg",
+      "hamming": 4,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquariumai/v2/train/IMG_9231_jpg.rf.eba1f483b690e4d920ff1132fe1d8295.jpg",
+      "original_group_id": "IMG_9231_jpg",
+      "crop": "rf_aquariumai_guppy_IMG_9231_jpg.rf.eba1f483b690e4d920ff1132fe1d8295_box5.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-0442_jpg.rf.8e7f611821bb0c0bbe6bf6d3541821a1_box2.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquariumai/v2/train/IMG_9231_jpg.rf.eba1f483b690e4d920ff1132fe1d8295.jpg",
+      "original_group_id": "IMG_9231_jpg",
+      "crop": "rf_aquariumai_guppy_IMG_9231_jpg.rf.eba1f483b690e4d920ff1132fe1d8295_box7.jpg",
+      "matched": "rf_ikan_guppy_1118_mp4-0759_jpg.rf.3acfae7a184ef96ce470f2814125d197_box8.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquariumai/v2/train/IMG_9170_jpg.rf.0bb0ed61ef991b457dd595e3200ef754.jpg",
+      "original_group_id": "IMG_9170_jpg",
+      "crop": "rf_aquariumai_guppy_IMG_9170_jpg.rf.0bb0ed61ef991b457dd595e3200ef754_box8.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-1167_jpg.rf.55afbc376123c83c0a8e9694069cb667_box3.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquariumai/v2/train/IMG_9249_jpg.rf.d35773818276a4dd8feeddc991366c80.jpg",
+      "original_group_id": "IMG_9249_jpg",
+      "crop": "rf_aquariumai_african_dwarf_frog_IMG_9249_jpg.rf.d35773818276a4dd8feeddc991366c80_box2.jpg",
+      "matched": "adelina_female_guppy_IMG_6177_2_box2_female_guppy.jpg",
+      "hamming": 4,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquariumai/v2/train/IMG_9233_jpg.rf.3ce48aabdc3a4c008f8fd0d74ef529c6.jpg",
+      "original_group_id": "IMG_9233_jpg",
+      "crop": "rf_aquariumai_guppy_IMG_9233_jpg.rf.3ce48aabdc3a4c008f8fd0d74ef529c6_box2.jpg",
+      "matched": "rf_ikan_neon_tetra_1118_mp4-0274_jpg.rf.cdf82fdbfe94ae1495385d040d37deae_box4.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquariumai/v2/train/IMG_9125_jpg.rf.413178d2a8253a84e9be37725b852ba0.jpg",
+      "original_group_id": "IMG_9125_jpg",
+      "crop": "rf_aquariumai_guppy_IMG_9125_jpg.rf.413178d2a8253a84e9be37725b852ba0_box4.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-0438_jpg.rf.06699a2a12ab8158cfa00012b8c4db70_box2.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquariumai/v2/train/IMG_9249_jpg.rf.fec6a09c678b078a667268a46d77b2ae.jpg",
+      "original_group_id": "IMG_9249_jpg",
+      "crop": "rf_aquariumai_african_dwarf_frog_IMG_9249_jpg.rf.fec6a09c678b078a667268a46d77b2ae_box2.jpg",
+      "matched": "adelina_female_guppy_IMG_6177_2_box2_female_guppy.jpg",
+      "hamming": 4,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquariumai/v2/train/IMG_9232_jpg.rf.bea264d913a8bbc30f09e4ad2338ee80.jpg",
+      "original_group_id": "IMG_9232_jpg",
+      "crop": "rf_aquariumai_guppy_IMG_9232_jpg.rf.bea264d913a8bbc30f09e4ad2338ee80_box6.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-0443_jpg.rf.f24487181d44be4e0ea4dcbe24626579_box4.jpg",
+      "hamming": 4,
+      "matched_splits": [],
+      "kind": "inventory"
+    }
+  ],
+  "excluded_frames": [],
+  "excluded_groups": [],
+  "reserved_gallery_files_hashed": 124
+}

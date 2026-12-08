@@ -345,3 +345,26 @@ Taxonomy kept as labeled (guppy subtypes separate; Endlers separate).
 - Raw: `data/external/ikan-hias/` (gitignored); provenance: `ml/labels/ikan_hias_SOURCE.md`
 - Annotations: `ml/labels/ikan_hias_annotations.json`; inventory crops: `data/images/rf_ikan_*`
 - Reproduce: `python ml/fetch_ikan_hias.py && python ml/ingest_ikan_hias.py && python ml/prepare_detection_dataset.py`
+
+
+## AquariumAI (Roboflow Universe)
+
+- Dataset: [AquariumAI](https://universe.roboflow.com/aquariumai/aquariumai) **v2** (COCO)
+- Download files: 249; distinct originals: 83
+- Kept: african dwarf frog → `african_dwarf_frog`, betta → `betta`, guppy → `guppy`
+- Excluded: plants, snails, objects, Xenopus/clawed frogs, other non-map classes
+- Raw: `data/external/aquariumai/` (gitignored); annotations: `ml/labels/aquariumai_annotations.json`
+- Inventory crops: `data/images/rf_aquariumai_*`
+- Frames with usable boxes: **201**; groups: **67**; crops: {'african_dwarf_frog': 75, 'betta': 75, 'guppy': 441}
+
+
+## AquaAI Fresh Water (Roboflow Universe)
+
+- Dataset: [AquaAI_fresh_water](https://universe.roboflow.com/aqua-phjzv/aquaai_fresh_water-sapes) **v1** (COCO; prefer unaugmented v1)
+- Selective extract files: 1078; distinct originals: 1063
+- Inventory map: Betta splendens, guppy (reticulata), Endler, neon tetra, platy (maculatus), zebra danio, kuhli, CPD, Neocaridina davidi*; ADF Hymenochirus crops kept on disk for review
+- Detect manifest: **excludes all AquaAI ADF** (source class Xenopus-contaminated on spot-check) + 1 betta group near-dup vs reserved pilot; Xenopus class never mapped
+- Unresolved: golden tetra (no clear class)
+- Raw: `data/external/aquaai-fresh-water/` (gitignored); annotations: `ml/labels/aquaai_fresh_water_annotations.json`
+- Inventory crops: `data/images/rf_aquaai_*` (1535); detect after excludes: **1398** FW crops in manifest
+- Ingest frames/groups/crops: **1078** / **1063** / **1535**

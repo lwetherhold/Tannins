@@ -150,3 +150,15 @@
 - Result: PT≡fp32 (20/20); 6/20 disagreements vs int8 caused by dynamic quantization; published int8 matches local re-quant behavior. No code fix; tradeoff documented; published weights untouched.
 - Artifact `ml/results/scan_pt_onnx_isolation.json`; formal pilot v1/v2 preserved.
 - Disclosure: AI assistant; user reviews/merges.
+
+## 2026-12-07 (AquariumAI training-data import — dataset only)
+- Branch `feat/aquariumai-training-data` (isolated worktree). Imported Roboflow AquariumAI **v2** COCO (CC BY 4.0): 249 files / 83 originals → 201 frames / 67 groups / 591 crops (ADF 75, betta 75, guppy 441).
+- Scripts: `fetch_aquariumai.py`, `ingest_aquariumai.py`, `audit_aquariumai_near_dups.py`; `prepare_detection_dataset.py` freezes owner/partner/ikan and groups AquariumAI by `original_group_id`.
+- Manifest **3888 / 1255**. Near-dup: 16 loose hits, 0 exclusions. Incomplete HOG retrain quarantined (`*_INCOMPLETE.json`); published detect metrics remain post-Ikan. **Teammate owns retrain + ONNX.**
+- Disclosure: AI assistant; user reviews/merges; no deploy.
+
+## 2026-12-07 (AquaAI Fresh Water training-data import — dataset only)
+- Same branch `feat/aquariumai-training-data`. Manual v1 COCO ZIP (3.4GB) → selective extract 1078 frames / 1535 inventory crops; Xenopus class never mapped to ADF.
+- Scripts: `fetch_aquaai_fresh_water.py`, `ingest_aquaai_fresh_water.py`, `audit_aquaai_fresh_water_near_dups.py`; prepare freezes owner/partner/ikan/aquariumai.
+- Detect: held out all AquaAI ADF (Xenopus contamination risk on spot-check) + 1 betta group vs reserved pilot → manifest **5286 / 2233** (FW source 1398 crops). CPD 150, kuhli 148, zebra 229, etc. No training/ONNX/deploy.
+- Disclosure: AI assistant; user reviews; no PR/deploy unless asked.
