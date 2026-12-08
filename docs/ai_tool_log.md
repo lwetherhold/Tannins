@@ -170,3 +170,9 @@
 - Wired Scan (`src/lib/yoloInfer.js`): letterbox → NMS → real boxes + multi-det care-guide click-through; crop CNN fallback.
 - Docs: PRODUCT / TODO / README / ml/README updated — detector is Scan path; crop CNN stays Lab.
 - Disclosure: AI assistant implemented from approved detector plan; user reviews/deploys.
+
+## 2026-12-08 (Phase-1 confusion figures + tracking catch-up)
+- Fixed `ml/visualize.py` confusion matrices: luminance-based text so dark shrimp-correct cells show counts (HOG 26 / CNN 28); synced `public/submission/figures` + `Tannins_submission`.
+- Added `docs/DATASETS_AND_SPECIES.md` (ingested Ikan/AquariumAI/AquaAI; candidates EDISON + Fish ID Testing; trained vs guide-only species; raw-missing flags).
+- Synced TODO/PRODUCT for parallel CNN+HOG retrain, YOLO blocked on raw fetch, AquaAI ADF leave-out confirmed; marked care-guide click-through done.
+- Disclosure: AI assistant; user asked for tracker + todo audit while raw downloads pending.

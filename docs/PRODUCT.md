@@ -62,6 +62,9 @@ Not the end goal anymore: binary frog-vs-shrimp classification as the product. P
 | 2026-12-07 | **AquaAI Fresh Water** ([Universe](https://universe.roboflow.com/aqua-phjzv/aquaai_fresh_water-sapes) **v1** COCO, CC BY 4.0, no augs, ~77k full set): selective extract → **1078** frames / **1063** groups / **1535** inventory crops. Map Hymenochirus/Betta splendens/reticulata/Endler/neon/platy/zebra/kuhli/CPD/Neocaridina davidi*. **Never** map Xenopus class → ADF. Spot-check: source ADF class looks **Xenopus-contaminated** → **all AquaAI ADF frames held out** of detect manifest (98 groups). Also excluded 1 betta group near-dup vs reserved golden_tetra pilot. Manifest after prepare: **5286 crops / 2233 frames** (prior owner/partner/ikan/aquariumai frozen; FW **1398** crops). Golden tetra still unresolved in this dataset. **Retrain + ONNX = teammate.** |
 | 2026-12-07 | Care guides = **standalone pages you redirect/click into**, not embedded inside Scan. |
 | 2026-12-07 | Course assignment brief → `docs/class_project_instructions.*`; instructor deck → `docs/project_559_guide.*`. |
+| 2026-12-08 | Dataset/species tracker: `docs/DATASETS_AND_SPECIES.md` (ingested Ikan/AquariumAI/AquaAI + candidate EDISON / Fish ID Testing; trained vs care-guide-only). AquaAI ADF stays held out (confirmed). Raw externals need local fetch for YOLO. |
+| 2026-12-08 | Phase‑1 confusion PNGs fixed (white text on dark cells); HOG shrimp-correct **26**, CNN **28**. |
+| 2026-12-08 | Parallel retrain plan: **CNN** + **HOG** chats on full manifest; **YOLO** after raw Ikan/AquariumAI/AquaAI fetch — not on same CPU as CNN/HOG. |
 
 ### Taxonomy / training classes (canonical)
 
@@ -84,9 +87,9 @@ Aligned with course guide: classical baseline + deep model, train/val/test, metr
 - [x] Phase‑1 frog vs shrimp: HOG+SVM + ResNet‑18, ONNX Scan (2-class)  
 - [x] Partner ingest (Adelina taxonomy + boxes)  
 - [x] `/label` tool; **302/302** owner frames boxed; showcase published  
-- [x] **A1** Detection crop dataset — was 1300 / 421 / 11 classes; after Ikan + near-dup cleanup **3297 / 1054 / 10** shared-`guppy` classes → `detect_manifest.csv`  
-- [x] **A2** Classical crop→HOG+SVM — post-Ikan test ~0.512 acc / ~0.225 macro‑F1 (`ml/results/detect_hog_train.json`); Phase‑1 frog/shrimp stays Lab-only  
-- [x] **A3** ResNet‑18 multi-class on same crops — post-Ikan best epoch 5 (MPS, seed 42); **test acc ≈ 0.752 / macro‑F1 ≈ 0.424** (`ml/results/detect_cnn_train.json`); beats HOG on the same split  
+- [x] **A1** Detection crop dataset — post-Ikan 3297/1054/10; after AquariumAI+AquaAI FW **~5286 / ~2233 / 11** (incl. CPD; AquaAI ADF held out) → `detect_manifest.csv`  
+- [x] **A2** Classical crop→HOG+SVM — **published** post-Ikan ~0.512 / ~0.225; **retrain in progress** on full manifest (parallel chat)  
+- [x] **A3** ResNet‑18 multi-class — **published** post-Ikan ~0.752 / ~0.424; **retrain in progress** → 11-class Lab/fallback ONNX (parallel chat)  
 - [x] **A4** Scan → standalone care guide click-through  
 - [x] **Live Scan = multi-class crop ONNX** (`resnet18_detect_multiclass_int8.onnx`) — Lab / fallback; not frog-vs-shrimp-only  
 - [x] **Live Scan = YOLOv8n detector ONNX** (`yolov8n_detect_int8.onnx`) — real boxes + species → care guide  
@@ -131,6 +134,7 @@ These fit the product/rubric but were **not** scheduled for tonight so the submi
 | Doc | Role | Trust for current goal |
 | --- | --- | --- |
 | **`docs/PRODUCT.md` (this file)** | Product + clarifications + plan | **Primary** |
+| `docs/DATASETS_AND_SPECIES.md` | Ingested / candidate datasets; trained vs guide-only species | Data coverage |
 | `TODO.md` | Checkbox backlog | Status tracking; keep in sync with this file |
 | `README.md` / `ml/README.md` | How to run Phase 1 | Accurate for Phase 1; may still say frog/shrimp product language until rewritten |
 | `docs/project_checkin1/response1.*` | Check-in snapshot | **Historical / partly stale** (boxes “none yet”, other species “0”) |

@@ -1,5 +1,7 @@
 # Data
 
+Dataset + species coverage tracker (ingested vs candidate, trained vs guide-only): [`docs/DATASETS_AND_SPECIES.md`](../docs/DATASETS_AND_SPECIES.md).
+
 `images/` holds 302 resized JPEG copies (longest side 384 px) for the phase-1 frog vs shrimp task.
 Labels come from filename prefixes. Full per-file origins are in `SOURCES.md`.
 

@@ -42,12 +42,12 @@ Course deliverables: [`docs/class_project_instructions.md`](docs/class_project_i
 
 Order matches `docs/PRODUCT.md` (due-today section):
 
-- [x] **A1** `python ml/prepare_detection_dataset.py` — 3297 crops / 1054 frames after Ikan + near-dup exclusions (`detect_manifest.csv`)
-- [x] **A2** `python ml/train_detect_hog_svm.py` — classical crop HOG+SVM; post-Ikan test ~0.512 / F1 ~0.225 (`ml/results/detect_hog_train.json`)
-- [x] **A3** `python ml/train_detect_cnn.py` — ResNet‑18 crops; post-Ikan test ~0.752 / F1 ~0.424 (`ml/results/detect_cnn_train.json`)
+- [x] **A1** `python ml/prepare_detection_dataset.py` — was 3297/1054 post-Ikan; after AquariumAI+AquaAI FW **~5286 crops / ~2233 frames** / **11** `classifierId`s (`detect_manifest.csv`; AquaAI ADF held out)
+- [x] **A2** `python ml/train_detect_hog_svm.py` — classical crop HOG+SVM; **published still post-Ikan** (~0.512 / F1 ~0.225) until HOG retrain chat finishes
+- [x] **A3** `python ml/train_detect_cnn.py` — ResNet‑18 crops; **published still post-Ikan** (~0.752 / F1 ~0.424) until CNN retrain chat finishes (target **11-class** head incl. CPD)
 - [x] **A4** Scan → standalone care-guide click-through (+ new tab)
-- [x] Multi-class crop CNN → ONNX on Scan (not frog/shrimp-only); Ikan 10-class head on `feat/ikan-hias-training-data`
-- [x] Lab Phase‑2 multiclass crop results on site (`detectLabResults.json` from verified artifacts)
+- [x] Multi-class crop CNN → ONNX (Lab / Scan fallback); Scan **primary** is YOLO as of 2026-12-08
+- [x] Lab Phase‑2 multiclass crop results on site (`detectLabResults.json` from verified artifacts) — refresh after CNN+HOG retrain
 - [x] Scan gallery v3: sets, filters, expected labels, loading state, honest overlap claims
 - [x] External pilot + challenge galleries + Scan tile eval on scorable pilot only (`scan_gallery_eval.json`)
 - [ ] Fill remaining external-pilot class gaps (ADF/betta/golden/kuhli/neon/zebra still partial); re-query licenses for early pilot files marked pending
@@ -70,13 +70,21 @@ Order matches `docs/PRODUCT.md` (due-today section):
 - [ ] Interim (optional): user-drawn crop before classify.
 - [x] Multi-animal tanks in scope: several boxes → several IDs.
 
+### Phase‑2 retrain (parallel chats — in flight)
+
+- [ ] **Crop CNN retrain** on full post-AquaAI manifest → new `detect_cnn_train.json` + Lab/fallback ONNX (**11 classes**). Separate agent chat.
+- [ ] **Crop HOG+SVM retrain** on same manifest → new `detect_hog_train.json`. Separate agent chat; `export_detect_site` after both.
+- [ ] Fetch **raw** Ikan + AquariumAI + AquaAI COCO locally (`data/external/…`) for YOLO — needs `ROBOFLOW_API_KEY` or ZIPs (crops already in-repo).
+- [ ] **YOLO retrain** on owner+partner+Ikan+AquariumAI+AquaAI full frames (**exclude AquaAI ADF**). After CNN/HOG + raw fetch. Do not parallelize on same CPU as CNN/HOG.
+
 ### Deferred if time dies
 
-- [ ] Full YOLO polish (longer train, Ikan frames, tuning)
-- [ ] More fish data (incl. celestial pearl danio photos for training)
+- [ ] Full YOLO polish (longer train / tuning beyond first expanded pass)
+- [x] Celestial pearl danio training crops (via AquaAI FW; in manifest)
 - [ ] Ghost shrimp + pinocchio shrimp (wishlist)
 - [ ] Care-guide fact-check
 - [ ] License deep-clean
+- [x] Phase‑1 confusion PNG readability fix (`ml/visualize.py` luminance text; HOG 26 / CNN 28 visible)
 
 ### Cut from due-today (track for later — see PRODUCT.md)
 
@@ -94,9 +102,10 @@ Phase-1 frog/shrimp remains Lab history. Product path is **multi-species detect 
 - [x] Ingest Adelina fish-detect crops (312) + annotations into Tannins (`ml/ingest_partner.py`).
 - [x] Train multi-species **detector** (Endlers separate; common guppies → shared `classifierId` `guppy`; YOLO ONNX on Scan).
 - [x] Import **Ikan Hias v2** (guppy / neon tetra / platy) via `ml/fetch_ikan_hias.py` + `ml/ingest_ikan_hias.py` (raw gitignored; annotations committed).
-- [x] Import **AquariumAI v2** (ADF / betta / guppy) via `ml/fetch_aquariumai.py` + `ml/ingest_aquariumai.py` (raw gitignored; annotations + `rf_aquariumai_*` committed). **Retrain + ONNX = teammate.**
-- [x] Import **AquaAI Fresh Water v1** (selective COCO) via `ml/fetch_aquaai_fresh_water.py` + ingest/audit (raw gitignored; `rf_aquaai_*` + annotations). ADF class **held out** of detect manifest (Xenopus contamination risk). **Retrain + ONNX = teammate.**
-- [ ] Collect any remaining gaps. AquaAI FW fills CPD / kuhli / zebra / neo / betta / etc.; Endler still ~12; golden tetra still 12; molly not a Scan class; ghost/pinocchio deferred. Manual review AquaAI ADF crops if reclaiming.
+- [x] Import **AquariumAI v2** (ADF / betta / guppy) via `ml/fetch_aquariumai.py` + `ml/ingest_aquariumai.py` (raw gitignored; annotations + `rf_aquariumai_*` committed).
+- [x] Import **AquaAI Fresh Water v1** (selective COCO) via `ml/fetch_aquaai_fresh_water.py` + ingest/audit (raw gitignored; `rf_aquaai_*` + annotations). **AquaAI ADF stays held out** (Xenopus mix — confirmed leave out).
+- [x] Tracker: `docs/DATASETS_AND_SPECIES.md` (ingested vs candidate; trained vs care-guide-only).
+- [ ] Collect remaining gaps. Endler ~12; golden tetra ~12; molly / goldfish / cory / chili / bristlenose = **guides only**. Candidates not ingested: EDISON Fish, Fish ID Testing (see tracker). Do **not** reclaim AquaAI ADF without manual clean.
 - [ ] Find **public fish datasets** with checked licenses for remaining site species as needed.
 - [ ] Verify **AquaAI Fresh Water** Roboflow license before redistributing raw images.
 - [ ] Verify **Ikan Hias** Roboflow license before redistributing raw images.
@@ -114,8 +123,8 @@ Phase-1 frog/shrimp remains Lab history. Product path is **multi-species detect 
 
 ## Site and product
 
-- [x] Replace staged Scan CNN path with real ONNX on uploads (2-class; HOG/YOLO/samples still staged).
-- [ ] Scan click → **standalone care-guide destination** (full-page / redirect; not an in-Scan embed).
+- [x] Replace staged Scan path with live models (YOLO primary; crop CNN fallback).
+- [x] Scan click → **standalone care-guide destination** (full-page / redirect; not an in-Scan embed).
 - [ ] Fact-check and cite **care-guide draft copy** against reputable sources (not pet-shop cards).
 - [ ] Microfauna / food / pest scan idea — may stay out of scope.
 - [ ] Fill check-in blanks: team name, your full name, Adelina’s last name.
