@@ -19,12 +19,6 @@ const OVERLAP_LABELS = {
   unknown: "overlap not checked",
 };
 
-const STATUS_LABELS = {
-  ok: "enough photos (hit the 3-5 target)",
-  partial: "some photos, still short of 3-5",
-  unfilled: "no pilot photo yet",
-};
-
 function isPersonal(item) {
   return item.group === "personal";
 }
@@ -48,13 +42,26 @@ function groupBadge(item) {
   return "Demo";
 }
 
-function statusPlain(status) {
-  return STATUS_LABELS[status] || status || "no status";
+function statusWord(status) {
+  if (status === "ok" || status === "partial" || status === "unfilled") return status;
+  return status || "unfilled";
 }
 
 function pct(n) {
   if (n == null || Number.isNaN(Number(n))) return "-";
   return `${Math.round(Number(n) * 100)}%`;
+}
+
+function hasExpectedLabel(item) {
+  return Boolean(item.expectedClassifierId || item.expectedSlug);
+}
+
+function matchesAnimal(item, animalFilter) {
+  if (animalFilter === "all") return true;
+  if (animalFilter === "personal_tank") return !hasExpectedLabel(item);
+  if (animalFilter === "supported") return Boolean(item.supported);
+  if (animalFilter === "unsupported") return !item.supported;
+  return (item.expectedClassifierId || item.expectedSlug || "") === animalFilter;
 }
 
 export default function Scan() {
@@ -80,7 +87,7 @@ export default function Scan() {
   const active = liveDets?.[0];
   const selected = useMemo(() => gallery.find((g) => g.id === galleryId) || null, [gallery, galleryId]);
 
-  const filteredGallery = useMemo(() => {
+  const scopedGallery = useMemo(() => {
     return gallery.filter((g) => {
       if (topFilter === "personal" && !isPersonal(g)) return false;
       if (topFilter === "public" && !isPublicBucket(g)) return false;
@@ -90,16 +97,28 @@ export default function Scan() {
       if (topFilter === "public" && publicFilter !== "all") {
         if (publicKind(g) !== publicFilter) return false;
       }
-      if (animalFilter === "supported" && !g.supported) return false;
-      if (animalFilter === "unsupported" && g.supported) return false;
-      if (animalFilter !== "all" && animalFilter !== "supported" && animalFilter !== "unsupported") {
-        if ((g.expectedClassifierId || g.expectedSlug || "") !== animalFilter) return false;
-      }
-      if (sourceFilter !== "all" && (g.source || "") !== sourceFilter) return false;
-      if (overlapFilter !== "all" && (g.overlapStatus || "unknown") !== overlapFilter) return false;
       return true;
     });
-  }, [gallery, topFilter, personalFilter, publicFilter, animalFilter, sourceFilter, overlapFilter]);
+  }, [gallery, topFilter, personalFilter, publicFilter]);
+
+  const animalScopedGallery = useMemo(
+    () => scopedGallery.filter((g) => matchesAnimal(g, animalFilter)),
+    [scopedGallery, animalFilter],
+  );
+
+  const sourceScopedGallery = useMemo(
+    () =>
+      animalScopedGallery.filter((g) => sourceFilter === "all" || (g.source || "") === sourceFilter),
+    [animalScopedGallery, sourceFilter],
+  );
+
+  const filteredGallery = useMemo(
+    () =>
+      sourceScopedGallery.filter(
+        (g) => overlapFilter === "all" || (g.overlapStatus || "unknown") === overlapFilter,
+      ),
+    [sourceScopedGallery, overlapFilter],
+  );
 
   useEffect(() => {
     warmupCnn();
@@ -218,6 +237,8 @@ export default function Scan() {
   const counts = useMemo(() => {
     const personal = gallery.filter(isPersonal);
     const pub = gallery.filter(isPublicBucket);
+    const countOverlap = (list, status) =>
+      list.filter((g) => (g.overlapStatus || "unknown") === status).length;
     return {
       all: gallery.length,
       personal: personal.length,
@@ -227,25 +248,55 @@ export default function Scan() {
       pilot: pub.filter((g) => publicKind(g) === "pilot").length,
       challenge: pub.filter((g) => publicKind(g) === "challenge").length,
       demo: pub.filter((g) => publicKind(g) === "demo").length,
-      trainingSeen: gallery.filter((g) => g.overlapStatus === "training_seen").length,
-      heldOut: gallery.filter((g) => g.overlapStatus === "verified_held_out").length,
-      unknownOverlap: gallery.filter((g) => !g.overlapStatus || g.overlapStatus === "unknown").length,
+      scopeAll: scopedGallery.length,
+      trainingSeen: countOverlap(sourceScopedGallery, "training_seen"),
+      heldOut: countOverlap(sourceScopedGallery, "verified_held_out"),
+      unknownOverlap: countOverlap(sourceScopedGallery, "unknown"),
+      personalTank: scopedGallery.filter((g) => !hasExpectedLabel(g)).length,
+      supported: scopedGallery.filter((g) => g.supported).length,
+      unsupported: scopedGallery.filter((g) => !g.supported).length,
     };
-  }, [gallery]);
+  }, [gallery, scopedGallery, sourceScopedGallery]);
 
   const pilotPerClass = scanEval?.sets?.external_pilot?.perClass || {};
   const pilotSet = scanEval?.sets?.external_pilot || {};
 
   const animalOptions = useMemo(() => {
     const labels = galleryMeta?.labels || {};
-    const ids = galleryMeta?.supportedClasses || [];
-    return ids.map((id) => ({ id, label: labels[id] || id }));
-  }, [galleryMeta]);
+    const countsById = {};
+    for (const g of scopedGallery) {
+      const id = g.expectedClassifierId || g.expectedSlug;
+      if (!id) continue;
+      countsById[id] = (countsById[id] || 0) + 1;
+    }
+    return Object.keys(countsById)
+      .sort((a, b) => (labels[a] || a).localeCompare(labels[b] || b))
+      .map((id) => ({ id, label: `${labels[id] || id} (${countsById[id]})` }));
+  }, [galleryMeta, scopedGallery]);
 
   const sourceOptions = useMemo(() => {
-    const set = new Set(gallery.map((g) => g.source).filter(Boolean));
-    return [...set].sort();
-  }, [gallery]);
+    const countsBySource = {};
+    for (const g of animalScopedGallery) {
+      const s = g.source || "unknown";
+      countsBySource[s] = (countsBySource[s] || 0) + 1;
+    }
+    return Object.keys(countsBySource)
+      .sort()
+      .map((s) => ({ id: s, label: `${s} (${countsBySource[s]})` }));
+  }, [animalScopedGallery]);
+
+  function applyTopFilter(next) {
+    setTopFilter(next);
+    if (next !== "personal") setPersonalFilter("all");
+    if (next !== "public") setPublicFilter("all");
+    if (next === "personal") {
+      setAnimalFilter("personal_tank");
+      setSourceFilter("all");
+      setOverlapFilter("all");
+    } else if (animalFilter === "personal_tank") {
+      setAnimalFilter("all");
+    }
+  }
 
   const expectedMatch = useMemo(() => {
     if (!selected || !active) return null;
@@ -469,31 +520,32 @@ export default function Scan() {
         <section className="card" style={{ marginTop: "1rem" }}>
           <details>
             <summary className="kicker" style={{ cursor: "pointer" }}>
-              Evaluation coverage (pilot checklist)
+              Evaluation coverage
             </summary>
-            <p className="tiny muted" style={{ marginTop: "0.55rem" }}>
+            <h3 style={{ margin: "0.7rem 0 0.35rem" }}>Pilot checklist</h3>
+            <p className="tiny muted">
               Outside photos with known labels, kept out of training, used only to spot-check Scan.
               Lab crop scores are a different test.
             </p>
             {pilotSet.status === "evaluated" && (
               <p className="tiny muted">
                 Latest pilot score: {pilotSet.nImages} photos, {pct(pilotSet.accuracy)} correct overall.
-                Macro-F1 {pilotSet.macroF1} (average of per-species F1 scores; rare species drag this
-                down). Only single-animal photos with a clear expected label count.
+                Macro-F1 {pilotSet.macroF1} is the average of each species' F1 (balance score). Rare or
+                missed species pull that number down. Only single-animal photos with a clear expected
+                label count.
               </p>
             )}
             <p className="tiny muted">
-              Checklist status: <b>ok</b> means we have about 3-5 photos; <b>partial</b> means fewer
-              than that; <b>unfilled</b> means none yet. Correct / F1 below are from the scored pilot
-              run (blank F1 means that species was not in the scored set).
+              Status is about how full the photo set is: <b>ok</b> = about 3-5 photos, <b>partial</b> =
+              fewer than that, <b>unfilled</b> = none yet. Correct and F1 are from the scored pilot run.
             </p>
             <table className="table">
               <thead>
                 <tr>
                   <th>Species</th>
-                  <th>Photos</th>
+                  <th>Pilot photos</th>
                   <th>Target</th>
-                  <th>Checklist</th>
+                  <th>Status</th>
                   <th>Correct in pilot</th>
                   <th>F1</th>
                 </tr>
@@ -511,7 +563,7 @@ export default function Scan() {
                       <td>{galleryMeta?.labels?.[id] || id}</td>
                       <td>{row.downloaded ?? 0}</td>
                       <td>{row.target || "3-5"}</td>
-                      <td>{statusPlain(row.status)}</td>
+                      <td>{statusWord(row.status)}</td>
                       <td>{correct}</td>
                       <td>{support > 0 ? scores.f1 ?? "-" : "-"}</td>
                     </tr>
@@ -528,15 +580,16 @@ export default function Scan() {
               <div className="kicker">test gallery</div>
               <h3 style={{ margin: "0.2rem 0 0" }}>Pick a photo</h3>
             </div>
-            <span className="chip quiet">{counts.trainingSeen} seen in training</span>
+            <span className="chip quiet">{counts.trainingSeen} seen in training here</span>
           </div>
           <p className="tiny muted" style={{ marginTop: 0 }}>
             Personal is your tank dump (Critters / Random). Public is web photos: Demo care-guide
-            stills, Pilot (labeled outside tests), and Challenge (hard or unsupported shots). Only{" "}
-            {counts.trainingSeen} gallery photos are marked as already used in training; {counts.heldOut}{" "}
-            are checked as held-out; the rest are not checked yet. If a personal photo is labeled
-            Challenge in the data, that only means it was tagged as a hard test case (for example
-            Random birds/dog), not that it was used to train.
+            stills, Pilot (labeled outside tests), and Challenge (hard or unsupported shots). "Seen in
+            training" means an overlap check matched that photo (by image fingerprint or filename) to
+            something already in the training set. The model was not trained on only those 5; those are
+            just the gallery photos that look like training images. Most personal photos are still "not
+            checked yet." Challenge on a personal photo only means hard/non-target test case, not
+            training use.
           </p>
 
           <div className="tabs" style={{ marginBottom: "0.55rem", flexWrap: "wrap" }}>
@@ -549,11 +602,7 @@ export default function Scan() {
                 key={t.id}
                 type="button"
                 className={`chip quiet ${topFilter === t.id ? "active" : ""}`}
-                onClick={() => {
-                  setTopFilter(t.id);
-                  if (t.id !== "personal") setPersonalFilter("all");
-                  if (t.id !== "public") setPublicFilter("all");
-                }}
+                onClick={() => applyTopFilter(t.id)}
               >
                 {t.label}
               </button>
@@ -605,11 +654,16 @@ export default function Scan() {
               <select
                 className="scan-select"
                 value={animalFilter}
-                onChange={(e) => setAnimalFilter(e.target.value)}
+                onChange={(e) => {
+                  setAnimalFilter(e.target.value);
+                  setSourceFilter("all");
+                  setOverlapFilter("all");
+                }}
               >
-                <option value="all">All</option>
-                <option value="supported">Supported only</option>
-                <option value="unsupported">Unsupported / non-target</option>
+                <option value="all">All ({counts.scopeAll})</option>
+                <option value="personal_tank">Personal tank photo ({counts.personalTank})</option>
+                <option value="supported">Supported only ({counts.supported})</option>
+                <option value="unsupported">Unsupported / non-target ({counts.unsupported})</option>
                 {animalOptions.map((o) => (
                   <option key={o.id} value={o.id}>
                     {o.label}
@@ -622,12 +676,15 @@ export default function Scan() {
               <select
                 className="scan-select"
                 value={sourceFilter}
-                onChange={(e) => setSourceFilter(e.target.value)}
+                onChange={(e) => {
+                  setSourceFilter(e.target.value);
+                  setOverlapFilter("all");
+                }}
               >
-                <option value="all">All sources</option>
+                <option value="all">All sources ({animalScopedGallery.length})</option>
                 {sourceOptions.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
+                  <option key={s.id} value={s.id}>
+                    {s.label}
                   </option>
                 ))}
               </select>
@@ -639,7 +696,7 @@ export default function Scan() {
                 value={overlapFilter}
                 onChange={(e) => setOverlapFilter(e.target.value)}
               >
-                <option value="all">All ({counts.all})</option>
+                <option value="all">All ({sourceScopedGallery.length})</option>
                 <option value="training_seen">Seen in training ({counts.trainingSeen})</option>
                 <option value="verified_held_out">Not used in training ({counts.heldOut})</option>
                 <option value="unknown">Not checked yet ({counts.unknownOverlap})</option>
