@@ -334,6 +334,44 @@
           "v2": 0.1097
         },
         "cause": "JS tile-center parity + exclude confirmed multi-animal photos from formal pilot score"
+      },
+      "classCoverageAlongsideMacroF1": {
+        "macroF1": 0.1097,
+        "macroF1Labels": [
+          "african_dwarf_frog",
+          "betta",
+          "endler_guppy",
+          "golden_tetra",
+          "guppy",
+          "kuhli_loach",
+          "neocaridina",
+          "neon_tetra",
+          "platy",
+          "zebra_danio"
+        ],
+        "supportByClass": {
+          "african_dwarf_frog": 2,
+          "betta": 1,
+          "endler_guppy": 3,
+          "golden_tetra": 1,
+          "guppy": 3,
+          "kuhli_loach": 2,
+          "neocaridina": 3,
+          "neon_tetra": 2,
+          "platy": 3,
+          "zebra_danio": 0
+        },
+        "uncoveredClasses": [
+          "zebra_danio"
+        ],
+        "classesWithSupportZeroF1": [
+          "betta",
+          "endler_guppy",
+          "golden_tetra",
+          "kuhli_loach",
+          "neon_tetra",
+          "platy"
+        ]
       }
     },
     "held_out": {
@@ -359,6 +397,30 @@
       "fullPhotoAccuracy": 0.475,
       "gtCropAccuracy": 0.825,
       "agreement": 0.55
+    },
+    "ptOnnxIsolation": {
+      "artifact": "ml/results/scan_pt_onnx_isolation.json",
+      "ptVsFp32Agree": 1.0,
+      "fp32VsPublishedInt8Agree": 0.7,
+      "ptVsPublishedInt8Agree": 0.7,
+      "cause": "dynamic_weight_quantization_int8",
+      "accuracy": {
+        "pt": 0.15,
+        "fp32": 0.15,
+        "publishedInt8": 0.25,
+        "localRequantInt8": 0.25
+      },
+      "macroF1": {
+        "pt": 0.05,
+        "fp32": 0.05,
+        "publishedInt8": 0.1097,
+        "localRequantInt8": 0.1097
+      },
+      "sizeBytes": {
+        "fp32": 44717076,
+        "publishedInt8": 11234184
+      },
+      "note": "Identical tile tensors; published int8 not replaced. Formal pilot v1/v2 unchanged."
     }
   },
   "externalPilot": {

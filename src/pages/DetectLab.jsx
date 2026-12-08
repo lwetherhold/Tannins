@@ -474,8 +474,29 @@ export default function DetectLab() {
                   Separate diagnostic (detect test frames, not pilot): full-photo tiles acc=
                   {scanEval.diagnostics.cropVsFullPhoto.fullPhotoAccuracy} vs GT-crop acc=
                   {scanEval.diagnostics.cropVsFullPhoto.gtCropAccuracy}; agreement=
-                  {scanEval.diagnostics.cropVsFullPhoto.agreement}. PT↔ONNX disagreements on pilot:{" "}
-                  {scanEval.diagnostics.pytorchVsOnnx?.nDisagreements ?? "—"}.
+                  {scanEval.diagnostics.cropVsFullPhoto.agreement}.
+                </p>
+              )}
+              {scanEval.diagnostics?.ptOnnxIsolation && (
+                <p className="tiny muted">
+                  PT↔ONNX isolation (identical float32 tiles): PT≡fp32 agree=
+                  {scanEval.diagnostics.ptOnnxIsolation.ptVsFp32Agree}; fp32 vs published int8 agree=
+                  {scanEval.diagnostics.ptOnnxIsolation.fp32VsPublishedInt8Agree}
+                  {scanEval.diagnostics.ptOnnxIsolation.cause
+                    ? ` — cause: ${scanEval.diagnostics.ptOnnxIsolation.cause}`
+                    : ""}
+                  . Same-20 acc PT/fp32=
+                  {scanEval.diagnostics.ptOnnxIsolation.accuracy?.pt}/
+                  {scanEval.diagnostics.ptOnnxIsolation.accuracy?.fp32} vs int8=
+                  {scanEval.diagnostics.ptOnnxIsolation.accuracy?.publishedInt8}; size ~fp32{" "}
+                  {scanEval.diagnostics.ptOnnxIsolation.sizeBytes?.fp32
+                    ? `${(scanEval.diagnostics.ptOnnxIsolation.sizeBytes.fp32 / 1e6).toFixed(1)}MB`
+                    : "—"}{" "}
+                  vs int8{" "}
+                  {scanEval.diagnostics.ptOnnxIsolation.sizeBytes?.publishedInt8
+                    ? `${(scanEval.diagnostics.ptOnnxIsolation.sizeBytes.publishedInt8 / 1e6).toFixed(1)}MB`
+                    : "—"}
+                  . Published int8 not replaced.
                 </p>
               )}
               <p className="tiny muted">

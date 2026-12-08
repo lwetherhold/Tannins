@@ -670,7 +670,13 @@
       "externalPilotAccuracy": 0.25,
       "externalPilotMacroF1": 0.1097,
       "nImages": 20,
-      "ptOnnxDisagreements": 6
+      "ptOnnxDisagreements": 6,
+      "ptOnnxIsolation": {
+        "artifact": "ml/results/scan_pt_onnx_isolation.json",
+        "ptVsFp32Agree": 1.0,
+        "fp32VsPublishedInt8Agree": 0.7,
+        "cause": "dynamic_weight_quantization_int8"
+      }
     }
   },
   "limitations": {

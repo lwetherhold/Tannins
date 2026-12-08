@@ -1519,5 +1519,104 @@
       "downloaded": 0,
       "status": "unfilled"
     }
+  },
+  "ptOnnxIsolation": {
+    "artifact": "ml/results/scan_pt_onnx_isolation.json",
+    "agreement": {
+      "ptVsFp32": 1.0,
+      "ptVsPublishedInt8": 0.7,
+      "fp32VsPublishedInt8": 0.7,
+      "ptVsLocalRequant": 0.7,
+      "publishedInt8VsLocalRequant": 1.0,
+      "nImages": 20
+    },
+    "attribution": [
+      {
+        "ruledOut": "export_graph_mismatch",
+        "evidence": "PT vs freshly-exported fp32 ONNX: smoke maxAbs=7.15e-07, pilot argmax agree=1.0"
+      },
+      {
+        "ruledOut": "preprocessing_or_tile_or_aggregation_mismatch_between_pt_and_onnx",
+        "evidence": "Identical float32 tile tensors fed to all runners; aggregation is shared mean of logits"
+      },
+      {
+        "cause": "dynamic_weight_quantization_int8",
+        "evidence": "PT\u2261fp32 on all 20 pilots, but fp32 vs published int8 agree=0.7; agg maxAbs logit diffs are larger for *VsInt8 than PT vs fp32"
+      },
+      {
+        "publishedVsLocalRequantArgmaxAgree": 1.0,
+        "note": "Local int8 re-quantized from the same fp32 export. Exact bitwise match to published int8 is not required; compare behavior to see if published int8 is consistent with this checkpoint."
+      }
+    ],
+    "tradeoff": {
+      "accuracyOnSame20Pilot": {
+        "pt": 0.15,
+        "fp32": 0.15,
+        "publishedInt8": 0.25,
+        "localRequantInt8": 0.25
+      },
+      "macroF1_full_head": {
+        "pt": 0.05,
+        "fp32": 0.05,
+        "publishedInt8": 0.1097,
+        "localRequantInt8": 0.1097
+      },
+      "sizeBytes": {
+        "fp32": 44717076,
+        "publishedInt8": 11234184,
+        "ratioInt8OverFp32": 0.2512
+      },
+      "runtimeSecondsPerImage5Tiles": {
+        "pytorch": 0.0774,
+        "onnxFp32": 0.0891,
+        "onnxPublishedInt8": 0.0553,
+        "onnxLocalRequantInt8": 0.0549
+      },
+      "recommendation": "Keep published int8 as the browser artifact for size. Document that on soft/full-frame pilot tiles, dynamic int8 can flip argmax vs PT/fp32 (frog\u2194shrimp). Float32 matches PT; shipping fp32 would grow ~4\u00d7 on disk vs int8."
+    },
+    "smokeIdenticalRandomTensor": {
+      "ptVsFp32": {
+        "maxAbsLogitDiff": 7.152557373046875e-07,
+        "meanAbsLogitDiff": 3.196299076080322e-07,
+        "argmaxAgree": true,
+        "aArgmax": 0,
+        "bArgmax": 0
+      },
+      "ptVsPublishedInt8": {
+        "maxAbsLogitDiff": 0.1507342979311943,
+        "meanAbsLogitDiff": 0.08048993125557899,
+        "argmaxAgree": true,
+        "aArgmax": 0,
+        "bArgmax": 0
+      },
+      "fp32VsPublishedInt8": {
+        "maxAbsLogitDiff": 0.1507347673177719,
+        "meanAbsLogitDiff": 0.0804902270436287,
+        "argmaxAgree": true,
+        "aArgmax": 0,
+        "bArgmax": 0
+      },
+      "publishedInt8VsLocalRequant": {
+        "maxAbsLogitDiff": 0.0,
+        "meanAbsLogitDiff": 0.0,
+        "argmaxAgree": true,
+        "aArgmax": 0,
+        "bArgmax": 0
+      },
+      "ptVsLocalRequant": {
+        "maxAbsLogitDiff": 0.1507342979311943,
+        "meanAbsLogitDiff": 0.08048993125557899,
+        "argmaxAgree": true,
+        "aArgmax": 0,
+        "bArgmax": 0
+      }
+    },
+    "nDisagreementRows": {
+      "ptVsFp32": 0,
+      "ptVsPublishedInt8": 6,
+      "fp32VsPublishedInt8": 6,
+      "ptVsLocalRequant": 6,
+      "publishedInt8VsLocalRequant": 0
+    }
   }
 }

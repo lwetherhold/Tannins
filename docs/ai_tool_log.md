@@ -133,3 +133,9 @@
 - Confirmed bugs fixed (no retrain): JS `Math.round` tile-center parity in Python eval; moved 4 multi-animal pilot photos to challenge. Revised v2: n=20, acc≈0.25, macro-F1≈0.110.
 - PT vs ONNX on same tiles: 6 argmax disagreements (low-confidence frog↔shrimp swaps). Crop-vs-full diagnostic on 40 detect test frames: full≈0.475 vs GT-crop≈0.825.
 - Disclosure: AI assistant on `feat/scan-lab-evaluation-updates`; no merge/deploy.
+
+## 2026-12-07 (PT↔ONNX isolation on PR #5)
+- Script `ml/isolate_pt_onnx_disagreement.py`: export local fp32 from same checkpoint; feed identical float32 tiles to PT, fp32 ONNX, published int8 (+ local re-quant).
+- Result: PT≡fp32 (20/20); 6/20 disagreements vs int8 caused by dynamic quantization; published int8 matches local re-quant behavior. No code fix; tradeoff documented; published weights untouched.
+- Artifact `ml/results/scan_pt_onnx_isolation.json`; formal pilot v1/v2 preserved.
+- Disclosure: AI assistant; user reviews/merges.

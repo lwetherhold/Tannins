@@ -1,0 +1,6110 @@
+{
+  "generatedAt": "2026-12-07",
+  "purpose": "Isolate PT\u2194ONNX disagreements with identical float32 tile tensors",
+  "setup": {
+    "checkpoint": "ml/models/detect_cnn.pt",
+    "checkpointSha256": "8a2070947f31d9090ddb6bf59ebac03e87995d0bfecb4f9d85b34f7a57f6a663",
+    "checkpointBytes": 44804811,
+    "publishedInt8": {
+      "path": "public/models/resnet18_detect_multiclass_int8.onnx",
+      "sha256": "4b2bbf47a113cd6035d7cd8e5fa4ad9c617c07dec965527f1d2c279b1c196723",
+      "bytes": 11234184
+    },
+    "metaClasses": [
+      "african_dwarf_frog",
+      "betta",
+      "endler_guppy",
+      "golden_tetra",
+      "guppy",
+      "kuhli_loach",
+      "neocaridina",
+      "neon_tetra",
+      "platy",
+      "zebra_danio"
+    ],
+    "ckptClasses": [
+      "african_dwarf_frog",
+      "betta",
+      "endler_guppy",
+      "golden_tetra",
+      "guppy",
+      "kuhli_loach",
+      "neocaridina",
+      "neon_tetra",
+      "platy",
+      "zebra_danio"
+    ],
+    "classOrderMatch": true,
+    "evalMode": "torch.nn.Module.eval() + torch.no_grad()",
+    "tileFrac": 0.72,
+    "tileCount": 5,
+    "aggregation": "mean of 5 tile logits (not probs)",
+    "preprocess": "RGB bilinear resize \u2192 /255 \u2192 ImageNet mean/std \u2192 NCHW float32",
+    "sameCheckpointForFp32Export": true,
+    "publishedAssetsPreserved": true,
+    "note": "Published int8 is not overwritten. Local fp32 (+ optional re-quant int8) live under ml/models/ (gitignored)."
+  },
+  "smokeIdenticalRandomTensor": {
+    "ptVsFp32": {
+      "maxAbsLogitDiff": 7.152557373046875e-07,
+      "meanAbsLogitDiff": 3.196299076080322e-07,
+      "argmaxAgree": true,
+      "aArgmax": 0,
+      "bArgmax": 0
+    },
+    "ptVsPublishedInt8": {
+      "maxAbsLogitDiff": 0.1507342979311943,
+      "meanAbsLogitDiff": 0.08048993125557899,
+      "argmaxAgree": true,
+      "aArgmax": 0,
+      "bArgmax": 0
+    },
+    "fp32VsPublishedInt8": {
+      "maxAbsLogitDiff": 0.1507347673177719,
+      "meanAbsLogitDiff": 0.0804902270436287,
+      "argmaxAgree": true,
+      "aArgmax": 0,
+      "bArgmax": 0
+    },
+    "publishedInt8VsLocalRequant": {
+      "maxAbsLogitDiff": 0.0,
+      "meanAbsLogitDiff": 0.0,
+      "argmaxAgree": true,
+      "aArgmax": 0,
+      "bArgmax": 0
+    },
+    "ptVsLocalRequant": {
+      "maxAbsLogitDiff": 0.1507342979311943,
+      "meanAbsLogitDiff": 0.08048993125557899,
+      "argmaxAgree": true,
+      "aArgmax": 0,
+      "bArgmax": 0
+    }
+  },
+  "localArtifacts": {
+    "fp32Candidate": "ml/models/resnet18_detect_multiclass_fp32_candidate.onnx",
+    "fp32Sha256": "cfe64b90e4830495fc161b6c74e967a3589b96cd94ed45d6943d4f77d47a31c0",
+    "localRequantInt8": "ml/models/resnet18_detect_multiclass_int8_from_candidate.onnx",
+    "localRequantSha256": "2f52882c4eb264a46d7b6506411314898e4931712c2dbec295a1241fb483a1ed",
+    "gitignored": true
+  },
+  "agreement": {
+    "ptVsFp32": 1.0,
+    "ptVsPublishedInt8": 0.7,
+    "fp32VsPublishedInt8": 0.7,
+    "ptVsLocalRequant": 0.7,
+    "publishedInt8VsLocalRequant": 1.0,
+    "nImages": 20
+  },
+  "logitDiffSummary": {
+    "perTile": {
+      "ptVsFp32": {
+        "max": 5.7220458984375e-06,
+        "mean": 1.2426264584064484e-06,
+        "argmaxAgreeRate": 1.0
+      },
+      "ptVsInt8": {
+        "max": 0.7742881774902344,
+        "mean": 0.25443436388392,
+        "argmaxAgreeRate": 0.91
+      },
+      "fp32VsInt8": {
+        "max": 0.7742824554443359,
+        "mean": 0.2544344311906025,
+        "argmaxAgreeRate": 0.91
+      },
+      "ptVsLocalInt8": {
+        "max": 0.7742881774902344,
+        "mean": 0.2544847102323547,
+        "argmaxAgreeRate": 0.91
+      },
+      "publishedVsLocalInt8": {
+        "max": 0.008309364318847656,
+        "mean": 0.0005904595553874969,
+        "argmaxAgreeRate": 1.0
+      }
+    },
+    "aggregated": {
+      "ptVsFp32": {
+        "max": 2.86102294921875e-06,
+        "mean": 6.954418495297432e-07,
+        "argmaxAgreeRate": 1.0
+      },
+      "ptVsInt8": {
+        "max": 0.6466560363769531,
+        "mean": 0.21928940415382386,
+        "argmaxAgreeRate": 0.7
+      },
+      "fp32VsInt8": {
+        "max": 0.6466579437255859,
+        "mean": 0.2192895993590355,
+        "argmaxAgreeRate": 0.7
+      },
+      "ptVsLocalInt8": {
+        "max": 0.6466560363769531,
+        "mean": 0.2192977100610733,
+        "argmaxAgreeRate": 0.7
+      },
+      "publishedVsLocalInt8": {
+        "max": 0.001562952995300293,
+        "mean": 0.000495883822441101,
+        "argmaxAgreeRate": 1.0
+      }
+    }
+  },
+  "metrics": {
+    "pt": {
+      "nImages": 20,
+      "accuracy": 0.15,
+      "macroF1_over_full_head": 0.05,
+      "macroF1_labels": [
+        "african_dwarf_frog",
+        "betta",
+        "endler_guppy",
+        "golden_tetra",
+        "guppy",
+        "kuhli_loach",
+        "neocaridina",
+        "neon_tetra",
+        "platy",
+        "zebra_danio"
+      ],
+      "macroF1_note": "macroF1_over_full_head averages F1 across all 10 head classes (zero_division=0). Classes with support>0 and F1=0 are evaluated failures, not uncovered. Uncovered = support 0 in this scored set.",
+      "macroF1_over_supported_only": 0.0556,
+      "perClass": {
+        "african_dwarf_frog": {
+          "precision": 0.143,
+          "recall": 1.0,
+          "f1": 0.25,
+          "support": 2
+        },
+        "betta": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "endler_guppy": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "golden_tetra": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "guppy": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "kuhli_loach": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "neocaridina": {
+          "precision": 0.2,
+          "recall": 0.333,
+          "f1": 0.25,
+          "support": 3
+        },
+        "neon_tetra": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "platy": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "zebra_danio": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "supportByClass": {
+        "african_dwarf_frog": 2,
+        "betta": 1,
+        "endler_guppy": 3,
+        "golden_tetra": 1,
+        "guppy": 3,
+        "kuhli_loach": 2,
+        "neocaridina": 3,
+        "neon_tetra": 2,
+        "platy": 3,
+        "zebra_danio": 0
+      },
+      "classesWithSupportZeroF1": [
+        "betta",
+        "endler_guppy",
+        "golden_tetra",
+        "guppy",
+        "kuhli_loach",
+        "neon_tetra",
+        "platy"
+      ],
+      "uncoveredClasses": [
+        "zebra_danio"
+      ],
+      "confusion": {
+        "labels": [
+          "african_dwarf_frog",
+          "betta",
+          "endler_guppy",
+          "golden_tetra",
+          "guppy",
+          "kuhli_loach",
+          "neocaridina",
+          "neon_tetra",
+          "platy",
+          "zebra_danio"
+        ],
+        "matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "predCounts": {
+        "african_dwarf_frog": 14,
+        "neocaridina": 5,
+        "guppy": 1
+      },
+      "trueCounts": {
+        "african_dwarf_frog": 2,
+        "betta": 1,
+        "endler_guppy": 3,
+        "golden_tetra": 1,
+        "guppy": 3,
+        "kuhli_loach": 2,
+        "neocaridina": 3,
+        "neon_tetra": 2,
+        "platy": 3
+      }
+    },
+    "fp32": {
+      "nImages": 20,
+      "accuracy": 0.15,
+      "macroF1_over_full_head": 0.05,
+      "macroF1_labels": [
+        "african_dwarf_frog",
+        "betta",
+        "endler_guppy",
+        "golden_tetra",
+        "guppy",
+        "kuhli_loach",
+        "neocaridina",
+        "neon_tetra",
+        "platy",
+        "zebra_danio"
+      ],
+      "macroF1_note": "macroF1_over_full_head averages F1 across all 10 head classes (zero_division=0). Classes with support>0 and F1=0 are evaluated failures, not uncovered. Uncovered = support 0 in this scored set.",
+      "macroF1_over_supported_only": 0.0556,
+      "perClass": {
+        "african_dwarf_frog": {
+          "precision": 0.143,
+          "recall": 1.0,
+          "f1": 0.25,
+          "support": 2
+        },
+        "betta": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "endler_guppy": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "golden_tetra": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "guppy": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "kuhli_loach": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "neocaridina": {
+          "precision": 0.2,
+          "recall": 0.333,
+          "f1": 0.25,
+          "support": 3
+        },
+        "neon_tetra": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "platy": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "zebra_danio": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "supportByClass": {
+        "african_dwarf_frog": 2,
+        "betta": 1,
+        "endler_guppy": 3,
+        "golden_tetra": 1,
+        "guppy": 3,
+        "kuhli_loach": 2,
+        "neocaridina": 3,
+        "neon_tetra": 2,
+        "platy": 3,
+        "zebra_danio": 0
+      },
+      "classesWithSupportZeroF1": [
+        "betta",
+        "endler_guppy",
+        "golden_tetra",
+        "guppy",
+        "kuhli_loach",
+        "neon_tetra",
+        "platy"
+      ],
+      "uncoveredClasses": [
+        "zebra_danio"
+      ],
+      "confusion": {
+        "labels": [
+          "african_dwarf_frog",
+          "betta",
+          "endler_guppy",
+          "golden_tetra",
+          "guppy",
+          "kuhli_loach",
+          "neocaridina",
+          "neon_tetra",
+          "platy",
+          "zebra_danio"
+        ],
+        "matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "predCounts": {
+        "african_dwarf_frog": 14,
+        "neocaridina": 5,
+        "guppy": 1
+      },
+      "trueCounts": {
+        "african_dwarf_frog": 2,
+        "betta": 1,
+        "endler_guppy": 3,
+        "golden_tetra": 1,
+        "guppy": 3,
+        "kuhli_loach": 2,
+        "neocaridina": 3,
+        "neon_tetra": 2,
+        "platy": 3
+      }
+    },
+    "publishedInt8": {
+      "nImages": 20,
+      "accuracy": 0.25,
+      "macroF1_over_full_head": 0.1097,
+      "macroF1_labels": [
+        "african_dwarf_frog",
+        "betta",
+        "endler_guppy",
+        "golden_tetra",
+        "guppy",
+        "kuhli_loach",
+        "neocaridina",
+        "neon_tetra",
+        "platy",
+        "zebra_danio"
+      ],
+      "macroF1_note": "macroF1_over_full_head averages F1 across all 10 head classes (zero_division=0). Classes with support>0 and F1=0 are evaluated failures, not uncovered. Uncovered = support 0 in this scored set.",
+      "macroF1_over_supported_only": 0.1219,
+      "perClass": {
+        "african_dwarf_frog": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "f1": 0.333,
+          "support": 2
+        },
+        "betta": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "endler_guppy": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "golden_tetra": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "guppy": {
+          "precision": 0.5,
+          "recall": 0.333,
+          "f1": 0.4,
+          "support": 3
+        },
+        "kuhli_loach": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "neocaridina": {
+          "precision": 0.25,
+          "recall": 0.667,
+          "f1": 0.364,
+          "support": 3
+        },
+        "neon_tetra": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "platy": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "zebra_danio": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "supportByClass": {
+        "african_dwarf_frog": 2,
+        "betta": 1,
+        "endler_guppy": 3,
+        "golden_tetra": 1,
+        "guppy": 3,
+        "kuhli_loach": 2,
+        "neocaridina": 3,
+        "neon_tetra": 2,
+        "platy": 3,
+        "zebra_danio": 0
+      },
+      "classesWithSupportZeroF1": [
+        "betta",
+        "endler_guppy",
+        "golden_tetra",
+        "kuhli_loach",
+        "neon_tetra",
+        "platy"
+      ],
+      "uncoveredClasses": [
+        "zebra_danio"
+      ],
+      "confusion": {
+        "labels": [
+          "african_dwarf_frog",
+          "betta",
+          "endler_guppy",
+          "golden_tetra",
+          "guppy",
+          "kuhli_loach",
+          "neocaridina",
+          "neon_tetra",
+          "platy",
+          "zebra_danio"
+        ],
+        "matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "predCounts": {
+        "african_dwarf_frog": 10,
+        "neocaridina": 8,
+        "guppy": 2
+      },
+      "trueCounts": {
+        "african_dwarf_frog": 2,
+        "betta": 1,
+        "endler_guppy": 3,
+        "golden_tetra": 1,
+        "guppy": 3,
+        "kuhli_loach": 2,
+        "neocaridina": 3,
+        "neon_tetra": 2,
+        "platy": 3
+      }
+    },
+    "localRequantInt8": {
+      "nImages": 20,
+      "accuracy": 0.25,
+      "macroF1_over_full_head": 0.1097,
+      "macroF1_labels": [
+        "african_dwarf_frog",
+        "betta",
+        "endler_guppy",
+        "golden_tetra",
+        "guppy",
+        "kuhli_loach",
+        "neocaridina",
+        "neon_tetra",
+        "platy",
+        "zebra_danio"
+      ],
+      "macroF1_note": "macroF1_over_full_head averages F1 across all 10 head classes (zero_division=0). Classes with support>0 and F1=0 are evaluated failures, not uncovered. Uncovered = support 0 in this scored set.",
+      "macroF1_over_supported_only": 0.1219,
+      "perClass": {
+        "african_dwarf_frog": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "f1": 0.333,
+          "support": 2
+        },
+        "betta": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "endler_guppy": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "golden_tetra": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "guppy": {
+          "precision": 0.5,
+          "recall": 0.333,
+          "f1": 0.4,
+          "support": 3
+        },
+        "kuhli_loach": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "neocaridina": {
+          "precision": 0.25,
+          "recall": 0.667,
+          "f1": 0.364,
+          "support": 3
+        },
+        "neon_tetra": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "platy": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "zebra_danio": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "supportByClass": {
+        "african_dwarf_frog": 2,
+        "betta": 1,
+        "endler_guppy": 3,
+        "golden_tetra": 1,
+        "guppy": 3,
+        "kuhli_loach": 2,
+        "neocaridina": 3,
+        "neon_tetra": 2,
+        "platy": 3,
+        "zebra_danio": 0
+      },
+      "classesWithSupportZeroF1": [
+        "betta",
+        "endler_guppy",
+        "golden_tetra",
+        "kuhli_loach",
+        "neon_tetra",
+        "platy"
+      ],
+      "uncoveredClasses": [
+        "zebra_danio"
+      ],
+      "confusion": {
+        "labels": [
+          "african_dwarf_frog",
+          "betta",
+          "endler_guppy",
+          "golden_tetra",
+          "guppy",
+          "kuhli_loach",
+          "neocaridina",
+          "neon_tetra",
+          "platy",
+          "zebra_danio"
+        ],
+        "matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "predCounts": {
+        "african_dwarf_frog": 10,
+        "neocaridina": 8,
+        "guppy": 2
+      },
+      "trueCounts": {
+        "african_dwarf_frog": 2,
+        "betta": 1,
+        "endler_guppy": 3,
+        "golden_tetra": 1,
+        "guppy": 3,
+        "kuhli_loach": 2,
+        "neocaridina": 3,
+        "neon_tetra": 2,
+        "platy": 3
+      }
+    }
+  },
+  "classCoverage": {
+    "nImages": 20,
+    "supportByClass": {
+      "african_dwarf_frog": 2,
+      "betta": 1,
+      "endler_guppy": 3,
+      "golden_tetra": 1,
+      "guppy": 3,
+      "kuhli_loach": 2,
+      "neocaridina": 3,
+      "neon_tetra": 2,
+      "platy": 3,
+      "zebra_danio": 0
+    },
+    "uncoveredClasses": [
+      "zebra_danio"
+    ],
+    "classesWithSupportZeroF1_publishedInt8": [
+      "betta",
+      "endler_guppy",
+      "golden_tetra",
+      "kuhli_loach",
+      "neon_tetra",
+      "platy"
+    ],
+    "macroF1_labels": [
+      "african_dwarf_frog",
+      "betta",
+      "endler_guppy",
+      "golden_tetra",
+      "guppy",
+      "kuhli_loach",
+      "neocaridina",
+      "neon_tetra",
+      "platy",
+      "zebra_danio"
+    ],
+    "macroF1_note": "macroF1_over_full_head averages F1 across all 10 head classes (zero_division=0). Classes with support>0 and F1=0 are evaluated failures, not uncovered. Uncovered = support 0 in this scored set."
+  },
+  "disagreements": {
+    "ptVsFp32": [],
+    "ptVsPublishedInt8": [
+      {
+        "id": "external_pilot/endler_guppy/endler_guppy__01.jpg",
+        "true": "endler_guppy",
+        "pt": {
+          "pred": "neocaridina",
+          "confidence": 0.4684,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.46841007471084595
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.4603053331375122
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.02634737454354763
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "neocaridina",
+          "confidence": 0.4684,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.46840980648994446
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.4603056013584137
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.026347367092967033
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.4911,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.49107563495635986
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.41801631450653076
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.03967563807964325
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.4911,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.4910755157470703
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.4180164039134979
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.03967566043138504
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 9.5367431640625e-07,
+            "meanAbsLogitDiff": 3.986060619354248e-07,
+            "argmaxAgree": true,
+            "aArgmax": 6,
+            "bArgmax": 6
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.2660750150680542,
+            "meanAbsLogitDiff": 0.17481807693839074,
+            "argmaxAgree": false,
+            "aArgmax": 6,
+            "bArgmax": 0
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.2660750448703766,
+            "meanAbsLogitDiff": 0.17481798231601714,
+            "argmaxAgree": false,
+            "aArgmax": 6,
+            "bArgmax": 0
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.266075074672699,
+            "meanAbsLogitDiff": 0.1748181901872158,
+            "argmaxAgree": false,
+            "aArgmax": 6,
+            "bArgmax": 0
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 7.152557373046875e-07,
+            "meanAbsLogitDiff": 2.4437904357910154e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          }
+        }
+      },
+      {
+        "id": "external_pilot/guppy/guppy__01.jpg",
+        "true": "guppy",
+        "pt": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.4304,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.43040013313293457
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.4178961515426636
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.05158669129014015
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.4304,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.43040022253990173
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.4178960621356964
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.05158669874072075
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.4972,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.4972166121006012
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.33794310688972473
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.06383253633975983
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.4972,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.4972166121006012
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.33794310688972473
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.06383253633975983
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 4.76837158203125e-07,
+            "meanAbsLogitDiff": 2.2277235984802245e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.2812001705169678,
+            "meanAbsLogitDiff": 0.14116063937544823,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.2812001705169678,
+            "meanAbsLogitDiff": 0.1411606952548027,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.2812001705169678,
+            "meanAbsLogitDiff": 0.14116064757108687,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 1.7881393432617188e-07,
+            "meanAbsLogitDiff": 2.7567148208618165e-08,
+            "argmaxAgree": true,
+            "aArgmax": 6,
+            "bArgmax": 6
+          }
+        }
+      },
+      {
+        "id": "external_pilot/guppy/guppy__02.jpg",
+        "true": "guppy",
+        "pt": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2434,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.24336159229278564
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.23410052061080933
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.21040380001068115
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2434,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.24336184561252594
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.2341005802154541
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.2104036808013916
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "guppy",
+          "confidence": 0.2613,
+          "correct": true,
+          "top": [
+            {
+              "classId": "guppy",
+              "confidence": 0.2613299489021301
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.22394439578056335
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.19419781863689423
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "guppy",
+          "confidence": 0.2613,
+          "correct": true,
+          "top": [
+            {
+              "classId": "guppy",
+              "confidence": 0.2613299489021301
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.22394439578056335
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.19419781863689423
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 1.1920928955078125e-06,
+            "meanAbsLogitDiff": 5.59631735086441e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.22708582878112793,
+            "meanAbsLogitDiff": 0.12085851877927781,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 4
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.22708624601364136,
+            "meanAbsLogitDiff": 0.1208588638342917,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 4
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.22708582878112793,
+            "meanAbsLogitDiff": 0.12085851877927781,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 4
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 0.0,
+            "meanAbsLogitDiff": 0.0,
+            "argmaxAgree": true,
+            "aArgmax": 4,
+            "bArgmax": 4
+          }
+        }
+      },
+      {
+        "id": "external_pilot/neocaridina/neocaridina__03.jpg",
+        "true": "neocaridina",
+        "pt": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2593,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.25934407114982605
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.2573668360710144
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.1385589838027954
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2593,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.25934404134750366
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.25736677646636963
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.138559028506279
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.2932,
+          "correct": true,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.2932473421096802
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2432394176721573
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.12492047995328903
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.2932,
+          "correct": true,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.2932465970516205
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2432279735803604
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.12496501952409744
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 4.76837158203125e-07,
+            "meanAbsLogitDiff": 2.1457672119140626e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.13703656196594238,
+            "meanAbsLogitDiff": 0.04719752371311188,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.13703691959381104,
+            "meanAbsLogitDiff": 0.047197666764259336,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.13702392578125,
+            "meanAbsLogitDiff": 0.04719663113355636,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 0.0010372698307037354,
+            "meanAbsLogitDiff": 0.0004122808575630188,
+            "argmaxAgree": true,
+            "aArgmax": 6,
+            "bArgmax": 6
+          }
+        }
+      },
+      {
+        "id": "external_pilot/neon_tetra/neon_tetra__01.jpg",
+        "true": "neon_tetra",
+        "pt": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2721,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2721041440963745
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.23679384589195251
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.15701963007450104
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2721,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2721041738986969
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.23679384589195251
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.15701960027217865
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.2597,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.2596817910671234
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.25650647282600403
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.14099693298339844
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.2597,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.2596713602542877
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2568308115005493
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.14087991416454315
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 4.76837158203125e-07,
+            "meanAbsLogitDiff": 1.7508864402770996e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.12577402591705322,
+            "meanAbsLogitDiff": 0.05452876538038254,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.12577390670776367,
+            "meanAbsLogitDiff": 0.05452877506613731,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.1263764500617981,
+            "meanAbsLogitDiff": 0.05473025143146515,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 0.0014914274215698242,
+            "meanAbsLogitDiff": 0.0006498202681541442,
+            "argmaxAgree": true,
+            "aArgmax": 6,
+            "bArgmax": 6
+          }
+        }
+      },
+      {
+        "id": "external_pilot/neon_tetra/neon_tetra__03.jpg",
+        "true": "neon_tetra",
+        "pt": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.3174,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.3174034655094147
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.28486961126327515
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.10060446709394455
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.3174,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.3174036145210266
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.28486958146095276
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.10060446709394455
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.3011,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.3010925352573395
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.26947885751724243
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.1130676195025444
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.3008,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.3008050322532654
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2694384455680847
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.113148033618927
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 4.76837158203125e-07,
+            "meanAbsLogitDiff": 1.996755599975586e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.20704400539398193,
+            "meanAbsLogitDiff": 0.057200202345848085,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.20704448223114014,
+            "meanAbsLogitDiff": 0.05720033645629883,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.2073378562927246,
+            "meanAbsLogitDiff": 0.05716607421636581,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 0.001099228858947754,
+            "meanAbsLogitDiff": 0.000562034547328949,
+            "argmaxAgree": true,
+            "aArgmax": 6,
+            "bArgmax": 6
+          }
+        }
+      }
+    ],
+    "fp32VsPublishedInt8": [
+      {
+        "id": "external_pilot/endler_guppy/endler_guppy__01.jpg",
+        "true": "endler_guppy",
+        "pt": {
+          "pred": "neocaridina",
+          "confidence": 0.4684,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.46841007471084595
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.4603053331375122
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.02634737454354763
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "neocaridina",
+          "confidence": 0.4684,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.46840980648994446
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.4603056013584137
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.026347367092967033
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.4911,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.49107563495635986
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.41801631450653076
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.03967563807964325
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.4911,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.4910755157470703
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.4180164039134979
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.03967566043138504
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 9.5367431640625e-07,
+            "meanAbsLogitDiff": 3.986060619354248e-07,
+            "argmaxAgree": true,
+            "aArgmax": 6,
+            "bArgmax": 6
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.2660750150680542,
+            "meanAbsLogitDiff": 0.17481807693839074,
+            "argmaxAgree": false,
+            "aArgmax": 6,
+            "bArgmax": 0
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.2660750448703766,
+            "meanAbsLogitDiff": 0.17481798231601714,
+            "argmaxAgree": false,
+            "aArgmax": 6,
+            "bArgmax": 0
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.266075074672699,
+            "meanAbsLogitDiff": 0.1748181901872158,
+            "argmaxAgree": false,
+            "aArgmax": 6,
+            "bArgmax": 0
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 7.152557373046875e-07,
+            "meanAbsLogitDiff": 2.4437904357910154e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          }
+        }
+      },
+      {
+        "id": "external_pilot/guppy/guppy__01.jpg",
+        "true": "guppy",
+        "pt": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.4304,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.43040013313293457
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.4178961515426636
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.05158669129014015
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.4304,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.43040022253990173
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.4178960621356964
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.05158669874072075
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.4972,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.4972166121006012
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.33794310688972473
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.06383253633975983
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.4972,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.4972166121006012
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.33794310688972473
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.06383253633975983
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 4.76837158203125e-07,
+            "meanAbsLogitDiff": 2.2277235984802245e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.2812001705169678,
+            "meanAbsLogitDiff": 0.14116063937544823,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.2812001705169678,
+            "meanAbsLogitDiff": 0.1411606952548027,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.2812001705169678,
+            "meanAbsLogitDiff": 0.14116064757108687,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 1.7881393432617188e-07,
+            "meanAbsLogitDiff": 2.7567148208618165e-08,
+            "argmaxAgree": true,
+            "aArgmax": 6,
+            "bArgmax": 6
+          }
+        }
+      },
+      {
+        "id": "external_pilot/guppy/guppy__02.jpg",
+        "true": "guppy",
+        "pt": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2434,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.24336159229278564
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.23410052061080933
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.21040380001068115
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2434,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.24336184561252594
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.2341005802154541
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.2104036808013916
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "guppy",
+          "confidence": 0.2613,
+          "correct": true,
+          "top": [
+            {
+              "classId": "guppy",
+              "confidence": 0.2613299489021301
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.22394439578056335
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.19419781863689423
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "guppy",
+          "confidence": 0.2613,
+          "correct": true,
+          "top": [
+            {
+              "classId": "guppy",
+              "confidence": 0.2613299489021301
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.22394439578056335
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.19419781863689423
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 1.1920928955078125e-06,
+            "meanAbsLogitDiff": 5.59631735086441e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.22708582878112793,
+            "meanAbsLogitDiff": 0.12085851877927781,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 4
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.22708624601364136,
+            "meanAbsLogitDiff": 0.1208588638342917,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 4
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.22708582878112793,
+            "meanAbsLogitDiff": 0.12085851877927781,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 4
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 0.0,
+            "meanAbsLogitDiff": 0.0,
+            "argmaxAgree": true,
+            "aArgmax": 4,
+            "bArgmax": 4
+          }
+        }
+      },
+      {
+        "id": "external_pilot/neocaridina/neocaridina__03.jpg",
+        "true": "neocaridina",
+        "pt": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2593,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.25934407114982605
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.2573668360710144
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.1385589838027954
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2593,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.25934404134750366
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.25736677646636963
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.138559028506279
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.2932,
+          "correct": true,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.2932473421096802
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2432394176721573
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.12492047995328903
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.2932,
+          "correct": true,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.2932465970516205
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2432279735803604
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.12496501952409744
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 4.76837158203125e-07,
+            "meanAbsLogitDiff": 2.1457672119140626e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.13703656196594238,
+            "meanAbsLogitDiff": 0.04719752371311188,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.13703691959381104,
+            "meanAbsLogitDiff": 0.047197666764259336,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.13702392578125,
+            "meanAbsLogitDiff": 0.04719663113355636,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 0.0010372698307037354,
+            "meanAbsLogitDiff": 0.0004122808575630188,
+            "argmaxAgree": true,
+            "aArgmax": 6,
+            "bArgmax": 6
+          }
+        }
+      },
+      {
+        "id": "external_pilot/neon_tetra/neon_tetra__01.jpg",
+        "true": "neon_tetra",
+        "pt": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2721,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2721041440963745
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.23679384589195251
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.15701963007450104
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2721,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2721041738986969
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.23679384589195251
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.15701960027217865
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.2597,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.2596817910671234
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.25650647282600403
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.14099693298339844
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.2597,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.2596713602542877
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2568308115005493
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.14087991416454315
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 4.76837158203125e-07,
+            "meanAbsLogitDiff": 1.7508864402770996e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.12577402591705322,
+            "meanAbsLogitDiff": 0.05452876538038254,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.12577390670776367,
+            "meanAbsLogitDiff": 0.05452877506613731,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.1263764500617981,
+            "meanAbsLogitDiff": 0.05473025143146515,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 0.0014914274215698242,
+            "meanAbsLogitDiff": 0.0006498202681541442,
+            "argmaxAgree": true,
+            "aArgmax": 6,
+            "bArgmax": 6
+          }
+        }
+      },
+      {
+        "id": "external_pilot/neon_tetra/neon_tetra__03.jpg",
+        "true": "neon_tetra",
+        "pt": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.3174,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.3174034655094147
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.28486961126327515
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.10060446709394455
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.3174,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.3174036145210266
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.28486958146095276
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.10060446709394455
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.3011,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.3010925352573395
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.26947885751724243
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.1130676195025444
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.3008,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.3008050322532654
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2694384455680847
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.113148033618927
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 4.76837158203125e-07,
+            "meanAbsLogitDiff": 1.996755599975586e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.20704400539398193,
+            "meanAbsLogitDiff": 0.057200202345848085,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.20704448223114014,
+            "meanAbsLogitDiff": 0.05720033645629883,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.2073378562927246,
+            "meanAbsLogitDiff": 0.05716607421636581,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 0.001099228858947754,
+            "meanAbsLogitDiff": 0.000562034547328949,
+            "argmaxAgree": true,
+            "aArgmax": 6,
+            "bArgmax": 6
+          }
+        }
+      }
+    ],
+    "ptVsLocalRequant": [
+      {
+        "id": "external_pilot/endler_guppy/endler_guppy__01.jpg",
+        "true": "endler_guppy",
+        "pt": {
+          "pred": "neocaridina",
+          "confidence": 0.4684,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.46841007471084595
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.4603053331375122
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.02634737454354763
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "neocaridina",
+          "confidence": 0.4684,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.46840980648994446
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.4603056013584137
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.026347367092967033
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.4911,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.49107563495635986
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.41801631450653076
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.03967563807964325
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.4911,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.4910755157470703
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.4180164039134979
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.03967566043138504
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 9.5367431640625e-07,
+            "meanAbsLogitDiff": 3.986060619354248e-07,
+            "argmaxAgree": true,
+            "aArgmax": 6,
+            "bArgmax": 6
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.2660750150680542,
+            "meanAbsLogitDiff": 0.17481807693839074,
+            "argmaxAgree": false,
+            "aArgmax": 6,
+            "bArgmax": 0
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.2660750448703766,
+            "meanAbsLogitDiff": 0.17481798231601714,
+            "argmaxAgree": false,
+            "aArgmax": 6,
+            "bArgmax": 0
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.266075074672699,
+            "meanAbsLogitDiff": 0.1748181901872158,
+            "argmaxAgree": false,
+            "aArgmax": 6,
+            "bArgmax": 0
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 7.152557373046875e-07,
+            "meanAbsLogitDiff": 2.4437904357910154e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          }
+        }
+      },
+      {
+        "id": "external_pilot/guppy/guppy__01.jpg",
+        "true": "guppy",
+        "pt": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.4304,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.43040013313293457
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.4178961515426636
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.05158669129014015
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.4304,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.43040022253990173
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.4178960621356964
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.05158669874072075
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.4972,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.4972166121006012
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.33794310688972473
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.06383253633975983
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.4972,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.4972166121006012
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.33794310688972473
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.06383253633975983
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 4.76837158203125e-07,
+            "meanAbsLogitDiff": 2.2277235984802245e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.2812001705169678,
+            "meanAbsLogitDiff": 0.14116063937544823,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.2812001705169678,
+            "meanAbsLogitDiff": 0.1411606952548027,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.2812001705169678,
+            "meanAbsLogitDiff": 0.14116064757108687,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 1.7881393432617188e-07,
+            "meanAbsLogitDiff": 2.7567148208618165e-08,
+            "argmaxAgree": true,
+            "aArgmax": 6,
+            "bArgmax": 6
+          }
+        }
+      },
+      {
+        "id": "external_pilot/guppy/guppy__02.jpg",
+        "true": "guppy",
+        "pt": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2434,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.24336159229278564
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.23410052061080933
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.21040380001068115
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2434,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.24336184561252594
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.2341005802154541
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.2104036808013916
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "guppy",
+          "confidence": 0.2613,
+          "correct": true,
+          "top": [
+            {
+              "classId": "guppy",
+              "confidence": 0.2613299489021301
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.22394439578056335
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.19419781863689423
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "guppy",
+          "confidence": 0.2613,
+          "correct": true,
+          "top": [
+            {
+              "classId": "guppy",
+              "confidence": 0.2613299489021301
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.22394439578056335
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.19419781863689423
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 1.1920928955078125e-06,
+            "meanAbsLogitDiff": 5.59631735086441e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.22708582878112793,
+            "meanAbsLogitDiff": 0.12085851877927781,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 4
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.22708624601364136,
+            "meanAbsLogitDiff": 0.1208588638342917,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 4
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.22708582878112793,
+            "meanAbsLogitDiff": 0.12085851877927781,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 4
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 0.0,
+            "meanAbsLogitDiff": 0.0,
+            "argmaxAgree": true,
+            "aArgmax": 4,
+            "bArgmax": 4
+          }
+        }
+      },
+      {
+        "id": "external_pilot/neocaridina/neocaridina__03.jpg",
+        "true": "neocaridina",
+        "pt": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2593,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.25934407114982605
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.2573668360710144
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.1385589838027954
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2593,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.25934404134750366
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.25736677646636963
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.138559028506279
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.2932,
+          "correct": true,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.2932473421096802
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2432394176721573
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.12492047995328903
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.2932,
+          "correct": true,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.2932465970516205
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2432279735803604
+            },
+            {
+              "classId": "zebra_danio",
+              "confidence": 0.12496501952409744
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 4.76837158203125e-07,
+            "meanAbsLogitDiff": 2.1457672119140626e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.13703656196594238,
+            "meanAbsLogitDiff": 0.04719752371311188,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.13703691959381104,
+            "meanAbsLogitDiff": 0.047197666764259336,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.13702392578125,
+            "meanAbsLogitDiff": 0.04719663113355636,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 0.0010372698307037354,
+            "meanAbsLogitDiff": 0.0004122808575630188,
+            "argmaxAgree": true,
+            "aArgmax": 6,
+            "bArgmax": 6
+          }
+        }
+      },
+      {
+        "id": "external_pilot/neon_tetra/neon_tetra__01.jpg",
+        "true": "neon_tetra",
+        "pt": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2721,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2721041440963745
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.23679384589195251
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.15701963007450104
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.2721,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2721041738986969
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.23679384589195251
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.15701960027217865
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.2597,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.2596817910671234
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.25650647282600403
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.14099693298339844
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.2597,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.2596713602542877
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2568308115005493
+            },
+            {
+              "classId": "endler_guppy",
+              "confidence": 0.14087991416454315
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 4.76837158203125e-07,
+            "meanAbsLogitDiff": 1.7508864402770996e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.12577402591705322,
+            "meanAbsLogitDiff": 0.05452876538038254,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.12577390670776367,
+            "meanAbsLogitDiff": 0.05452877506613731,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.1263764500617981,
+            "meanAbsLogitDiff": 0.05473025143146515,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 0.0014914274215698242,
+            "meanAbsLogitDiff": 0.0006498202681541442,
+            "argmaxAgree": true,
+            "aArgmax": 6,
+            "bArgmax": 6
+          }
+        }
+      },
+      {
+        "id": "external_pilot/neon_tetra/neon_tetra__03.jpg",
+        "true": "neon_tetra",
+        "pt": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.3174,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.3174034655094147
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.28486961126327515
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.10060446709394455
+            }
+          ]
+        },
+        "fp32": {
+          "pred": "african_dwarf_frog",
+          "confidence": 0.3174,
+          "correct": false,
+          "top": [
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.3174036145210266
+            },
+            {
+              "classId": "neocaridina",
+              "confidence": 0.28486958146095276
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.10060446709394455
+            }
+          ]
+        },
+        "publishedInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.3011,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.3010925352573395
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.26947885751724243
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.1130676195025444
+            }
+          ]
+        },
+        "localRequantInt8": {
+          "pred": "neocaridina",
+          "confidence": 0.3008,
+          "correct": false,
+          "top": [
+            {
+              "classId": "neocaridina",
+              "confidence": 0.3008050322532654
+            },
+            {
+              "classId": "african_dwarf_frog",
+              "confidence": 0.2694384455680847
+            },
+            {
+              "classId": "guppy",
+              "confidence": 0.113148033618927
+            }
+          ]
+        },
+        "agg": {
+          "ptVsFp32": {
+            "maxAbsLogitDiff": 4.76837158203125e-07,
+            "meanAbsLogitDiff": 1.996755599975586e-07,
+            "argmaxAgree": true,
+            "aArgmax": 0,
+            "bArgmax": 0
+          },
+          "ptVsPublishedInt8": {
+            "maxAbsLogitDiff": 0.20704400539398193,
+            "meanAbsLogitDiff": 0.057200202345848085,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "fp32VsPublishedInt8": {
+            "maxAbsLogitDiff": 0.20704448223114014,
+            "meanAbsLogitDiff": 0.05720033645629883,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "ptVsLocalRequant": {
+            "maxAbsLogitDiff": 0.2073378562927246,
+            "meanAbsLogitDiff": 0.05716607421636581,
+            "argmaxAgree": false,
+            "aArgmax": 0,
+            "bArgmax": 6
+          },
+          "publishedInt8VsLocalRequant": {
+            "maxAbsLogitDiff": 0.001099228858947754,
+            "meanAbsLogitDiff": 0.000562034547328949,
+            "argmaxAgree": true,
+            "aArgmax": 6,
+            "bArgmax": 6
+          }
+        }
+      }
+    ],
+    "publishedInt8VsLocalRequant": []
+  },
+  "attribution": [
+    {
+      "ruledOut": "export_graph_mismatch",
+      "evidence": "PT vs freshly-exported fp32 ONNX: smoke maxAbs=7.15e-07, pilot argmax agree=1.0"
+    },
+    {
+      "ruledOut": "preprocessing_or_tile_or_aggregation_mismatch_between_pt_and_onnx",
+      "evidence": "Identical float32 tile tensors fed to all runners; aggregation is shared mean of logits"
+    },
+    {
+      "cause": "dynamic_weight_quantization_int8",
+      "evidence": "PT\u2261fp32 on all 20 pilots, but fp32 vs published int8 agree=0.7; agg maxAbs logit diffs are larger for *VsInt8 than PT vs fp32"
+    },
+    {
+      "publishedVsLocalRequantArgmaxAgree": 1.0,
+      "note": "Local int8 re-quantized from the same fp32 export. Exact bitwise match to published int8 is not required; compare behavior to see if published int8 is consistent with this checkpoint."
+    }
+  ],
+  "tradeoff": {
+    "publishedInt8Kept": true,
+    "doNotSilentlyReplaceDeployedModel": true,
+    "accuracyOnSame20Pilot": {
+      "pt": 0.15,
+      "fp32": 0.15,
+      "publishedInt8": 0.25,
+      "localRequantInt8": 0.25
+    },
+    "macroF1_full_head": {
+      "pt": 0.05,
+      "fp32": 0.05,
+      "publishedInt8": 0.1097,
+      "localRequantInt8": 0.1097
+    },
+    "sizeBytes": {
+      "pytorchCheckpointBytes": 44804811,
+      "fp32CandidateBytes": 44717076,
+      "publishedInt8Bytes": 11234184,
+      "fp32CandidatePath": "ml/models/resnet18_detect_multiclass_fp32_candidate.onnx",
+      "publishedInt8Path": "public/models/resnet18_detect_multiclass_int8.onnx",
+      "sizeRatioInt8OverFp32": 0.2512,
+      "localRequantInt8Bytes": 11234117,
+      "localRequantInt8Path": "ml/models/resnet18_detect_multiclass_int8_from_candidate.onnx"
+    },
+    "runtime": {
+      "device": "CPU",
+      "image": "external_pilot/african_dwarf_frog/african_dwarf_frog__03.jpg",
+      "repeats": 3,
+      "secondsPerImage5Tiles": {
+        "pytorch": 0.0774,
+        "onnxFp32": 0.0891,
+        "onnxPublishedInt8": 0.0553,
+        "onnxLocalRequantInt8": 0.0549
+      },
+      "note": "Rough local CPU wall time for one 5-tile pass; not browser WASM."
+    },
+    "recommendation": "Keep published int8 as the browser artifact for size. Document that on soft/full-frame pilot tiles, dynamic int8 can flip argmax vs PT/fp32 (frog\u2194shrimp). Float32 matches PT; shipping fp32 would grow ~4\u00d7 on disk vs int8."
+  },
+  "preservedProtocols": {
+    "pilotV1": {
+      "artifact": "ml/results/scan_gallery_eval_v1_original.json",
+      "protocol": "full-photo cover-crop tile average (5 tiles, frac=0.72) matching cnnInfer.js",
+      "nImages": 24,
+      "accuracy": 0.2083,
+      "macroF1": 0.0917
+    },
+    "pilotV2": {
+      "artifact": "ml/results/scan_gallery_eval.json",
+      "protocol": "full-photo cover-crop tile average (5 tiles, frac=0.72); center tile uses JS Math.round parity; multi-animal pilot images excluded from formal score",
+      "nImages": 20,
+      "accuracy": 0.25,
+      "macroF1": 0.1097,
+      "uncoveredClasses": [
+        "zebra_danio"
+      ],
+      "classesWithSupportZeroF1": [
+        "betta",
+        "endler_guppy",
+        "golden_tetra",
+        "kuhli_loach",
+        "neon_tetra",
+        "platy"
+      ]
+    },
+    "cropVsFull40": {
+      "note": "Separate diagnostic in scan_pilot_diagnosis.json; not rewritten here",
+      "artifact": "ml/results/scan_pilot_diagnosis.json#cropVsFullPhotoDiagnostic"
+    }
+  },
+  "rows": [
+    {
+      "id": "external_pilot/african_dwarf_frog/african_dwarf_frog__03.jpg",
+      "true": "african_dwarf_frog",
+      "pt": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.9463,
+        "correct": true,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.9462630748748779
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.04069776460528374
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.0034802507143467665
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.9463,
+        "correct": true,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.9462630748748779
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.040697742253541946
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.003480249084532261
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.935,
+        "correct": true,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.935019850730896
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.04950972646474838
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.003993696067482233
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 4.76837158203125e-07,
+          "meanAbsLogitDiff": 1.594424247741699e-07,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.15744400024414062,
+          "meanAbsLogitDiff": 0.046967829763889316,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.15744447708129883,
+          "meanAbsLogitDiff": 0.046967947483062746,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.15702199935913086,
+          "meanAbsLogitDiff": 0.046685196459293365,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 0.0007700920104980469,
+          "meanAbsLogitDiff": 0.0003507256507873535,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 2.384185791015625e-06,
+        "ptVsPublishedInt8": 0.27272772789001465,
+        "fp32VsPublishedInt8": 0.27272772789001465
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": true,
+        "fp32EqInt8": true,
+        "ptEqLocalInt8": true,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.9351,
+        "correct": true,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.935065507888794
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.049472708255052567
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.003992253448814154
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/african_dwarf_frog/african_dwarf_frog__04.jpg",
+      "true": "african_dwarf_frog",
+      "pt": {
+        "pred": "african_dwarf_frog",
+        "confidence": 1.0,
+        "correct": true,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.999997615814209
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 2.4058522285486106e-06
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 1.1150096845824464e-08
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "african_dwarf_frog",
+        "confidence": 1.0,
+        "correct": true,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.999997615814209
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 2.405849954811856e-06
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 1.1150054213260319e-08
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 1.0,
+        "correct": true,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.9999963045120239
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 3.6639364680013387e-06
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 2.1364378710586607e-08
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 2.86102294921875e-06,
+          "meanAbsLogitDiff": 7.838010787963867e-07,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.6466560363769531,
+          "meanAbsLogitDiff": 0.24218620955944062,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.6466579437255859,
+          "meanAbsLogitDiff": 0.2421862781047821,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.6466560363769531,
+          "meanAbsLogitDiff": 0.24218620955944062,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 0.0,
+          "meanAbsLogitDiff": 0.0,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 5.7220458984375e-06,
+        "ptVsPublishedInt8": 0.7742881774902344,
+        "fp32VsPublishedInt8": 0.7742824554443359
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": true,
+        "fp32EqInt8": true,
+        "ptEqLocalInt8": true,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 1.0,
+        "correct": true,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.9999963045120239
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 3.6639364680013387e-06
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 2.1364378710586607e-08
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/betta/betta__02.jpg",
+      "true": "betta",
+      "pt": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.5777,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.5776965618133545
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.20915840566158295
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.07579855620861053
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.5777,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.5776964426040649
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.20915846526622772
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.07579855620861053
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.5357,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.5356755256652832
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.24691878259181976
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.07006622850894928
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 7.152557373046875e-07,
+          "meanAbsLogitDiff": 2.428889274597168e-07,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.1359855830669403,
+          "meanAbsLogitDiff": 0.0532999686896801,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.1359855830669403,
+          "meanAbsLogitDiff": 0.05329989269375801,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.1355181336402893,
+          "meanAbsLogitDiff": 0.05311090275645256,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 0.0006127357482910156,
+          "meanAbsLogitDiff": 0.0003257274627685547,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 1.9073486328125e-06,
+        "ptVsPublishedInt8": 0.2927616834640503,
+        "fp32VsPublishedInt8": 0.2927621603012085
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": true,
+        "fp32EqInt8": true,
+        "ptEqLocalInt8": true,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.5356,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.5356240272521973
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.24684961140155792
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.07012230902910233
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/endler_guppy/endler_guppy__01.jpg",
+      "true": "endler_guppy",
+      "pt": {
+        "pred": "neocaridina",
+        "confidence": 0.4684,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.46841007471084595
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.4603053331375122
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.02634737454354763
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "neocaridina",
+        "confidence": 0.4684,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.46840980648994446
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.4603056013584137
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.026347367092967033
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.4911,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.49107563495635986
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.41801631450653076
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.03967563807964325
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 9.5367431640625e-07,
+          "meanAbsLogitDiff": 3.986060619354248e-07,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.2660750150680542,
+          "meanAbsLogitDiff": 0.17481807693839074,
+          "argmaxAgree": false,
+          "aArgmax": 6,
+          "bArgmax": 0
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.2660750448703766,
+          "meanAbsLogitDiff": 0.17481798231601714,
+          "argmaxAgree": false,
+          "aArgmax": 6,
+          "bArgmax": 0
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.266075074672699,
+          "meanAbsLogitDiff": 0.1748181901872158,
+          "argmaxAgree": false,
+          "aArgmax": 6,
+          "bArgmax": 0
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 7.152557373046875e-07,
+          "meanAbsLogitDiff": 2.4437904357910154e-07,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 1.9073486328125e-06,
+        "ptVsPublishedInt8": 0.4074798822402954,
+        "fp32VsPublishedInt8": 0.40747976303100586
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": false,
+        "fp32EqInt8": false,
+        "ptEqLocalInt8": false,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.4911,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.4910755157470703
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.4180164039134979
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.03967566043138504
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/endler_guppy/endler_guppy__02.jpg",
+      "true": "endler_guppy",
+      "pt": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.604,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.6040393710136414
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.2629978358745575
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.04597145691514015
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.604,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.6040395498275757
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.26299771666526794
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.04597145691514015
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.6099,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.6098675727844238
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.2391941398382187
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.05898089334368706
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 8.344650268554688e-07,
+          "meanAbsLogitDiff": 3.293156623840332e-07,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.3096027374267578,
+          "meanAbsLogitDiff": 0.13486353307962418,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.3096027374267578,
+          "meanAbsLogitDiff": 0.13486326932907106,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.3096027374267578,
+          "meanAbsLogitDiff": 0.13486358746886254,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 4.76837158203125e-07,
+          "meanAbsLogitDiff": 6.48200511932373e-08,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 1.9073486328125e-06,
+        "ptVsPublishedInt8": 0.4265700578689575,
+        "fp32VsPublishedInt8": 0.4265693426132202
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": true,
+        "fp32EqInt8": true,
+        "ptEqLocalInt8": true,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.6099,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.6098675727844238
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.2391941398382187
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.05898089334368706
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/endler_guppy/endler_guppy__03.jpg",
+      "true": "endler_guppy",
+      "pt": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.3067,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.30665260553359985
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.1948937624692917
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.17591676115989685
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.3067,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.30665260553359985
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.1948937624692917
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.17591676115989685
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.2783,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.2783067226409912
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.21310028433799744
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.18606585264205933
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 5.960464477539062e-07,
+          "meanAbsLogitDiff": 1.30385160446167e-07,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.12371242046356201,
+          "meanAbsLogitDiff": 0.05435692816972733,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.12371253967285156,
+          "meanAbsLogitDiff": 0.05435700044035911,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.12371253967285156,
+          "meanAbsLogitDiff": 0.054357006400823596,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 2.384185791015625e-07,
+          "meanAbsLogitDiff": 9.015202522277832e-08,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 1.1920928955078125e-06,
+        "ptVsPublishedInt8": 0.2195878028869629,
+        "fp32VsPublishedInt8": 0.21958768367767334
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": true,
+        "fp32EqInt8": true,
+        "ptEqLocalInt8": true,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.2783,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.2783066928386688
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.21310028433799744
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.18606583774089813
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/golden_tetra/golden_tetra__01.jpg",
+      "true": "golden_tetra",
+      "pt": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.8292,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.8292204737663269
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.0517524890601635
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.0477563738822937
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.8292,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.8292203545570374
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.051752522587776184
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.0477563701570034
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.8021,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.8020684123039246
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.06173358112573624
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.05517502874135971
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 4.76837158203125e-07,
+          "meanAbsLogitDiff": 1.9334256649017333e-07,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.17239832878112793,
+          "meanAbsLogitDiff": 0.0534927349537611,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.17239809036254883,
+          "meanAbsLogitDiff": 0.05349263697862625,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.17231965065002441,
+          "meanAbsLogitDiff": 0.0534728329628706,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 0.00034922361373901367,
+          "meanAbsLogitDiff": 9.34898853302002e-05,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 1.6689300537109375e-06,
+        "ptVsPublishedInt8": 0.36242079734802246,
+        "fp32VsPublishedInt8": 0.36241912841796875
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": true,
+        "fp32EqInt8": true,
+        "ptEqLocalInt8": true,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.8021,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.8020813465118408
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.06172657012939453
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.055170197039842606
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/guppy/guppy__01.jpg",
+      "true": "guppy",
+      "pt": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.4304,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.43040013313293457
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.4178961515426636
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.05158669129014015
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.4304,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.43040022253990173
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.4178960621356964
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.05158669874072075
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "neocaridina",
+        "confidence": 0.4972,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.4972166121006012
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.33794310688972473
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.06383253633975983
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 4.76837158203125e-07,
+          "meanAbsLogitDiff": 2.2277235984802245e-07,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.2812001705169678,
+          "meanAbsLogitDiff": 0.14116063937544823,
+          "argmaxAgree": false,
+          "aArgmax": 0,
+          "bArgmax": 6
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.2812001705169678,
+          "meanAbsLogitDiff": 0.1411606952548027,
+          "argmaxAgree": false,
+          "aArgmax": 0,
+          "bArgmax": 6
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.2812001705169678,
+          "meanAbsLogitDiff": 0.14116064757108687,
+          "argmaxAgree": false,
+          "aArgmax": 0,
+          "bArgmax": 6
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 1.7881393432617188e-07,
+          "meanAbsLogitDiff": 2.7567148208618165e-08,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 1.9073486328125e-06,
+        "ptVsPublishedInt8": 0.5386514663696289,
+        "fp32VsPublishedInt8": 0.5386521816253662
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": false,
+        "fp32EqInt8": false,
+        "ptEqLocalInt8": false,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "neocaridina",
+        "confidence": 0.4972,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.4972166121006012
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.33794310688972473
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.06383253633975983
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/guppy/guppy__02.jpg",
+      "true": "guppy",
+      "pt": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.2434,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.24336159229278564
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.23410052061080933
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.21040380001068115
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.2434,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.24336184561252594
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.2341005802154541
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.2104036808013916
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "guppy",
+        "confidence": 0.2613,
+        "correct": true,
+        "top": [
+          {
+            "classId": "guppy",
+            "confidence": 0.2613299489021301
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.22394439578056335
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.19419781863689423
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 1.1920928955078125e-06,
+          "meanAbsLogitDiff": 5.59631735086441e-07,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.22708582878112793,
+          "meanAbsLogitDiff": 0.12085851877927781,
+          "argmaxAgree": false,
+          "aArgmax": 0,
+          "bArgmax": 4
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.22708624601364136,
+          "meanAbsLogitDiff": 0.1208588638342917,
+          "argmaxAgree": false,
+          "aArgmax": 0,
+          "bArgmax": 4
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.22708582878112793,
+          "meanAbsLogitDiff": 0.12085851877927781,
+          "argmaxAgree": false,
+          "aArgmax": 0,
+          "bArgmax": 4
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 0.0,
+          "meanAbsLogitDiff": 0.0,
+          "argmaxAgree": true,
+          "aArgmax": 4,
+          "bArgmax": 4
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 2.0265579223632812e-06,
+        "ptVsPublishedInt8": 0.37866711616516113,
+        "fp32VsPublishedInt8": 0.37866711616516113
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": false,
+        "fp32EqInt8": false,
+        "ptEqLocalInt8": false,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "guppy",
+        "confidence": 0.2613,
+        "correct": true,
+        "top": [
+          {
+            "classId": "guppy",
+            "confidence": 0.2613299489021301
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.22394439578056335
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.19419781863689423
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/guppy/guppy__03.jpg",
+      "true": "guppy",
+      "pt": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.8342,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.8342317342758179
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.07563552260398865
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.028962161391973495
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.8342,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.8342319130897522
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.07563550025224686
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.028962131589651108
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.7824,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.7824305295944214
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.09863093495368958
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.038543231785297394
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 7.450580596923828e-07,
+          "meanAbsLogitDiff": 2.4028122425079346e-07,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.2852461338043213,
+          "meanAbsLogitDiff": 0.08210552460514009,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.2852466106414795,
+          "meanAbsLogitDiff": 0.08210574104450644,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.28491926193237305,
+          "meanAbsLogitDiff": 0.08225101539865136,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 0.001562952995300293,
+          "meanAbsLogitDiff": 0.0007683735806494951,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 1.5497207641601562e-06,
+        "ptVsPublishedInt8": 0.3675260543823242,
+        "fp32VsPublishedInt8": 0.36752748489379883
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": true,
+        "fp32EqInt8": true,
+        "ptEqLocalInt8": true,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.7824,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.7823637127876282
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.0987444818019867
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.038546640425920486
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/kuhli_loach/kuhli_loach__02.jpg",
+      "true": "kuhli_loach",
+      "pt": {
+        "pred": "neocaridina",
+        "confidence": 0.8579,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.8579126596450806
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.08078018575906754
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.034750524908304214
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "neocaridina",
+        "confidence": 0.8579,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.857912540435791
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.0807802602648735
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.03475053608417511
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "neocaridina",
+        "confidence": 0.8816,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.8816025853157043
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.06442418694496155
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.03156474232673645
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 7.152557373046875e-07,
+          "meanAbsLogitDiff": 2.2649765014648436e-07,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.23754626512527466,
+          "meanAbsLogitDiff": 0.08832060694694518,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.23754644393920898,
+          "meanAbsLogitDiff": 0.08832080960273743,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.2375463843345642,
+          "meanAbsLogitDiff": 0.08832067847251893,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 4.76837158203125e-07,
+          "meanAbsLogitDiff": 7.152557373046875e-08,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 2.384185791015625e-06,
+        "ptVsPublishedInt8": 0.3468850255012512,
+        "fp32VsPublishedInt8": 0.34688568115234375
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": true,
+        "fp32EqInt8": true,
+        "ptEqLocalInt8": true,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "neocaridina",
+        "confidence": 0.8816,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.8816027641296387
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.06442417204380035
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.031564731150865555
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/kuhli_loach/kuhli_loach__03.jpg",
+      "true": "kuhli_loach",
+      "pt": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.6033,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.6032924056053162
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.18328435719013214
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.06029246747493744
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.6033,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.6032923460006714
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.18328437209129333
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.06029244884848595
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.5393,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.5392702221870422
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.20189136266708374
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.07708238065242767
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 2.980232238769531e-07,
+          "meanAbsLogitDiff": 1.2516975402832032e-07,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.2496340274810791,
+          "meanAbsLogitDiff": 0.10595402121543884,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.2496340274810791,
+          "meanAbsLogitDiff": 0.1059540867805481,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.2502617835998535,
+          "meanAbsLogitDiff": 0.1059880405664444,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 0.0006277561187744141,
+          "meanAbsLogitDiff": 0.00040295422077178954,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 1.1920928955078125e-06,
+        "ptVsPublishedInt8": 0.3254356384277344,
+        "fp32VsPublishedInt8": 0.3254358768463135
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": true,
+        "fp32EqInt8": true,
+        "ptEqLocalInt8": true,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.5391,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.5390651822090149
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.20206186175346375
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.07705850154161453
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/neocaridina/neocaridina__01.jpg",
+      "true": "neocaridina",
+      "pt": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.3519,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.3518814146518707
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.2128383070230484
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.12240850180387497
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.3519,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.3518814444541931
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.2128382921218872
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.12240853160619736
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.3252,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.325223833322525
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.21783804893493652
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.1295631378889084
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 2.980232238769531e-07,
+          "meanAbsLogitDiff": 1.1324882507324218e-07,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.1073843240737915,
+          "meanAbsLogitDiff": 0.03748512268066406,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.1073843240737915,
+          "meanAbsLogitDiff": 0.03748515248298645,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.1073843240737915,
+          "meanAbsLogitDiff": 0.03748514354228973,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 1.1920928955078125e-07,
+          "meanAbsLogitDiff": 2.6822090148925782e-08,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 1.430511474609375e-06,
+        "ptVsPublishedInt8": 0.2099614143371582,
+        "fp32VsPublishedInt8": 0.2099628448486328
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": true,
+        "fp32EqInt8": true,
+        "ptEqLocalInt8": true,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.3252,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.325223833322525
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.21783804893493652
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.12956315279006958
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/neocaridina/neocaridina__02.jpg",
+      "true": "neocaridina",
+      "pt": {
+        "pred": "neocaridina",
+        "confidence": 0.4323,
+        "correct": true,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.4322580099105835
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.3715648055076599
+          },
+          {
+            "classId": "betta",
+            "confidence": 0.05231017619371414
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "neocaridina",
+        "confidence": 0.4323,
+        "correct": true,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.4322580099105835
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.3715648055076599
+          },
+          {
+            "classId": "betta",
+            "confidence": 0.05231015384197235
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "neocaridina",
+        "confidence": 0.4841,
+        "correct": true,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.4841482937335968
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.35374394059181213
+          },
+          {
+            "classId": "betta",
+            "confidence": 0.04205130785703659
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 3.78582626581192e-07,
+          "meanAbsLogitDiff": 1.332256942987442e-07,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.2558917999267578,
+          "meanAbsLogitDiff": 0.09085540086962282,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.2558917999267578,
+          "meanAbsLogitDiff": 0.0908553272485733,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.2562119960784912,
+          "meanAbsLogitDiff": 0.0908763608429581,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 0.0003274083137512207,
+          "meanAbsLogitDiff": 0.00017167627811431885,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 1.430511474609375e-06,
+        "ptVsPublishedInt8": 0.5247699618339539,
+        "fp32VsPublishedInt8": 0.5247688293457031
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": true,
+        "fp32EqInt8": true,
+        "ptEqLocalInt8": true,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "neocaridina",
+        "confidence": 0.4842,
+        "correct": true,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.4841841161251068
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.353737473487854
+          },
+          {
+            "classId": "betta",
+            "confidence": 0.04203370213508606
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/neocaridina/neocaridina__03.jpg",
+      "true": "neocaridina",
+      "pt": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.2593,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.25934407114982605
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.2573668360710144
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.1385589838027954
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.2593,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.25934404134750366
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.25736677646636963
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.138559028506279
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "neocaridina",
+        "confidence": 0.2932,
+        "correct": true,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.2932473421096802
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.2432394176721573
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.12492047995328903
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 4.76837158203125e-07,
+          "meanAbsLogitDiff": 2.1457672119140626e-07,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.13703656196594238,
+          "meanAbsLogitDiff": 0.04719752371311188,
+          "argmaxAgree": false,
+          "aArgmax": 0,
+          "bArgmax": 6
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.13703691959381104,
+          "meanAbsLogitDiff": 0.047197666764259336,
+          "argmaxAgree": false,
+          "aArgmax": 0,
+          "bArgmax": 6
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.13702392578125,
+          "meanAbsLogitDiff": 0.04719663113355636,
+          "argmaxAgree": false,
+          "aArgmax": 0,
+          "bArgmax": 6
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 0.0010372698307037354,
+          "meanAbsLogitDiff": 0.0004122808575630188,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 1.430511474609375e-06,
+        "ptVsPublishedInt8": 0.19114351272583008,
+        "fp32VsPublishedInt8": 0.19114339351654053
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": false,
+        "fp32EqInt8": false,
+        "ptEqLocalInt8": false,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "neocaridina",
+        "confidence": 0.2932,
+        "correct": true,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.2932465970516205
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.2432279735803604
+          },
+          {
+            "classId": "zebra_danio",
+            "confidence": 0.12496501952409744
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/neon_tetra/neon_tetra__01.jpg",
+      "true": "neon_tetra",
+      "pt": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.2721,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.2721041440963745
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.23679384589195251
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.15701963007450104
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.2721,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.2721041738986969
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.23679384589195251
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.15701960027217865
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "neocaridina",
+        "confidence": 0.2597,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.2596817910671234
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.25650647282600403
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.14099693298339844
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 4.76837158203125e-07,
+          "meanAbsLogitDiff": 1.7508864402770996e-07,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.12577402591705322,
+          "meanAbsLogitDiff": 0.05452876538038254,
+          "argmaxAgree": false,
+          "aArgmax": 0,
+          "bArgmax": 6
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.12577390670776367,
+          "meanAbsLogitDiff": 0.05452877506613731,
+          "argmaxAgree": false,
+          "aArgmax": 0,
+          "bArgmax": 6
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.1263764500617981,
+          "meanAbsLogitDiff": 0.05473025143146515,
+          "argmaxAgree": false,
+          "aArgmax": 0,
+          "bArgmax": 6
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 0.0014914274215698242,
+          "meanAbsLogitDiff": 0.0006498202681541442,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 1.5497207641601562e-06,
+        "ptVsPublishedInt8": 0.38308238983154297,
+        "fp32VsPublishedInt8": 0.3830831050872803
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": false,
+        "fp32EqInt8": false,
+        "ptEqLocalInt8": false,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "neocaridina",
+        "confidence": 0.2597,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.2596713602542877
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.2568308115005493
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.14087991416454315
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/neon_tetra/neon_tetra__03.jpg",
+      "true": "neon_tetra",
+      "pt": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.3174,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.3174034655094147
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.28486961126327515
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.10060446709394455
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "african_dwarf_frog",
+        "confidence": 0.3174,
+        "correct": false,
+        "top": [
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.3174036145210266
+          },
+          {
+            "classId": "neocaridina",
+            "confidence": 0.28486958146095276
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.10060446709394455
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "neocaridina",
+        "confidence": 0.3011,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.3010925352573395
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.26947885751724243
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.1130676195025444
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 4.76837158203125e-07,
+          "meanAbsLogitDiff": 1.996755599975586e-07,
+          "argmaxAgree": true,
+          "aArgmax": 0,
+          "bArgmax": 0
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.20704400539398193,
+          "meanAbsLogitDiff": 0.057200202345848085,
+          "argmaxAgree": false,
+          "aArgmax": 0,
+          "bArgmax": 6
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.20704448223114014,
+          "meanAbsLogitDiff": 0.05720033645629883,
+          "argmaxAgree": false,
+          "aArgmax": 0,
+          "bArgmax": 6
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.2073378562927246,
+          "meanAbsLogitDiff": 0.05716607421636581,
+          "argmaxAgree": false,
+          "aArgmax": 0,
+          "bArgmax": 6
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 0.001099228858947754,
+          "meanAbsLogitDiff": 0.000562034547328949,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 1.9073486328125e-06,
+        "ptVsPublishedInt8": 0.4900667667388916,
+        "fp32VsPublishedInt8": 0.4900670051574707
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": false,
+        "fp32EqInt8": false,
+        "ptEqLocalInt8": false,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "neocaridina",
+        "confidence": 0.3008,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.3008050322532654
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.2694384455680847
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.113148033618927
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/platy/platy__01.jpg",
+      "true": "platy",
+      "pt": {
+        "pred": "neocaridina",
+        "confidence": 0.521,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.5209527611732483
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.2047853022813797
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.0833587571978569
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "neocaridina",
+        "confidence": 0.521,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.5209527611732483
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.2047853320837021
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.0833587646484375
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "neocaridina",
+        "confidence": 0.5344,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.5343769192695618
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.2011503279209137
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.07837102562189102
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 2.682209014892578e-07,
+          "meanAbsLogitDiff": 7.897615432739258e-08,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.0770578682422638,
+          "meanAbsLogitDiff": 0.037333042919635774,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.0770578682422638,
+          "meanAbsLogitDiff": 0.0373330682516098,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.07705789804458618,
+          "meanAbsLogitDiff": 0.03733304589986801,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 2.9802322387695312e-08,
+          "meanAbsLogitDiff": 2.9802322387695314e-09,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 9.5367431640625e-07,
+        "ptVsPublishedInt8": 0.1251763105392456,
+        "fp32VsPublishedInt8": 0.1251770257949829
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": true,
+        "fp32EqInt8": true,
+        "ptEqLocalInt8": true,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "neocaridina",
+        "confidence": 0.5344,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.5343769192695618
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.2011503279209137
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.07837102562189102
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/platy/platy__02.jpg",
+      "true": "platy",
+      "pt": {
+        "pred": "neocaridina",
+        "confidence": 0.4726,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.47261685132980347
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.25858747959136963
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.08929705619812012
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "neocaridina",
+        "confidence": 0.4726,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.4726170599460602
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.25858741998672485
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.08929700404405594
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "neocaridina",
+        "confidence": 0.5573,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.557277500629425
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.1934143602848053
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.08680722117424011
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 7.152557373046875e-07,
+          "meanAbsLogitDiff": 2.652406692504883e-07,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.24080884456634521,
+          "meanAbsLogitDiff": 0.1460876166820526,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.24080854654312134,
+          "meanAbsLogitDiff": 0.14608748257160187,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.2407606840133667,
+          "meanAbsLogitDiff": 0.14583385288715361,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 0.0011041760444641113,
+          "meanAbsLogitDiff": 0.0004654496908187866,
+          "argmaxAgree": true,
+          "aArgmax": 6,
+          "bArgmax": 6
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 1.430511474609375e-06,
+        "ptVsPublishedInt8": 0.4444408416748047,
+        "fp32VsPublishedInt8": 0.4444403648376465
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": true,
+        "fp32EqInt8": true,
+        "ptEqLocalInt8": true,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "neocaridina",
+        "confidence": 0.5571,
+        "correct": false,
+        "top": [
+          {
+            "classId": "neocaridina",
+            "confidence": 0.5570634007453918
+          },
+          {
+            "classId": "african_dwarf_frog",
+            "confidence": 0.19358982145786285
+          },
+          {
+            "classId": "guppy",
+            "confidence": 0.0867718756198883
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_pilot/platy/platy__03.jpg",
+      "true": "platy",
+      "pt": {
+        "pred": "guppy",
+        "confidence": 0.278,
+        "correct": false,
+        "top": [
+          {
+            "classId": "guppy",
+            "confidence": 0.2779901623725891
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.16451124846935272
+          },
+          {
+            "classId": "platy",
+            "confidence": 0.1398615837097168
+          }
+        ]
+      },
+      "fp32": {
+        "pred": "guppy",
+        "confidence": 0.278,
+        "correct": false,
+        "top": [
+          {
+            "classId": "guppy",
+            "confidence": 0.2779901921749115
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.16451124846935272
+          },
+          {
+            "classId": "platy",
+            "confidence": 0.1398615539073944
+          }
+        ]
+      },
+      "publishedInt8": {
+        "pred": "guppy",
+        "confidence": 0.2646,
+        "correct": false,
+        "top": [
+          {
+            "classId": "guppy",
+            "confidence": 0.26457276940345764
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.1572086215019226
+          },
+          {
+            "classId": "platy",
+            "confidence": 0.13870973885059357
+          }
+        ]
+      },
+      "agg": {
+        "ptVsFp32": {
+          "maxAbsLogitDiff": 4.76837158203125e-07,
+          "meanAbsLogitDiff": 1.9297003746032714e-07,
+          "argmaxAgree": true,
+          "aArgmax": 4,
+          "bArgmax": 4
+        },
+        "ptVsPublishedInt8": {
+          "maxAbsLogitDiff": 0.14220410585403442,
+          "meanAbsLogitDiff": 0.08249891493469477,
+          "argmaxAgree": true,
+          "aArgmax": 4,
+          "bArgmax": 4
+        },
+        "fp32VsPublishedInt8": {
+          "maxAbsLogitDiff": 0.14220422506332397,
+          "meanAbsLogitDiff": 0.0824988590553403,
+          "argmaxAgree": true,
+          "aArgmax": 4,
+          "bArgmax": 4
+        },
+        "ptVsLocalRequant": {
+          "maxAbsLogitDiff": 0.14188146591186523,
+          "meanAbsLogitDiff": 0.08247880814597011,
+          "argmaxAgree": true,
+          "aArgmax": 4,
+          "bArgmax": 4
+        },
+        "publishedInt8VsLocalRequant": {
+          "maxAbsLogitDiff": 0.0009331703186035156,
+          "meanAbsLogitDiff": 0.00026755845174193383,
+          "argmaxAgree": true,
+          "aArgmax": 4,
+          "bArgmax": 4
+        }
+      },
+      "perTileMaxAbs": {
+        "ptVsFp32": 9.5367431640625e-07,
+        "ptVsPublishedInt8": 0.32634973526000977,
+        "fp32VsPublishedInt8": 0.32635021209716797
+      },
+      "aggregationParity": {
+        "ptHelperMatchesManual": true,
+        "fp32HelperMatchesManual": true,
+        "int8HelperMatchesManual": true
+      },
+      "agreements": {
+        "ptEqFp32": true,
+        "ptEqInt8": true,
+        "fp32EqInt8": true,
+        "ptEqLocalInt8": true,
+        "publishedInt8EqLocalInt8": true
+      },
+      "localRequantInt8": {
+        "pred": "guppy",
+        "confidence": 0.2646,
+        "correct": false,
+        "top": [
+          {
+            "classId": "guppy",
+            "confidence": 0.2646212875843048
+          },
+          {
+            "classId": "endler_guppy",
+            "confidence": 0.157180517911911
+          },
+          {
+            "classId": "platy",
+            "confidence": 0.13870106637477875
+          }
+        ]
+      }
+    }
+  ],
+  "confirmedCodeErrorsFound": [],
+  "note": "Formal external_pilot v1/v2 metrics unchanged by this isolation run. Published int8 weights untouched."
+}
