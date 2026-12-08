@@ -68,6 +68,10 @@ Not the end goal anymore: binary frog-vs-shrimp classification as the product. P
 | 2026-12-07 | **Course rubric** can be met with classical + deep **classification** compare (Phase‑1 + Phase‑2 crops) without a detector; **product** still wants detect→care guide. Detector was deferred for rubric, then shipped YOLO evening of 12/7. |
 | 2026-12-07 | Scan UX prefs: expand CNN/HOG/ONNX **once** at first mention (no repeat expansions); **no em dashes** in Scan copy; **Random gallery** button; mobile = Random with Run/Upload/Clear on preview card; desktop = Run group under quick-steps. |
 | 2026-12-07 | Partner Ikan/AquariumAI/AquaAI imports left **retrain to teammate**; Phase‑2 published metrics stayed post-Ikan until parallel CNN/HOG chats (evening). |
+| 2026-12-07 | **Slides:** PPTX should look **Tannins-themed** (site brand), not generic academic chrome. |
+| 2026-12-07 | **Report:** official IEEE **two-column** via course template (LaTeX preferred + Word); drafts in `docs/report/`; final author names / paste into template still open in TODO. |
+| 2026-12-07 | **Submission package:** HA-style layout with figures/examples (incl. box/label visuals where we have them), live `#/submit` mirror — not only code zip. |
+| 2026-12-07 | Copy preference beyond Scan: avoid **em dashes** in user-facing site copy when rewriting. |
 
 ### Taxonomy / training classes (canonical)
 

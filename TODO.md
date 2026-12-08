@@ -57,9 +57,12 @@ Order matches `docs/PRODUCT.md` (due-today section):
 - [ ] Label personal held-out critters for formal Scan scoring
 - [x] **A5** Draft IEEE report (`docs/report/`), slides (`docs/presentation/slides.md`), contributions (`docs/statement_of_contributions.md`)
 - [x] Real PPTX with figures (`docs/presentation/Tannins_CS559_presentation.pptx`)
+- [ ] Polish PPTX to fully **Tannins-themed** look if current deck still feels generic
 - [x] HA-style `Tannins_submission/` + zip builder (`scripts/build_submission_package.py`)
 - [x] Live **Submit** page (`#/submit`) with untruncated package tabs + `public/submission/` mirror
+- [ ] Spot-check submission package vs HA1–HA3 index (figures/examples/box visuals present like the HAs)
 - [x] `docs/ieee_format/` home for course IEEE template (README tracked; files gitignored)
+- [x] IEEE draft in LaTeX + Word/PDF rebuild scripts (`docs/report/tannins_ieee.*`)
 - [ ] Fill author names / %; paste report into official IEEE template → final PDF/DOCX for Canvas
 - [ ] Do **not** commit/upload course `format.zip` (template only; same as HAs)
 
