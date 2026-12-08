@@ -47,6 +47,11 @@ Order matches `docs/PRODUCT.md` (due-today section):
 - [x] **A3** `python ml/train_detect_cnn.py` — ResNet‑18 crops; post-Ikan test ~0.752 / F1 ~0.424 (`ml/results/detect_cnn_train.json`)
 - [x] **A4** Scan → standalone care-guide click-through (+ new tab)
 - [x] Multi-class crop CNN → ONNX on Scan (not frog/shrimp-only); Ikan 10-class head on `feat/ikan-hias-training-data`
+- [x] Lab Phase‑2 multiclass crop results on site (`detectLabResults.json` from verified artifacts)
+- [x] Scan gallery v3: sets, filters, expected labels, loading state, honest overlap claims
+- [x] External pilot + challenge galleries + Scan tile eval on scorable pilot only (`scan_gallery_eval.json`)
+- [ ] Fill remaining external-pilot class gaps (ADF/betta/golden/kuhli/neon/zebra still partial); re-query licenses for early pilot files marked pending
+- [ ] Label personal held-out critters for formal Scan scoring
 - [x] **A5** Draft IEEE report (`docs/report/`), slides (`docs/presentation/slides.md`), contributions (`docs/statement_of_contributions.md`)
 - [x] Real PPTX with figures (`docs/presentation/Tannins_CS559_presentation.pptx`)
 - [x] HA-style `Tannins_submission/` + zip builder (`scripts/build_submission_package.py`)

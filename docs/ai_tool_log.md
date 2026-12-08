@@ -118,3 +118,24 @@
 - Held-out test: CNN **0.752 acc / 0.424 macro-F1**; HOG **0.512 / 0.225**. Endler 11 crops (7/2/2); test F1 0.
 - Exported matching ONNX int8 + meta (10 classes, shared `guppy`); Python/ONNX agree 12/12 samples; local Scan loads head (care-guide redirect OK). Artifacts on branch only — no Pages deploy / no merge.
 - Disclosure: AI assistant on `feat/ikan-hias-training-data`.
+
+## 2026-12-07 (Scan + Lab evaluation updates)
+- Branch/worktree `feat/scan-lab-evaluation-updates` from merged `origin/main` (PR #4).
+- Lab: Phase‑1 history kept; Phase‑2 multiclass crop UI from `ml/export_detect_site.py` → `detectLabResults.json` + figures under `public/examples/detect/`.
+- Scan gallery v3: overlap audit, readable names, filters (set/animal/source), loading state, expected vs predicted; removed global “not used for training.”
+- Added small Commons external pilot + challenge downloads (`scripts/finalize_eval_gallery.py`); visual cleanup of bad search hits; partial class coverage left explicit.
+- Evaluated deployed ONNX tile protocol on scorable pilot only (`ml/evaluate_scan_gallery.py` → ~0.208 acc / 0.092 macro-F1 on n=24). No retrain / no weight replace.
+- Disclosure: AI assistant; user reviews PR (no merge/deploy).
+
+## 2026-12-07 (Pilot accuracy diagnosis on PR #5)
+- Verified Scan ONNX/meta/`detect_cnn.pt` share the same 10-class order as `detect_cnn_train.json` (output shape `[batch,10]`; legacy binary unused).
+- Preserved original pilot metrics as `ml/results/scan_gallery_eval_v1_original.json`.
+- Confirmed bugs fixed (no retrain): JS `Math.round` tile-center parity in Python eval; moved 4 multi-animal pilot photos to challenge. Revised v2: n=20, acc≈0.25, macro-F1≈0.110.
+- PT vs ONNX on same tiles: 6 argmax disagreements (low-confidence frog↔shrimp swaps). Crop-vs-full diagnostic on 40 detect test frames: full≈0.475 vs GT-crop≈0.825.
+- Disclosure: AI assistant on `feat/scan-lab-evaluation-updates`; no merge/deploy.
+
+## 2026-12-07 (PT↔ONNX isolation on PR #5)
+- Script `ml/isolate_pt_onnx_disagreement.py`: export local fp32 from same checkpoint; feed identical float32 tiles to PT, fp32 ONNX, published int8 (+ local re-quant).
+- Result: PT≡fp32 (20/20); 6/20 disagreements vs int8 caused by dynamic quantization; published int8 matches local re-quant behavior. No code fix; tradeoff documented; published weights untouched.
+- Artifact `ml/results/scan_pt_onnx_isolation.json`; formal pilot v1/v2 preserved.
+- Disclosure: AI assistant; user reviews/merges.

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import lab from "../data/labResults.json";
+import DetectLab from "./DetectLab.jsx";
 
 const CLASS_KEYS = ["adf", "neo"];
 const CLASS_NAME = Object.fromEntries(lab.dataset.classes.map((c) => [c.key, c.name]));
@@ -219,6 +220,7 @@ const rate = (matrix, row) => {
 };
 
 export default function Lab() {
+  const [experiment, setExperiment] = useState("phase2");
   const [tab, setTab] = useState("compare");
 
   const hogFrogs = rate(hog.test.confusion, 0);
@@ -278,12 +280,36 @@ export default function Lab() {
         <div className="kicker">CS 559 lab</div>
         <h2>Classical vs deep, on the same animals.</h2>
         <p>
-          Both models are trained and scored with the scripts in <code>ml/</code>, on the same photos and the same
-          split. Everything on this page is precomputed, so the site needs no model at runtime.
+          Results are precomputed from verified <code>ml/results/</code> artifacts. Phase&nbsp;1 is historical whole-image
+          frog vs shrimp. Phase&nbsp;2 is multiclass padded-crop ID — a different task and split, not an upgrade score over
+          Phase&nbsp;1.
         </p>
+
+        <div className="tabs" style={{ marginBottom: "0.85rem" }}>
+          <button
+            type="button"
+            className={`chip ${experiment === "phase2" ? "active" : ""}`}
+            onClick={() => setExperiment("phase2")}
+          >
+            Phase 2 · multiclass crops
+          </button>
+          <button
+            type="button"
+            className={`chip ${experiment === "phase1" ? "active" : ""}`}
+            onClick={() => setExperiment("phase1")}
+          >
+            Phase 1 · frog vs shrimp (history)
+          </button>
+        </div>
+
+        {experiment === "phase2" ? (
+          <DetectLab />
+        ) : (
+          <>
         <div className="notice">
-          Phase 1 is frog vs shrimp only (African dwarf frog, Neocaridina). The test set has {hog.test.nImages} images and
-          the validation set is smaller still, so each number moves a lot. Treat small differences as noise.
+          Historical Phase 1: frog vs shrimp only (African dwarf frog, Neocaridina). The test set has {hog.test.nImages}{" "}
+          images and the validation set is smaller still, so each number moves a lot. Treat small differences as noise.
+          Do not compare these scores to Phase&nbsp;2 crop metrics.
         </div>
 
         <div className="tabs">
@@ -845,20 +871,22 @@ export default function Lab() {
               </p>
             </article>
             <article className="card">
-              <h3>Next: boxes and crops</h3>
+              <h3>Done later: boxes and crops</h3>
               <p>
-                Hand-label boxes with the <code>/label</code> tool, then retrain both models on animal-centered crops to test
-                the background hypothesis.
+                Multiclass padded crops and classical vs deep crop baselines are now under Phase&nbsp;2 (separate
+                experiment view).
               </p>
             </article>
             <article className="card">
-              <h3>Then: more species</h3>
+              <h3>Still open</h3>
               <p>
-                Add public fish photos so there are about six classes or more. Top-5 accuracy only means something past
-                that. Publish the site as static pages with these precomputed results.
+                Full-frame detector, Scan gallery scoring on verified held-out photos, and care-guide redirects from real
+                boxes — tracked in <code>TODO.md</code>.
               </p>
             </article>
           </div>
+        )}
+          </>
         )}
 
         <div className="row left" style={{ marginTop: "1.4rem" }}>
