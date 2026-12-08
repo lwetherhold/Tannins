@@ -33,6 +33,8 @@ IKAN_HIAS_ANN = ML_DIR / "labels" / "ikan_hias_annotations.json"
 IKAN_HIAS_RAW_DIR = REPO_DIR / "data" / "external" / "ikan-hias"
 AQUARIUMAI_ANN = ML_DIR / "labels" / "aquariumai_annotations.json"
 AQUARIUMAI_RAW_DIR = REPO_DIR / "data" / "external" / "aquariumai"
+AQUAAI_FW_ANN = ML_DIR / "labels" / "aquaai_fresh_water_annotations.json"
+AQUAAI_FW_RAW_DIR = REPO_DIR / "data" / "external" / "aquaai-fresh-water"
 
 SEED = 42
 IMG_SIZE = 128  # every image is resized to IMG_SIZE x IMG_SIZE before HOG
@@ -86,6 +88,9 @@ def taxonomy_id_for(filename: str) -> str | None:
         return _match_taxonomy_prefix(filename[len("rf_ikan_") :], known)
     if name.startswith("rf_aquariumai_"):
         return _match_taxonomy_prefix(filename[len("rf_aquariumai_") :], known)
+    if name.startswith("rf_aquaai_"):
+        # rf_aquaai_<class>_<rest>.jpg (AquaAI Fresh Water inventory crops)
+        return _match_taxonomy_prefix(filename[len("rf_aquaai_") :], known)
     return None
 
 
@@ -124,6 +129,8 @@ def source_for(filename: str) -> str:
         return "roboflow_ikan_hias"
     if name.startswith("rf_aquariumai_"):
         return "roboflow_aquariumai"
+    if name.startswith("rf_aquaai_"):
+        return "roboflow_aquaai_fresh_water"
     if name.startswith("rf_"):
         return "roboflow"
     return "inaturalist"

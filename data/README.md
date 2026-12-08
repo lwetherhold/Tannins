@@ -18,6 +18,7 @@ Raw partner frames sync to `partner_raw/` (gitignored). Taxonomy: `src/data/labe
 | `rf_neo_*` | Neocaridina shrimp | 25 | Roboflow Universe, "Dwarf-Shrimp Detection Dataset" |
 | `rf_ikan_*` | guppy / neon_tetra / platy | see ingest | Roboflow Universe, [Ikan Hias](https://universe.roboflow.com/aquarium-ikan-hias/ikan-hias) **v2** |
 | `rf_aquariumai_*` | african_dwarf_frog / betta / guppy | see ingest | Roboflow Universe, [AquariumAI](https://universe.roboflow.com/aquariumai/aquariumai) **v2** |
+| `rf_aquaai_*` | ADF / betta / guppy / endler / neon / platy / zebra / kuhli / CPD / neo | see ingest | Roboflow Universe, [AquaAI Fresh Water](https://universe.roboflow.com/aqua-phjzv/aquaai_fresh_water-sapes) **v1** (selective) |
 
 Ikan Hias raw COCO export lives in `external/ikan-hias/` (gitignored). Reproduce with:
 
@@ -40,13 +41,24 @@ python ml/prepare_detection_dataset.py
 
 Annotations: `ml/labels/aquariumai_annotations.json`. Keeps ADF / betta / guppy; excludes plants, snails, objects.
 
+AquaAI Fresh Water raw COCO lives in `external/aquaai-fresh-water/` (gitignored). Prefer **v1** (no augs). Reproduce with:
+
+```bash
+python ml/fetch_aquaai_fresh_water.py --version 1   # needs ROBOFLOW_API_KEY, or --zip path; selective extract by default
+python ml/ingest_aquaai_fresh_water.py
+python ml/audit_aquaai_fresh_water_near_dups.py
+python ml/prepare_detection_dataset.py
+```
+
+Annotations: `ml/labels/aquaai_fresh_water_annotations.json`. Maps taxonomy matches only; **excludes Xenopus/clawed frog** from ADF.
+
 ## Before making this repository public
 
 - **Own photos:** fine to share if you are comfortable with it. Check that no people or faces appear in the background.
 - **iNaturalist:** photos carry per-observer licenses (some are non-commercial or require attribution). Verify each
   observation's license and credit the observers before redistributing the images.
-- **Roboflow:** dwarf-shrimp, **Ikan Hias**, and **AquariumAI** show CC BY 4.0 on Universe but still verify
-  before redistributing, or remove `rf_neo_*` / `rf_ikan_*` / `rf_aquariumai_*` (and skip external downloads).
+- **Roboflow:** dwarf-shrimp, **Ikan Hias**, **AquariumAI**, and **AquaAI Fresh Water** show CC BY 4.0 on Universe but still verify
+  before redistributing, or remove `rf_neo_*` / `rf_ikan_*` / `rf_aquariumai_*` / `rf_aquaai_*` (and skip external downloads).
 - The website publishes thumbnails of a few **own** photos only (`public/examples/`). Public photos are not shown.
 
 The original, full-size photos are not in this repository. `ml/make_data.py` rebuilds `images/` from them.

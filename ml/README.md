@@ -39,17 +39,20 @@ python ml/ingest_ikan_hias.py       # optional: boxes + rf_ikan_* crops (guppy/n
 python ml/fetch_aquariumai.py --version 2  # optional: AquariumAI v2 COCO -> data/external/aquariumai/
 python ml/ingest_aquariumai.py      # optional: ADF/betta/guppy boxes + rf_aquariumai_* crops
 python ml/audit_aquariumai_near_dups.py
+python ml/fetch_aquaai_fresh_water.py --version 1  # optional: AquaAI Fresh Water v1 COCO (selective extract)
+python ml/ingest_aquaai_fresh_water.py  # optional: taxonomy-mapped boxes + rf_aquaai_* crops
+python ml/audit_aquaai_fresh_water_near_dups.py
 
 # Detection path: GT padded crops → classical HOG+SVM + ResNet multi-class
-python ml/prepare_detection_dataset.py   # freezes prior owner/partner/ikan splits; AquariumAI by original_group_id
-python ml/train_detect_hog_svm.py        # teammate-owned after AquariumAI import
+python ml/prepare_detection_dataset.py   # freezes prior owner/partner/ikan/aquariumai; AquaAI FW by original_group_id
+python ml/train_detect_hog_svm.py        # teammate-owned after dataset imports
 python ml/train_detect_cnn.py            # ResNet-18; val macro-F1 checkpoint; teammate-owned
 python ml/export_detect_onnx.py          # browser ONNX for Scan (multi-class)
 ```
 
 Common guppies train as shared `classifierId` `guppy` (male/female/dumbo/unsexed); Endlers stay separate.
-`prepare_detection_dataset.py` freezes prior owner/partner/**ikan** rows+splits when AquariumAI is added;
-AquariumAI augmented variants share one `original_group_id` split unit.
+`prepare_detection_dataset.py` freezes prior owner/partner/**ikan**/**aquariumai** rows+splits when AquaAI Fresh Water is added;
+AquaAI Fresh Water variants share one `original_group_id` split unit.
 Do not replace the live Scan ONNX until a matching retrain + export.
 
 

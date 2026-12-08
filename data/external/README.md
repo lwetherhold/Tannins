@@ -47,3 +47,26 @@ python ml/prepare_detection_dataset.py
 Kept: `african dwarf frog` → `african_dwarf_frog`, `betta` → `betta`, `guppy` → `guppy` (shared `classifierId`; Endlers separate).  
 Excluded: plants, snails, `objects`, and any non-map / Xenopus labels.  
 Inventory crops: `data/images/rf_aquariumai_*`; annotations: `ml/labels/aquariumai_annotations.json`.
+
+## AquaAI Fresh Water v1 (COCO)
+
+- Universe: https://universe.roboflow.com/aqua-phjzv/aquaai_fresh_water-sapes  
+- Version preferred: **1** (77,296 images; stretch 640×640; **no augmentations**)  
+- License: **CC BY 4.0**  
+- Place ZIP or selective extract under: `data/external/aquaai-fresh-water/` (see `ml/labels/aquaai_fresh_water_SOURCE.md`)
+
+```bash
+export ROBOFLOW_API_KEY=...   # optional; never commit
+python ml/fetch_aquaai_fresh_water.py --version 1
+# or: python ml/fetch_aquaai_fresh_water.py --version 1 --zip ~/Downloads/AquaAI_fresh_water.v1*.coco.zip
+
+python ml/ingest_aquaai_fresh_water.py
+python ml/audit_aquaai_fresh_water_near_dups.py
+python ml/prepare_detection_dataset.py
+# Training / ONNX export: out of scope for this import
+```
+
+Default fetch does a **selective extract** (only frames with taxonomy-mapped classes). Do **not** commit the full ~77k ZIP.  
+Kept: ADF (*Hymenochirus*), Betta splendens, guppy (*P. reticulata*), Endler, neon tetra, platy (*X. maculatus*), zebra danio, kuhli, CPD (*D. margaritatus*), Neocaridina davidi*.  
+**Excluded:** African Clawed Frog / Xenopus → never ADF.  
+Inventory crops: `data/images/rf_aquaai_*`; annotations: `ml/labels/aquaai_fresh_water_annotations.json`.

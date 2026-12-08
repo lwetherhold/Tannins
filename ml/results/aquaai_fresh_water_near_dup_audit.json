@@ -1,0 +1,414 @@
+{
+  "ingest_near_dup_reported": 40,
+  "audit_hits": [
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Platy-_Xiphophorus-maculatus-5-_jpg.rf.f65e51cd278d44dc25d20dddbe701672.jpg",
+      "original_group_id": "Platy-_Xiphophorus-maculatus-5-_jpg",
+      "crop": "rf_aquaai_platy_Platy-_Xiphophorus-maculatus-5-_jpg.rf.f65e51cd278d44dc25d20dddbe701672_box3.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-0357_jpg.rf.0b29bd916624b40733f2e52f5ecdc5e8_box2.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Siamese-Fighting-Fish_Betta-Betta-splendens-8-_jpg.rf.d378b0220dd865c35486818da18d6214.jpg",
+      "original_group_id": "Siamese-Fighting-Fish_Betta-Betta-splendens-8-_jpg",
+      "crop": "rf_aquaai_betta_Siamese-Fighting-Fish_Betta-Betta-splendens-8-_jpg.rf.d378b0220dd865c35486818da18d6214_box2.jpg",
+      "matched": "rf_aquariumai_betta_IMG_9145_jpg.rf.0c042ede1513e25fdd56035a3d94ac21_box1.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Siamese-Fighting-Fish_Betta-Betta-splendens-50-_jpg.rf.41fbd7ce6a3b1f3862a9714388229531.jpg",
+      "original_group_id": "Siamese-Fighting-Fish_Betta-Betta-splendens-50-_jpg",
+      "crop": "rf_aquaai_betta_Siamese-Fighting-Fish_Betta-Betta-splendens-50-_jpg.rf.41fbd7ce6a3b1f3862a9714388229531_box1.jpg",
+      "matched": "rf_aquariumai_betta_IMG_9145_jpg.rf.0c042ede1513e25fdd56035a3d94ac21_box1.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Siamese-Fighting-Fish_Betta-Betta-splendens-63-_jpg.rf.273a8fabfd362143bf7e5b76bf56b95c.jpg",
+      "original_group_id": "Siamese-Fighting-Fish_Betta-Betta-splendens-63-_jpg",
+      "crop": "rf_aquaai_betta_Siamese-Fighting-Fish_Betta-Betta-splendens-63-_jpg.rf.273a8fabfd362143bf7e5b76bf56b95c_box1.jpg",
+      "matched": "rf_aquariumai_betta_IMG_9145_jpg.rf.eca8be8c005f99ebb697988dbb3fe68c_box1.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Siamese-Tiger-Fish-Datnioides-pulcher-54-_jpg.rf.2371ba4a7331753cce8fdd15c38c6267.jpg",
+      "original_group_id": "Siamese-Tiger-Fish-Datnioides-pulcher-54-_jpg",
+      "crop": "rf_aquaai_betta_Siamese-Tiger-Fish-Datnioides-pulcher-54-_jpg.rf.2371ba4a7331753cce8fdd15c38c6267_box6.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-1274_jpg.rf.c9dfd78d82aabdb329549281285456dd_box5.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Yellow-Fire-Shrimp-Neocaridina-davidi-var_-yellow-34-_jpg.rf.9dab758bdbe8ab7033cae7a6602acf80.jpg",
+      "original_group_id": "Yellow-Fire-Shrimp-Neocaridina-davidi-var_-yellow-34-_jpg",
+      "crop": "rf_aquaai_neocaridina_Yellow-Fire-Shrimp-Neocaridina-davidi-var_-yellow-34-_jpg.rf.9dab758bdbe8ab7033cae7a6602acf80_box1.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-0757_jpg.rf.cdf0afcbf215cccdbf5a7a89176a6d5e_box6.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Yellow-Fire-Shrimp-Neocaridina-davidi-var_-yellow-37-_jpg.rf.901149e7d0c89bf87b6e66fd9256f3f1.jpg",
+      "original_group_id": "Yellow-Fire-Shrimp-Neocaridina-davidi-var_-yellow-37-_jpg",
+      "crop": "rf_aquaai_neocaridina_Yellow-Fire-Shrimp-Neocaridina-davidi-var_-yellow-37-_jpg.rf.901149e7d0c89bf87b6e66fd9256f3f1_box1.jpg",
+      "matched": "adelina_african_dwarf_frog_IMG_6216_2_box1_african_dwarf_frog.jpg",
+      "hamming": 3,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Zebra-Danio-Danio-rerio-27-_jpg.rf.646bdfa4cf5570e0d87c34ee07f9f9ce.jpg",
+      "original_group_id": "Zebra-Danio-Danio-rerio-27-_jpg",
+      "crop": "rf_aquaai_zebra_danio_Zebra-Danio-Danio-rerio-27-_jpg.rf.646bdfa4cf5570e0d87c34ee07f9f9ce_box5.jpg",
+      "matched": "rf_aquariumai_guppy_IMG_9144_jpg.rf.d8c8d4a6ac3bddec393bf0d7ec1cc1b8_box4.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Zebra-Danio-Danio-rerio-47-_jpg.rf.1d41ba0bc70ee9df11447b3a58f36b0d.jpg",
+      "original_group_id": "Zebra-Danio-Danio-rerio-47-_jpg",
+      "crop": "rf_aquaai_zebra_danio_Zebra-Danio-Danio-rerio-47-_jpg.rf.1d41ba0bc70ee9df11447b3a58f36b0d_box1.jpg",
+      "matched": "rf_aquariumai_guppy_IMG_9230_jpg.rf.4d71671246a3a1d8ca8315dd2f71d5ac_box3.jpg",
+      "hamming": 4,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Zebra-Danio-Danio-rerio-31-_jpg.rf.5b6330f729bd6b5643ff238c4c28b4a5.jpg",
+      "original_group_id": "Zebra-Danio-Danio-rerio-31-_jpg",
+      "crop": "rf_aquaai_zebra_danio_Zebra-Danio-Danio-rerio-31-_jpg.rf.5b6330f729bd6b5643ff238c4c28b4a5_box1.jpg",
+      "matched": "rf_aquariumai_guppy_IMG_9233_jpg.rf.3ce48aabdc3a4c008f8fd0d74ef529c6_box2.jpg",
+      "hamming": 4,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Zebra-Danio-Danio-rerio-18-_jpg.rf.baed7e369ab41d839d4e34d24f974769.jpg",
+      "original_group_id": "Zebra-Danio-Danio-rerio-18-_jpg",
+      "crop": "rf_aquaai_zebra_danio_Zebra-Danio-Danio-rerio-18-_jpg.rf.baed7e369ab41d839d4e34d24f974769_box5.jpg",
+      "matched": "rf_aquariumai_guppy_IMG_9151_jpg.rf.5cb43561d256a1da14b2391ab7669578_box1.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/African-Dwarf-Frog-Hymenochirus-spp_-21-_jpg.rf.9b651bc72d42704510139172133e5771.jpg",
+      "original_group_id": "African-Dwarf-Frog-Hymenochirus-spp_-21-_jpg",
+      "crop": "rf_aquaai_african_dwarf_frog_African-Dwarf-Frog-Hymenochirus-spp_-21-_jpg.rf.9b651bc72d42704510139172133e5771_box1.jpg",
+      "matched": "own_shrimp_136.jpg",
+      "hamming": 5,
+      "matched_splits": [
+        "train"
+      ],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Poecilia-reticulata-1-_jpg.rf.7151214a25681d7837df1c61ec4fbc15.jpg",
+      "original_group_id": "Poecilia-reticulata-1-_jpg",
+      "crop": "rf_aquaai_guppy_Poecilia-reticulata-1-_jpg.rf.7151214a25681d7837df1c61ec4fbc15_box1.jpg",
+      "matched": "adelina_female_guppy_IMG_6263_2_box1_female_guppy.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Poecilia-reticulata-16-_jpg.rf.9ec53899822875384fc66d023da2811c.jpg",
+      "original_group_id": "Poecilia-reticulata-16-_jpg",
+      "crop": "rf_aquaai_guppy_Poecilia-reticulata-16-_jpg.rf.9ec53899822875384fc66d023da2811c_box1.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-0109_jpg.rf.d21577fbac21c7d091c0be4b77283cde_box8.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Poecilia-reticulata-2-_jpg.rf.98998739d9c7d8b46bdb517c4913cf3c.jpg",
+      "original_group_id": "Poecilia-reticulata-2-_jpg",
+      "crop": "rf_aquaai_guppy_Poecilia-reticulata-2-_jpg.rf.98998739d9c7d8b46bdb517c4913cf3c_box1.jpg",
+      "matched": "adelina_female_guppy_IMG_6243_2_box2_female_guppy.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Poecilia-reticulata-4-_jpg.rf.620d2cedbae1cfa1a70ad5634e0c4238.jpg",
+      "original_group_id": "Poecilia-reticulata-4-_jpg",
+      "crop": "rf_aquaai_guppy_Poecilia-reticulata-4-_jpg.rf.620d2cedbae1cfa1a70ad5634e0c4238_box1.jpg",
+      "matched": "rf_aquariumai_guppy_IMG_9230_jpg.rf.4d71671246a3a1d8ca8315dd2f71d5ac_box3.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Poecilia-reticulata-42-_jpg.rf.e3783ad864ffd1f3af476644db310f7d.jpg",
+      "original_group_id": "Poecilia-reticulata-42-_jpg",
+      "crop": "rf_aquaai_guppy_Poecilia-reticulata-42-_jpg.rf.e3783ad864ffd1f3af476644db310f7d_box1.jpg",
+      "matched": "rf_aquariumai_guppy_IMG_9232_jpg.rf.55b25abeaa8e5c4b4fba3187f7306256_box3.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Poecilia-reticulata-43-_jpg.rf.38cb1b5b0e1b4c38f3632d01d9141408.jpg",
+      "original_group_id": "Poecilia-reticulata-43-_jpg",
+      "crop": "rf_aquaai_guppy_Poecilia-reticulata-43-_jpg.rf.38cb1b5b0e1b4c38f3632d01d9141408_box1.jpg",
+      "matched": "rf_aquariumai_guppy_IMG_9231_jpg.rf.e2a6984dd18de0744735ac1187e256f5_box7.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Poecilia-reticulata-83-_jpg.rf.cb80a5746a55fee481cb96160676f631.jpg",
+      "original_group_id": "Poecilia-reticulata-83-_jpg",
+      "crop": "rf_aquaai_guppy_Poecilia-reticulata-83-_jpg.rf.cb80a5746a55fee481cb96160676f631_box2.jpg",
+      "matched": "rf_aquariumai_guppy_IMG_9232_jpg.rf.55b25abeaa8e5c4b4fba3187f7306256_box3.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Neon-Tetra_-Paracheirodon-innesi-81-_jpg.rf.2e932abe567912751791eefa1ba6def0.jpg",
+      "original_group_id": "Neon-Tetra_-Paracheirodon-innesi-81-_jpg",
+      "crop": "rf_aquaai_neon_tetra_Neon-Tetra_-Paracheirodon-innesi-81-_jpg.rf.2e932abe567912751791eefa1ba6def0_box1.jpg",
+      "matched": "rf_aquariumai_african_dwarf_frog_IMG_9250_jpg.rf.63b5d86d0fc7c06ed62ccbfb681f11d0_box1.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Neon-Tetra_-Paracheirodon-innesi-74-_jpg.rf.053e7615f9fbf8435e35e65187d13fb2.jpg",
+      "original_group_id": "Neon-Tetra_-Paracheirodon-innesi-74-_jpg",
+      "crop": "rf_aquaai_neon_tetra_Neon-Tetra_-Paracheirodon-innesi-74-_jpg.rf.053e7615f9fbf8435e35e65187d13fb2_box1.jpg",
+      "matched": "rf_aquariumai_guppy_IMG_9157_jpg.rf.0add59ac91a511b37b14ae5fb1b64e78_box8.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Danio-rerio-1-_jpg.rf.6886b53e6107ee9fb9c97046d64a6d52.jpg",
+      "original_group_id": "Danio-rerio-1-_jpg",
+      "crop": "rf_aquaai_zebra_danio_Danio-rerio-1-_jpg.rf.6886b53e6107ee9fb9c97046d64a6d52_box1.jpg",
+      "matched": "rf_aquariumai_guppy_IMG_9148_jpg.rf.15a411479f2814cf57c3e7f61251136f_box6.jpg",
+      "hamming": 3,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Danio-rerio-34-_jpg.rf.de8312fe7db5efe8b0365af4d1dc09ab.jpg",
+      "original_group_id": "Danio-rerio-34-_jpg",
+      "crop": "rf_aquaai_zebra_danio_Danio-rerio-34-_jpg.rf.de8312fe7db5efe8b0365af4d1dc09ab_box1.jpg",
+      "matched": "adelina_female_guppy_IMG_6256_2_box4_female_guppy.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Neocaridina-davidi-28-_jpg.rf.b24ae5a554c125993cb69dfcc85ece42.jpg",
+      "original_group_id": "Neocaridina-davidi-28-_jpg",
+      "crop": "rf_aquaai_neocaridina_Neocaridina-davidi-28-_jpg.rf.b24ae5a554c125993cb69dfcc85ece42_box5.jpg",
+      "matched": "frog_inat_005.jpg",
+      "hamming": 5,
+      "matched_splits": [
+        "test"
+      ],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Neocaridina-davidi-39-_jpg.rf.efc71768ea7e6ae0af4be4c8dc91e3c3.jpg",
+      "original_group_id": "Neocaridina-davidi-39-_jpg",
+      "crop": "rf_aquaai_neocaridina_Neocaridina-davidi-39-_jpg.rf.efc71768ea7e6ae0af4be4c8dc91e3c3_box4.jpg",
+      "matched": "own_frog_007.jpg",
+      "hamming": 4,
+      "matched_splits": [
+        "test"
+      ],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Pangio-kuhlii-100-_jpg.rf.5402c6650300ff605bab0b5e3d5ed640.jpg",
+      "original_group_id": "Pangio-kuhlii-100-_jpg",
+      "crop": "rf_aquaai_kuhli_loach_Pangio-kuhlii-100-_jpg.rf.5402c6650300ff605bab0b5e3d5ed640_box3.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-1274_jpg.rf.c9dfd78d82aabdb329549281285456dd_box5.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Pangio-kuhlii-31-_jpg.rf.40196fc8bd6da120b86c29c1a8435af1.jpg",
+      "original_group_id": "Pangio-kuhlii-31-_jpg",
+      "crop": "rf_aquaai_kuhli_loach_Pangio-kuhlii-31-_jpg.rf.40196fc8bd6da120b86c29c1a8435af1_box1.jpg",
+      "matched": "rf_aquariumai_guppy_IMG_9230_jpg.rf.4d71671246a3a1d8ca8315dd2f71d5ac_box3.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Pangio-kuhlii-52-_jpg.rf.86489910b7999d58e7091ec0452c9438.jpg",
+      "original_group_id": "Pangio-kuhlii-52-_jpg",
+      "crop": "rf_aquaai_kuhli_loach_Pangio-kuhlii-52-_jpg.rf.86489910b7999d58e7091ec0452c9438_box1.jpg",
+      "matched": "adelina_betta_IMG_6177_2_box3_betta.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Rili-Shrimp-Neocaridina-davidi-var_-Rili-22-_jpg.rf.efa7cc92e1aff6b802d3abb43a962ed6.jpg",
+      "original_group_id": "Rili-Shrimp-Neocaridina-davidi-var_-Rili-22-_jpg",
+      "crop": "rf_aquaai_neocaridina_Rili-Shrimp-Neocaridina-davidi-var_-Rili-22-_jpg.rf.efa7cc92e1aff6b802d3abb43a962ed6_box1.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-0146_jpg.rf.7ec1052d3ab10e5fe738ce2bf92430f8_box2.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Rili-Shrimp-Neocaridina-davidi-var_-Rili-7-_jpg.rf.aaea24abe185ee65e5c94dbeb1588046.jpg",
+      "original_group_id": "Rili-Shrimp-Neocaridina-davidi-var_-Rili-7-_jpg",
+      "crop": "rf_aquaai_neocaridina_Rili-Shrimp-Neocaridina-davidi-var_-Rili-7-_jpg.rf.aaea24abe185ee65e5c94dbeb1588046_box1.jpg",
+      "matched": "rf_ikan_guppy_1118_mp4-0904_jpg.rf.4cba527f33585983367bcb0c3aae9242_box2.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Rili-Shrimp-Neocaridina-davidi-var_-Rili-49-_jpg.rf.1151d6f29037c8902adb571b162aadc0.jpg",
+      "original_group_id": "Rili-Shrimp-Neocaridina-davidi-var_-Rili-49-_jpg",
+      "crop": "rf_aquaai_neocaridina_Rili-Shrimp-Neocaridina-davidi-var_-Rili-49-_jpg.rf.1151d6f29037c8902adb571b162aadc0_box1.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-0926_jpg.rf.7a922f164e74d00cc1be669079bb19e5_box9.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Rili-Shrimp-Neocaridina-davidi-var_-Rili-5-_jpg.rf.ae82ae4b55f221816816be4ff980d47d.jpg",
+      "original_group_id": "Rili-Shrimp-Neocaridina-davidi-var_-Rili-5-_jpg",
+      "crop": "rf_aquaai_neocaridina_Rili-Shrimp-Neocaridina-davidi-var_-Rili-5-_jpg.rf.ae82ae4b55f221816816be4ff980d47d_box1.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-0579_jpg.rf.5c057fe66cb701f3f4a23b407f25aa8e_box1.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Rili-Shrimp-Neocaridina-davidi-var_-Rili-1-_jpg.rf.84c31021be206d893e39123bd2930ddb.jpg",
+      "original_group_id": "Rili-Shrimp-Neocaridina-davidi-var_-Rili-1-_jpg",
+      "crop": "rf_aquaai_neocaridina_Rili-Shrimp-Neocaridina-davidi-var_-Rili-1-_jpg.rf.84c31021be206d893e39123bd2930ddb_box1.jpg",
+      "matched": "own_frog_030.jpg",
+      "hamming": 5,
+      "matched_splits": [
+        "train"
+      ],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Rili-Shrimp-Neocaridina-davidi-var_-Rili-1-_jpg.rf.84c31021be206d893e39123bd2930ddb.jpg",
+      "original_group_id": "Rili-Shrimp-Neocaridina-davidi-var_-Rili-1-_jpg",
+      "crop": "rf_aquaai_neocaridina_Rili-Shrimp-Neocaridina-davidi-var_-Rili-1-_jpg.rf.84c31021be206d893e39123bd2930ddb_box3.jpg",
+      "matched": "own_shrimp_137.jpg",
+      "hamming": 5,
+      "matched_splits": [
+        "train"
+      ],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/train/Rili-Shrimp-Neocaridina-davidi-var_-Rili-6-_jpg.rf.7fdf2f221386e8b15c861e8a5aa2bc64.jpg",
+      "original_group_id": "Rili-Shrimp-Neocaridina-davidi-var_-Rili-6-_jpg",
+      "crop": "rf_aquaai_neocaridina_Rili-Shrimp-Neocaridina-davidi-var_-Rili-6-_jpg.rf.7fdf2f221386e8b15c861e8a5aa2bc64_box4.jpg",
+      "matched": "adelina_zebra_danio_IMG_6273_2_box1_zebra_danio.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/valid/Neon-Tetra_-Paracheirodon-innesi-23-_jpg.rf.5bbc0d6fe9253bd792da4c9cfe747bc7.jpg",
+      "original_group_id": "Neon-Tetra_-Paracheirodon-innesi-23-_jpg",
+      "crop": "rf_aquaai_neon_tetra_Neon-Tetra_-Paracheirodon-innesi-23-_jpg.rf.5bbc0d6fe9253bd792da4c9cfe747bc7_box1.jpg",
+      "matched": "adelina_african_dwarf_frog_IMG_6225_2_box3_african_dwarf_frog.jpg",
+      "hamming": 2,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/valid/Neon-Tetra_-Paracheirodon-innesi-49-_jpg.rf.ef46f12414ca53bcceac3662c0c471cf.jpg",
+      "original_group_id": "Neon-Tetra_-Paracheirodon-innesi-49-_jpg",
+      "crop": "rf_aquaai_neon_tetra_Neon-Tetra_-Paracheirodon-innesi-49-_jpg.rf.ef46f12414ca53bcceac3662c0c471cf_box2.jpg",
+      "matched": "own_frog_017.jpg",
+      "hamming": 5,
+      "matched_splits": [
+        "train"
+      ],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/valid/Neon-Tetra_-Paracheirodon-innesi-54-_jpg.rf.ffad640b357b9b744ca39793bb6fa099.jpg",
+      "original_group_id": "Neon-Tetra_-Paracheirodon-innesi-54-_jpg",
+      "crop": "rf_aquaai_neon_tetra_Neon-Tetra_-Paracheirodon-innesi-54-_jpg.rf.ffad640b357b9b744ca39793bb6fa099_box1.jpg",
+      "matched": "rf_ikan_platy_1118_mp4-0856_jpg.rf.1448c2e9d6dd456f22441d301a0172f9_box3.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/valid/Danio-margaritatus-40-_jpg.rf.751e0ad80333938f425a132fd63f9c47.jpg",
+      "original_group_id": "Danio-margaritatus-40-_jpg",
+      "crop": "rf_aquaai_celestial_pearl_danio_Danio-margaritatus-40-_jpg.rf.751e0ad80333938f425a132fd63f9c47_box1.jpg",
+      "matched": "own_frog_010.jpg",
+      "hamming": 5,
+      "matched_splits": [
+        "val"
+      ],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/valid/Siamese-Tiger-Fish-Datnioides-pulcher-1-_jpg.rf.6f4d400b29657d58c3ed968843272c30.jpg",
+      "original_group_id": "Siamese-Tiger-Fish-Datnioides-pulcher-1-_jpg",
+      "crop": "rf_aquaai_betta_Siamese-Tiger-Fish-Datnioides-pulcher-1-_jpg.rf.6f4d400b29657d58c3ed968843272c30_box1.jpg",
+      "matched": "rf_aquariumai_betta_IMG_9146_jpg.rf.f60d6ad0b8d057bd6461e659cc251b8b_box1.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/valid/Siamese-Fighting-Fish_Betta-Betta-splendens-14-_jpg.rf.cdd29b1065ec196b7599cd8891cb9975.jpg",
+      "original_group_id": "Siamese-Fighting-Fish_Betta-Betta-splendens-14-_jpg",
+      "crop": "rf_aquaai_betta_Siamese-Fighting-Fish_Betta-Betta-splendens-14-_jpg.rf.cdd29b1065ec196b7599cd8891cb9975_box2.jpg",
+      "matched": "public/scan-gallery/external_pilot/golden_tetra/golden_tetra__01.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "reserved_eval"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/valid/Siamese-Fighting-Fish_Betta-Betta-splendens-14-_jpg.rf.cdd29b1065ec196b7599cd8891cb9975.jpg",
+      "original_group_id": "Siamese-Fighting-Fish_Betta-Betta-splendens-14-_jpg",
+      "crop": "rf_aquaai_betta_Siamese-Fighting-Fish_Betta-Betta-splendens-14-_jpg.rf.cdd29b1065ec196b7599cd8891cb9975_box3.jpg",
+      "matched": "public/scan-gallery/external_pilot/golden_tetra/golden_tetra__01.jpg",
+      "hamming": 4,
+      "matched_splits": [],
+      "kind": "reserved_eval"
+    },
+    {
+      "frame_id": "external/aquaai-fresh-water/v1/valid/Siamese-Tiger-Fish-Datnioides-pulcher-44-_jpg.rf.f1c583763af8afbdcb4b7321891bba85.jpg",
+      "original_group_id": "Siamese-Tiger-Fish-Datnioides-pulcher-44-_jpg",
+      "crop": "rf_aquaai_betta_Siamese-Tiger-Fish-Datnioides-pulcher-44-_jpg.rf.f1c583763af8afbdcb4b7321891bba85_box1.jpg",
+      "matched": "rf_aquariumai_guppy_IMG_9125_jpg.rf.413178d2a8253a84e9be37725b852ba0_box4.jpg",
+      "hamming": 5,
+      "matched_splits": [],
+      "kind": "inventory"
+    }
+  ],
+  "excluded_frames": [
+    "external/aquaai-fresh-water/v1/train/Siamese-Fighting-Fish_Betta-Betta-splendens-14-_jpg.rf.c82fffc87c2afa6682f4277c6e421ada.jpg",
+    "external/aquaai-fresh-water/v1/valid/Siamese-Fighting-Fish_Betta-Betta-splendens-14-_jpg.rf.cdd29b1065ec196b7599cd8891cb9975.jpg"
+  ],
+  "excluded_groups": [
+    "Siamese-Fighting-Fish_Betta-Betta-splendens-14-_jpg"
+  ],
+  "reserved_gallery_files_hashed": 124
+}

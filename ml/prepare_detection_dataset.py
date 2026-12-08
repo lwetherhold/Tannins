@@ -1,19 +1,21 @@
 """A1: build a detection/localization crop dataset from boxed frames.
 
 Reads owner boxes (ml/labels/boxes.json) + partner_annotations.json +
-ikan_hias_annotations.json + aquariumai_annotations.json, exports padded
-crops under data/detect_crops/<classifierId>/, and writes a frame-grouped
+ikan_hias_annotations.json + aquariumai_annotations.json +
+aquaai_fresh_water_annotations.json, exports padded crops under
+data/detect_crops/<classifierId>/, and writes a frame-grouped
 train/val/test split:
 
   ml/splits/detect_manifest.csv
   ml/splits/detect_summary.json
 
 All crops from the same source frame stay in one split (no leakage).
-AquariumAI augmented variants share original_group_id for split assignment.
-Labels use classifierId (male/female/dumbo/unsexed → guppy; Endlers stay separate).
+AquariumAI / AquaAI Fresh Water variants share original_group_id for split
+assignment. Labels use classifierId (male/female/dumbo/unsexed → guppy;
+Endlers stay separate).
 
-All prior detect_manifest rows (owner/partner/ikan/…) are preserved verbatim;
-only new AquariumAI groups get fresh seed-42 stratified splits.
+All prior detect_manifest rows (owner/partner/ikan/aquariumai/…) are preserved
+verbatim; only new AquaAI Fresh Water groups get fresh seed-42 stratified splits.
 """
 
 from __future__ import annotations
@@ -28,6 +30,8 @@ import numpy as np
 from PIL import Image, ImageOps
 
 from common import (
+    AQUAAI_FW_ANN,
+    AQUAAI_FW_RAW_DIR,
     AQUARIUMAI_ANN,
     AQUARIUMAI_RAW_DIR,
     DETECT_CROPS_DIR,
@@ -50,9 +54,10 @@ TARGET = {"train": 0.70, "val": 0.15, "test": 0.15}
 JPEG_QUALITY = 92
 IKAN_EXCLUDE_FRAMES = REPO_DIR / "ml" / "labels" / "ikan_hias_exclude_frames.json"
 AQUARIUMAI_EXCLUDE_FRAMES = REPO_DIR / "ml" / "labels" / "aquariumai_exclude_frames.json"
+AQUAAI_FW_EXCLUDE_FRAMES = REPO_DIR / "ml" / "labels" / "aquaai_fresh_water_exclude_frames.json"
 
 # Sources whose rows+splits are frozen from a prior detect_manifest.
-PRIOR_SOURCES = {"owner", "partner", "roboflow_ikan_hias"}
+PRIOR_SOURCES = {"owner", "partner", "roboflow_ikan_hias", "roboflow_aquariumai"}
 
 
 def load_exclude_frames(path: Path) -> set[str]:
@@ -119,7 +124,7 @@ def resolve_frame(image_id: str, filename_hint: str | None = None) -> Path | Non
         if path.is_file():
             return path
         name = Path(image_id).name
-        for raw_dir in (IKAN_HIAS_RAW_DIR, AQUARIUMAI_RAW_DIR):
+        for raw_dir in (IKAN_HIAS_RAW_DIR, AQUARIUMAI_RAW_DIR, AQUAAI_FW_RAW_DIR):
             if raw_dir.is_dir():
                 matches = list(raw_dir.rglob(name))
                 if matches:
@@ -250,6 +255,27 @@ def collect_entries(frozen: dict[str, str] | None = None) -> list[dict]:
                     "boxes": boxes,
                     "filename_hint": (ann or {}).get("file_name") or Path(frame_id).name,
                     "split_key": f"aquariumai_group:{group}",
+                    "original_group_id": group,
+                }
+            )
+    if AQUAAI_FW_ANN.is_file():
+        exclude = load_exclude_frames(AQUAAI_FW_EXCLUDE_FRAMES)
+        aqua_fw = json.loads(AQUAAI_FW_ANN.read_text(encoding="utf-8"))
+        for frame_id, ann in aqua_fw.items():
+            boxes = (ann or {}).get("boxes") or []
+            if not boxes:
+                continue
+            fid = frame_id if frame_id.startswith("external/") else f"external/{frame_id}"
+            if fid in exclude:
+                continue
+            group = (ann or {}).get("original_group_id") or Path(fid).stem
+            entries.append(
+                {
+                    "frame_id": fid,
+                    "source": "roboflow_aquaai_fresh_water",
+                    "boxes": boxes,
+                    "filename_hint": (ann or {}).get("file_name") or Path(frame_id).name,
+                    "split_key": f"aquaai_fw_group:{group}",
                     "original_group_id": group,
                 }
             )
@@ -390,6 +416,13 @@ def main() -> None:
                     crop = ImageOps.exif_transpose(Image.open(inv)).convert("RGB")
                 except OSError:
                     crop = None
+        if crop is None and row["source"] == "roboflow_aquaai_fresh_water":
+            inv = inventory_crop_fallback("rf_aquaai_", tid, row["frame_id"], box_index)
+            if inv:
+                try:
+                    crop = ImageOps.exif_transpose(Image.open(inv)).convert("RGB")
+                except OSError:
+                    crop = None
         if crop is None:
             return False
         crop.save(out_path, "JPEG", quality=JPEG_QUALITY)
@@ -441,7 +474,8 @@ def main() -> None:
 
     if not rows:
         raise SystemExit(
-            "No detection crops written — check boxes.json / partner / ikan / aquariumai annotations."
+            "No detection crops written — check boxes.json / partner / ikan / "
+            "aquariumai / aquaai_fresh_water annotations."
         )
 
     frame_primary = {}
@@ -498,13 +532,15 @@ def main() -> None:
     by_taxonomy = Counter(r["taxonomy_id"] for r in rows)
     frames = len(frame_primary)
     aqua_groups = len([u for u in unit_members if str(u).startswith("aquariumai_group:")])
+    aquaai_fw_groups = len([u for u in unit_members if str(u).startswith("aquaai_fw_group:")])
     summary = {
-        "version": 3,
+        "version": 4,
         "seed": SEED,
         "padding": PADDING,
         "crops": len(rows),
         "frames": frames,
         "aquariumai_original_groups": aqua_groups,
+        "aquaai_fresh_water_original_groups": aquaai_fw_groups,
         "skipped_frames": skipped_frames,
         "skipped_boxes": skipped_boxes,
         "frozen_frames_reused": frozen_used,
@@ -517,14 +553,15 @@ def main() -> None:
         "note": (
             "Padded GT crops for classical crop→HOG+SVM localization/ID baseline. "
             "classifierId merges male/female/dumbo/unsexed → guppy; Endlers separate. "
-            "Prior owner/partner/ikan rows+splits preserved; AquariumAI appends with "
-            "original_group_id split units so augmented variants stay together."
+            "Prior owner/partner/ikan/aquariumai rows+splits preserved; AquaAI Fresh Water "
+            "appends with original_group_id split units so related variants stay together."
         ),
     }
     (SPLITS_DIR / "detect_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(f"Wrote {len(rows)} crops from {frames} frames → {DETECT_CROPS_DIR}")
     print(f"Frozen prior frames reused: {frozen_used} / pool {len(frozen)}")
     print(f"AquariumAI original groups: {aqua_groups}")
+    print(f"AquaAI Fresh Water original groups: {aquaai_fw_groups}")
     print(f"manifest {DETECT_MANIFEST}")
     print(json.dumps(summary["by_split"], indent=2))
     print("labels:", dict(sorted(by_label.items())))

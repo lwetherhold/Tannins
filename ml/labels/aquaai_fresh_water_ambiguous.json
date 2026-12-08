@@ -1,0 +1,128 @@
+{
+  "mapped_keys_present_in_coco": [
+    "african dwarf frog hymenochirus spp",
+    "danio margaritatus",
+    "danio rerio",
+    "endlers guppy poecilia wingei",
+    "neocaridina davidi",
+    "neon tetra_ paracheirodon innesi",
+    "pangio kuhlii",
+    "platy - xiphophorus maculatus",
+    "poecilia reticulata",
+    "rili shrimp - neocaridina davidi var rili",
+    "siamese fighting fish betta-betta splendens",
+    "siamese fighting fish_betta - betta splendens",
+    "yellow fire shrimp neocaridina davidi",
+    "zebra danio-danio rerio"
+  ],
+  "class_map": {
+    "african dwarf frog hymenochirus spp": "african_dwarf_frog",
+    "siamese fighting fish betta-betta splendens": "betta",
+    "siamese fighting fish_betta - betta splendens": "betta",
+    "poecilia reticulata": "guppy",
+    "endlers guppy poecilia wingei": "endler_guppy",
+    "neon tetra_ paracheirodon innesi": "neon_tetra",
+    "platy - xiphophorus maculatus": "platy",
+    "danio rerio": "zebra_danio",
+    "zebra danio-danio rerio": "zebra_danio",
+    "pangio kuhlii": "kuhli_loach",
+    "danio margaritatus": "celestial_pearl_danio",
+    "neocaridina davidi": "neocaridina",
+    "rili shrimp - neocaridina davidi var rili": "neocaridina",
+    "yellow fire shrimp neocaridina davidi": "neocaridina"
+  },
+  "ambiguous_or_excluded_known": [
+    {
+      "key": "african clawed frog - xenopus laevis",
+      "seen_as": [
+        "African Clawed Frog - Xenopus laevis"
+      ],
+      "reason": "Different species (Xenopus). Explicitly excluded from african_dwarf_frog.",
+      "action": "exclude"
+    },
+    {
+      "key": "white-seam betta-betta albimarginata",
+      "seen_as": [
+        "White-seam Betta-Betta albimarginata"
+      ],
+      "reason": "Betta albimarginata \u2260 Betta splendens; not mapped to betta.",
+      "action": "ambiguous"
+    },
+    {
+      "key": "variatus platy-xiphophorus variatus",
+      "seen_as": [
+        "Variatus Platy-Xiphophorus variatus"
+      ],
+      "reason": "Xiphophorus variatus \u2260 X. maculatus; not mapped to platy.",
+      "action": "ambiguous"
+    },
+    {
+      "key": "picta swamp guppy_micropoecilia picta",
+      "seen_as": [
+        "Picta Swamp Guppy_Micropoecilia picta"
+      ],
+      "reason": "Micropoecilia picta \u2260 Poecilia reticulata / Endler; not mapped.",
+      "action": "ambiguous"
+    },
+    {
+      "key": "pangio oblonga",
+      "seen_as": [
+        "Pangio oblonga"
+      ],
+      "reason": "Different Pangio species; not mapped to kuhli_loach.",
+      "action": "ambiguous"
+    },
+    {
+      "key": "paracheirodon axelrodi",
+      "seen_as": [
+        "Paracheirodon axelrodi"
+      ],
+      "reason": "Cardinal tetra \u2260 Neon (P. innesi); not mapped to neon_tetra.",
+      "action": "ambiguous"
+    },
+    {
+      "key": "paracheirodon simulans",
+      "seen_as": [
+        "paracheirodon simulans"
+      ],
+      "reason": "Green neon \u2260 Neon (P. innesi); not mapped to neon_tetra.",
+      "action": "ambiguous"
+    },
+    {
+      "key": "amano shrimp - caridina multidentata - 2025-07-31t221948",
+      "seen_as": [
+        "Amano Shrimp - Caridina multidentata - 2025-07-31T221948",
+        "Amano Shrimp - Caridina multidentata - 2025-07-31T221948-362-jpg"
+      ],
+      "reason": "Caridina (Amano) \u2260 Neocaridina; not mapped.",
+      "action": "exclude"
+    },
+    {
+      "key": "amano shrimp - caridina multidentata - 2025-07-31t221948-362-jpg",
+      "seen_as": [
+        "Amano Shrimp - Caridina multidentata - 2025-07-31T221948-362-jpg"
+      ],
+      "reason": "Caridina (Amano) \u2260 Neocaridina; not mapped.",
+      "action": "exclude"
+    }
+  ],
+  "unresolved": [
+    {
+      "taxonomy_id": "golden_tetra",
+      "reason": "No clear AquaAI Fresh Water class for golden tetra (Hemigrammus pulcher / similar). Lemon/other tetras left unmapped.",
+      "action": "unresolved"
+    },
+    {
+      "taxonomy_id": "african_dwarf_frog",
+      "original": "African Dwarf Frog Hymenochirus spp",
+      "reason": "Inventory mapped, but spot-check crops include Xenopus/clawed-frog lookalikes (incl. albino). Entire AquaAI ADF set held out of detect_manifest pending manual review.",
+      "action": "held_out_of_detect"
+    },
+    {
+      "taxonomy_id": "dumbo_guppy / male_guppy / female_guppy",
+      "reason": "Only unsexed poecilia reticulata present; do not invent sex/dumbo labels",
+      "action": "unresolved"
+    }
+  ],
+  "note": "Do not invent male/female/dumbo guppy labels. Endlers stay separate. Xenopus class never maps to ADF; AquaAI ADF held out of detect due to label quality."
+}
