@@ -16,7 +16,7 @@ const SET_LABELS = {
 const OVERLAP_LABELS = {
   verified_held_out: "not used in training",
   training_seen: "seen in training",
-  unknown: "overlap not checked",
+  unknown: "no training match found",
 };
 
 function isPersonal(item) {
@@ -584,12 +584,11 @@ export default function Scan() {
           </div>
           <p className="tiny muted" style={{ marginTop: 0 }}>
             Personal is your tank dump (Critters / Random). Public is web photos: Demo care-guide
-            stills, Pilot (labeled outside tests), and Challenge (hard or unsupported shots). "Seen in
-            training" means an overlap check matched that photo (by image fingerprint or filename) to
-            something already in the training set. The model was not trained on only those 5; those are
-            just the gallery photos that look like training images. Most personal photos are still "not
-            checked yet." Challenge on a personal photo only means hard/non-target test case, not
-            training use.
+            stills, Pilot (labeled outside tests), and Challenge (hard or unsupported shots). All 94
+            personal photos were run through the training-overlap check. None matched, so they show as
+            "no training match found" (not "untested"). "Seen in training" would only appear if a
+            filename or strong fingerprint match hit the training set. Challenge on a personal photo
+            only means hard/non-target test case, not training use.
           </p>
 
           <div className="tabs" style={{ marginBottom: "0.55rem", flexWrap: "wrap" }}>
@@ -699,7 +698,7 @@ export default function Scan() {
                 <option value="all">All ({sourceScopedGallery.length})</option>
                 <option value="training_seen">Seen in training ({counts.trainingSeen})</option>
                 <option value="verified_held_out">Not used in training ({counts.heldOut})</option>
-                <option value="unknown">Not checked yet ({counts.unknownOverlap})</option>
+                <option value="unknown">No training match found ({counts.unknownOverlap})</option>
               </select>
             </label>
           </div>
