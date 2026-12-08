@@ -1,10 +1,10 @@
-"""Assemble Tannins_submission/ + zip + public/submission/ for the live site.
+"""Assemble tannins_submission/ + zip + public/submission/ for the live site.
 
 Pattern from CS559 HA1–HA3 packages:
-  - named folder Tannins_submission/ + zip at repo root
+  - named folder tannins_submission/ + zip at repo root
   - report, presentation, contributions, metrics/figures, code
   - live Pages copy under public/submission/ (flat, untruncated tabs on /submit)
-  - assignment instructions (not the IEEE format.zip template)
+  - does NOT ship course assignment text or format.zip
 
     python scripts/build_submission_package.py
 """
@@ -16,8 +16,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PKG = ROOT / "Tannins_submission"
-ZIP = ROOT / "Tannins_submission.zip"
+PKG = ROOT / "tannins_submission"
+ZIP = ROOT / "tannins_submission.zip"
 PUBLIC = ROOT / "public" / "submission"
 
 CODE_SCRIPTS = [
@@ -145,9 +145,8 @@ contributions, metrics/figures, and runnable ML scripts.
 | --- | --- |
 | `index.html` | Entry page with live-site links (HA-style) |
 | `docs/report/` | IEEE **two-column** draft: Word (from course template), PDF, LaTeX, Markdown |
-| `docs/presentation/Tannins_CS559_presentation.pptx` | Tannins-themed 8-slide deck |
+| `docs/presentation/Tannins_CS559_presentation.pptx` | Blackwater-themed 6-slide deck |
 | `docs/statement_of_contributions.md` | Team contributions (fill names/%) |
-| `docs/class_project_instructions.*` | Official assignment text |
 | `ml/results/`, `ml/figures/`, `src/data/labResults.json` | Numbers & plots cited in the report |
 | `ml/*.py` | Reproduce Phase-1 + detection-crop experiments |
 
@@ -221,10 +220,6 @@ def sync_public_submission() -> None:
         ROOT / "docs" / "statement_of_contributions.md",
         PUBLIC / "statement_of_contributions.md",
     )
-    copy_file(
-        ROOT / "docs" / "class_project_instructions.md",
-        PUBLIC / "class_project_instructions.md",
-    )
     copy_tree_files(ROOT / "ml" / "figures", PUBLIC / "figures", ("*.png",))
 
     # Results JSON the Submit page tabs through
@@ -282,8 +277,6 @@ def main() -> None:
         "docs/presentation/slides.md",
         "docs/presentation/Tannins_CS559_presentation.pptx",
         "docs/statement_of_contributions.md",
-        "docs/class_project_instructions.md",
-        "docs/class_project_instructions.txt",
         "docs/PRODUCT.md",
         "docs/ai_tool_log.md",
         "README.md",
@@ -295,11 +288,16 @@ def main() -> None:
 
     write_index_html(PKG / "index.html")
 
-    copy_tree_files(
-        ROOT / "ml" / "results",
-        PKG / "ml" / "results",
-        ("detect_*.json", "test_metrics.json", "train_summary.json"),
-    )
+    # Current Phase-2 metrics only — skip archived post_ikan / INCOMPLETE dumps.
+    for name in (
+        "detect_cnn_train.json",
+        "detect_hog_train.json",
+        "detect_cnn_examples.json",
+        "detect_onnx_parity.json",
+        "test_metrics.json",
+        "train_summary.json",
+    ):
+        copy_file(ROOT / "ml" / "results" / name, PKG / "ml" / "results" / name)
     copy_tree_files(
         ROOT / "ml" / "results" / "cnn",
         PKG / "ml" / "results" / "cnn",

@@ -52,7 +52,7 @@
 - Disclosure: AI assistant wrote ingest + label upgrades; team reviews.
 
 ## 2026-12-07 (HA-style package + real PPTX)
-- Matched CS559 HA1–HA3 packaging: scripts/build_submission_package.py → Tannins_submission/ + Tannins_submission.zip; SUBMISSION_README explains layout.
+- Matched CS559 HA1–HA3 packaging: scripts/build_submission_package.py → tannins_submission/ + tannins_submission.zip; SUBMISSION_README explains layout.
 - Built real 8-slide PPTX with Lab figures/examples (scripts/build_presentation_pptx.py → docs/presentation/Tannins_CS559_presentation.pptx).
 - Guidance: do not commit course format.zip (template only); ship finished report PDF/DOCX like HAs.
 - Disclosure: AI assistant; team reviews package before Canvas upload.
@@ -172,7 +172,7 @@
 - Disclosure: AI assistant implemented from approved detector plan; user reviews/deploys.
 
 ## 2026-12-08 (Phase-1 confusion figures + tracking catch-up)
-- Fixed `ml/visualize.py` confusion matrices: luminance-based text so dark shrimp-correct cells show counts (HOG 26 / CNN 28); synced `public/submission/figures` + `Tannins_submission`.
+- Fixed `ml/visualize.py` confusion matrices: luminance-based text so dark shrimp-correct cells show counts (HOG 26 / CNN 28); synced `public/submission/figures` + `tannins_submission`.
 - Added `docs/DATASETS_AND_SPECIES.md` (ingested Ikan/AquariumAI/AquaAI; candidates EDISON + Fish ID Testing; trained vs guide-only species; raw-missing flags).
 - Synced TODO/PRODUCT for parallel CNN+HOG retrain, YOLO blocked on raw fetch, AquaAI ADF leave-out confirmed; marked care-guide click-through done.
 - Disclosure: AI assistant; user asked for tracker + todo audit while raw downloads pending.
@@ -195,10 +195,23 @@
 - Disclosure: AI assistant under voice prefs; team still fills authors.
 
 ## 2026-12-08 (8-page report + blackwater deck + package cleanup)
-- Expanded IEEE report toward ≤8 pages / ~300-word abstract; added Related Work + Method and guide experiment types (curves, sensitivity, quantitative, qualitative, ablation, failures).
+- Expanded IEEE report (~300-word abstract; Related Work + Method; guide experiment types). Word two-column draft is **8 pages**.
 - Rebuilt PPTX as 6 timed sections with blackwater gradient/caustics and large cover logo.
-- Removed assignment instruction files from submission package and Submit “Assignment text” tab.
-- Disclosure: AI assistant; authors still placeholders; confirm page count after PDF rebuild.
+- Removed assignment instruction files from submission package and Submit “Assignment text” tab; swapped rebuild artifacts to canonical paths and deleted temps.
+- Disclosure: AI assistant; authors still placeholders.
+
+## 2026-12-08 (Phase-2 numbers into report/slides)
+- After HOG (`30cd80b`) + CNN (`86ab512`) retrains and joint Lab export: updated report/slides Phase-2 table to HOG **0.703 / 0.555** and CNN **0.880 / 0.826** on 5270/2232/11; rebuilt PPTX/DOCX/package.
+- Disclosure: AI assistant; Lab JSON already shipped by CNN chat.
+
+## 2026-12-08 (submission package rename)
+- Renamed package output to lowercase `tannins_submission/` + `tannins_submission.zip` (was `Tannins_submission`).
+
+## 2026-12-08 (raw Ikan / AquariumAI / AquaAI ZIPs installed)
+- Extracted user Downloads COCO ZIPs via `ml/fetch_ikan_hias.py --zip`, `fetch_aquariumai.py --version 2 --zip`, `fetch_aquaai_fresh_water.py --version 1 --zip`.
+- Raw under gitignored `data/external/{ikan-hias,aquariumai,aquaai-fresh-water}/`. AquaAI selective extract ~1078 images.
+- Updated DATASETS tracker + TODO: YOLO expand unblocked; AquaAI ADF still held out.
+- Disclosure: AI assistant; no YOLO retrain started this turn.
 
 ## 2026-12-08 (Phase-2 HOG+SVM retrain on full detect_manifest)
 - Confirmed `data/detect_crops` matches `ml/splits/detect_manifest.csv` (5270/5270 present; prepare not re-run). AquaAI ADF remains held out.

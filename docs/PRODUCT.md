@@ -64,15 +64,17 @@ Not the end goal anymore: binary frog-vs-shrimp classification as the product. P
 | 2026-12-08 | **Phase‑2 crop ResNet retrain** on same 11-class manifest (CPU, seed 42, 8 epochs; best ep 8). Test **acc ≈ 0.880 / macro‑F1 ≈ 0.826**. Rebuilt stale `data/detect_crops` via prepare (inventory fallback; 16 unrecoverable prior boxes dropped → 5270/2232). Exported `resnet18_detect_multiclass*` + Lab `detectLabResults.json`. **Scan primary remains YOLO**; crop ONNX is Lab + fallback only. AquaAI ADF still held out. |
 | 2026-12-07 | Care guides = **standalone pages you redirect/click into**, not embedded inside Scan. |
 | 2026-12-07 | Course assignment brief → `docs/class_project_instructions.*`; instructor deck → `docs/project_559_guide.*`. |
-| 2026-12-08 | Dataset/species tracker: `docs/DATASETS_AND_SPECIES.md` (ingested Ikan/AquariumAI/AquaAI + candidate EDISON / Fish ID Testing; trained vs care-guide-only). AquaAI ADF stays held out (confirmed). Raw externals need local fetch for YOLO. |
+| 2026-12-08 | Dataset/species tracker: `docs/DATASETS_AND_SPECIES.md` (ingested Ikan/AquariumAI/AquaAI + candidate EDISON / Fish ID Testing; trained vs care-guide-only). AquaAI ADF stays held out (confirmed). |
 | 2026-12-08 | Phase‑1 confusion PNGs fixed (white text on dark cells); HOG shrimp-correct **26**, CNN **28**. |
-| 2026-12-08 | Parallel retrain plan: **HOG done** (test ≈0.703 / F1 ≈0.555); **CNN done** (test ≈0.880 / F1 ≈0.826, 11-class Lab/fallback ONNX); optional later **YOLO** expand after raw Ikan/AquariumAI/AquaAI fetch. |
+| 2026-12-08 | Parallel retrain plan: **HOG done** (test ≈0.703 / F1 ≈0.555); **CNN done** (test ≈0.880 / F1 ≈0.826, 11-class Lab/fallback ONNX); **YOLO** expand once raw is local. |
+| 2026-12-08 | Raw COCO installed from Downloads ZIPs: Ikan → `data/external/ikan-hias/`, AquariumAI → `aquariumai/`, AquaAI FW selective → `aquaai-fresh-water/` (~1078 images). YOLO retrain unblocked; still exclude AquaAI ADF. |
+| 2026-12-08 | After HOG+CNN chats: report/slides Phase‑2 table updated to full-manifest **HOG 0.703 / 0.555** and **CNN 0.880 / 0.826** (Lab export already shipped in CNN commit). |
 | 2026-12-07 | **Course rubric** can be met with classical + deep **classification** compare (Phase‑1 + Phase‑2 crops) without a detector; **product** still wants detect→care guide. Detector was deferred for rubric, then shipped YOLO evening of 12/7. |
 | 2026-12-07 | Scan UX prefs: expand CNN/HOG/ONNX **once** at first mention (no repeat expansions); **no em dashes** in Scan copy; **Random gallery** button; mobile = Random with Run/Upload/Clear on preview card; desktop = Run group under quick-steps. |
 | 2026-12-07 | Partner Ikan/AquariumAI/AquaAI imports left **retrain to teammate**; Phase‑2 published metrics stayed post-Ikan until parallel CNN/HOG chats (evening). |
 | 2026-12-07 | **Slides:** blackwater-tank PPTX via `scripts/build_presentation_pptx.py` (site gradient/caustics, tea/amber bands, big frog mark on cover). Six timed sections from course outline. |
 | 2026-12-07 | **Report:** IEEE two-column ≤8 pages; abstract ~300 words; required sections + Related Work/Method from `project_559_guide.md`. Rebuild: `build_report_docx.py` / `build_ieee_pdf.py`. Authors still open. |
-| 2026-12-07 | **Submission package:** source, report, presentation, data/results, contributions. Do **not** ship assignment instruction md/txt or `format.zip`. HA parity refs: sibling `CS559_HA1_*` / `HA2_*` / `HA3_*`. |
+| 2026-12-07 | **Submission package:** source, report, presentation, data/results, contributions as `tannins_submission/` + `tannins_submission.zip`. Do **not** ship assignment instruction md/txt or `format.zip`. HA parity refs: sibling `CS559_HA1_*` / `HA2_*` / `HA3_*`. |
 | 2026-12-07 | **Voice / copy (site + slides + report):** no **em dashes**; de-sloppify; no AI-isms / chatbot tone / common AI conventions; prefer **brief, plain, digestible** language anyone can get. Expand a technical term **once** with a short human gloss (CNN/HOG/ONNX), then use the short form. Avoid filler subtext and extra sentences. Site/slides: whole simple sentences. Report: same anti-slop bar (clear academic prose, not AI filler). Originated Scan 12/7 (“simpler, humanlike… prefer plainer… avoid unnecessary subtext”; “de-sloppify”; “NO EM DASHES”; restore acronym+brief explain). |
 
 ### Taxonomy / training classes (canonical)
@@ -108,7 +110,7 @@ Aligned with course guide: classical baseline + deep model, train/val/test, metr
 
 1. ~~A1–A4 + multi-class Scan ONNX~~ done.  
 2. ~~YOLO nano fine-tune + Scan wire-up~~ done (val mAP50≈0.49; rare classes weak).  
-3. ~~**A5**~~ Report + real PPTX + contributions; HA-style package via `scripts/build_submission_package.py` → `Tannins_submission/` + `Tannins_submission.zip` + live mirror at `public/submission/` (site **Submit** tabs, `#/submit`). **Do not ship course `format.zip`** — unzip to `docs/ieee_format/` locally to format the final PDF/DOCX. Fill author names before Canvas upload.  
+3. ~~**A5**~~ Report + real PPTX + contributions; HA-style package via `scripts/build_submission_package.py` → `tannins_submission/` + `tannins_submission.zip` + live mirror at `public/submission/` (site **Submit** tabs, `#/submit`). **Do not ship course `format.zip`** — unzip to `docs/ieee_format/` locally to format the final PDF/DOCX. Fill author names before Canvas upload.  
 
 ### Deferred if time dies (explicit)
 

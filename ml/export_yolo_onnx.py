@@ -23,6 +23,7 @@ TRAIN_RESULTS = REPO_DIR / "ml" / "results" / "yolo_detect_train.json"
 CLASS_ORDER = [
     "african_dwarf_frog",
     "betta",
+    "celestial_pearl_danio",
     "endler_guppy",
     "golden_tetra",
     "guppy",

@@ -3,9 +3,9 @@
 Living tracker for training data sources and which care-guide animals are actually in the model head.
 Update when imports or taxonomy change. Product decisions stay in `docs/PRODUCT.md`.
 
-**Local raw status (this machine, 2026-12-08):** `data/external/ikan-hias/`, `aquariumai/`, and `aquaai-fresh-water/` are **missing** until fetch/ZIP completes. Inventory crops + annotation JSON for those three are in-repo. YOLO needs the raw COCO frames; crop CNN/HOG do not.
+**Local raw status (this machine, 2026-12-08):** `data/external/ikan-hias/`, `aquariumai/`, and `aquaai-fresh-water/` are **present** (installed from Downloads COCO ZIPs via `fetch_* --zip`). Inventory crops + annotation JSON already in-repo. YOLO can expand to those frames; still **exclude AquaAI ADF**.
 
-**Active retrain plan:** Phase‑2 **CNN** + **HOG** on current detect_manifest (parallel chats). **YOLO** expand to Ikan/AquariumAI/AquaAI frames after raw lands — exclude AquaAI ADF. Do not run YOLO on the same laptop CPU while CNN/HOG train.
+**Active retrain plan:** Phase‑2 **CNN** + **HOG** on detect_manifest (parallel chats). **YOLO** expand now that raw is local — exclude AquaAI ADF. Prefer not to pile YOLO on the same CPU while CNN/HOG are still training.
 
 ---
 
@@ -15,9 +15,9 @@ Update when imports or taxonomy change. Product decisions stay in `docs/PRODUCT.
 | --- | --- | --- | --- | --- | --- | --- |
 | Owner boxes | personal + iNat + rf neo | In detect_manifest | ADF, neo, some guppies | `own_*`, `frog_inat*`, `neo_inat*`, `rf_neo_*` | `data/images/` (resized) | Phase‑1 + boxes |
 | Partner fish-detect | Adelina | In detect_manifest | Multi-species fish + boxes | `adelina_*` | `data/partner_raw/` | Annotations committed |
-| **Ikan Hias v2** | [ikan-hias](https://universe.roboflow.com/aquarium-ikan-hias/ikan-hias) | Crops+ann in repo; **raw missing locally** | guppy, neon_tetra, platy | `rf_ikan_*` | `data/external/ikan-hias/` | Exclude generic Ikan / Angelfish |
-| **AquariumAI v2** | [aquariumai](https://universe.roboflow.com/aquariumai/aquariumai) | Crops+ann in repo; **raw missing locally** | ADF, betta, guppy | `rf_aquariumai_*` | `data/external/aquariumai/` | Exclude plants/snails/objects |
-| **AquaAI Fresh Water v1** | [aquaai_fresh_water](https://universe.roboflow.com/aqua-phjzv/aquaai_fresh_water-sapes) | Crops+ann in repo; **raw missing locally** | betta, guppy, endler, neon, platy, zebra, kuhli, CPD, neo (+ ADF inventory only) | `rf_aquaai_*` | `data/external/aquaai-fresh-water/` | **AquaAI ADF held out of detect_manifest** (Xenopus mix). Never map Xenopus→ADF |
+| **Ikan Hias v2** | [ikan-hias](https://universe.roboflow.com/aquarium-ikan-hias/ikan-hias) | Crops+ann + **raw on disk** | guppy, neon_tetra, platy | `rf_ikan_*` | `data/external/ikan-hias/` | Exclude generic Ikan / Angelfish |
+| **AquariumAI v2** | [aquariumai](https://universe.roboflow.com/aquariumai/aquariumai) | Crops+ann + **raw on disk** | ADF, betta, guppy | `rf_aquariumai_*` | `data/external/aquariumai/` | Exclude plants/snails/objects |
+| **AquaAI Fresh Water v1** | [aquaai_fresh_water](https://universe.roboflow.com/aqua-phjzv/aquaai_fresh_water-sapes) | Crops+ann + **raw on disk** (selective) | betta, guppy, endler, neon, platy, zebra, kuhli, CPD, neo (+ ADF inventory only) | `rf_aquaai_*` | `data/external/aquaai-fresh-water/` | **AquaAI ADF held out of detect_manifest** (Xenopus mix). Never map Xenopus→ADF |
 
 Fetch helpers: `ml/fetch_ikan_hias.py`, `ml/fetch_aquariumai.py`, `ml/fetch_aquaai_fresh_water.py` (`ROBOFLOW_API_KEY` or `--zip`).
 

@@ -1,37 +1,60 @@
 {
-  "version": 1,
+  "version": 4,
   "seed": 42,
   "padding": 0.1,
-  "crops": 1300,
-  "frames": 421,
-  "skipped_frames": 0,
-  "skipped_boxes": 0,
+  "crops": 5270,
+  "frames": 2232,
+  "aquariumai_original_groups": 0,
+  "aquaai_fresh_water_original_groups": 963,
+  "skipped_frames": 1,
+  "skipped_boxes": 16,
+  "frozen_frames_reused": 1255,
+  "frozen_split_pool": 1255,
   "by_split": {
-    "test": 213,
-    "train": 905,
-    "val": 182
+    "test": 760,
+    "train": 3752,
+    "val": 758
   },
   "by_label": {
-    "african_dwarf_frog": 196,
-    "betta": 32,
+    "african_dwarf_frog": 271,
+    "betta": 334,
+    "celestial_pearl_danio": 150,
+    "endler_guppy": 11,
+    "golden_tetra": 12,
+    "guppy": 1007,
+    "kuhli_loach": 148,
+    "neocaridina": 1122,
+    "neon_tetra": 1211,
+    "platy": 775,
+    "zebra_danio": 229
+  },
+  "by_taxonomy_id": {
+    "african_dwarf_frog": 271,
+    "betta": 334,
+    "celestial_pearl_danio": 150,
+    "dumbo_guppy": 47,
     "endler_guppy": 11,
     "female_guppy": 84,
     "golden_tetra": 12,
-    "kuhli_loach": 12,
-    "male_guppy": 73,
-    "neocaridina": 809,
-    "neon_tetra": 26,
-    "platy": 30,
-    "zebra_danio": 15
+    "guppy": 850,
+    "kuhli_loach": 148,
+    "male_guppy": 26,
+    "neocaridina": 1122,
+    "neon_tetra": 1211,
+    "platy": 775,
+    "zebra_danio": 229
   },
   "by_source": {
-    "owner": 988,
-    "partner": 312
+    "owner": 985,
+    "partner": 312,
+    "roboflow_ikan_hias": 1991,
+    "roboflow_aquariumai": 585,
+    "roboflow_aquaai_fresh_water": 1397
   },
   "frames_by_split": {
-    "test": 64,
-    "val": 64,
-    "train": 293
+    "test": 336,
+    "train": 1560,
+    "val": 336
   },
-  "note": "Padded GT crops for classical crop\u2192HOG+SVM localization/ID baseline. classifierId merges dumbo\u2192male_guppy; Endlers separate."
+  "note": "Padded GT crops for classical crop\u2192HOG+SVM localization/ID baseline. classifierId merges male/female/dumbo/unsexed \u2192 guppy; Endlers separate. Prior owner/partner/ikan/aquariumai rows+splits preserved; AquaAI Fresh Water appends with original_group_id split units so related variants stay together."
 }

@@ -17,9 +17,8 @@ contributions, metrics/figures, and runnable ML scripts.
 | --- | --- |
 | `index.html` | Entry page with live-site links (HA-style) |
 | `docs/report/` | IEEE **two-column** draft: Word (from course template), PDF, LaTeX, Markdown |
-| `docs/presentation/Tannins_CS559_presentation.pptx` | Tannins-themed 8-slide deck |
+| `docs/presentation/Tannins_CS559_presentation.pptx` | Blackwater-themed 6-slide deck |
 | `docs/statement_of_contributions.md` | Team contributions (fill names/%) |
-| `docs/class_project_instructions.*` | Official assignment text |
 | `ml/results/`, `ml/figures/`, `src/data/labResults.json` | Numbers & plots cited in the report |
 | `ml/*.py` | Reproduce Phase-1 + detection-crop experiments |
 

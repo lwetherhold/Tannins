@@ -95,8 +95,11 @@ def main() -> None:
                             notes.append(f"{cls}: weak val AP50={ap:.3f} (rare or hard)")
                 except Exception as exc:  # noqa: BLE001
                     notes.append(f"per-class AP parse skipped: {exc}")
-        notes.append("neocaridina dominates box count; rare fish stay weak without more labels")
-        notes.append("Ikan full frames were absent at export — train used owner+partner only")
+        notes.append("neocaridina / neon / guppy dominate box count; rare fish stay weaker")
+        notes.append(
+            "Expanded full-frame train: owner+partner+Ikan+AquariumAI+AquaAI FW "
+            "(AquaAI ADF held out); 11 classifierId classes incl. celestial_pearl_danio"
+        )
     else:
         notes.append("best.pt missing after train")
 

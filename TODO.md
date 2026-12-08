@@ -61,12 +61,12 @@ Order matches `docs/PRODUCT.md` (due-today section):
 - [x] Report expanded (~300w abstract, required sections + guide Method/Related Work/4 result types)
 - [x] Drop assignment instruction md/txt from submission package + Submit tab
 - [ ] Optional later: same voice pass on remaining site pages beyond Scan
-- [x] HA-style `Tannins_submission/` + zip builder (`scripts/build_submission_package.py`)
+- [x] HA-style `tannins_submission/` + zip builder (`scripts/build_submission_package.py`)
 - [x] Live **Submit** page (`#/submit`) with untruncated package tabs + `public/submission/` mirror
 - [ ] Spot-check submission package vs HA1–HA3 (`../CS559_HA1_*`, `../CS559_HA2_*`, `../CS559_HA3_*` — see PRODUCT)
 - [x] `docs/ieee_format/` home for course IEEE template (README tracked; files gitignored)
 - [x] IEEE draft in LaTeX + Word/PDF rebuild scripts (`docs/report/tannins_ieee.*`) — two-column via those scripts
-- [ ] Fill author names / %; confirm final PDF is ≤8 pages after Canvas polish
+- [ ] Fill author names / %; Word IEEE draft is **8 pages** (at the max).
 - [ ] Do **not** commit/upload course `format.zip` (template only; same as HAs)
 
 ### Detector → care guide (Scan path)
@@ -79,12 +79,13 @@ Order matches `docs/PRODUCT.md` (due-today section):
 - [ ] Interim (optional): user-drawn crop before classify.
 - [x] Multi-animal tanks in scope: several boxes → several IDs.
 
-### Phase‑2 retrain (parallel chats — in flight)
+### Phase‑2 retrain (parallel chats)
 
-- [ ] **Crop CNN retrain** on full post-AquaAI manifest → new `detect_cnn_train.json` + Lab/fallback ONNX (**11 classes**). Separate agent chat; then `export_detect_site` for joint Lab Phase‑2.
-- [x] **Crop HOG+SVM retrain** on same manifest → `detect_hog_train.json` (test ≈0.703 / F1 ≈0.555; 11 classes). Done 2026-12-08.
-- [ ] Fetch **raw** Ikan + AquariumAI + AquaAI COCO locally (`data/external/…`) for YOLO — needs `ROBOFLOW_API_KEY` or ZIPs (crops already in-repo).
-- [ ] **YOLO retrain** on owner+partner+Ikan+AquariumAI+AquaAI full frames (**exclude AquaAI ADF**). After CNN/HOG + raw fetch. Do not parallelize on same CPU as CNN/HOG.
+- [x] **Crop CNN retrain** on full post-AquaAI manifest → `detect_cnn_train.json` + Lab/fallback ONNX (**11 classes**; test ≈0.880 / F1 ≈0.826). Done 2026-12-08 (`86ab512`); joint `export_detect_site` included.
+- [x] **Crop HOG+SVM retrain** on same manifest → `detect_hog_train.json` (test ≈0.703 / F1 ≈0.555; 11 classes). Done 2026-12-08 (`30cd80b`).
+- [x] Report/slides Phase‑2 numbers refreshed to full-manifest HOG+CNN (this chat).
+- [x] Fetch **raw** Ikan + AquariumAI + AquaAI COCO locally (`data/external/…`) from Downloads ZIPs via `fetch_* --zip` (2026-12-08).
+- [ ] **YOLO retrain** on owner+partner+Ikan+AquariumAI+AquaAI full frames (**exclude AquaAI ADF**). Raw is ready; avoid piling on CPU if CNN/HOG still running.
 
 ### Deferred if time dies
 

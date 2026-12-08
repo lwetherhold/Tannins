@@ -32,6 +32,10 @@ docs/report/*.log
 docs/report/*.out
 docs/report/*.synctex.gz
 docs/report/figures/
+# Office lock / rebuild temps
+**/~$*
+**/*.rebuild.docx
+**/*.rebuild.pptx
 # Partner/owner photo drop zone: keep folder structure, ignore the images themselves.
 data/incoming/**/*.jpg
 data/incoming/**/*.jpeg
@@ -56,3 +60,6 @@ __pycache__/
 .venv/
 ml/.venv/
 
+
+# Leftover YOLO export rename (regenerate via export_yolo_detect)
+ml/yolo_detect_old/

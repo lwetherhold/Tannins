@@ -1,0 +1,232 @@
+% Tannins IEEE two-column report (IEEEtran). Target <=8 pages.
+% python scripts/build_ieee_pdf.py
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{array}
+
+\graphicspath{{../../ml/figures/}{../ml/figures/}{./figures/}}
+
+\begin{document}
+
+\title{Tannins: Multi-Species Aquarium Animal Identification\\ for Ethical Care Guidance}
+
+\author{
+\IEEEauthorblockN{[Author Name 1]}
+\IEEEauthorblockA{CS 559 Visual Perception and Learning\\
+\textit{[Institution]}\\
+Email: [email]}
+\and
+\IEEEauthorblockN{Adelina [Last Name]}
+\IEEEauthorblockA{CS 559 Visual Perception and Learning\\
+\textit{[Institution]}\\
+Email: [email]}
+}
+
+\maketitle
+
+\begin{abstract}
+Pet-store care cards often give incomplete or wrong advice about aquarium animals.
+Keepers then buy the wrong species, mix incompatible fish, or follow husbandry that harms welfare.
+Tannins is a web application that takes a tank photograph, predicts which animals are present, and opens a standalone ethical care guide for each prediction.
+The product goal is multi-species identification with click-through care pages, not a binary frog-versus-shrimp demo.
+Clear photos of one centered animal work best, but real uploads are often cluttered and may contain several animals, so localization matters.
+
+This report follows the CS~559 comparative plan: at least one classical baseline and one deep model under a shared split discipline.
+Phase~1 is whole-image binary classification of African dwarf frog versus Neocaridina shrimp on 302 images (103 frog, 199 shrimp).
+Near-duplicate photos are grouped so the same shot cannot leak across train, validation, and test.
+Classical features use Histogram of Oriented Gradients (HOG) with a linear support vector machine (SVM).
+The deep model is ResNet-18 fine-tuned from ImageNet.
+On the held-out test set, HOG+SVM reaches 68.9\% accuracy (macro-F1 0.60) while ResNet-18 reaches 91.1\% accuracy (macro-F1 0.90).
+We report confidence intervals, confusion matrices, learning curves, HOG hyperparameter sensitivity, and CNN ablations.
+
+Phase~2 uses padded ground-truth crops from the full detect manifest (5{,}270 crops / 2{,}232 frames / 11 classes; AquaAI ADF held out).
+Multi-class HOG+SVM reaches 70.3\% accuracy and macro-F1 0.55 while crop ResNet-18 reaches 88.0\% accuracy and macro-F1 0.83.
+Live Scan also runs a fine-tuned YOLOv8n detector in ONNX so the browser draws boxes and opens care guides.
+Limits include class imbalance, domain shift, and the gap between crop ID scores and full-tank detection difficulty.
+\end{abstract}
+
+\begin{IEEEkeywords}
+aquarium species recognition, HOG+SVM, ResNet-18, YOLO, transfer learning, ethical husbandry, ONNX
+\end{IEEEkeywords}
+
+\section{Introduction}
+Home aquaria depend on correct species identity.
+Mislabels and shop-card care text lead to poor stocking, bad water chemistry targets, and avoidable animal stress.
+Computer vision can help if a keeper can upload a phone photo and reach a trustworthy care page.
+Tannins is built for that path: photograph in, species prediction out, then a full care-guide page as a separate destination (not a panel trapped inside the scanner).
+
+The course asks for a classical versus deep comparison with a clear experimental protocol.
+We treat Phase~1 frog-versus-shrimp recognition as the graded Lab baseline.
+The product path is multi-species detection and identification with care redirects.
+Ideal inputs are single centered individuals.
+Multi-animal and cluttered tanks are expected and must be handled, which motivates box labels, crop classification, and a live detector.
+
+\textbf{Contributions.}
+(1)~A reproducible Phase~1 HOG+SVM versus ResNet-18 comparison with near-duplicate-aware splits, curves, sensitivity, ablation, and failure analysis.
+(2)~A multi-species crop pipeline grounded in hand boxes and partner annotations, with classical and deep crop models.
+(3)~A public web app that runs ONNX models in the browser and opens standalone care guides, including a YOLO detector on Scan.
+
+\section{Related Work}
+Hand-crafted descriptors such as HOG remain a standard classical baseline for recognition when paired with linear or kernel SVMs~\cite{hog,svm}.
+Deep residual networks trained on ImageNet transfer well to small domain datasets when fine-tuned carefully~\cite{resnet,imagenet}.
+For localization, modern one-stage detectors such as YOLO provide real-time boxes; we use a small YOLOv8 model for browser-friendly ONNX export~\cite{yolo,yolov8}.
+ONNX Runtime enables client-side inference without a GPU server~\cite{onnx}.
+Scientific image tooling supports both classical and deep pipelines~\cite{skimage}.
+Our setting differs from generic ImageNet classification: tank photos have reflections, plants, and strong class imbalance across hobby species.
+
+\section{Task Description}
+\textbf{Problem level.} High-level recognition, with detection for live Scan.\\
+\textbf{Learning.} Supervised multi-class; Phase~1 is binary whole-image classification.\\
+\textbf{Input.} An RGB photograph of an aquarium animal or tank scene.\\
+\textbf{Output.} One or more species labels with confidence, plus navigation to a matching care guide.\\
+\textbf{Taxonomy.} Partner fish-detect classes plus Neocaridina; training uses \texttt{classifierId} merges (dumbo guppy$\rightarrow$male guppy); Endlers stay separate; original ids remain on disk.\\
+\textbf{Deployment.} React site on GitHub Pages; ONNX Runtime Web; \texttt{/label} annotation tool.
+
+Phase~1 expected output is a single class label for a whole resized image.
+Phase~2 Lab output is a class label for a padded crop.
+Live Scan output is one or more boxes with class labels and care-guide links.
+
+\section{Major Challenges and Solutions}
+\begin{itemize}
+\item \textbf{Labeling cost and multi-animal frames.} Built a local \texttt{/label} tool with per-box classes, hotkeys, and padded crop export; completed boxes on 302 owner frames and ingested partner annotations.
+\item \textbf{Taxonomy consistency.} Canonical classes live in \texttt{labelClasses.json}; training merges look-alikes via \texttt{classifierId} while preserving original ids.
+\item \textbf{Train/test leakage.} Phase~1 groups near-duplicates (average hash) into one split.
+\item \textbf{Class imbalance.} Use class weights / balanced SVM options; report macro-F1, not accuracy alone.
+\item \textbf{Browser size and latency.} Export int8 ONNX for Pages; live Scan uses YOLOv8n ONNX for boxes.
+\item \textbf{Care UX.} Guides are full-page routes opened from Scan (including new-tab).
+\item \textbf{Contaminated public labels.} AquaAI African dwarf frog frames are held out after spot-checks suggested Xenopus contamination.
+\end{itemize}
+
+\section{Method}
+\subsection{Preprocessing and Features}
+Phase~1 images are resized so the longest side is $384$\,px.
+Deep training uses ImageNet mean/std normalization.
+Classical Phase~1 converts to grayscale before HOG (9 orientations, $8\times8$ cells, $2\times2$ blocks).
+Crop models use $10\%$ padded ground-truth boxes so a little context remains.
+Deep models use flip, color jitter, and related torchvision augmentations.
+HSV/LAB variants remain optional future ablations.
+
+\subsection{Phase 1: Whole-image Frog vs.\ Shrimp}
+HOG features feed a linear SVM; $C$ and class-weight options are selected on validation only.
+ResNet-18 starts from ImageNet weights and is fine-tuned with AdamW, a cosine schedule, augmentation, and class weights.
+Best epoch is chosen by validation macro-F1; the held-out test set is scored once.
+This matches the course comparative strategy: classical HOG+SVM versus a deep CNN under the same split discipline.
+
+\subsection{Phase 2: Multi-species Padded Crops}
+Owner \texttt{boxes.json} and partner annotations yield padded crops.
+Frames are split $70/15/15$ so all crops from one frame share a split.
+Classical baseline: multi-class HOG+SVM with a validation sweep over kernel, $C$, and balanced weights.
+Deep baseline: ResNet-18 fine-tuned on the same crops (8 epochs; best epoch 8) and exported to ONNX for Lab / Scan fallback.
+
+\subsection{Live Scan Detector}
+YOLOv8n is fine-tuned on owner and partner boxes and exported to ONNX.
+The browser letterboxes the image, runs NMS, draws boxes, and opens care guides on click.
+Lab keeps the classical-versus-deep crop compare; Scan owns detect$\rightarrow$guide.
+
+\section{Experiments}
+\subsection{Dataset Description}
+\textbf{Phase 1:} 302 images (103 frog / 199 shrimp), 244 near-duplicate groups, seed 42, target $70/15/15$.
+Sources include personal photos, iNaturalist, and a small Roboflow Neocaridina set.\\
+\textbf{Phase 2:} 5{,}270 padded crops from 2{,}232 frames; train/val/test crops $3752/758/760$; 11 classes spanning frogs, shrimp, and common hobby fish (incl.\ celestial pearl danio).
+Sources include owner, partner, Ikan, AquariumAI, and AquaAI freshwater; AquaAI ADF remains held out.\\
+\textbf{Annotations:} owner frames boxed in \texttt{/label}; partner fish-detect boxes ingested; public showcase publishes labeled overlays only.
+
+\subsection{Evaluation Metrics}
+Classification uses accuracy, macro-F1, per-class precision/recall, and confusion matrices.
+Phase~1 also reports a 95\% accuracy confidence interval.
+Detection mAP for YOLO is tracked separately from crop ID scores.
+
+\subsection{Major Results}
+\begin{table}[!t]
+\centering
+\caption{Held-out test comparison. Phase~1 is binary whole-image; Phase~2 is 11-class padded crops.}
+\label{tab:main}
+\begin{tabular}{lcc}
+\toprule
+Model & Accuracy & Macro-F1 \\
+\midrule
+Phase~1 HOG+SVM & 0.689 & 0.602 \\
+Phase~1 ResNet-18 & 0.911 & 0.900 \\
+Phase~2 crop HOG+SVM & 0.703 & 0.555 \\
+Phase~2 crop ResNet-18 & 0.880 & 0.826 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Phase~1 confirms a large classical versus deep gap.
+Phase~1 ResNet-18 accuracy still has a wide interval on only 45 test images, so we emphasize the comparative gap and macro-F1 rather than a single accuracy claim.
+Phase~2 on the full manifest still favors ResNet-18 (best epoch 8 of 8; test macro-F1 0.826) over HOG+SVM (test macro-F1 0.555).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{cnn_curves.png}
+\caption{Phase-1 CNN training and validation curves (convergence).}
+\label{fig:curves}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{tuning_hog_svm.png}
+\caption{Phase-1 HOG+SVM hyperparameter sensitivity.}
+\label{fig:tune}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{confusion_cnn_test.png}
+\caption{Phase-1 ResNet-18 test confusion (frog vs.\ shrimp).}
+\label{fig:cnn_cm}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{cnn_ablation.png}
+\caption{Phase-1 CNN ablation study.}
+\label{fig:ablation}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{failures_comparison.png}
+\caption{Qualitative success and failure examples.}
+\label{fig:fail}
+\end{figure}
+
+Following the course guide, we report four result types: convergence curves (Fig.~\ref{fig:curves}), hyperparameter sensitivity (Fig.~\ref{fig:tune}), quantitative comparison (Table~\ref{tab:main}), and qualitative visuals (Fig.~\ref{fig:fail}), plus CNN ablation (Fig.~\ref{fig:ablation}).
+Ablations show that ImageNet initialization and fine-tuning matter more than modest augmentation changes on this small set.
+
+\subsection{Analysis}
+Transfer learning helps when minority classes are scarce.
+Class weighting improves fairness metrics relative to accuracy that only chases the majority shrimp class.
+Ground-truth crops simplify localization and can overstate full-tank difficulty.
+Owner and partner domains differ in background and framing.
+Failures concentrate on rare classes, low contrast against plants, and busy whole-frame uploads.
+Hypotheses include domain shift, imbalance, reflections/occlusion, and the mismatch between crop training and wide user uploads (partly addressed by YOLO boxes).
+Training, evaluation, and visualization scripts are separated so the package stays reproducible; the public site reads JSON metrics and ONNX weights.
+
+\section{Conclusion}
+Tannins delivers a clear classical versus deep Phase~1 baseline, a multi-species crop path for Lab, and a live Scan experience that draws boxes and opens ethical care guides.
+Challenges around labeling, leakage, imbalance, and browser deployment were handled with tooling and split discipline.
+Future work includes stronger full-frame detection with more balanced rare-class data (celestial pearl danio; deferred ghost/pinocchio shrimp), multi-seed evaluation, tighter near-duplicate audits, detector retrain once raw externals are local, and care-guide fact-checking.
+
+\section*{Acknowledgment}
+Course project for CS~559. Partner annotations from Adelina's fish-detect dataset.
+Live site: \url{https://lwetherhold.github.io/Tannins/}.
+
+\begin{thebibliography}{00}
+\bibitem{hog} N.~Dalal and B.~Triggs, ``Histograms of oriented gradients for human detection,'' CVPR, 2005.
+\bibitem{resnet} K.~He et al., ``Deep residual learning for image recognition,'' CVPR, 2016.
+\bibitem{imagenet} J.~Deng et al., ``ImageNet: A large-scale hierarchical image database,'' CVPR, 2009.
+\bibitem{svm} C.~Cortes and V.~Vapnik, ``Support-vector networks,'' Machine Learning, 1995.
+\bibitem{onnx} ONNX Runtime, ``ONNX Runtime documentation,'' Microsoft, 2024.
+\bibitem{skimage} S.~van~der~Walt et al., ``scikit-image: image processing in Python,'' PeerJ, 2014.
+\bibitem{yolo} J.~Redmon et al., ``You only look once: Unified, real-time object detection,'' CVPR, 2016.
+\bibitem{yolov8} G.~Jocher et al., ``Ultralytics YOLOv8,'' 2023.
+\end{thebibliography}
+
+\end{document}

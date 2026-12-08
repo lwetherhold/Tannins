@@ -1,0 +1,12 @@
+numpy
+pillow
+scikit-learn
+scikit-image
+matplotlib
+joblib
+torch
+torchvision
+onnx
+onnxruntime
+ultralytics
+onnxsim

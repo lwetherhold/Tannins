@@ -13,7 +13,6 @@ const TABS = [
   { id: "figures", label: "Figures / data" },
   { id: "code", label: "Source code" },
   { id: "contributions", label: "Contributions" },
-  { id: "instructions", label: "Assignment text" },
 ];
 
 const FIGURES = [
@@ -56,7 +55,7 @@ const PACKAGE_ITEMS = [
   { name: "Live site / HTML entry", path: "index.html + live URL", note: "HA-style entry; full untruncated package on Pages" },
   { name: "Source code", path: "code/", note: "ML scripts + GitHub repo for the full React site" },
   { name: "Written report", path: "report/tannins_ieee.docx (+ .pdf / .tex / .md)", note: "IEEE two-column Word + PDF from IEEEtran" },
-  { name: "Presentation", path: "presentation/Tannins_CS559_presentation.pptx", note: "Tannins-themed 8 slides" },
+  { name: "Presentation", path: "presentation/Tannins_CS559_presentation.pptx", note: "Blackwater 6-slide timed talk" },
   {
     name: "Data / results",
     path: "results/ + figures/ + Dataset tab",
@@ -268,7 +267,6 @@ export default function Submit() {
 
   const report = useText(`${BASE}/report/tannins_ieee.md`);
   const contrib = useText(`${BASE}/statement_of_contributions.md`);
-  const instructions = useText(`${BASE}/class_project_instructions.md`);
   const slidesMd = useText(`${BASE}/presentation/slides.md`);
   const code = useText(`${BASE}/code/${codeFile}`);
   const resultJson = useText(`${BASE}/results/${resultFile}`);
@@ -516,16 +514,6 @@ export default function Submit() {
           </section>
         )}
 
-        {tab === "instructions" && (
-          <section className="card submit-panel">
-            <div className="kicker">course assignment text</div>
-            {instructions.err ? (
-              <p className="notice">{instructions.err}</p>
-            ) : (
-              <div className="submit-prose">{renderMarkdown(instructions.text || "Loading…")}</div>
-            )}
-          </section>
-        )}
       </div>
     </main>
   );
