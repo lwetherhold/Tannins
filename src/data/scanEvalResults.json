@@ -1,37 +1,120 @@
 {
   "generatedAt": "2026-12-07",
   "status": "partial",
-  "note": "Scan full-photo scores on scorable external_pilot images only. Crop Lab metrics stay separate.",
-  "protocol": "full-photo cover-crop tile average (5 tiles, frac=0.72) matching cnnInfer.js",
+  "note": "Scan full-photo scores on scorable external_pilot images. v1 original preserved; v2 applies confirmed eval fixes only (no retrain).",
+  "protocol": "full-photo cover-crop tile average (5 tiles, frac=0.72); center tile uses JS Math.round parity; multi-animal pilot images excluded from formal score",
   "model": {
     "file": "public/models/resnet18_detect_multiclass_int8.onnx",
     "meta": "public/models/resnet18_detect_multiclass.json",
     "role": "deployed_browser_onnx",
-    "checkpoint": "detect_cnn"
+    "checkpoint": "detect_cnn",
+    "verification": {
+      "metaClasses": [
+        "african_dwarf_frog",
+        "betta",
+        "endler_guppy",
+        "golden_tetra",
+        "guppy",
+        "kuhli_loach",
+        "neocaridina",
+        "neon_tetra",
+        "platy",
+        "zebra_danio"
+      ],
+      "metaClassCount": 10,
+      "trainClasses": [
+        "african_dwarf_frog",
+        "betta",
+        "endler_guppy",
+        "golden_tetra",
+        "guppy",
+        "kuhli_loach",
+        "neocaridina",
+        "neon_tetra",
+        "platy",
+        "zebra_danio"
+      ],
+      "metaMatchesTrainOrder": true,
+      "onnxInt8": {
+        "path": "public/models/resnet18_detect_multiclass_int8.onnx",
+        "sha256": "4b2bbf47a113cd6035d7cd8e5fa4ad9c617c07dec965527f1d2c279b1c196723",
+        "bytes": 11234184
+      },
+      "legacyBinaryPresent": true,
+      "legacyBinaryUsedByScan": false,
+      "scanMetaUrl": "public/models/resnet18_detect_multiclass.json",
+      "stale11ClassMapping": false,
+      "notes": [
+        "10-class head matches train JSON order; not an 11-class/guppy-split mapping."
+      ],
+      "onnxOutputShape": [
+        "batch",
+        10
+      ],
+      "onnxNClasses": 10,
+      "checkpointClasses": [
+        "african_dwarf_frog",
+        "betta",
+        "endler_guppy",
+        "golden_tetra",
+        "guppy",
+        "kuhli_loach",
+        "neocaridina",
+        "neon_tetra",
+        "platy",
+        "zebra_danio"
+      ],
+      "checkpointMatchesMeta": true
+    }
   },
   "sets": {
     "external_pilot": {
       "status": "evaluated",
-      "nImages": 24,
-      "accuracy": 0.2083,
-      "macroF1": 0.0917,
+      "version": 2,
+      "nImages": 20,
+      "accuracy": 0.25,
+      "macroF1": 0.1097,
+      "macroF1Labels": [
+        "african_dwarf_frog",
+        "betta",
+        "endler_guppy",
+        "golden_tetra",
+        "guppy",
+        "kuhli_loach",
+        "neocaridina",
+        "neon_tetra",
+        "platy",
+        "zebra_danio"
+      ],
+      "macroF1Note": "macroF1_over_full_head averages F1 across all 10 head classes (zero_division=0). Classes with support>0 and F1=0 are evaluated failures, not uncovered. Uncovered = support 0 in this scored set.",
+      "classesWithSupportZeroF1": [
+        "betta",
+        "endler_guppy",
+        "golden_tetra",
+        "kuhli_loach",
+        "neon_tetra",
+        "platy"
+      ],
+      "uncoveredClasses": [
+        "zebra_danio"
+      ],
       "supportByClass": {
         "african_dwarf_frog": 2,
         "betta": 1,
-        "endler_guppy": 4,
+        "endler_guppy": 3,
         "golden_tetra": 1,
-        "guppy": 4,
+        "guppy": 3,
         "kuhli_loach": 2,
-        "neocaridina": 4,
+        "neocaridina": 3,
         "neon_tetra": 2,
         "platy": 3,
-        "zebra_danio": 1
+        "zebra_danio": 0
       },
       "perClass": {
         "african_dwarf_frog": {
-          "precision": 0.143,
+          "precision": 0.2,
           "recall": 1.0,
-          "f1": 0.25,
+          "f1": 0.333,
           "support": 2
         },
         "betta": {
@@ -44,7 +127,7 @@
           "precision": 0.0,
           "recall": 0.0,
           "f1": 0.0,
-          "support": 4
+          "support": 3
         },
         "golden_tetra": {
           "precision": 0.0,
@@ -54,9 +137,9 @@
         },
         "guppy": {
           "precision": 0.5,
-          "recall": 0.25,
-          "f1": 0.333,
-          "support": 4
+          "recall": 0.333,
+          "f1": 0.4,
+          "support": 3
         },
         "kuhli_loach": {
           "precision": 0.0,
@@ -66,9 +149,9 @@
         },
         "neocaridina": {
           "precision": 0.25,
-          "recall": 0.5,
-          "f1": 0.333,
-          "support": 4
+          "recall": 0.667,
+          "f1": 0.364,
+          "support": 3
         },
         "neon_tetra": {
           "precision": 0.0,
@@ -86,21 +169,196 @@
           "precision": 0.0,
           "recall": 0.0,
           "f1": 0.0,
-          "support": 1
+          "support": 0
         }
+      },
+      "confusion": {
+        "labels": [
+          "african_dwarf_frog",
+          "betta",
+          "endler_guppy",
+          "golden_tetra",
+          "guppy",
+          "kuhli_loach",
+          "neocaridina",
+          "neon_tetra",
+          "platy",
+          "zebra_danio"
+        ],
+        "matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "predCounts": {
+        "african_dwarf_frog": 10,
+        "neocaridina": 8,
+        "guppy": 2
+      },
+      "preservesOriginalV1": {
+        "artifact": "ml/results/scan_gallery_eval_v1_original.json",
+        "protocol": "full-photo cover-crop tile average (5 tiles, frac=0.72) matching cnnInfer.js",
+        "nImages": 24,
+        "accuracy": 0.2083,
+        "macroF1": 0.0917
+      },
+      "metricDeltaVsV1": {
+        "nImages": {
+          "v1": 24,
+          "v2": 20
+        },
+        "accuracy": {
+          "v1": 0.2083,
+          "v2": 0.25
+        },
+        "macroF1": {
+          "v1": 0.0917,
+          "v2": 0.1097
+        },
+        "cause": "JS tile-center parity + exclude confirmed multi-animal photos from formal pilot score"
       }
     },
     "held_out": {
       "status": "unevaluated",
-      "note": "Personal candidates lack verified labels \u2014 not scored."
+      "note": "Personal candidates lack verified labels."
     },
     "challenge": {
       "status": "exploratory_only",
-      "note": "Not scored with single-label accuracy."
+      "note": "Includes confirmed multi-animal pilot moves."
     },
     "demo_reference": {
-      "status": "not_formal_test",
-      "note": "Care-guide stills are demonstration/reference only."
+      "status": "not_formal_test"
+    }
+  },
+  "diagnostics": {
+    "artifact": "ml/results/scan_pilot_diagnosis.json",
+    "pytorchVsOnnx": {
+      "status": "evaluated",
+      "nDisagreements": 6
+    },
+    "cropVsFullPhoto": {
+      "status": "evaluated",
+      "fullPhotoAccuracy": 0.475,
+      "gtCropAccuracy": 0.825,
+      "agreement": 0.55
     }
   },
   "externalPilot": {
@@ -117,7 +375,7 @@
       },
       "endler_guppy": {
         "target": "3-5",
-        "downloaded": 4,
+        "downloaded": 3,
         "status": "ok"
       },
       "golden_tetra": {
@@ -127,7 +385,7 @@
       },
       "guppy": {
         "target": "3-5",
-        "downloaded": 4,
+        "downloaded": 3,
         "status": "ok"
       },
       "kuhli_loach": {
@@ -137,7 +395,7 @@
       },
       "neocaridina": {
         "target": "3-5",
-        "downloaded": 4,
+        "downloaded": 3,
         "status": "ok"
       },
       "neon_tetra": {
@@ -152,8 +410,8 @@
       },
       "zebra_danio": {
         "target": "3-5",
-        "downloaded": 1,
-        "status": "partial"
+        "downloaded": 0,
+        "status": "unfilled"
       }
     }
   },

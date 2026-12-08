@@ -32,16 +32,20 @@ STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 
 
 def cover_tiles(img: Image.Image) -> list[Image.Image]:
+    """Match src/lib/cnnInfer.js tileRects (including Math.round center)."""
     w, h = img.size
-    side = int(round(min(w, h) * TILE_FRAC))
-    side = max(1, min(side, w, h))
-    # center + 4 corners
+    short = min(w, h)
+    side = max(1, int(round(short * TILE_FRAC)))
+    max_x = max(0, w - side)
+    max_y = max(0, h - side)
+    cx = int(round(max_x / 2))
+    cy = int(round(max_y / 2))
     coords = [
-        ((w - side) // 2, (h - side) // 2),
+        (cx, cy),
         (0, 0),
-        (w - side, 0),
-        (0, h - side),
-        (w - side, h - side),
+        (max_x, 0),
+        (0, max_y),
+        (max_x, max_y),
     ]
     return [img.crop((x, y, x + side, y + side)) for x, y in coords]
 

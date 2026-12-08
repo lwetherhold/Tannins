@@ -50,7 +50,7 @@
     },
     "endler_guppy": {
       "target": "3-5",
-      "downloaded": 4,
+      "downloaded": 3,
       "status": "ok"
     },
     "golden_tetra": {
@@ -60,7 +60,7 @@
     },
     "guppy": {
       "target": "3-5",
-      "downloaded": 4,
+      "downloaded": 3,
       "status": "ok"
     },
     "kuhli_loach": {
@@ -70,7 +70,7 @@
     },
     "neocaridina": {
       "target": "3-5",
-      "downloaded": 4,
+      "downloaded": 3,
       "status": "ok"
     },
     "neon_tetra": {
@@ -85,8 +85,8 @@
     },
     "zebra_danio": {
       "target": "3-5",
-      "downloaded": 1,
-      "status": "partial"
+      "downloaded": 0,
+      "status": "unfilled"
     }
   },
   "images": [
@@ -3340,12 +3340,12 @@
     },
     {
       "id": "external_pilot/endler_guppy/endler_guppy__04.jpg",
-      "group": "external_pilot",
-      "subgroup": "endler_guppy",
+      "group": "challenge",
+      "subgroup": "multiple_animals",
       "caption": "Endler guppy",
       "displayName": "Endler guppy",
       "source_name": "File:Poecilia wingei Cologne Zoo 1.jpg",
-      "set": "external_pilot",
+      "set": "challenge",
       "overlapStatus": "verified_held_out",
       "supported": true,
       "expectedClassifierId": "endler_guppy",
@@ -3355,11 +3355,13 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poecilia_wingei_Cologne_Zoo_1.jpg",
       "photographer": "TomCatX",
       "frameGroupId": "ext-endler_guppy",
-      "multiAnimal": false,
-      "ambiguous": false,
-      "difficulty": [],
-      "scorable": true,
-      "note": "Small licensed external pilot photo (single-animal assumption)."
+      "multiAnimal": true,
+      "ambiguous": true,
+      "difficulty": [
+        "multiple_animals"
+      ],
+      "scorable": false,
+      "note": "Confirmed multi-animal / busy-frame pilot photo after visual review; moved to challenge \u2014 excluded from formal single-label pilot metrics."
     },
     {
       "id": "external_pilot/golden_tetra/golden_tetra__01.jpg",
@@ -3455,12 +3457,12 @@
     },
     {
       "id": "external_pilot/guppy/guppy__04.jpg",
-      "group": "external_pilot",
-      "subgroup": "guppy",
+      "group": "challenge",
+      "subgroup": "multiple_animals",
       "caption": "Guppy",
       "displayName": "Guppy",
       "source_name": "File:Golden guppies in tank.jpg",
-      "set": "external_pilot",
+      "set": "challenge",
       "overlapStatus": "verified_held_out",
       "supported": true,
       "expectedClassifierId": "guppy",
@@ -3470,11 +3472,13 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_guppies_in_tank.jpg",
       "photographer": "Chris.sherlock",
       "frameGroupId": "ext-guppy",
-      "multiAnimal": false,
-      "ambiguous": false,
-      "difficulty": [],
-      "scorable": true,
-      "note": "Small licensed external pilot photo (single-animal assumption)."
+      "multiAnimal": true,
+      "ambiguous": true,
+      "difficulty": [
+        "multiple_animals"
+      ],
+      "scorable": false,
+      "note": "Confirmed multi-animal / busy-frame pilot photo after visual review; moved to challenge \u2014 excluded from formal single-label pilot metrics."
     },
     {
       "id": "external_pilot/kuhli_loach/kuhli_loach__02.jpg",
@@ -3593,12 +3597,12 @@
     },
     {
       "id": "external_pilot/neocaridina/neocaridina__04.jpg",
-      "group": "external_pilot",
-      "subgroup": "neocaridina",
+      "group": "challenge",
+      "subgroup": "multiple_animals",
       "caption": "Neocaridina shrimp",
       "displayName": "Neocaridina shrimp",
       "source_name": "File:Live planted aquarium with neocaridina shrimp.jpg",
-      "set": "external_pilot",
+      "set": "challenge",
       "overlapStatus": "verified_held_out",
       "supported": true,
       "expectedClassifierId": "neocaridina",
@@ -3608,11 +3612,13 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Live_planted_aquarium_with_neocaridina_shrimp.jpg",
       "photographer": "Snehayan",
       "frameGroupId": "ext-neocaridina",
-      "multiAnimal": false,
-      "ambiguous": false,
-      "difficulty": [],
-      "scorable": true,
-      "note": "Small licensed external pilot photo (single-animal assumption)."
+      "multiAnimal": true,
+      "ambiguous": true,
+      "difficulty": [
+        "multiple_animals"
+      ],
+      "scorable": false,
+      "note": "Confirmed multi-animal / busy-frame pilot photo after visual review; moved to challenge \u2014 excluded from formal single-label pilot metrics."
     },
     {
       "id": "external_pilot/neon_tetra/neon_tetra__01.jpg",
@@ -3731,12 +3737,12 @@
     },
     {
       "id": "external_pilot/zebra_danio/zebra_danio__02.jpg",
-      "group": "external_pilot",
-      "subgroup": "zebra_danio",
+      "group": "challenge",
+      "subgroup": "multiple_animals",
       "caption": "Zebra danio",
       "displayName": "Zebra danio",
       "source_name": "File:Danio rerio aquarium for science.jpg",
-      "set": "external_pilot",
+      "set": "challenge",
       "overlapStatus": "verified_held_out",
       "supported": true,
       "expectedClassifierId": "zebra_danio",
@@ -3746,11 +3752,13 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Danio_rerio_aquarium_for_science.jpg",
       "photographer": "Pleple2000",
       "frameGroupId": "ext-zebra_danio",
-      "multiAnimal": false,
-      "ambiguous": false,
-      "difficulty": [],
-      "scorable": true,
-      "note": "Small licensed external pilot photo (single-animal assumption)."
+      "multiAnimal": true,
+      "ambiguous": true,
+      "difficulty": [
+        "multiple_animals"
+      ],
+      "scorable": false,
+      "note": "Confirmed multi-animal / busy-frame pilot photo after visual review; moved to challenge \u2014 excluded from formal single-label pilot metrics."
     },
     {
       "id": "challenge/busy_planted_tank.jpg",

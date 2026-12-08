@@ -126,3 +126,10 @@
 - Added small Commons external pilot + challenge downloads (`scripts/finalize_eval_gallery.py`); visual cleanup of bad search hits; partial class coverage left explicit.
 - Evaluated deployed ONNX tile protocol on scorable pilot only (`ml/evaluate_scan_gallery.py` → ~0.208 acc / 0.092 macro-F1 on n=24). No retrain / no weight replace.
 - Disclosure: AI assistant; user reviews PR (no merge/deploy).
+
+## 2026-12-07 (Pilot accuracy diagnosis on PR #5)
+- Verified Scan ONNX/meta/`detect_cnn.pt` share the same 10-class order as `detect_cnn_train.json` (output shape `[batch,10]`; legacy binary unused).
+- Preserved original pilot metrics as `ml/results/scan_gallery_eval_v1_original.json`.
+- Confirmed bugs fixed (no retrain): JS `Math.round` tile-center parity in Python eval; moved 4 multi-animal pilot photos to challenge. Revised v2: n=20, acc≈0.25, macro-F1≈0.110.
+- PT vs ONNX on same tiles: 6 argmax disagreements (low-confidence frog↔shrimp swaps). Crop-vs-full diagnostic on 40 detect test frames: full≈0.475 vs GT-crop≈0.825.
+- Disclosure: AI assistant on `feat/scan-lab-evaluation-updates`; no merge/deploy.

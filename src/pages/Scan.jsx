@@ -420,10 +420,19 @@ export default function Scan() {
           <h3 style={{ margin: "0.2rem 0 0.55rem" }}>Small external pilot + honest gaps</h3>
           <p className="tiny muted">
             Formal single-label Scan scoring only uses scorable single-animal images with verified labels and clean
-            overlap status. Crop Lab metrics are separate.{" "}
-            {scanEval?.status === "partial"
-              ? "Some Scan-set scores are still marked unevaluated in scanEvalResults.json."
-              : null}
+            overlap status. Crop Lab metrics are separate. Pilot images stay out of training.
+            {scanEval?.sets?.external_pilot?.status === "evaluated" && (
+              <>
+                {" "}
+                Current pilot score (v{scanEval.sets.external_pilot.version || 2}): n=
+                {scanEval.sets.external_pilot.nImages}, acc={scanEval.sets.external_pilot.accuracy}, macro-F1=
+                {scanEval.sets.external_pilot.macroF1}
+                {scanEval.sets.external_pilot.preservesOriginalV1
+                  ? ` (v1 preserved: n=${scanEval.sets.external_pilot.preservesOriginalV1.nImages}, acc=${scanEval.sets.external_pilot.preservesOriginalV1.accuracy})`
+                  : ""}
+                .
+              </>
+            )}
           </p>
           <table className="table">
             <thead>

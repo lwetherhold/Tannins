@@ -448,11 +448,41 @@ export default function DetectLab() {
             . Site summary: <code>src/data/scanEvalResults.json</code>.
           </p>
           {scanEval?.sets?.external_pilot?.status === "evaluated" && (
-            <p>
-              External pilot (full-photo tiles): n={scanEval.sets.external_pilot.nImages}, accuracy{" "}
-              {scanEval.sets.external_pilot.accuracy}, macro-F1 {scanEval.sets.external_pilot.macroF1}. Held-out
-              personal / challenge / demo sets remain unevaluated or exploratory-only.
-            </p>
+            <>
+              <p>
+                External pilot v{scanEval.sets.external_pilot.version || "?"} (full-photo tiles): n=
+                {scanEval.sets.external_pilot.nImages}, accuracy {scanEval.sets.external_pilot.accuracy}, macro-F1{" "}
+                {scanEval.sets.external_pilot.macroF1} averaged over the full 10-class head.
+              </p>
+              {scanEval.sets.external_pilot.preservesOriginalV1 && (
+                <p className="tiny muted">
+                  Original v1 preserved: n={scanEval.sets.external_pilot.preservesOriginalV1.nImages}, acc=
+                  {scanEval.sets.external_pilot.preservesOriginalV1.accuracy}, macro-F1=
+                  {scanEval.sets.external_pilot.preservesOriginalV1.macroF1} (
+                  {scanEval.sets.external_pilot.preservesOriginalV1.artifact}).
+                </p>
+              )}
+              {scanEval.sets.external_pilot.classesWithSupportZeroF1?.length > 0 && (
+                <p className="tiny muted">
+                  Evaluated classes with support but F1=0:{" "}
+                  {scanEval.sets.external_pilot.classesWithSupportZeroF1.join(", ")}. Uncovered (support 0):{" "}
+                  {(scanEval.sets.external_pilot.uncoveredClasses || []).join(", ") || "none"}.
+                </p>
+              )}
+              {scanEval.diagnostics?.cropVsFullPhoto?.status === "evaluated" && (
+                <p className="tiny muted">
+                  Separate diagnostic (detect test frames, not pilot): full-photo tiles acc=
+                  {scanEval.diagnostics.cropVsFullPhoto.fullPhotoAccuracy} vs GT-crop acc=
+                  {scanEval.diagnostics.cropVsFullPhoto.gtCropAccuracy}; agreement=
+                  {scanEval.diagnostics.cropVsFullPhoto.agreement}. PT↔ONNX disagreements on pilot:{" "}
+                  {scanEval.diagnostics.pytorchVsOnnx?.nDisagreements ?? "—"}.
+                </p>
+              )}
+              <p className="tiny muted">
+                Held-out personal / challenge / demo sets remain unevaluated or exploratory-only. Details:{" "}
+                <code>{scanEval.diagnostics?.artifact || "ml/results/scan_pilot_diagnosis.json"}</code>.
+              </p>
+            </>
           )}
         </section>
       )}

@@ -663,11 +663,14 @@
       "note": "Small PT vs ONNX crop parity check only; not a full Scan-gallery score."
     },
     "scanGalleryEval": {
-      "status": "partial",
+      "status": "evaluated_v2",
       "artifact": "ml/results/scan_gallery_eval.json",
-      "externalPilotAccuracy": 0.2083,
-      "externalPilotMacroF1": 0.0917,
-      "nImages": 24
+      "originalV1": "ml/results/scan_gallery_eval_v1_original.json",
+      "diagnosis": "ml/results/scan_pilot_diagnosis.json",
+      "externalPilotAccuracy": 0.25,
+      "externalPilotMacroF1": 0.1097,
+      "nImages": 20,
+      "ptOnnxDisagreements": 6
     }
   },
   "limitations": {
