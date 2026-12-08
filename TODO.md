@@ -17,7 +17,7 @@ Course deliverables: [`docs/class_project_instructions.md`](docs/class_project_i
 - [x] Export the trained ResNet-18 checkpoint to ONNX (`ml/export_onnx.py` → `public/models/resnet18_adf_neo_int8.onnx` ~11 MB).
 - [x] Load ONNX in the browser (`onnxruntime-web`) on the Scan page for uploads.
 - [x] Upload → live frog/shrimp class + confidence on Scan (CNN tab). Sample tanks / HOG / YOLO stay staged.
-- [ ] Replace 2-class Scan path with **multi-species detection** (or detect → care-guide redirect). See `docs/PRODUCT.md`.
+- [x] Replace 2-class Scan path with **multi-species detection** (YOLO boxes → care-guide redirect). See `docs/PRODUCT.md`.
 - [ ] Decide whether HOG + SVM also runs in-browser or stays Lab-only / precomputed.
 
 ## Bounding boxes and labeling
@@ -60,19 +60,19 @@ Order matches `docs/PRODUCT.md` (due-today section):
 - [ ] Fill author names / %; paste report into official IEEE template → final PDF/DOCX for Canvas
 - [ ] Do **not** commit/upload course `format.zip` (template only; same as HAs)
 
-### Detector → classifier pipeline (next real Scan upgrade)
+### Detector → care guide (Scan path)
 
-Today Scan only **classifies** square tiles of the whole photo. It does **not** find animals, so it cannot draw a true prediction box. A fake whole-frame box was removed on purpose.
-
-- [ ] **Detector first:** find 0..N animal boxes in the photo (YOLO / similar; train on owner + partner boxes).
-- [ ] **Classifier second:** run the existing crop CNN (or retrain) on each box → species + care guide.
-- [ ] **Show real boxes** on Scan for each detection (only after the detector exists).
-- [ ] Interim (optional): user-drawn crop before classify, so people can frame one animal without a detector.
-- [ ] Keep multi-animal tanks in scope: several boxes → several IDs, not one whole-tank guess.
+- [x] **Detector first:** fine-tuned YOLOv8n on owner + partner boxes (`ml/export_yolo_detect.py`, `ml/train_yolo_detect.py`).
+- [x] **Show real boxes** on Scan + multi-det list; click opens care guide (`src/lib/yoloInfer.js`).
+- [x] YOLO class head IDs species directly (no second-stage crop CNN required on Scan).
+- [x] Crop CNN kept for Lab + Scan fallback if YOLO fails to load.
+- [ ] Optional: detector → crop-CNN refine on each box (quality upgrade).
+- [ ] Interim (optional): user-drawn crop before classify.
+- [x] Multi-animal tanks in scope: several boxes → several IDs.
 
 ### Deferred if time dies
 
-- [ ] Full YOLO polish / full-frame detector (same goal as pipeline above)
+- [ ] Full YOLO polish (longer train, Ikan frames, tuning)
 - [ ] More fish data (incl. celestial pearl danio photos for training)
 - [ ] Ghost shrimp + pinocchio shrimp (wishlist)
 - [ ] Care-guide fact-check
@@ -80,11 +80,11 @@ Today Scan only **classifies** square tiles of the whole photo. It does **not** 
 
 ### Cut from due-today (track for later — see PRODUCT.md)
 
-- [ ] Sliding-window / full-frame mAP detector
+- [ ] Heavier / longer YOLO or other detectors; richer mAP studies
 - [ ] Multi-seed / k-fold detection
 - [ ] HSV/LAB variants; crop-vs-full classification chapter
 - [ ] Partner seeded re-review; microfauna; separate guide domain
-- [ ] Browser HOG / real detector ONNX replacing staged toggles
+- [ ] Browser HOG
 
 Phase-1 frog/shrimp remains Lab history. Product path is **multi-species detect → care guide**.
 
@@ -92,7 +92,7 @@ Phase-1 frog/shrimp remains Lab history. Product path is **multi-species detect 
 
 - [x] Set up species-level drop folders + Adelina taxonomy (`src/data/labelClasses.json`).
 - [x] Ingest Adelina fish-detect crops (312) + annotations into Tannins (`ml/ingest_partner.py`).
-- [ ] Train multi-species **detector** (Endlers separate; common guppies → shared `classifierId` `guppy`; then re-export Scan ONNX).
+- [x] Train multi-species **detector** (Endlers separate; common guppies → shared `classifierId` `guppy`; YOLO ONNX on Scan).
 - [x] Import **Ikan Hias v2** (guppy / neon tetra / platy) via `ml/fetch_ikan_hias.py` + `ml/ingest_ikan_hias.py` (raw gitignored; annotations committed).
 - [x] Import **AquariumAI v2** (ADF / betta / guppy) via `ml/fetch_aquariumai.py` + `ml/ingest_aquariumai.py` (raw gitignored; annotations + `rf_aquariumai_*` committed). **Retrain + ONNX = teammate.**
 - [x] Import **AquaAI Fresh Water v1** (selective COCO) via `ml/fetch_aquaai_fresh_water.py` + ingest/audit (raw gitignored; `rf_aquaai_*` + annotations). ADF class **held out** of detect manifest (Xenopus contamination risk). **Retrain + ONNX = teammate.**
@@ -100,15 +100,16 @@ Phase-1 frog/shrimp remains Lab history. Product path is **multi-species detect 
 - [ ] Find **public fish datasets** with checked licenses for remaining site species as needed.
 - [ ] Verify **AquaAI Fresh Water** Roboflow license before redistributing raw images.
 - [ ] Verify **Ikan Hias** Roboflow license before redistributing raw images.
-- [ ] Wire Scan to real detections + care-guide redirects (detector → classifier).
+- [x] Wire Scan to real detections + care-guide redirects (YOLO boxes).
 - [ ] Optional: morph / species labels within shrimp or frogs (not needed while all frogs are ADF and all shrimp are neo).
 
 ## Models and evaluation
 
-- [ ] Detection metrics: mAP, IoU; qualitative success/failure.
+- [x] Detection metrics: val mAP50 / mAP50-95 logged in `ml/results/yolo_detect_train.json` (nano baseline; rare classes weak).
+- [ ] Broader detection metrics / qualitative failure gallery.
 - [ ] Repeat key runs with **several seeds** or k-fold if time.
 - [ ] HSV / LAB color-feature variant (mentioned in the check-in, not implemented) — optional.
-- [ ] Use boxes in the main pipeline (detection), not only image-level labels.
+- [x] Use boxes in the main pipeline (YOLO detection on Scan), not only image-level labels.
 - [ ] Optional crop-vs-full classification ablation for the report.
 
 ## Site and product

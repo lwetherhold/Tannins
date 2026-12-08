@@ -5,18 +5,15 @@ https://lwetherhold.github.io/Tannins/#/
 A CS 559 project: identify aquarium animals from a photo, then open an ethical care guide. The site is a React
 app, and the models are trained by the Python scripts in `ml/`.
 
-Phase 1 compares a classical baseline (HOG + SVM) with a fine-tuned ResNet-18 on African dwarf frog vs
-Neocaridina shrimp photos. The Lab page shows the real results. The Scan page still uses staged sample
-detections on licensed sample photos, and the care-guide text is draft copy. Care-guide, Home, Scan,
-and Microfauna photographs are credited in `public/guides/CREDITS.md`.
 A CS 559 project: **detect which aquarium species are in a photo, then open a standalone ethical care guide.**
 The site is a React app; models are trained by the Python scripts in `ml/`.
 
 Product decisions and clarifications: [`docs/PRODUCT.md`](docs/PRODUCT.md). Checklist: [`TODO.md`](TODO.md).
 
 **Phase 1 (done, Lab history):** classical HOG + SVM vs fine-tuned ResNet-18 on African dwarf frog vs
-Neocaridina (image classification). **Live Scan** uses the multi-class crop ResNet ONNX (species ID →
-standalone care guide), not frog-vs-shrimp-only. Care-guide text is draft.
+Neocaridina (image classification). **Live Scan** runs a fine-tuned YOLOv8n detector (boxes + species →
+standalone care guide). Crop ResNet vs HOG stays on Lab. Care-guide text is draft. Care-guide, Home, Scan,
+and Microfauna photographs are credited in `public/guides/CREDITS.md`.
 
 ## Website
 
@@ -26,9 +23,9 @@ npm run dev
 ```
 
 Opens at [http://localhost:5173](http://localhost:5173). Results on the Lab page are precomputed
-(`src/data/labResults.json`). The Scan page can also run a live ResNet-18 ONNX model in the browser when
-you upload a photo (frog vs shrimp; ~11 MB int8 under `public/models/`). Client routes use a hash
-(`#/scan`, `#/lab`) so they work on GitHub Pages.
+(`src/data/labResults.json`). Scan runs a live YOLOv8n ONNX detector in the browser (`public/models/yolov8n_detect*`);
+the crop ResNet remains available as fallback / Lab history. Client routes use a hash (`#/scan`, `#/lab`) so they
+work on GitHub Pages.
 
 The **Label** page is always in the nav. Locally (`npm run dev`) it is the editable box tool and saves to
 `ml/labels/boxes.json` (gitignored; save API is localhost-only). On the live site `/label` is an **interactive

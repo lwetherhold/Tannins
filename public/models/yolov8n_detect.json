@@ -1,0 +1,73 @@
+{
+  "file": "yolov8n_detect_int8.onnx",
+  "fp32File": "yolov8n_detect.onnx",
+  "int8File": "yolov8n_detect_int8.onnx",
+  "checkpoint": "yolo_detect",
+  "architecture": "yolov8n",
+  "task": "detect",
+  "classes": [
+    "african_dwarf_frog",
+    "betta",
+    "endler_guppy",
+    "golden_tetra",
+    "guppy",
+    "kuhli_loach",
+    "neocaridina",
+    "neon_tetra",
+    "platy",
+    "zebra_danio"
+  ],
+  "labels": {
+    "african_dwarf_frog": "African dwarf frog",
+    "betta": "Betta",
+    "endler_guppy": "Endler guppy",
+    "golden_tetra": "Golden tetra",
+    "guppy": "Guppy",
+    "kuhli_loach": "Kuhli loach",
+    "neocaridina": "Neocaridina shrimp",
+    "neon_tetra": "Neon tetra",
+    "platy": "Platy",
+    "zebra_danio": "Zebra danio"
+  },
+  "slugs": {
+    "african_dwarf_frog": "african-dwarf-frog",
+    "betta": "betta",
+    "endler_guppy": "endler-guppy",
+    "golden_tetra": "golden-tetra",
+    "guppy": "guppy",
+    "kuhli_loach": "kuhli-loach",
+    "neocaridina": "neocaridina",
+    "neon_tetra": "neon-tetra",
+    "platy": "platy",
+    "zebra_danio": "danio"
+  },
+  "imgSize": 416,
+  "inputName": "images",
+  "outputName": "output0",
+  "boxFormat": "yolov8",
+  "boxLayout": "channels_first_cxcywh_abs_then_class_scores",
+  "note": "Fine-tuned YOLOv8n multi-class detector for Scan. Output tensor is [1, 4+nc, N] (cx,cy,w,h in input pixels + class scores). Browser applies confidence threshold + NMS. Crop ResNet remains Lab path.",
+  "confThreshold": 0.25,
+  "iouThreshold": 0.45,
+  "maxDetections": 30,
+  "valMetrics": {
+    "map50": 0.4908381294269096,
+    "map50_95": 0.30456855505899383,
+    "precision": 0.6716176528537521,
+    "recall": 0.39382926473303337,
+    "per_class_ap50": {
+      "african_dwarf_frog": 0.5780772791243942,
+      "betta": 0.36880952380952375,
+      "endler_guppy": 0.995,
+      "golden_tetra": 0.33166666666666667,
+      "guppy": 0.3447240491854697,
+      "kuhli_loach": 0.0,
+      "neocaridina": 0.49820983608910213,
+      "neon_tetra": 0.585,
+      "platy": 0.7093939393939396,
+      "zebra_danio": 0.4975
+    }
+  },
+  "taxonomyFile": "src/data/labelClasses.json",
+  "weightsSource": "C:/Users/marga/OneDrive/Documents/GitHub/Tannins/ml/models/yolo_detect/best.pt"
+}

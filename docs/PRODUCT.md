@@ -45,7 +45,7 @@ Not the end goal anymore: binary frog-vs-shrimp classification as the product. P
 | 2026-12-07 | All **302** owner frames labeled in `ml/labels/boxes.json` (local + backup + published showcase snapshot). |
 | 2026-12-07 | Product is **multi-species detection → care guide**, not frog-vs-shrimp as the product. Phase‑1 binary models stay Lab history. |
 | 2026-12-07 | Live Scan ONNX switched to **multi-class** detect crop model. Celestial pearl danio added to taxonomy/guides; ghost + pinocchio shrimp deferred. Post-Ikan head uses **10** `classifierId`s (shared `guppy`). |
-| 2026-12-07 | Scan UI: **upload-only** (no staged sample tanks; no HOG/YOLO toggles). Classical vs deep stays on Lab; YOLO remains deferred — course asks for classical + deep compare, not specifically YOLO on Scan. |
+| 2026-12-07 | Scan UI: **upload-only** (no staged sample tanks; no HOG/YOLO toggles). Classical vs deep stays on Lab. (YOLO detector later shipped 2026-12-08.) |
 | 2026-12-07 | Scan **held-out gallery** (`public/scan-gallery/`: `mine/` + `partner/`) for photos never used in training; empty until filled. |
 | 2026-12-07 | Test gallery categories: **Personal** (Critters / Random) and **Public**. Personal = held-out tank dump; Random = non-target; Public = Commons care-guide stills. |
 | 2026-12-07 | **Scan/Lab evaluation PR:** Lab shows Phase‑1 history + Phase‑2 multiclass crop results from verified `detect_*` JSON (not chat-copied). Gallery manifest v3 adds sets (`held_out` / `external_pilot` / `challenge` / `demo_reference`), readable names, expected labels, licenses, `overlapStatus`. Global “not used for training” removed — independence is per image. Small Commons **external pilot** (partial class coverage OK) + challenge extras; care-guide stills stay demo-only. Deployed Scan ONNX scored on scorable pilot tiles only (`ml/evaluate_scan_gallery.py`); crop metrics stay separate. |
@@ -53,8 +53,9 @@ Not the end goal anymore: binary frog-vs-shrimp classification as the product. P
 | 2026-12-07 | **PT↔ONNX isolation:** Same `detect_cnn.pt` → local fp32 ONNX candidate (gitignored). Identical float32 tiles into PT / fp32 / published int8. **PT≡fp32** (agree 20/20; smoke maxAbs≈7e-7). **6/20** PT/fp32 vs published int8 argmax flips are from **dynamic int8 weight quantization** (published int8 ≡ local re-quant from same export). No preprocess/export/aggregation code bug. Tradeoff on same 20: PT/fp32 acc 0.15 vs int8 0.25; fp32 ~44.7 MB vs int8 ~11.2 MB; CPU 5-tile ~0.09s fp32 vs ~0.055s int8. Keep published int8; do not silently replace. Formal pilot v1/v2 unchanged. Artifact: `ml/results/scan_pt_onnx_isolation.json`. |
 | 2026-12-07 | **Drive Frogs & Shrimp vs training (aHash):** shrimp **146/148** matched HA1/train; frogs **89/349** matched (mostly `own_frog_*`). Unmatched frogs ≈ unused for Phase‑1. Also noted in `data/README.md` + `docs/ai_tool_log.md`. |
 | 2026-12-07 | Ideal photo = one centered individual; multi-animal images still exist and must be handled. |
-| 2026-12-07 | **Scan full-frame frog bias:** crop-trained ResNet + stretch-to-square made busy tanks look ADF. Interim fix: center/corner **cover-crop tiles** + logit average in `cnnInfer.js`; **removed fake whole-frame bbox** (was hardcoded `[8,8,84,84]`). Still not a multi-animal detector; YOLO stays deferred. |
+| 2026-12-07 | **Scan full-frame frog bias:** crop-trained ResNet + stretch-to-square made busy tanks look ADF. Interim fix: center/corner **cover-crop tiles** + logit average in `cnnInfer.js`; **removed fake whole-frame bbox** (was hardcoded `[8,8,84,84]`). Superseded by YOLO boxes on 2026-12-08. |
 | 2026-12-07 | **Next Scan architecture:** detector (boxes) → classifier (crop CNN) → care guide. Until then Scan cannot show a real prediction box; classification alone has no localization. Tracked in `TODO.md`. |
+| 2026-12-08 | **Scan detector shipped:** fine-tuned YOLOv8n on owner+partner boxes (421 frames / 1297 boxes; Ikan raw absent). Val **mAP50 ≈ 0.491 / mAP50-95 ≈ 0.305**. ONNX int8 ~3.3 MB → `public/models/yolov8n_detect*`. Scan draws real boxes + multi-det care-guide click-through; crop ResNet stays Lab (+ Scan fallback). Rare classes (esp. kuhli) remain weak. |
 | 2026-12-07 | **Ikan coverage:** dataset only contributes guppy / neon / platy. Does not fill ADF, neo, Endler, golden tetra, kuhli, zebra danio, betta, CPD, molly, ghost/pinocchio. |
 | 2026-12-07 | **Personal gallery overlap re-audit:** prior 5 `training_seen` flags were weak aHash-only false positives (dHash ≫ 2). Stricter check (stem match or aHash+dHash ≤2) → **0/94** personal photos proven in training; all personal overlap = `unknown` until labeled. Script: `scripts/reaudit_personal_overlap.py`. |
 | 2026-12-07 | **AquariumAI** ([Universe](https://universe.roboflow.com/aquariumai/aquariumai) **v2** COCO, CC BY 4.0): import `african dwarf frog`→`african_dwarf_frog`, `betta`→`betta`, `guppy`→`guppy`. Exclude plants/snails/objects. Download **249** files / **83** distinct originals (`.rf.` stems); **201** frames / **67** groups / **591** usable crops kept. Manifest after prepare: **3888 crops / 1255 frames** (prior owner/partner/ikan frozen). Near-dup audit: 16 loose aHash hits, **0** frames excluded. **Retrain + ONNX = teammate** (do not publish incomplete HOG run). |
@@ -69,7 +70,7 @@ Source of truth: `src/data/labelClasses.json`.
 - Label UI uses full `id`s (including `dumbo_guppy`, sexed guppies, unsexed `guppy`).  
 - Training / detector heads should use `classifierId` (`male_guppy` / `female_guppy` / `dumbo_guppy` / unsexed `guppy` → shared **`guppy`**; Endler stays `endler_guppy`).  
 - Care redirects use `careGuideSlug` (male/female/dumbo/unsexed → shared `guppy` guide; Endler has its own slug).  
-- Live Scan ONNX class list lives in `public/models/resnet18_detect_multiclass.json` (must match the exported checkpoint). Ikan retrain artifacts stay on `feat/ikan-hias-training-data` until merge.
+- Live Scan detector class list lives in `public/models/yolov8n_detect.json` (must match the exported YOLO head). Crop ResNet meta remains `public/models/resnet18_detect_multiclass.json` for Lab / fallback.
 
 ---
 
@@ -87,16 +88,18 @@ Aligned with course guide: classical baseline + deep model, train/val/test, metr
 - [x] **A2** Classical crop→HOG+SVM — post-Ikan test ~0.512 acc / ~0.225 macro‑F1 (`ml/results/detect_hog_train.json`); Phase‑1 frog/shrimp stays Lab-only  
 - [x] **A3** ResNet‑18 multi-class on same crops — post-Ikan best epoch 5 (MPS, seed 42); **test acc ≈ 0.752 / macro‑F1 ≈ 0.424** (`ml/results/detect_cnn_train.json`); beats HOG on the same split  
 - [x] **A4** Scan → standalone care guide click-through  
-- [x] **Live Scan = multi-class ONNX** (`resnet18_detect_multiclass_int8.onnx`) — not frog-vs-shrimp-only; Ikan-updated head on PR branch pending merge  
+- [x] **Live Scan = multi-class crop ONNX** (`resnet18_detect_multiclass_int8.onnx`) — Lab / fallback; not frog-vs-shrimp-only  
+- [x] **Live Scan = YOLOv8n detector ONNX** (`yolov8n_detect_int8.onnx`) — real boxes + species → care guide  
 
 ### Due-today build order (active)
 
 1. ~~A1–A4 + multi-class Scan ONNX~~ done.  
-2. ~~**A5**~~ Report + real PPTX + contributions; HA-style package via `scripts/build_submission_package.py` → `Tannins_submission/` + `Tannins_submission.zip` + live mirror at `public/submission/` (site **Submit** tabs, `#/submit`). **Do not ship course `format.zip`** — unzip to `docs/ieee_format/` locally to format the final PDF/DOCX. Fill author names before Canvas upload.  
+2. ~~YOLO nano fine-tune + Scan wire-up~~ done (val mAP50≈0.49; rare classes weak).  
+3. ~~**A5**~~ Report + real PPTX + contributions; HA-style package via `scripts/build_submission_package.py` → `Tannins_submission/` + `Tannins_submission.zip` + live mirror at `public/submission/` (site **Submit** tabs, `#/submit`). **Do not ship course `format.zip`** — unzip to `docs/ieee_format/` locally to format the final PDF/DOCX. Fill author names before Canvas upload.  
 
 ### Deferred if time dies (explicit)
 
-- Full **YOLO polish** (long train, tuning, true full-frame detector ONNX)  
+- Full **YOLO polish** (longer train, more data incl. Ikan frames, tuning)  
 - **More fish data** collection / public licensed sets (incl. celestial pearl danio photos for training)  
 - **Ghost shrimp** and **pinocchio shrimp** (wishlist classes — not in taxonomy training yet)  
 - Care-guide **fact-check** against primary sources  
@@ -106,14 +109,14 @@ Aligned with course guide: classical baseline + deep model, train/val/test, metr
 
 These fit the product/rubric but were **not** scheduled for tonight so the submission stays shippable:
 
-- True **sliding-window / region-proposal detector** with mAP on full frames (A2 is GT-crop HOG+SVM, a localization/ID baseline)  
+- Longer YOLO / heavier detectors; richer full-frame mAP studies beyond the nano baseline  
 - Multi-seed / k-fold for detection models  
 - HSV/LAB classical variants  
 - Crop-vs-full-frame **classification** ablation as its own experiment chapter  
 - Partner raw **re-review** pass (clear all seeded flags)  
 - Microfauna / pest scan path  
 - Separate care-guide **domain** (vs same-origin full-page routes)  
-- In-browser HOG; replacing staged sample tanks / YOLO toggle with real detector ONNX  
+- In-browser HOG  
 - Molly + other missing species; morph-level shrimp/frog labels  
 
 ### Explicitly not the primary path anymore
@@ -139,7 +142,7 @@ These fit the product/rubric but were **not** scheduled for tonight so the submi
 
 ## Open questions (not yet decided)
 
-- Detector architecture choice (YOLO vs Faster R-CNN vs DETR-lite) given laptop CPU time and due date.  
+- ~~Detector architecture choice~~ → **YOLOv8n fine-tune** chosen and shipped on Scan; crop CNN remains Lab.  
 - Whether care guides stay on the same GitHub Pages host at `/guides/<slug>` (standalone full pages) vs a wholly separate site/domain. **Decision so far:** standalone *destination* on click — same origin full-page routes are OK if they feel like leaving Scan.  
 - Which species ship in v1 given class imbalance (neo/ADF dominate; some fish classes are small).  
 - Partner morph specificity for remaining collection (e.g. gray zebra danio vs fancy; molly still missing).  

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "seed": 42,
+  "frames": 421,
+  "boxes": 1297,
+  "skipped_frames": 633,
+  "skipped_boxes": 0,
+  "missing_images": 633,
+  "frozen_frames_reused": 421,
+  "frozen_split_pool": 421,
+  "classes": [
+    "african_dwarf_frog",
+    "betta",
+    "endler_guppy",
+    "golden_tetra",
+    "guppy",
+    "kuhli_loach",
+    "neocaridina",
+    "neon_tetra",
+    "platy",
+    "zebra_danio"
+  ],
+  "class_labels": {
+    "african_dwarf_frog": "African dwarf frog",
+    "betta": "Betta",
+    "endler_guppy": "Endler guppy",
+    "golden_tetra": "Golden tetra",
+    "guppy": "Guppy",
+    "kuhli_loach": "Kuhli loach",
+    "neocaridina": "Neocaridina shrimp",
+    "neon_tetra": "Neon tetra",
+    "platy": "Platy",
+    "zebra_danio": "Zebra danio"
+  },
+  "by_split_frames": {
+    "test": 64,
+    "train": 293,
+    "val": 64
+  },
+  "by_split_boxes": {
+    "test": 213,
+    "train": 902,
+    "val": 182
+  },
+  "by_class_boxes": {
+    "african_dwarf_frog": 196,
+    "betta": 32,
+    "endler_guppy": 11,
+    "golden_tetra": 12,
+    "guppy": 157,
+    "kuhli_loach": 12,
+    "neocaridina": 806,
+    "neon_tetra": 26,
+    "platy": 30,
+    "zebra_danio": 15
+  },
+  "by_source_frames": {
+    "owner": 302,
+    "partner": 119
+  },
+  "by_source_boxes": {
+    "owner": 985,
+    "partner": 312
+  },
+  "note": "YOLO detect dataset from owner+partner(+Ikan if present) full frames. classifierId merges; Endler separate. Splits reuse detect_manifest frozen owner/partner frame assignments when available. Ikan skipped when raw missing."
+}

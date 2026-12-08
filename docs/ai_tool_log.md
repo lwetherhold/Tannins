@@ -162,3 +162,11 @@
 - Scripts: `fetch_aquaai_fresh_water.py`, `ingest_aquaai_fresh_water.py`, `audit_aquaai_fresh_water_near_dups.py`; prepare freezes owner/partner/ikan/aquariumai.
 - Detect: held out all AquaAI ADF (Xenopus contamination risk on spot-check) + 1 betta group vs reserved pilot → manifest **5286 / 2233** (FW source 1398 crops). CPD 150, kuhli 148, zebra 229, etc. No training/ONNX/deploy.
 - Disclosure: AI assistant; user reviews; no PR/deploy unless asked.
+
+## 2026-12-08 (YOLO detector on Scan)
+- Exported YOLO dataset from owner+partner boxes (`ml/export_yolo_detect.py`): 421 frames / 1297 boxes; frozen splits; Ikan skipped (raw missing).
+- Fine-tuned YOLOv8n 30 epochs CPU (`ml/train_yolo_detect.py`): val mAP50≈0.491 / mAP50-95≈0.305; kuhli AP50=0; neo dominates.
+- Exported ONNX int8 ~3.3 MB + meta (`ml/export_yolo_onnx.py` → `public/models/yolov8n_detect*`).
+- Wired Scan (`src/lib/yoloInfer.js`): letterbox → NMS → real boxes + multi-det care-guide click-through; crop CNN fallback.
+- Docs: PRODUCT / TODO / README / ml/README updated — detector is Scan path; crop CNN stays Lab.
+- Disclosure: AI assistant implemented from approved detector plan; user reviews/deploys.

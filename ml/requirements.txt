@@ -8,3 +8,5 @@ torch
 torchvision
 onnx
 onnxruntime
+ultralytics
+onnxsim

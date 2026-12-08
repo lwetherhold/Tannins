@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { resolveDetection } from "../data/content.js";
 import { classifyImage, warmupCnn } from "../lib/cnnInfer.js";
+import { detectImage, warmupYolo } from "../lib/yoloInfer.js";
 import scanEval from "../data/scanEvalResults.json";
 
 const GALLERY_BASE = `${import.meta.env.BASE_URL}scan-gallery`;
@@ -66,6 +67,8 @@ export default function Scan() {
   const [galleryId, setGalleryId] = useState("");
   const [hot, setHot] = useState(false);
   const [liveDets, setLiveDets] = useState(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [engine, setEngine] = useState("");
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [gallery, setGallery] = useState([]);
@@ -77,7 +80,7 @@ export default function Scan() {
   const [animalFilter, setAnimalFilter] = useState("all");
   const [sourceFilter, setSourceFilter] = useState("all");
 
-  const active = liveDets?.[0];
+  const active = liveDets?.[activeIdx] || liveDets?.[0] || null;
   const selected = useMemo(() => gallery.find((g) => g.id === galleryId) || null, [gallery, galleryId]);
 
   const scopedGallery = useMemo(() => {
@@ -116,7 +119,9 @@ export default function Scan() {
   }
 
   useEffect(() => {
-    warmupCnn();
+    warmupYolo().then((ok) => {
+      if (!ok) warmupCnn();
+    });
   }, []);
 
   useEffect(() => {
@@ -151,20 +156,64 @@ export default function Scan() {
       return;
     }
     setPhase("analyzing");
-    setStatus("Scoring photo tiles…");
+    setStatus("Running detector…");
+    setActiveIdx(0);
+    setEngine("");
     try {
       const source = uploadFile || `${GALLERY_BASE}/${galleryId}`;
-      const pred = await classifyImage(source);
+      let dets = null;
+      try {
+        const yolo = await detectImage(source);
+        if (yolo.detections?.length) {
+          dets = yolo.detections
+            .slice()
+            .sort((a, b) => b.conf - a.conf)
+            .map((d) => {
+              const resolved = resolveDetection({
+                slug: d.slug,
+                conf: d.conf,
+                live: true,
+              });
+              resolved.classId = d.classId;
+              resolved.box = d.box;
+              resolved.label = d.label;
+              return resolved;
+            });
+          setEngine("yolo");
+        } else {
+          // Detector loaded but found nothing — still surface empty + fallback classify for a guess
+          setStatus("No boxes — trying crop classifier…");
+          const pred = await classifyImage(source);
+          const det = resolveDetection({
+            slug: pred.slug,
+            conf: pred.confidence,
+            live: true,
+          });
+          det.probs = pred.probs;
+          det.top = pred.top;
+          det.classId = pred.classId;
+          det.box = null;
+          dets = [det];
+          setEngine("cnn-fallback");
+        }
+      } catch {
+        setStatus("Detector unavailable — scoring crops…");
+        const pred = await classifyImage(source);
+        const det = resolveDetection({
+          slug: pred.slug,
+          conf: pred.confidence,
+          live: true,
+        });
+        det.probs = pred.probs;
+        det.top = pred.top;
+        det.classId = pred.classId;
+        det.box = null;
+        dets = [det];
+        setEngine("cnn-fallback");
+      }
       setStatus("");
-      const det = resolveDetection({
-        slug: pred.slug,
-        conf: pred.confidence,
-        live: true,
-      });
-      det.probs = pred.probs;
-      det.top = pred.top;
-      det.classId = pred.classId;
-      setLiveDets([det]);
+      setLiveDets(dets);
+      setActiveIdx(0);
       setPhase("results");
     } catch (err) {
       setPhase("ready");
@@ -183,6 +232,8 @@ export default function Scan() {
     setUploadFile(file);
     setGalleryId("");
     setLiveDets(null);
+    setActiveIdx(0);
+    setEngine("");
     setError("");
     setPhase("ready");
   }
@@ -195,6 +246,8 @@ export default function Scan() {
     setUploadFile(null);
     setGalleryId(item.id);
     setLiveDets(null);
+    setActiveIdx(0);
+    setEngine("");
     setError("");
     setPhase("ready");
     if (inputRef.current) inputRef.current.value = "";
@@ -222,6 +275,8 @@ export default function Scan() {
     setUploadFile(null);
     setGalleryId("");
     setLiveDets(null);
+    setActiveIdx(0);
+    setEngine("");
     setError("");
     setPhase("ready");
     if (inputRef.current) inputRef.current.value = "";
@@ -307,16 +362,13 @@ export default function Scan() {
         <div className="kicker">identify</div>
         <div className="split-head">
           <h2>Scan a tank photo.</h2>
-          <span className="chip quiet tag-partial">live CNN</span>
+          <span className="chip quiet tag-partial">live YOLO</span>
         </div>
         <p>
-          Upload a photo or pick one from the test gallery, then open the care guide for what
-          shows up. The live model is a CNN (Convolutional Neural Network, a neural net that
-          looks at image patches) packaged as ONNX (Open Neural Network Exchange) so it can run
-          in your browser without a server. It scores the photo as a whole from a few square
-          crops (not a real detector), so it works best on one clear animal and can struggle
-          with busy tanks or many shrimp at once. For how HOG (Histogram of Oriented Gradients, a
-          classical edge/shape feature) stacks up against the CNN, see the{" "}
+          Upload a photo or pick one from the test gallery, then open the care guide for a
+          detected animal. Scan runs a fine-tuned YOLO detector (boxes + species) as ONNX in
+          your browser. Busy tanks can show several boxes; click one to open its care guide.
+          Rare classes and tiny animals may still miss. Crop CNN vs HOG comparison stays on the{" "}
           <Link to="/lab">Lab</Link>.
         </p>
         {error && (
@@ -339,7 +391,32 @@ export default function Scan() {
               <>
                 <div className="preview-wrap">
                   {uploadUrl ? (
-                    <img src={uploadUrl} alt="Selected photo" />
+                    <>
+                      <img src={uploadUrl} alt="Selected photo" />
+                      {liveDets?.map((d, i) => {
+                        if (!d.box) return null;
+                        const { x, y, w, h } = d.box;
+                        return (
+                          <button
+                            type="button"
+                            key={`${d.classId}-${i}`}
+                            className={`bbox${i === activeIdx ? " active" : ""}`}
+                            style={{
+                              left: `${x * 100}%`,
+                              top: `${y * 100}%`,
+                              width: `${w * 100}%`,
+                              height: `${h * 100}%`,
+                            }}
+                            onClick={() => setActiveIdx(i)}
+                            title={d.animal?.commonName || d.label}
+                          >
+                            <span>
+                              {d.animal?.commonName || d.label} {Math.round((d.conf || 0) * 100)}%
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </>
                   ) : (
                     <div
                       className={`dropzone ${hot ? "hot" : ""}`}
@@ -374,7 +451,11 @@ export default function Scan() {
                         ? galleryId.split("/").pop()
                         : "Your upload"}
                     {liveDets
-                      ? ` · predicted ${active?.animal?.commonName || "result"} ${Math.round((active?.conf || 0) * 100)}%`
+                      ? ` · ${liveDets.length} detection${liveDets.length === 1 ? "" : "s"}${
+                          active
+                            ? ` · ${active.animal?.commonName || "result"} ${Math.round((active.conf || 0) * 100)}%`
+                            : ""
+                        }`
                       : ""}
                   </p>
                 )}
@@ -415,17 +496,26 @@ export default function Scan() {
           <aside className="card">
             {phase === "results" && active ? (
               <>
-                <div className="kicker">photo guess</div>
+                <div className="kicker">
+                  {engine === "yolo" ? "detections" : "photo guess"}
+                  {engine === "cnn-fallback" ? " · crop fallback" : ""}
+                </div>
                 <div className="det-list">
-                  <div className="det-item active">
-                    <b>{active.animal.commonName}</b>
-                    <div className="tiny muted">
-                      {Math.round(active.conf * 100)}% confidence · {active.animal.scientificName}
-                    </div>
-                    <div className="tiny muted" style={{ marginTop: "0.35rem" }}>
-                      Guess from photo crops. There is no real bounding box yet.
-                    </div>
-                  </div>
+                  {(liveDets || []).map((d, i) => (
+                    <button
+                      type="button"
+                      key={`${d.classId}-${i}`}
+                      className={`det-item${i === activeIdx ? " active" : ""}`}
+                      onClick={() => setActiveIdx(i)}
+                    >
+                      <b>{d.animal?.commonName || d.label}</b>
+                      <div className="tiny muted">
+                        {Math.round((d.conf || 0) * 100)}% confidence
+                        {d.animal?.scientificName ? ` · ${d.animal.scientificName}` : ""}
+                        {d.box ? " · boxed" : " · no box"}
+                      </div>
+                    </button>
+                  ))}
                 </div>
                 {selected && (
                   <div className="notice" style={{ marginTop: "0.85rem" }}>
@@ -497,11 +587,11 @@ export default function Scan() {
               <>
                 <div className="kicker">quick steps</div>
                 <p className="tiny muted">
-                  1. Upload a photo or pick one below (one clear animal works best).
+                  1. Upload a photo or pick one below.
                   <br />
-                  2. Hit Run (the CNN scores a few square crops of the photo).
+                  2. Hit Run — YOLO finds animals and labels them.
                   <br />
-                  3. Open the care guide for that guess.
+                  3. Click a box (or list row) and open its care guide.
                 </p>
                 {selected && (
                   <div className="notice" style={{ marginTop: "0.75rem" }}>

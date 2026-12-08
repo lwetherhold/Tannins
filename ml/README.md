@@ -43,17 +43,23 @@ python ml/fetch_aquaai_fresh_water.py --version 1  # optional: AquaAI Fresh Wate
 python ml/ingest_aquaai_fresh_water.py  # optional: taxonomy-mapped boxes + rf_aquaai_* crops
 python ml/audit_aquaai_fresh_water_near_dups.py
 
-# Detection path: GT padded crops → classical HOG+SVM + ResNet multi-class
+# Detection path (Lab): GT padded crops → classical HOG+SVM + ResNet multi-class
 python ml/prepare_detection_dataset.py   # freezes prior owner/partner/ikan/aquariumai; AquaAI FW by original_group_id
-python ml/train_detect_hog_svm.py        # teammate-owned after dataset imports
-python ml/train_detect_cnn.py            # ResNet-18; val macro-F1 checkpoint; teammate-owned
-python ml/export_detect_onnx.py          # browser ONNX for Scan (multi-class)
+python ml/train_detect_hog_svm.py
+python ml/train_detect_cnn.py            # ResNet-18; val macro-F1 checkpoint
+python ml/export_detect_onnx.py          # crop CNN ONNX (Lab / Scan fallback)
+
+# Scan detector: fine-tune YOLO nano on full frames + boxes
+python ml/export_yolo_detect.py     # owner+partner(+Ikan/Aqua*) → ml/yolo_detect/
+python ml/train_yolo_detect.py      # YOLOv8n fine-tune → ml/models/yolo_detect/
+python ml/export_yolo_onnx.py       # browser ONNX + meta → public/models/yolov8n_detect*
 ```
 
 Common guppies train as shared `classifierId` `guppy` (male/female/dumbo/unsexed); Endlers stay separate.
 `prepare_detection_dataset.py` freezes prior owner/partner/**ikan**/**aquariumai** rows+splits when AquaAI Fresh Water is added;
 AquaAI Fresh Water variants share one `original_group_id` split unit.
-Do not replace the live Scan ONNX until a matching retrain + export.
+**Live Scan** uses the YOLO detector ONNX; crop ResNet stays Lab history (+ Scan fallback if YOLO fails to load).
+Do not replace Lab crop ONNX until a matching retrain + export.
 
 
 

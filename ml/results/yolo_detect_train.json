@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "created": "2026-12-08T06:47:51.438939+00:00",
+  "model": "yolov8n.pt",
+  "epochs": 30,
+  "imgsz": 416,
+  "batch": 4,
+  "device": "cpu",
+  "seed": 42,
+  "data": "C:/Users/marga/OneDrive/Documents/GitHub/Tannins/ml/yolo_detect/data.yaml",
+  "run_dir": "C:/Users/marga/OneDrive/Documents/GitHub/Tannins/ml/models/yolo_detect/train",
+  "best_pt": "C:/Users/marga/OneDrive/Documents/GitHub/Tannins/ml/models/yolo_detect/best.pt",
+  "last_pt": "C:/Users/marga/OneDrive/Documents/GitHub/Tannins/ml/models/yolo_detect/train/weights/last.pt",
+  "metrics_val": {
+    "map50": 0.4908381294269096,
+    "map50_95": 0.30456855505899383,
+    "precision": 0.6716176528537521,
+    "recall": 0.39382926473303337,
+    "per_class_ap50": {
+      "african_dwarf_frog": 0.5780772791243942,
+      "betta": 0.36880952380952375,
+      "endler_guppy": 0.995,
+      "golden_tetra": 0.33166666666666667,
+      "guppy": 0.3447240491854697,
+      "kuhli_loach": 0.0,
+      "neocaridina": 0.49820983608910213,
+      "neon_tetra": 0.585,
+      "platy": 0.7093939393939396,
+      "zebra_danio": 0.4975
+    }
+  },
+  "notes": [
+    "kuhli_loach: weak val AP50=0.000 (rare or hard)",
+    "neocaridina dominates box count; rare fish stay weak without more labels",
+    "Ikan full frames were absent at export \u2014 train used owner+partner only"
+  ],
+  "dataset": {
+    "frames": 421,
+    "boxes": 1297,
+    "by_class_boxes": {
+      "african_dwarf_frog": 196,
+      "betta": 32,
+      "endler_guppy": 11,
+      "golden_tetra": 12,
+      "guppy": 157,
+      "kuhli_loach": 12,
+      "neocaridina": 806,
+      "neon_tetra": 26,
+      "platy": 30,
+      "zebra_danio": 15
+    },
+    "by_split_frames": {
+      "test": 64,
+      "train": 293,
+      "val": 64
+    },
+    "by_source_frames": {
+      "owner": 302,
+      "partner": 119
+    }
+  }
+}
