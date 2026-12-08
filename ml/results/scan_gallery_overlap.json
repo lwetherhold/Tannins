@@ -1,93 +1,62 @@
 {
-  "generatedAt": "2026-12-07",
-  "referenceHashCount": 2746,
-  "countsBySet": {
-    "held_out": 70,
-    "challenge": 30,
-    "demo_reference": 49,
-    "external_pilot": 24
-  },
+  "generatedAt": "2026-12-08",
+  "method": "stem/filename OR (aHash<=2 AND dHash<=2) vs data/images + detect_manifest/boxes stems",
+  "strongThreshold": 2,
   "countsByOverlap": {
-    "unknown": 138,
-    "training_seen": 5,
+    "unknown": 143,
     "verified_held_out": 30
   },
-  "externalPilotCoverage": {
-    "african_dwarf_frog": {
-      "target": "3-5",
-      "downloaded": 2,
-      "status": "partial"
-    },
-    "betta": {
-      "target": "3-5",
-      "downloaded": 1,
-      "status": "partial"
-    },
-    "endler_guppy": {
-      "target": "3-5",
-      "downloaded": 4,
-      "status": "ok"
-    },
-    "golden_tetra": {
-      "target": "3-5",
-      "downloaded": 1,
-      "status": "partial"
-    },
-    "guppy": {
-      "target": "3-5",
-      "downloaded": 4,
-      "status": "ok"
-    },
-    "kuhli_loach": {
-      "target": "3-5",
-      "downloaded": 2,
-      "status": "partial"
-    },
-    "neocaridina": {
-      "target": "3-5",
-      "downloaded": 4,
-      "status": "ok"
-    },
-    "neon_tetra": {
-      "target": "3-5",
-      "downloaded": 2,
-      "status": "partial"
-    },
-    "platy": {
-      "target": "3-5",
-      "downloaded": 3,
-      "status": "ok"
-    },
-    "zebra_danio": {
-      "target": "3-5",
-      "downloaded": 1,
-      "status": "partial"
-    }
+  "personalCountsByOverlap": {
+    "unknown": 94
   },
-  "supportedClasses": [
-    "african_dwarf_frog",
-    "betta",
-    "endler_guppy",
-    "golden_tetra",
-    "guppy",
-    "kuhli_loach",
-    "neocaridina",
-    "neon_tetra",
-    "platy",
-    "zebra_danio"
+  "strongHits": [],
+  "stemHits": [],
+  "weakHintsIgnored": [
+    {
+      "id": "personal/critters/IMG_0630.jpg",
+      "match": {
+        "path": "data/images/own_frog_050.jpg",
+        "ahash": 4,
+        "dhash": 20
+      }
+    },
+    {
+      "id": "personal/critters/IMG_0644.jpg",
+      "match": {
+        "path": "data/images/own_frog_047.jpg",
+        "ahash": 5,
+        "dhash": 26
+      }
+    },
+    {
+      "id": "personal/critters/IMG_0649.jpg",
+      "match": {
+        "path": "data/images/own_shrimp_074.jpg",
+        "ahash": 4,
+        "dhash": 23
+      }
+    },
+    {
+      "id": "personal/critters/IMG_1012.jpg",
+      "match": {
+        "path": "data/images/own_frog_046.jpg",
+        "ahash": 5,
+        "dhash": 29
+      }
+    },
+    {
+      "id": "personal/critters/IMG_1462.jpg",
+      "match": {
+        "path": "data/images/own_shrimp_124.jpg",
+        "ahash": 5,
+        "dhash": 27
+      }
+    }
   ],
+  "changedEntries": 5,
+  "trainingSeenIds": [],
   "notes": [
-    "Personal photos without verified labels are not scorable.",
-    "Demo/reference care-guide copies are never formal test data.",
-    "Challenge and training_seen/unknown images excluded from formal metrics.",
-    "Do not claim the whole gallery is unused for training; use overlapStatus.",
-    "Bad Commons search hits (icons, PDFs, wrong taxa) were removed after visual review."
-  ],
-  "trainingSeenIds": [
-    "personal/critters/IMG_0630.jpg",
-    "personal/critters/IMG_0644.jpg",
-    "personal/critters/IMG_0649.jpg",
-    "personal/critters/IMG_1012.jpg",
-    "personal/critters/IMG_1462.jpg"
+    "Previous thr=5 aHash-only matches to own_frog/own_shrimp were false positives.",
+    "Personal photos without strong proof stay overlapStatus=unknown."
   ]
 }
