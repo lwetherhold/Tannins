@@ -1548,6 +1548,65 @@ a.submit-file {
   margin-top: 1.2rem;
 }
 
+.scan-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0.7rem;
+  align-items: center;
+}
+
+.scan-filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--foam-dim);
+  font-size: 0.86rem;
+}
+
+.scan-select {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--ui);
+  font-size: 0.86rem;
+  color: var(--foam);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.4rem 2rem 0.4rem 0.85rem;
+  cursor: pointer;
+  background-color: rgba(18, 7, 4, 0.72);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--tea) 50%),
+    linear-gradient(135deg, var(--tea) 50%, transparent 50%),
+    linear-gradient(180deg, rgba(60, 24, 12, 0.55), rgba(18, 7, 4, 0.85));
+  background-position:
+    calc(100% - 14px) 48%,
+    calc(100% - 9px) 48%,
+    0 0;
+  background-size:
+    5px 5px,
+    5px 5px,
+    100% 100%;
+  background-repeat: no-repeat;
+}
+
+.scan-select:hover,
+.scan-select:focus {
+  border-color: var(--tea);
+  outline: none;
+}
+
+.scan-select option {
+  color: var(--depths);
+  background: var(--foam);
+}
+
+.scan-gallery-thumb .overlap-tag {
+  font-size: 0.68rem;
+  color: var(--blush);
+  font-weight: 600;
+}
+
 .scan-gallery-empty {
   border: 1px dashed var(--line);
   border-radius: var(--radius-sm);
