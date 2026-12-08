@@ -37,6 +37,17 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
+    # Ultralytics resolves path: . against datasets/ — pin absolute dataset root.
+    data_root = str(YOLO_DATA.parent.resolve()).replace("\\", "/")
+    yaml_text = YOLO_DATA.read_text(encoding="utf-8")
+    lines = []
+    for line in yaml_text.splitlines():
+        if line.startswith("path:"):
+            lines.append(f"path: {data_root}")
+        else:
+            lines.append(line)
+    YOLO_DATA.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
     model = YOLO(args.model)
     results = model.train(
         data=str(YOLO_DATA),
@@ -54,6 +65,8 @@ def main() -> None:
         save=True,
         plots=True,
         verbose=True,
+        # Disk cache avoids repeated OneDrive/network reads on each epoch.
+        cache="disk",
     )
 
     # best.pt lives under project/name/weights/

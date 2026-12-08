@@ -8,6 +8,7 @@
   "classes": [
     "african_dwarf_frog",
     "betta",
+    "celestial_pearl_danio",
     "endler_guppy",
     "golden_tetra",
     "guppy",
@@ -20,6 +21,7 @@
   "labels": {
     "african_dwarf_frog": "African dwarf frog",
     "betta": "Betta",
+    "celestial_pearl_danio": "Celestial pearl danio",
     "endler_guppy": "Endler guppy",
     "golden_tetra": "Golden tetra",
     "guppy": "Guppy",
@@ -32,6 +34,7 @@
   "slugs": {
     "african_dwarf_frog": "african-dwarf-frog",
     "betta": "betta",
+    "celestial_pearl_danio": "celestial-pearl-danio",
     "endler_guppy": "endler-guppy",
     "golden_tetra": "golden-tetra",
     "guppy": "guppy",
@@ -51,21 +54,22 @@
   "iouThreshold": 0.45,
   "maxDetections": 30,
   "valMetrics": {
-    "map50": 0.4908381294269096,
-    "map50_95": 0.30456855505899383,
-    "precision": 0.6716176528537521,
-    "recall": 0.39382926473303337,
+    "map50": 0.6107101053378557,
+    "map50_95": 0.4149238215783685,
+    "precision": 0.6346575635464236,
+    "recall": 0.6048184977101535,
     "per_class_ap50": {
-      "african_dwarf_frog": 0.5780772791243942,
-      "betta": 0.36880952380952375,
-      "endler_guppy": 0.995,
-      "golden_tetra": 0.33166666666666667,
-      "guppy": 0.3447240491854697,
-      "kuhli_loach": 0.0,
-      "neocaridina": 0.49820983608910213,
-      "neon_tetra": 0.585,
-      "platy": 0.7093939393939396,
-      "zebra_danio": 0.4975
+      "african_dwarf_frog": 0.6785931881932865,
+      "betta": 0.7047740442299493,
+      "celestial_pearl_danio": 0.909851376270957,
+      "endler_guppy": 0.0309375,
+      "golden_tetra": 0.995,
+      "guppy": 0.5179653413066483,
+      "kuhli_loach": 0.7060416666666667,
+      "neocaridina": 0.6602409061279431,
+      "neon_tetra": 0.414990780588364,
+      "platy": 0.2929086189410202,
+      "zebra_danio": 0.8065077363915775
     }
   },
   "taxonomyFile": "src/data/labelClasses.json",

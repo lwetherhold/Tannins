@@ -226,3 +226,10 @@
 - Exported `resnet18_detect_multiclass*` + JSON meta (11-class head); refreshed figures, examples, `export_detect_site.py` → `detectLabResults.json`.
 - No YOLO retrain. Scan primary remains YOLO; crop ONNX is Lab + fallback only.
 - Disclosure: AI assistant; commit/push for Pages deploy.
+
+## 2026-12-08 (YOLO Scan detector expand + redeploy)
+- Confirmed raw trees `data/external/{ikan-hias,aquariumai,aquaai-fresh-water}/`. Extended `export_yolo_detect.py` to require those full frames (no inventory-crop substitute), freeze `detect_manifest` splits, exclude AquaAI ADF, include CPD (11-class head).
+- Exported **2233** frames / **5286** boxes (owner 302 + partner 119 + Ikan 633 + AquariumAI 201 + AquaAI FW 978).
+- Fine-tuned YOLOv8n from COCO (`yolov8n.pt`, 40 ep, imgsz 416, CPU, disk cache) → val **mAP50 ≈ 0.611 / mAP50-95 ≈ 0.415**. Weak: Endler AP50≈0.031.
+- Exported `yolov8n_detect_int8.onnx` + meta (Scan primary); did **not** retrain crop CNN/HOG or reclaim AquaAI ADF.
+- Disclosure: AI assistant; commit/push for Pages deploy.

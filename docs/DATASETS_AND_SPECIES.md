@@ -3,9 +3,9 @@
 Living tracker for training data sources and which care-guide animals are actually in the model head.
 Update when imports or taxonomy change. Product decisions stay in `docs/PRODUCT.md`.
 
-**Local raw status (this machine, 2026-12-08):** `data/external/ikan-hias/`, `aquariumai/`, and `aquaai-fresh-water/` are **present** (installed from Downloads COCO ZIPs via `fetch_* --zip`). Inventory crops + annotation JSON already in-repo. YOLO can expand to those frames; still **exclude AquaAI ADF**.
+**Local raw status (this machine, 2026-12-08):** `data/external/ikan-hias/`, `aquariumai/`, and `aquaai-fresh-water/` are **present** (installed from Downloads COCO ZIPs via `fetch_* --zip`). Inventory crops + annotation JSON already in-repo. Still **exclude AquaAI ADF**.
 
-**Active retrain plan:** Phase‑2 **CNN** + **HOG** on detect_manifest (parallel chats). **YOLO** expand now that raw is local — exclude AquaAI ADF. Prefer not to pile YOLO on the same CPU while CNN/HOG are still training.
+**Retrain status:** Phase‑2 **CNN** + **HOG** done on detect_manifest. **YOLO Scan** expanded on full frames (owner+partner+Ikan+AquariumAI+AquaAI FW; AquaAI ADF held out) → val mAP50≈0.611 / mAP50-95≈0.415.
 
 ---
 

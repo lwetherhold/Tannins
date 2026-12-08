@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "created": "2026-12-08T06:47:51.438939+00:00",
+  "created": "2026-12-08T15:09:57.546127+00:00",
   "model": "yolov8n.pt",
-  "epochs": 30,
+  "epochs": 40,
   "imgsz": 416,
-  "batch": 4,
+  "batch": 8,
   "device": "cpu",
   "seed": 42,
   "data": "C:/Users/marga/OneDrive/Documents/GitHub/Tannins/ml/yolo_detect/data.yaml",
@@ -12,49 +12,54 @@
   "best_pt": "C:/Users/marga/OneDrive/Documents/GitHub/Tannins/ml/models/yolo_detect/best.pt",
   "last_pt": "C:/Users/marga/OneDrive/Documents/GitHub/Tannins/ml/models/yolo_detect/train/weights/last.pt",
   "metrics_val": {
-    "map50": 0.4908381294269096,
-    "map50_95": 0.30456855505899383,
-    "precision": 0.6716176528537521,
-    "recall": 0.39382926473303337,
+    "map50": 0.6107101053378557,
+    "map50_95": 0.4149238215783685,
+    "precision": 0.6346575635464236,
+    "recall": 0.6048184977101535,
     "per_class_ap50": {
-      "african_dwarf_frog": 0.5780772791243942,
-      "betta": 0.36880952380952375,
-      "endler_guppy": 0.995,
-      "golden_tetra": 0.33166666666666667,
-      "guppy": 0.3447240491854697,
-      "kuhli_loach": 0.0,
-      "neocaridina": 0.49820983608910213,
-      "neon_tetra": 0.585,
-      "platy": 0.7093939393939396,
-      "zebra_danio": 0.4975
+      "african_dwarf_frog": 0.6785931881932865,
+      "betta": 0.7047740442299493,
+      "celestial_pearl_danio": 0.909851376270957,
+      "endler_guppy": 0.0309375,
+      "golden_tetra": 0.995,
+      "guppy": 0.5179653413066483,
+      "kuhli_loach": 0.7060416666666667,
+      "neocaridina": 0.6602409061279431,
+      "neon_tetra": 0.414990780588364,
+      "platy": 0.2929086189410202,
+      "zebra_danio": 0.8065077363915775
     }
   },
   "notes": [
-    "kuhli_loach: weak val AP50=0.000 (rare or hard)",
-    "neocaridina dominates box count; rare fish stay weak without more labels",
-    "Ikan full frames were absent at export \u2014 train used owner+partner only"
+    "endler_guppy: weak val AP50=0.031 (rare or hard)",
+    "neocaridina / neon / guppy dominate box count; rare fish stay weaker",
+    "Expanded full-frame train: owner+partner+Ikan+AquariumAI+AquaAI FW (AquaAI ADF held out); 11 classifierId classes incl. celestial_pearl_danio"
   ],
   "dataset": {
-    "frames": 421,
-    "boxes": 1297,
+    "frames": 2233,
+    "boxes": 5286,
     "by_class_boxes": {
-      "african_dwarf_frog": 196,
-      "betta": 32,
-      "endler_guppy": 11,
+      "african_dwarf_frog": 271,
+      "betta": 340,
+      "celestial_pearl_danio": 150,
+      "endler_guppy": 12,
       "golden_tetra": 12,
-      "guppy": 157,
-      "kuhli_loach": 12,
-      "neocaridina": 806,
-      "neon_tetra": 26,
-      "platy": 30,
-      "zebra_danio": 15
+      "guppy": 1009,
+      "kuhli_loach": 148,
+      "neocaridina": 1122,
+      "neon_tetra": 1212,
+      "platy": 781,
+      "zebra_danio": 229
     },
     "by_split_frames": {
-      "test": 64,
-      "train": 293,
-      "val": 64
+      "train": 1561,
+      "val": 336,
+      "test": 336
     },
     "by_source_frames": {
+      "roboflow_aquaai_fresh_water": 978,
+      "roboflow_aquariumai": 201,
+      "roboflow_ikan_hias": 633,
       "owner": 302,
       "partner": 119
     }

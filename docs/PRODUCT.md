@@ -3,7 +3,7 @@
 Living source of truth for **what we’re building** and **decisions from the team chat**.  
 Update this file when goals change. Course rubrics live separately in `class_project_instructions.*` and `project_559_guide.*`. Checklist status lives in `TODO.md`.
 
-Last reviewed: 2026-12-07 (due-today build in progress).
+Last reviewed: 2026-12-08 (YOLO Scan expand shipped).
 
 ---
 
@@ -56,6 +56,7 @@ Not the end goal anymore: binary frog-vs-shrimp classification as the product. P
 | 2026-12-07 | **Scan full-frame frog bias:** crop-trained ResNet + stretch-to-square made busy tanks look ADF. Interim fix: center/corner **cover-crop tiles** + logit average in `cnnInfer.js`; **removed fake whole-frame bbox** (was hardcoded `[8,8,84,84]`). Superseded by YOLO boxes on 2026-12-08. |
 | 2026-12-07 | **Next Scan architecture:** detector (boxes) → classifier (crop CNN) → care guide. Until then Scan cannot show a real prediction box; classification alone has no localization. Tracked in `TODO.md`. |
 | 2026-12-08 | **Scan detector shipped:** fine-tuned YOLOv8n on owner+partner boxes (421 frames / 1297 boxes; Ikan raw absent). Val **mAP50 ≈ 0.491 / mAP50-95 ≈ 0.305**. ONNX int8 ~3.3 MB → `public/models/yolov8n_detect*`. Scan draws real boxes + multi-det care-guide click-through; crop ResNet stays Lab (+ Scan fallback). Rare classes (esp. kuhli) remain weak. |
+| 2026-12-08 | **YOLO Scan retrain (expanded):** owner+partner+Ikan+AquariumAI+AquaAI FW full frames (**2233** / **5286** boxes; **11** `classifierId`s incl. CPD). AquaAI ADF still held out. Frozen `detect_manifest` splits reused (2232/2232). COCO-pretrained YOLOv8n → val **mAP50 ≈ 0.611 / mAP50-95 ≈ 0.415**. Weak: Endler (AP50≈0.031; n≈12). ONNX int8 + meta redeployed; Scan wiring unchanged. No crop CNN/HOG retrain. |
 | 2026-12-07 | **Ikan coverage:** dataset only contributes guppy / neon / platy. Does not fill ADF, neo, Endler, golden tetra, kuhli, zebra danio, betta, CPD, molly, ghost/pinocchio. |
 | 2026-12-07 | **Personal gallery overlap re-audit:** prior 5 `training_seen` flags were weak aHash-only false positives (dHash ≫ 2). Stricter check (stem match or aHash+dHash ≤2) → **0/94** personal photos proven in training; all personal overlap = `unknown` until labeled. Script: `scripts/reaudit_personal_overlap.py`. |
 | 2026-12-07 | **AquariumAI** ([Universe](https://universe.roboflow.com/aquariumai/aquariumai) **v2** COCO, CC BY 4.0): import `african dwarf frog`→`african_dwarf_frog`, `betta`→`betta`, `guppy`→`guppy`. Exclude plants/snails/objects. Download **249** files / **83** distinct originals (`.rf.` stems); **201** frames / **67** groups / **591** usable crops kept. Manifest after prepare: **3888 crops / 1255 frames** (prior owner/partner/ikan frozen). Near-dup audit: 16 loose aHash hits, **0** frames excluded. Import-only at merge; Phase‑2 CNN/HOG retrain owned later (parallel chats 12/7 evening). |
@@ -66,7 +67,7 @@ Not the end goal anymore: binary frog-vs-shrimp classification as the product. P
 | 2026-12-07 | Course assignment brief → `docs/class_project_instructions.*`; instructor deck → `docs/project_559_guide.*`. |
 | 2026-12-08 | Dataset/species tracker: `docs/DATASETS_AND_SPECIES.md` (ingested Ikan/AquariumAI/AquaAI + candidate EDISON / Fish ID Testing; trained vs care-guide-only). AquaAI ADF stays held out (confirmed). |
 | 2026-12-08 | Phase‑1 confusion PNGs fixed (white text on dark cells); HOG shrimp-correct **26**, CNN **28**. |
-| 2026-12-08 | Parallel retrain plan: **HOG done** (test ≈0.703 / F1 ≈0.555); **CNN done** (test ≈0.880 / F1 ≈0.826, 11-class Lab/fallback ONNX); **YOLO** expand once raw is local. |
+| 2026-12-08 | Parallel retrain plan: **HOG done** (test ≈0.703 / F1 ≈0.555); **CNN done** (test ≈0.880 / F1 ≈0.826, 11-class Lab/fallback ONNX); **YOLO expanded** (val mAP50≈0.611 / mAP50-95≈0.415 on 2233 frames). |
 | 2026-12-08 | Raw COCO installed from Downloads ZIPs: Ikan → `data/external/ikan-hias/`, AquariumAI → `aquariumai/`, AquaAI FW selective → `aquaai-fresh-water/` (~1078 images). YOLO retrain unblocked; still exclude AquaAI ADF. |
 | 2026-12-08 | After HOG+CNN chats: report/slides Phase‑2 table updated to full-manifest **HOG 0.703 / 0.555** and **CNN 0.880 / 0.826** (Lab export already shipped in CNN commit). |
 | 2026-12-07 | **Course rubric** can be met with classical + deep **classification** compare (Phase‑1 + Phase‑2 crops) without a detector; **product** still wants detect→care guide. Detector was deferred for rubric, then shipped YOLO evening of 12/7. |
@@ -109,13 +110,13 @@ Aligned with course guide: classical baseline + deep model, train/val/test, metr
 ### Due-today build order (active)
 
 1. ~~A1–A4 + multi-class Scan ONNX~~ done.  
-2. ~~YOLO nano fine-tune + Scan wire-up~~ done (val mAP50≈0.49; rare classes weak).  
+2. ~~YOLO nano fine-tune + Scan wire-up~~ done; ~~expanded Ikan/AquariumAI/AquaAI retrain~~ done (val mAP50≈0.611; Endler still weak).  
 3. ~~**A5**~~ Report + real PPTX + contributions; HA-style package via `scripts/build_submission_package.py` → `tannins_submission/` + `tannins_submission.zip` + live mirror at `public/submission/` (site **Submit** tabs, `#/submit`). **Do not ship course `format.zip`** — unzip to `docs/ieee_format/` locally to format the final PDF/DOCX. Fill author names before Canvas upload.  
 
 ### Deferred if time dies (explicit)
 
-- Full **YOLO polish** (longer train, more data incl. Ikan frames, tuning)  
-- **More fish data** collection / public licensed sets (incl. celestial pearl danio photos for training)  
+- Full **YOLO polish** (longer train / tuning beyond expanded nano pass)  
+- **More fish data** collection / public licensed sets (Endler support still tiny)  
 - **Ghost shrimp** and **pinocchio shrimp** (wishlist classes — not in taxonomy training yet)  
 - Care-guide **fact-check** against primary sources  
 - **License deep-clean** (Roboflow + per-observation iNaturalist) before relying on a public dump  
