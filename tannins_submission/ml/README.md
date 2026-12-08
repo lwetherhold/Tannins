@@ -47,10 +47,12 @@ python ml/audit_aquaai_fresh_water_near_dups.py
 python ml/prepare_detection_dataset.py   # freezes prior owner/partner/ikan/aquariumai; AquaAI FW by original_group_id
 python ml/train_detect_hog_svm.py
 python ml/train_detect_cnn.py            # ResNet-18; val macro-F1 checkpoint
+python ml/plot_detect_cnn_examples.py    # correct/incorrect grids from detect_cnn_examples.json
+python ml/export_detect_site.py          # Lab Phase-2 JSON + copy figures → public/examples/detect/
 python ml/export_detect_onnx.py          # crop CNN ONNX (Lab / Scan fallback)
 
 # Scan detector: fine-tune YOLO nano on full frames + boxes
-python ml/export_yolo_detect.py     # owner+partner(+Ikan/Aqua*) → ml/yolo_detect/
+python ml/export_yolo_detect.py     # owner+partner+Ikan+AquariumAI+AquaAI FW (fails if raw missing; no ADF)
 python ml/train_yolo_detect.py      # YOLOv8n fine-tune → ml/models/yolo_detect/
 python ml/export_yolo_onnx.py       # browser ONNX + meta → public/models/yolov8n_detect*
 ```

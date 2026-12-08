@@ -227,6 +227,12 @@
 - No YOLO retrain. Scan primary remains YOLO; crop ONNX is Lab + fallback only.
 - Disclosure: AI assistant; commit/push for Pages deploy.
 
+## 2026-12-08 (Phase-2 correct/incorrect grids catch-up)
+- Partner noted Lab/submission `detect_cnn_{correct,incorrect}.png` still showed pre-AquaAI panels after the Dec-8 CNN retrain.
+- Confusion/curves/examples JSON + metrics had been refreshed in `86ab512`; example grids had not.
+- Added `ml/plot_detect_cnn_examples.py`, regenerated 8+8 panels from current `detect_cnn_examples.json`, re-ran `export_detect_site.py`, synced submission figures.
+- Disclosure: AI assistant; commit/push for Pages.
+
 ## 2026-12-08 (YOLO Scan detector expand + redeploy)
 - Confirmed raw trees `data/external/{ikan-hias,aquariumai,aquaai-fresh-water}/`. Extended `export_yolo_detect.py` to require those full frames (no inventory-crop substitute), freeze `detect_manifest` splits, exclude AquaAI ADF, include CPD (11-class head).
 - Exported **2233** frames / **5286** boxes (owner 302 + partner 119 + Ikan 633 + AquariumAI 201 + AquaAI FW 978).

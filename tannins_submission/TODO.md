@@ -71,7 +71,7 @@ Order matches `docs/PRODUCT.md` (due-today section):
 
 ### Detector → care guide (Scan path)
 
-- [x] **Detector first:** fine-tuned YOLOv8n on owner + partner boxes (`ml/export_yolo_detect.py`, `ml/train_yolo_detect.py`).
+- [x] **Detector first:** fine-tuned YOLOv8n; expanded to Ikan+AquariumAI+AquaAI FW (`ml/export_yolo_detect.py`, `ml/train_yolo_detect.py`).
 - [x] **Show real boxes** on Scan + multi-det list; click opens care guide (`src/lib/yoloInfer.js`).
 - [x] YOLO class head IDs species directly (no second-stage crop CNN required on Scan).
 - [x] Crop CNN kept for Lab + Scan fallback if YOLO fails to load.
@@ -85,7 +85,7 @@ Order matches `docs/PRODUCT.md` (due-today section):
 - [x] **Crop HOG+SVM retrain** on same manifest → `detect_hog_train.json` (test ≈0.703 / F1 ≈0.555; 11 classes). Done 2026-12-08 (`30cd80b`).
 - [x] Report/slides Phase‑2 numbers refreshed to full-manifest HOG+CNN (this chat).
 - [x] Fetch **raw** Ikan + AquariumAI + AquaAI COCO locally (`data/external/…`) from Downloads ZIPs via `fetch_* --zip` (2026-12-08).
-- [ ] **YOLO retrain** on owner+partner+Ikan+AquariumAI+AquaAI full frames (**exclude AquaAI ADF**). Raw is ready; avoid piling on CPU if CNN/HOG still running.
+- [x] **YOLO retrain** on owner+partner+Ikan+AquariumAI+AquaAI full frames (**exclude AquaAI ADF**). **2233** frames / **5286** boxes / **11** classes; val **mAP50 ≈ 0.611 / mAP50-95 ≈ 0.415**; ONNX int8 redeployed 2026-12-08.
 
 ### Deferred if time dies
 
@@ -124,7 +124,7 @@ Phase-1 frog/shrimp remains Lab history. Product path is **multi-species detect 
 
 ## Models and evaluation
 
-- [x] Detection metrics: val mAP50 / mAP50-95 logged in `ml/results/yolo_detect_train.json` (nano baseline; rare classes weak).
+- [x] Detection metrics: val mAP50 / mAP50-95 logged in `ml/results/yolo_detect_train.json` (expanded nano ≈0.611 / 0.415; Endler weak).
 - [ ] Broader detection metrics / qualitative failure gallery.
 - [ ] Repeat key runs with **several seeds** or k-fold if time.
 - [ ] HSV / LAB color-feature variant (mentioned in the check-in, not implemented) — optional.
