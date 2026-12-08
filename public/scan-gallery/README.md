@@ -1,15 +1,15 @@
 # Scan test gallery
 
-Photos on **Scan → test gallery**. Independence from training is **per image** (`overlapStatus`), not a global claim.
+Photos on **Scan → test gallery**. The Scan UI groups **Personal** (Critters / Random) vs **Public** (care-guide stills + outside pilot + challenge). Training overlap is checked **per image** (`overlapStatus`).
 
 ```
 public/scan-gallery/
   personal/
-    critters/        ← candidate held-out tank photos (often unlabeled)
-    random/          ← non-target challenge shots
-  public/            ← care-guide Commons stills (demo_reference only)
+    critters/        ← held-out tank photos (often unlabeled)
+    random/          ← non-target / odd shots
+  public/            ← care-guide Commons stills (demo_reference)
   external_pilot/    ← small licensed Commons pilot for supported classes
-  challenge/         ← exploratory difficulty / unsupported examples
+  challenge/         ← harder / unsupported examples
   manifest.json      ← v3 metadata
   CREDITS_EVAL.md    ← licenses for pilot / challenge downloads
 ```

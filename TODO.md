@@ -60,9 +60,19 @@ Order matches `docs/PRODUCT.md` (due-today section):
 - [ ] Fill author names / %; paste report into official IEEE template → final PDF/DOCX for Canvas
 - [ ] Do **not** commit/upload course `format.zip` (template only; same as HAs)
 
+### Detector → classifier pipeline (next real Scan upgrade)
+
+Today Scan only **classifies** square tiles of the whole photo. It does **not** find animals, so it cannot draw a true prediction box. A fake whole-frame box was removed on purpose.
+
+- [ ] **Detector first:** find 0..N animal boxes in the photo (YOLO / similar; train on owner + partner boxes).
+- [ ] **Classifier second:** run the existing crop CNN (or retrain) on each box → species + care guide.
+- [ ] **Show real boxes** on Scan for each detection (only after the detector exists).
+- [ ] Interim (optional): user-drawn crop before classify, so people can frame one animal without a detector.
+- [ ] Keep multi-animal tanks in scope: several boxes → several IDs, not one whole-tank guess.
+
 ### Deferred if time dies
 
-- [ ] Full YOLO polish / full-frame detector
+- [ ] Full YOLO polish / full-frame detector (same goal as pipeline above)
 - [ ] More fish data (incl. celestial pearl danio photos for training)
 - [ ] Ghost shrimp + pinocchio shrimp (wishlist)
 - [ ] Care-guide fact-check
@@ -84,10 +94,10 @@ Phase-1 frog/shrimp remains Lab history. Product path is **multi-species detect 
 - [x] Ingest Adelina fish-detect crops (312) + annotations into Tannins (`ml/ingest_partner.py`).
 - [ ] Train multi-species **detector** (Endlers separate; common guppies → shared `classifierId` `guppy`; then re-export Scan ONNX).
 - [x] Import **Ikan Hias v2** (guppy / neon tetra / platy) via `ml/fetch_ikan_hias.py` + `ml/ingest_ikan_hias.py` (raw gitignored; annotations committed).
-- [ ] Collect any remaining gaps (e.g. molly — not in her set).
+- [ ] Collect any remaining gaps. **Ikan Hias only adds guppy / neon tetra / platy.** Still thin or missing for Scan: Endler, golden tetra, kuhli, zebra danio, betta (sparse), celestial pearl danio (0 train crops), molly (not a Scan class yet), ghost/pinocchio shrimp (deferred). Neo + ADF rely on our data, not Ikan.
 - [ ] Find **public fish datasets** with checked licenses for remaining site species as needed.
 - [ ] Verify **Ikan Hias** Roboflow license before redistributing raw images.
-- [ ] Wire Scan to real detections + care-guide redirects.
+- [ ] Wire Scan to real detections + care-guide redirects (detector → classifier).
 - [ ] Optional: morph / species labels within shrimp or frogs (not needed while all frogs are ADF and all shrimp are neo).
 
 ## Models and evaluation

@@ -100,6 +100,12 @@
 - Documented domain gap + interim path in `docs/PRODUCT.md`.
 - Disclosure: AI assistant; team hard-refreshes live Scan after Pages deploy.
 
+## 2026-12-07 (Scan gallery UX + detector TODO)
+- Restored Personal / Public (+ Critters / Random) gallery tabs; Public includes pilot + challenge + demo stills.
+- Evaluation coverage collapsed to a `<details>` dropdown; restored CNN/HOG/ONNX acronyms; removed em dashes in quick steps.
+- Added detector→classifier pipeline + real-bbox note to `TODO.md` / `PRODUCT.md`; noted Ikan only fills guppy/neon/platy.
+- Disclosure: AI assistant; team reviews.
+
 ## 2026-12-07 (Ikan Hias training data)
 - Added Roboflow **Ikan Hias v2** fetch/ingest (`ml/fetch_ikan_hias.py`, `ml/ingest_ikan_hias.py`); raw under gitignored `data/external/ikan-hias/`; annotations in `ml/labels/ikan_hias_annotations.json`.
 - Training taxonomy v3: shared `classifierId` **`guppy`** for male/female/dumbo/unsexed; Endlers separate. Wired into `prepare_detection_dataset.py` with frozen prior frame splits.
