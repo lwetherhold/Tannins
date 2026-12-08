@@ -176,3 +176,9 @@
 - Added `docs/DATASETS_AND_SPECIES.md` (ingested Ikan/AquariumAI/AquaAI; candidates EDISON + Fish ID Testing; trained vs guide-only species; raw-missing flags).
 - Synced TODO/PRODUCT for parallel CNN+HOG retrain, YOLO blocked on raw fetch, AquaAI ADF leave-out confirmed; marked care-guide click-through done.
 - Disclosure: AI assistant; user asked for tracker + todo audit while raw downloads pending.
+
+## 2026-12-08 (full Dec-7 chat audit vs doc-sync rule)
+- Audited 56 user messages from 2026-12-07 in agent transcript. Morning/afternoon product work was mostly in PRODUCT/ai_tool_log; **evening** YOLO/retrain/planning answers lagged in TODO until user called it out.
+- Backfilled: rubric-without-detector note; Scan UX prefs (acronyms once, no em dashes, Random + responsive buttons); Drive 146/148 & 89/349 + overlap 0/94 already present — checked off in TODO; primary detect→guide marked done; partner “teammate retrain” wording updated.
+- Strengthened `.cursor/rules/tannins-docs-and-product.mdc`: sync **same turn** as decisions; include DATASETS tracker.
+- Disclosure: AI assistant; user correct that standing rule was not followed tightly enough.

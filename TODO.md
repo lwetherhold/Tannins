@@ -3,7 +3,7 @@
 Checkbox backlog. **Product decisions and clarifications:** see [`docs/PRODUCT.md`](docs/PRODUCT.md) (source of truth).  
 Course deliverables: [`docs/class_project_instructions.md`](docs/class_project_instructions.md).
 
-**Doc sync rule:** when something ships or a product decision lands, update `PRODUCT.md` → this file → `README.md` (one-liner) → `ai_tool_log.md` (dated note). Skip rewriting check-in.
+**Doc sync rule:** when something ships or a product decision lands, update `PRODUCT.md` → this file → `README.md` (one-liner) → `ai_tool_log.md` (dated note) → `docs/DATASETS_AND_SPECIES.md` if data/species coverage changed — **same turn**, don’t wait to be asked. Skip rewriting check-in.
 
 ## Hosting and repo
 
@@ -29,7 +29,7 @@ Course deliverables: [`docs/class_project_instructions.md`](docs/class_project_i
 - [x] Public `/label` showcase: mine + teammate, interactive demo (no server save), export + deploy.
 - [ ] Review / confirm seeded Adelina boxes on partner raw frames (Save & next clears “seeded”) — optional quality pass.
 - [ ] After boxes: cropping experiment — train/eval on box crops vs full frames (secondary / report ablation).
-- [ ] **Primary:** detection model using those boxes (+ partner) → Scan → care guide.
+- [x] **Primary:** detection model using those boxes (+ partner) → Scan → care guide (YOLOv8n ONNX 2026-12-08; expand data later).
 
 ### `/label` nice-to-haves (optional polish)
 
@@ -50,6 +50,9 @@ Order matches `docs/PRODUCT.md` (due-today section):
 - [x] Lab Phase‑2 multiclass crop results on site (`detectLabResults.json` from verified artifacts) — refresh after CNN+HOG retrain
 - [x] Scan gallery v3: sets, filters, expected labels, loading state, honest overlap claims
 - [x] External pilot + challenge galleries + Scan tile eval on scorable pilot only (`scan_gallery_eval.json`)
+- [x] Personal/Public + Critters/Random gallery; Random gallery button; responsive Run/Upload/Clear vs Random placement
+- [x] Scan cover-crop tile fix + remove fake whole-frame bbox (pre-YOLO); personal overlap re-audit → **0/94** training_seen
+- [x] Drive Frogs & Shrimp vs train tracked: shrimp **146/148**, frogs **89/349** (`data/README.md` / PRODUCT)
 - [ ] Fill remaining external-pilot class gaps (ADF/betta/golden/kuhli/neon/zebra still partial); re-query licenses for early pilot files marked pending
 - [ ] Label personal held-out critters for formal Scan scoring
 - [x] **A5** Draft IEEE report (`docs/report/`), slides (`docs/presentation/slides.md`), contributions (`docs/statement_of_contributions.md`)

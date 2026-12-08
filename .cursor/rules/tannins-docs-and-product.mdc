@@ -13,13 +13,16 @@ alwaysApply: true
 
 ## When decisions or milestones happen
 
-Update in this order (skip files that truly did not change):
+Update in this order **in the same turn as the decision** (do not wait for the user to ask “are todos updated?”):
 
 1. `docs/PRODUCT.md` — append clarifications; adjust plan if the goal changed
 2. `TODO.md` — check off / add items
 3. `README.md` — keep the product one-liner and run instructions accurate
 4. `docs/ai_tool_log.md` — short dated note when AI helped with a chunk of work
 5. `ml/README.md` / `data/README.md` — only when pipeline or dataset facts change
+6. `docs/DATASETS_AND_SPECIES.md` — when datasets are added/held-out or trained vs guide-only species change
+
+Also apply after answering planning questions that lock a next step (e.g. “CNN then YOLO”, “leave AquaAI ADF out”, “HOG in parallel”).
 
 ## Standing product facts (do not regress)
 
