@@ -25,18 +25,25 @@ def read(path):
 
 
 def confusion_figure(matrix, n_images: int, title: str, filename: str) -> None:
-    m = np.array(matrix)
+    m = np.asarray(matrix, dtype=float)
     fig, ax = plt.subplots(figsize=(5, 4.2))
-    ax.imshow(m, cmap="copper_r")
+    im = ax.imshow(m, cmap="copper_r")
+    # copper_r makes the largest count nearly black — pick text color from cell luminance
+    cmap = im.cmap
+    norm = im.norm
     for i in range(m.shape[0]):
         for j in range(m.shape[1]):
-            ax.text(j, i, str(m[i, j]), ha="center", va="center", fontsize=14)
+            rgba = cmap(norm(m[i, j]))
+            luminance = 0.299 * rgba[0] + 0.587 * rgba[1] + 0.114 * rgba[2]
+            color = "white" if luminance < 0.55 else "black"
+            ax.text(j, i, str(int(m[i, j])), ha="center", va="center", fontsize=14, color=color)
     ax.set_xticks(range(len(NAMES)), NAMES, rotation=15, ha="right")
     ax.set_yticks(range(len(NAMES)), NAMES)
     ax.set_xlabel("predicted")
     ax.set_ylabel("true")
     ax.set_title(f"{title}, test (n={n_images})")
     fig.tight_layout()
+    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIGURES_DIR / filename, dpi=150)
     plt.close(fig)
 
