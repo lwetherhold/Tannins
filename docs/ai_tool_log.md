@@ -106,6 +106,11 @@
 - Added detector→classifier pipeline + real-bbox note to `TODO.md` / `PRODUCT.md`; noted Ikan only fills guppy/neon/platy.
 - Disclosure: AI assistant; team reviews.
 
+## 2026-12-07 (personal overlap re-audit)
+- Re-checked all 94 personal gallery photos vs `data/images` + detect stems (`scripts/reaudit_personal_overlap.py`).
+- Cleared 5 false `training_seen` flags (weak aHash-only; dHash 20–29). Strict rule: stem match or aHash+dHash ≤2 → **0** personal training matches.
+- Disclosure: AI assistant; team reviews.
+
 ## 2026-12-07 (Ikan Hias training data)
 - Added Roboflow **Ikan Hias v2** fetch/ingest (`ml/fetch_ikan_hias.py`, `ml/ingest_ikan_hias.py`); raw under gitignored `data/external/ikan-hias/`; annotations in `ml/labels/ikan_hias_annotations.json`.
 - Training taxonomy v3: shared `classifierId` **`guppy`** for male/female/dumbo/unsexed; Endlers separate. Wired into `prepare_detection_dataset.py` with frozen prior frame splits.

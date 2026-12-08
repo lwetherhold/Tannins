@@ -109,7 +109,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0466.jpg",
@@ -130,7 +130,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0467.jpg",
@@ -151,7 +151,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0622.jpg",
@@ -172,7 +172,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0624.jpg",
@@ -193,7 +193,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0630.jpg",
@@ -205,20 +205,22 @@
       "difficulty": [],
       "multiAnimal": false,
       "ambiguous": true,
-      "overlapMatch": {
-        "path": "data/images/own_shrimp_078.jpg",
-        "hamming": 4
-      },
       "displayName": "Personal tank photo",
-      "set": "challenge",
-      "overlapStatus": "training_seen",
+      "set": "held_out",
+      "overlapStatus": "unknown",
       "supported": true,
       "expectedClassifierId": null,
       "expectedSlug": null,
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "aHash/path overlap with training inventory \u2014 not formal held-out."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled.",
+      "weakOverlapHint": {
+        "path": "data/images/own_frog_050.jpg",
+        "ahash_hamming": 4,
+        "dhash_hamming": 20,
+        "note": "Weak aHash-only hint; ignored for training_seen."
+      }
     },
     {
       "id": "personal/critters/IMG_0640.jpg",
@@ -239,7 +241,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0641.jpg",
@@ -260,7 +262,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0644.jpg",
@@ -272,20 +274,22 @@
       "difficulty": [],
       "multiAnimal": false,
       "ambiguous": true,
-      "overlapMatch": {
-        "path": "data/images/own_frog_047.jpg",
-        "hamming": 5
-      },
       "displayName": "Personal tank photo",
-      "set": "challenge",
-      "overlapStatus": "training_seen",
+      "set": "held_out",
+      "overlapStatus": "unknown",
       "supported": true,
       "expectedClassifierId": null,
       "expectedSlug": null,
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "aHash/path overlap with training inventory \u2014 not formal held-out."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled.",
+      "weakOverlapHint": {
+        "path": "data/images/own_frog_047.jpg",
+        "ahash_hamming": 5,
+        "dhash_hamming": 26,
+        "note": "Weak aHash-only hint; ignored for training_seen."
+      }
     },
     {
       "id": "personal/critters/IMG_0649.jpg",
@@ -297,20 +301,22 @@
       "difficulty": [],
       "multiAnimal": false,
       "ambiguous": true,
-      "overlapMatch": {
-        "path": "data/images/own_frog_047.jpg",
-        "hamming": 4
-      },
       "displayName": "Personal tank photo",
-      "set": "challenge",
-      "overlapStatus": "training_seen",
+      "set": "held_out",
+      "overlapStatus": "unknown",
       "supported": true,
       "expectedClassifierId": null,
       "expectedSlug": null,
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "aHash/path overlap with training inventory \u2014 not formal held-out."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled.",
+      "weakOverlapHint": {
+        "path": "data/images/own_shrimp_074.jpg",
+        "ahash_hamming": 4,
+        "dhash_hamming": 23,
+        "note": "Weak aHash-only hint; ignored for training_seen."
+      }
     },
     {
       "id": "personal/critters/IMG_0651.jpg",
@@ -331,7 +337,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0652.jpg",
@@ -352,7 +358,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0667.jpg",
@@ -373,7 +379,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0668.jpg",
@@ -394,7 +400,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0677.jpg",
@@ -415,7 +421,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0678.jpg",
@@ -436,7 +442,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0679.jpg",
@@ -457,7 +463,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0680.jpg",
@@ -478,7 +484,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0681.jpg",
@@ -499,7 +505,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0682.jpg",
@@ -520,7 +526,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0683.jpg",
@@ -541,7 +547,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0685.jpg",
@@ -562,7 +568,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0686.jpg",
@@ -583,7 +589,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0847.jpg",
@@ -604,7 +610,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0848.jpg",
@@ -625,7 +631,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0982.jpg",
@@ -646,7 +652,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_0983.jpg",
@@ -667,7 +673,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1009.jpg",
@@ -688,7 +694,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1010.jpg",
@@ -709,7 +715,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1011.jpg",
@@ -730,7 +736,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1012.jpg",
@@ -742,20 +748,22 @@
       "difficulty": [],
       "multiAnimal": false,
       "ambiguous": true,
-      "overlapMatch": {
-        "path": "data/images/own_frog_046.jpg",
-        "hamming": 5
-      },
       "displayName": "Personal tank photo",
-      "set": "challenge",
-      "overlapStatus": "training_seen",
+      "set": "held_out",
+      "overlapStatus": "unknown",
       "supported": true,
       "expectedClassifierId": null,
       "expectedSlug": null,
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "aHash/path overlap with training inventory \u2014 not formal held-out."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled.",
+      "weakOverlapHint": {
+        "path": "data/images/own_frog_046.jpg",
+        "ahash_hamming": 5,
+        "dhash_hamming": 29,
+        "note": "Weak aHash-only hint; ignored for training_seen."
+      }
     },
     {
       "id": "personal/critters/IMG_1013.jpg",
@@ -776,7 +784,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1014.jpg",
@@ -797,7 +805,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1015.jpg",
@@ -818,7 +826,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1016.jpg",
@@ -839,7 +847,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1017.jpg",
@@ -860,7 +868,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1018.jpg",
@@ -881,7 +889,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1019.jpg",
@@ -902,7 +910,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1020.jpg",
@@ -923,7 +931,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1021.jpg",
@@ -944,7 +952,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1025.jpg",
@@ -965,7 +973,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1026.jpg",
@@ -986,7 +994,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1027.jpg",
@@ -1007,7 +1015,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1190.jpg",
@@ -1028,7 +1036,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1191.jpg",
@@ -1049,7 +1057,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1341.jpg",
@@ -1070,7 +1078,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1399.jpg",
@@ -1091,7 +1099,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1404.jpg",
@@ -1112,7 +1120,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1408.jpg",
@@ -1133,7 +1141,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1409.jpg",
@@ -1154,7 +1162,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1443.jpg",
@@ -1175,7 +1183,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1444.jpg",
@@ -1196,7 +1204,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1445.jpg",
@@ -1217,7 +1225,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1446.jpg",
@@ -1238,7 +1246,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1447.jpg",
@@ -1259,7 +1267,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1448.jpg",
@@ -1280,7 +1288,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1449.jpg",
@@ -1301,7 +1309,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1450.jpg",
@@ -1322,7 +1330,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1451.jpg",
@@ -1343,7 +1351,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1452.jpg",
@@ -1364,7 +1372,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1453.jpg",
@@ -1385,7 +1393,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1454.jpg",
@@ -1406,7 +1414,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1455.jpg",
@@ -1427,7 +1435,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1456.jpg",
@@ -1448,7 +1456,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1457.jpg",
@@ -1469,7 +1477,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1458.jpg",
@@ -1490,7 +1498,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1459.jpg",
@@ -1511,7 +1519,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1460.jpg",
@@ -1532,7 +1540,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1461.jpg",
@@ -1553,7 +1561,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1462.jpg",
@@ -1565,20 +1573,22 @@
       "difficulty": [],
       "multiAnimal": false,
       "ambiguous": true,
-      "overlapMatch": {
-        "path": "data/images/own_shrimp_124.jpg",
-        "hamming": 5
-      },
       "displayName": "Personal tank photo",
-      "set": "challenge",
-      "overlapStatus": "training_seen",
+      "set": "held_out",
+      "overlapStatus": "unknown",
       "supported": true,
       "expectedClassifierId": null,
       "expectedSlug": null,
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "aHash/path overlap with training inventory \u2014 not formal held-out."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled.",
+      "weakOverlapHint": {
+        "path": "data/images/own_shrimp_124.jpg",
+        "ahash_hamming": 5,
+        "dhash_hamming": 27,
+        "note": "Weak aHash-only hint; ignored for training_seen."
+      }
     },
     {
       "id": "personal/critters/IMG_1463.jpg",
@@ -1599,7 +1609,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1464.jpg",
@@ -1620,7 +1630,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1465.jpg",
@@ -1641,7 +1651,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1466.jpg",
@@ -1662,7 +1672,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/critters/IMG_1467.jpg",
@@ -1683,7 +1693,7 @@
       "source": "personal",
       "license": "owner",
       "scorable": false,
-      "note": "Candidate personal photo without verified species label; excluded from formal metrics until labeled."
+      "note": "Personal photo; no filename match and no strong perceptual match to data/images. Overlap not proven either way until labeled."
     },
     {
       "id": "personal/random/IMG_0858.jpg",

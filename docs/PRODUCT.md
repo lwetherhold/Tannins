@@ -56,6 +56,7 @@ Not the end goal anymore: binary frog-vs-shrimp classification as the product. P
 | 2026-12-07 | **Scan full-frame frog bias:** crop-trained ResNet + stretch-to-square made busy tanks look ADF. Interim fix: center/corner **cover-crop tiles** + logit average in `cnnInfer.js`; **removed fake whole-frame bbox** (was hardcoded `[8,8,84,84]`). Still not a multi-animal detector; YOLO stays deferred. |
 | 2026-12-07 | **Next Scan architecture:** detector (boxes) → classifier (crop CNN) → care guide. Until then Scan cannot show a real prediction box; classification alone has no localization. Tracked in `TODO.md`. |
 | 2026-12-07 | **Ikan coverage:** dataset only contributes guppy / neon / platy. Does not fill ADF, neo, Endler, golden tetra, kuhli, zebra danio, betta, CPD, molly, ghost/pinocchio. |
+| 2026-12-07 | **Personal gallery overlap re-audit:** prior 5 `training_seen` flags were weak aHash-only false positives (dHash ≫ 2). Stricter check (stem match or aHash+dHash ≤2) → **0/94** personal photos proven in training; all personal overlap = `unknown` until labeled. Script: `scripts/reaudit_personal_overlap.py`. |
 | 2026-12-07 | Care guides = **standalone pages you redirect/click into**, not embedded inside Scan. |
 | 2026-12-07 | Course assignment brief → `docs/class_project_instructions.*`; instructor deck → `docs/project_559_guide.*`. |
 
