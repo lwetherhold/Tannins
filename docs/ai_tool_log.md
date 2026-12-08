@@ -145,3 +145,9 @@
 - Result: PT≡fp32 (20/20); 6/20 disagreements vs int8 caused by dynamic quantization; published int8 matches local re-quant behavior. No code fix; tradeoff documented; published weights untouched.
 - Artifact `ml/results/scan_pt_onnx_isolation.json`; formal pilot v1/v2 preserved.
 - Disclosure: AI assistant; user reviews/merges.
+
+## 2026-12-07 (AquariumAI training-data import — dataset only)
+- Branch `feat/aquariumai-training-data` (isolated worktree). Imported Roboflow AquariumAI **v2** COCO (CC BY 4.0): 249 files / 83 originals → 201 frames / 67 groups / 591 crops (ADF 75, betta 75, guppy 441).
+- Scripts: `fetch_aquariumai.py`, `ingest_aquariumai.py`, `audit_aquariumai_near_dups.py`; `prepare_detection_dataset.py` freezes owner/partner/ikan and groups AquariumAI by `original_group_id`.
+- Manifest **3888 / 1255**. Near-dup: 16 loose hits, 0 exclusions. Incomplete HOG retrain quarantined (`*_INCOMPLETE.json`); published detect metrics remain post-Ikan. **Teammate owns retrain + ONNX.**
+- Disclosure: AI assistant; user reviews/merges; no deploy.

@@ -25,3 +25,25 @@ Kept: Ikan Guppi → `guppy`, Ikan Neon Tatra → `neon_tetra`, Ikan Platy → `
 Excluded: generic `Ikan`, `Ikan Angelfish`, and junk labels `-` / `w`.
 
 Teammates who only need training crops can use committed `data/images/rf_ikan_*` + `ml/labels/ikan_hias_annotations.json` without the raw ZIP; re-download raw frames when re-cropping from boxes.
+
+## AquariumAI v2 (COCO)
+
+- Universe: https://universe.roboflow.com/aquariumai/aquariumai  
+- Version used: **2** (`AquariumAI-Dataset-2`; **249** export files ≈ **83** distinct originals after stripping `.rf.<hash>`; project page lists **252** sources across all classes — not ADF-only; v8 is 756≈3×252 augmented)  
+- License: **CC BY 4.0**  
+- Place ZIP or extract under: `data/external/aquariumai/` (see `ml/labels/aquariumai_SOURCE.md`)
+
+```bash
+export ROBOFLOW_API_KEY=...   # optional; never commit
+python ml/fetch_aquariumai.py --version 2
+# or: python ml/fetch_aquariumai.py --version 2 --zip ~/Downloads/AquariumAI.v2-aquariumai-dataset-2.coco.zip
+
+python ml/ingest_aquariumai.py
+python ml/audit_aquariumai_near_dups.py
+python ml/prepare_detection_dataset.py
+# Training / ONNX export: teammate-owned — see PR body
+```
+
+Kept: `african dwarf frog` → `african_dwarf_frog`, `betta` → `betta`, `guppy` → `guppy` (shared `classifierId`; Endlers separate).  
+Excluded: plants, snails, `objects`, and any non-map / Xenopus labels.  
+Inventory crops: `data/images/rf_aquariumai_*`; annotations: `ml/labels/aquariumai_annotations.json`.

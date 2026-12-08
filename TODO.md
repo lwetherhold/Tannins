@@ -94,7 +94,8 @@ Phase-1 frog/shrimp remains Lab history. Product path is **multi-species detect 
 - [x] Ingest Adelina fish-detect crops (312) + annotations into Tannins (`ml/ingest_partner.py`).
 - [ ] Train multi-species **detector** (Endlers separate; common guppies → shared `classifierId` `guppy`; then re-export Scan ONNX).
 - [x] Import **Ikan Hias v2** (guppy / neon tetra / platy) via `ml/fetch_ikan_hias.py` + `ml/ingest_ikan_hias.py` (raw gitignored; annotations committed).
-- [ ] Collect any remaining gaps. **Ikan Hias only adds guppy / neon tetra / platy.** Still thin or missing for Scan: Endler, golden tetra, kuhli, zebra danio, betta (sparse), celestial pearl danio (0 train crops), molly (not a Scan class yet), ghost/pinocchio shrimp (deferred). Neo + ADF rely on our data, not Ikan.
+- [x] Import **AquariumAI v2** (ADF / betta / guppy) via `ml/fetch_aquariumai.py` + `ml/ingest_aquariumai.py` (raw gitignored; annotations + `rf_aquariumai_*` committed). **Retrain + ONNX = teammate.**
+- [ ] Collect any remaining gaps. AquariumAI adds ADF/betta/guppy crops; Ikan adds guppy/neon/platy. Still thin or missing for Scan: Endler, golden tetra, kuhli, zebra danio, celestial pearl danio (0 train crops), molly (not a Scan class yet), ghost/pinocchio shrimp (deferred).
 - [ ] Find **public fish datasets** with checked licenses for remaining site species as needed.
 - [ ] Verify **Ikan Hias** Roboflow license before redistributing raw images.
 - [ ] Wire Scan to real detections + care-guide redirects (detector → classifier).

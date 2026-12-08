@@ -345,3 +345,14 @@ Taxonomy kept as labeled (guppy subtypes separate; Endlers separate).
 - Raw: `data/external/ikan-hias/` (gitignored); provenance: `ml/labels/ikan_hias_SOURCE.md`
 - Annotations: `ml/labels/ikan_hias_annotations.json`; inventory crops: `data/images/rf_ikan_*`
 - Reproduce: `python ml/fetch_ikan_hias.py && python ml/ingest_ikan_hias.py && python ml/prepare_detection_dataset.py`
+
+
+## AquariumAI (Roboflow Universe)
+
+- Dataset: [AquariumAI](https://universe.roboflow.com/aquariumai/aquariumai) **v2** (COCO)
+- Download files: 249; distinct originals: 83
+- Kept: african dwarf frog → `african_dwarf_frog`, betta → `betta`, guppy → `guppy`
+- Excluded: plants, snails, objects, Xenopus/clawed frogs, other non-map classes
+- Raw: `data/external/aquariumai/` (gitignored); annotations: `ml/labels/aquariumai_annotations.json`
+- Inventory crops: `data/images/rf_aquariumai_*`
+- Frames with usable boxes: **201**; groups: **67**; crops: {'african_dwarf_frog': 75, 'betta': 75, 'guppy': 441}

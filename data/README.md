@@ -17,6 +17,7 @@ Raw partner frames sync to `partner_raw/` (gitignored). Taxonomy: `src/data/labe
 | `neo_inat*` | Neocaridina shrimp | 27 | iNaturalist observations |
 | `rf_neo_*` | Neocaridina shrimp | 25 | Roboflow Universe, "Dwarf-Shrimp Detection Dataset" |
 | `rf_ikan_*` | guppy / neon_tetra / platy | see ingest | Roboflow Universe, [Ikan Hias](https://universe.roboflow.com/aquarium-ikan-hias/ikan-hias) **v2** |
+| `rf_aquariumai_*` | african_dwarf_frog / betta / guppy | see ingest | Roboflow Universe, [AquariumAI](https://universe.roboflow.com/aquariumai/aquariumai) **v2** |
 
 Ikan Hias raw COCO export lives in `external/ikan-hias/` (gitignored). Reproduce with:
 
@@ -28,13 +29,24 @@ python ml/prepare_detection_dataset.py
 
 Annotations: `ml/labels/ikan_hias_annotations.json`. Excludes generic `Ikan` and `Ikan Angelfish`.
 
+AquariumAI raw COCO lives in `external/aquariumai/` (gitignored). Reproduce with:
+
+```bash
+python ml/fetch_aquariumai.py --version 2   # or --zip path
+python ml/ingest_aquariumai.py
+python ml/audit_aquariumai_near_dups.py
+python ml/prepare_detection_dataset.py
+```
+
+Annotations: `ml/labels/aquariumai_annotations.json`. Keeps ADF / betta / guppy; excludes plants, snails, objects.
+
 ## Before making this repository public
 
 - **Own photos:** fine to share if you are comfortable with it. Check that no people or faces appear in the background.
 - **iNaturalist:** photos carry per-observer licenses (some are non-commercial or require attribution). Verify each
   observation's license and credit the observers before redistributing the images.
-- **Roboflow:** licenses for the dwarf-shrimp dataset and **Ikan Hias** have not been verified. Check before
-  redistributing, or remove the `rf_neo_*` / `rf_ikan_*` files (and skip the Ikan external download).
+- **Roboflow:** dwarf-shrimp, **Ikan Hias**, and **AquariumAI** show CC BY 4.0 on Universe but still verify
+  before redistributing, or remove `rf_neo_*` / `rf_ikan_*` / `rf_aquariumai_*` (and skip external downloads).
 - The website publishes thumbnails of a few **own** photos only (`public/examples/`). Public photos are not shown.
 
 The original, full-size photos are not in this repository. `ml/make_data.py` rebuilds `images/` from them.

@@ -31,6 +31,8 @@ PARTNER_ANN = ML_DIR / "labels" / "partner_annotations.json"
 PARTNER_RAW_DIR = REPO_DIR / "data" / "partner_raw"
 IKAN_HIAS_ANN = ML_DIR / "labels" / "ikan_hias_annotations.json"
 IKAN_HIAS_RAW_DIR = REPO_DIR / "data" / "external" / "ikan-hias"
+AQUARIUMAI_ANN = ML_DIR / "labels" / "aquariumai_annotations.json"
+AQUARIUMAI_RAW_DIR = REPO_DIR / "data" / "external" / "aquariumai"
 
 SEED = 42
 IMG_SIZE = 128  # every image is resized to IMG_SIZE x IMG_SIZE before HOG
@@ -82,6 +84,8 @@ def taxonomy_id_for(filename: str) -> str | None:
     if name.startswith("rf_ikan_"):
         # rf_ikan_<class>_<rest>.jpg (Ikan Hias inventory crops)
         return _match_taxonomy_prefix(filename[len("rf_ikan_") :], known)
+    if name.startswith("rf_aquariumai_"):
+        return _match_taxonomy_prefix(filename[len("rf_aquariumai_") :], known)
     return None
 
 
@@ -118,6 +122,8 @@ def source_for(filename: str) -> str:
         return "personal"
     if name.startswith("rf_ikan_"):
         return "roboflow_ikan_hias"
+    if name.startswith("rf_aquariumai_"):
+        return "roboflow_aquariumai"
     if name.startswith("rf_"):
         return "roboflow"
     return "inaturalist"
