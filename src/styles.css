@@ -1601,10 +1601,36 @@ a.submit-file {
   background: var(--foam);
 }
 
-.scan-gallery-thumb .overlap-tag {
-  font-size: 0.68rem;
-  color: var(--blush);
-  font-weight: 600;
+.scan-gallery-thumb .file-tag {
+  font-size: 0.72rem;
+  color: var(--foam-dim);
+  opacity: 0.9;
+}
+
+.scan-eval-details summary {
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+  padding-left: 1.25rem;
+}
+
+.scan-eval-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.scan-eval-details summary::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 0.42em;
+  border-left: 0.38rem solid var(--tea);
+  border-top: 0.28rem solid transparent;
+  border-bottom: 0.28rem solid transparent;
+}
+
+.scan-eval-details[open] summary::before {
+  transform: rotate(90deg);
+  transform-origin: 35% 50%;
 }
 
 .scan-gallery-empty {

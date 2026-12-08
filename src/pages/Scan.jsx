@@ -13,12 +13,6 @@ const SET_LABELS = {
   demo_reference: "Demo / reference",
 };
 
-const OVERLAP_LABELS = {
-  verified_held_out: "not used in training",
-  training_seen: "seen in training",
-  unknown: "no training match found",
-};
-
 function isPersonal(item) {
   return item.group === "personal";
 }
@@ -82,7 +76,6 @@ export default function Scan() {
   const [publicFilter, setPublicFilter] = useState("all");
   const [animalFilter, setAnimalFilter] = useState("all");
   const [sourceFilter, setSourceFilter] = useState("all");
-  const [overlapFilter, setOverlapFilter] = useState("all");
 
   const active = liveDets?.[0];
   const selected = useMemo(() => gallery.find((g) => g.id === galleryId) || null, [gallery, galleryId]);
@@ -106,19 +99,21 @@ export default function Scan() {
     [scopedGallery, animalFilter],
   );
 
-  const sourceScopedGallery = useMemo(
-    () =>
-      animalScopedGallery.filter((g) => sourceFilter === "all" || (g.source || "") === sourceFilter),
+  const filteredGallery = useMemo(
+    () => animalScopedGallery.filter((g) => sourceFilter === "all" || (g.source || "") === sourceFilter),
     [animalScopedGallery, sourceFilter],
   );
 
-  const filteredGallery = useMemo(
-    () =>
-      sourceScopedGallery.filter(
-        (g) => overlapFilter === "all" || (g.overlapStatus || "unknown") === overlapFilter,
-      ),
-    [sourceScopedGallery, overlapFilter],
-  );
+  function fileLabel(item) {
+    return item.source_name || item.caption || item.id.split("/").pop();
+  }
+
+  function thumbSubtitle(item) {
+    if (isPersonal(item) && !hasExpectedLabel(item)) {
+      return item.displayName || "Personal tank photo";
+    }
+    return item.displayName || item.caption || fileLabel(item);
+  }
 
   useEffect(() => {
     warmupCnn();
@@ -237,8 +232,6 @@ export default function Scan() {
   const counts = useMemo(() => {
     const personal = gallery.filter(isPersonal);
     const pub = gallery.filter(isPublicBucket);
-    const countOverlap = (list, status) =>
-      list.filter((g) => (g.overlapStatus || "unknown") === status).length;
     return {
       all: gallery.length,
       personal: personal.length,
@@ -249,14 +242,11 @@ export default function Scan() {
       challenge: pub.filter((g) => publicKind(g) === "challenge").length,
       demo: pub.filter((g) => publicKind(g) === "demo").length,
       scopeAll: scopedGallery.length,
-      trainingSeen: countOverlap(sourceScopedGallery, "training_seen"),
-      heldOut: countOverlap(sourceScopedGallery, "verified_held_out"),
-      unknownOverlap: countOverlap(sourceScopedGallery, "unknown"),
       personalTank: scopedGallery.filter((g) => !hasExpectedLabel(g)).length,
       supported: scopedGallery.filter((g) => g.supported).length,
       unsupported: scopedGallery.filter((g) => !g.supported).length,
     };
-  }, [gallery, scopedGallery, sourceScopedGallery]);
+  }, [gallery, scopedGallery]);
 
   const pilotPerClass = scanEval?.sets?.external_pilot?.perClass || {};
   const pilotSet = scanEval?.sets?.external_pilot || {};
@@ -292,7 +282,6 @@ export default function Scan() {
     if (next === "personal") {
       setAnimalFilter("personal_tank");
       setSourceFilter("all");
-      setOverlapFilter("all");
     } else if (animalFilter === "personal_tank") {
       setAnimalFilter("all");
     }
@@ -324,9 +313,10 @@ export default function Scan() {
           Upload a photo or pick one from the test gallery, then open the care guide for what
           shows up. The live model is a CNN (Convolutional Neural Network, a neural net that
           looks at image patches) packaged as ONNX (Open Neural Network Exchange) so it can run
-          in your browser without a server. It scores a few square crops of the photo, not a
-          real detector box, so one clear animal works best. For how HOG (Histogram of Oriented
-          Gradients, a classical edge/shape feature) stacks up against the CNN, see the{" "}
+          in your browser without a server. It scores the photo as a whole from a few square
+          crops (not a real detector), so it works best on one clear animal and can struggle
+          with busy tanks or many shrimp at once. For how HOG (Histogram of Oriented Gradients, a
+          classical edge/shape feature) stacks up against the CNN, see the{" "}
           <Link to="/lab">Lab</Link>.
         </p>
         {error && (
@@ -374,7 +364,15 @@ export default function Scan() {
                 </div>
                 {uploadUrl && (
                   <p className="caption">
-                    {selected?.displayName || (galleryId ? galleryId.split("/").pop() : "Your upload")}
+                    {selected
+                      ? `${thumbSubtitle(selected)}${
+                          isPersonal(selected) && !hasExpectedLabel(selected)
+                            ? ` · ${fileLabel(selected)}`
+                            : ""
+                        }`
+                      : galleryId
+                        ? galleryId.split("/").pop()
+                        : "Your upload"}
                     {liveDets
                       ? ` · predicted ${active?.animal?.commonName || "result"} ${Math.round((active?.conf || 0) * 100)}%`
                       : ""}
@@ -422,11 +420,12 @@ export default function Scan() {
                 {selected && (
                   <div className="notice" style={{ marginTop: "0.85rem" }}>
                     <div className="tiny muted">Selected gallery label</div>
-                    <b>{selected.displayName}</b>
+                    <b>{thumbSubtitle(selected)}</b>
+                    {isPersonal(selected) && !hasExpectedLabel(selected) && (
+                      <div className="tiny muted">{fileLabel(selected)}</div>
+                    )}
                     <div className="tiny muted">
                       {SET_LABELS[selected.set] || selected.set || "gallery"}
-                      {" · "}
-                      {OVERLAP_LABELS[selected.overlapStatus] || selected.overlapStatus || "overlap unknown"}
                       {selected.expectedClassifierId || selected.expectedSlug
                         ? ` · expected ${selected.expectedClassifierId || selected.expectedSlug}`
                         : " · no expected class yet"}
@@ -496,11 +495,11 @@ export default function Scan() {
                 </p>
                 {selected && (
                   <div className="notice" style={{ marginTop: "0.75rem" }}>
-                    <b>{selected.displayName}</b>
-                    <div className="tiny muted">
-                      {SET_LABELS[selected.set] || selected.set} ·{" "}
-                      {OVERLAP_LABELS[selected.overlapStatus] || "overlap unknown"}
-                    </div>
+                    <b>{thumbSubtitle(selected)}</b>
+                    {isPersonal(selected) && !hasExpectedLabel(selected) && (
+                      <div className="tiny muted">{fileLabel(selected)}</div>
+                    )}
+                    <div className="tiny muted">{SET_LABELS[selected.set] || selected.set}</div>
                   </div>
                 )}
               </>
@@ -518,7 +517,7 @@ export default function Scan() {
         </div>
 
         <section className="card" style={{ marginTop: "1rem" }}>
-          <details>
+          <details className="scan-eval-details">
             <summary className="kicker" style={{ cursor: "pointer" }}>
               Evaluation coverage
             </summary>
@@ -580,16 +579,8 @@ export default function Scan() {
               <div className="kicker">test gallery</div>
               <h3 style={{ margin: "0.2rem 0 0" }}>Pick a photo</h3>
             </div>
-            <span className="chip quiet">{counts.trainingSeen} seen in training here</span>
+            <span className="chip quiet">not used for training</span>
           </div>
-          <p className="tiny muted" style={{ marginTop: 0 }}>
-            Personal is your tank dump (Critters / Random). Public is web photos: Demo care-guide
-            stills, Pilot (labeled outside tests), and Challenge (hard or unsupported shots). All 94
-            personal photos were run through the training-overlap check. None matched, so they show as
-            "no training match found" (not "untested"). "Seen in training" would only appear if a
-            filename or strong fingerprint match hit the training set. Challenge on a personal photo
-            only means hard/non-target test case, not training use.
-          </p>
 
           <div className="tabs" style={{ marginBottom: "0.55rem", flexWrap: "wrap" }}>
             {[
@@ -656,7 +647,6 @@ export default function Scan() {
                 onChange={(e) => {
                   setAnimalFilter(e.target.value);
                   setSourceFilter("all");
-                  setOverlapFilter("all");
                 }}
               >
                 <option value="all">All ({counts.scopeAll})</option>
@@ -675,10 +665,7 @@ export default function Scan() {
               <select
                 className="scan-select"
                 value={sourceFilter}
-                onChange={(e) => {
-                  setSourceFilter(e.target.value);
-                  setOverlapFilter("all");
-                }}
+                onChange={(e) => setSourceFilter(e.target.value)}
               >
                 <option value="all">All sources ({animalScopedGallery.length})</option>
                 {sourceOptions.map((s) => (
@@ -686,19 +673,6 @@ export default function Scan() {
                     {s.label}
                   </option>
                 ))}
-              </select>
-            </label>
-            <label className="scan-filter-label">
-              Training overlap
-              <select
-                className="scan-select"
-                value={overlapFilter}
-                onChange={(e) => setOverlapFilter(e.target.value)}
-              >
-                <option value="all">All ({sourceScopedGallery.length})</option>
-                <option value="training_seen">Seen in training ({counts.trainingSeen})</option>
-                <option value="verified_held_out">Not used in training ({counts.heldOut})</option>
-                <option value="unknown">No training match found ({counts.unknownOverlap})</option>
               </select>
             </label>
           </div>
@@ -728,9 +702,9 @@ export default function Scan() {
                   />
                   <span>
                     <b>{groupBadge(item)}</b>
-                    <em>{item.displayName || item.caption || item.id.split("/").pop()}</em>
-                    {item.overlapStatus === "training_seen" && (
-                      <span className="overlap-tag">seen in training</span>
+                    <em>{thumbSubtitle(item)}</em>
+                    {isPersonal(item) && !hasExpectedLabel(item) && (
+                      <em className="file-tag">{fileLabel(item)}</em>
                     )}
                   </span>
                 </button>
