@@ -2,7 +2,7 @@
 
 Pattern from CS559 HA1–HA3 packages:
   - named folder tannins_submission/ + zip at repo root
-  - report, presentation, contributions, metrics/figures, code
+  - generated_report, generated_presentation, contributions, metrics/figures, code
   - live Pages copy under public/submission/ (flat, untruncated tabs on /submit)
   - includes the supplied project check-in text; does not ship format.zip
 
@@ -92,11 +92,11 @@ def write_index_html(dest: Path) -> None:
     <div class="card">
       <div class="kicker">local files in this zip</div>
       <ul>
-        <li><a href="docs/report/tannins_ieee.docx">Report (Word, IEEE 2-col)</a> ·
-            <a href="docs/report/tannins_ieee.pdf">PDF</a> ·
-            <a href="docs/report/tannins_ieee.tex">LaTeX</a> ·
-            <a href="docs/report/tannins_ieee.md">Markdown</a></li>
-        <li><a href="docs/presentation/Tannins_CS559_presentation.pptx">Presentation (PPTX)</a></li>
+        <li><a href="docs/generated_report/tannins_ieee.docx">Report (Word, IEEE 2-col)</a> ·
+            <a href="docs/generated_report/tannins_ieee.pdf">PDF</a> ·
+            <a href="docs/generated_report/tannins_ieee.tex">LaTeX</a> ·
+            <a href="docs/generated_report/tannins_ieee.md">Markdown</a></li>
+        <li><a href="docs/generated_presentation/Tannins_CS559_presentation.pptx">Presentation (PPTX)</a></li>
         <li><a href="docs/statement_of_contributions.md">Statement of contributions</a></li>
         <li><a href="docs/project_checkin1/response1.txt">Project check-in response</a></li>
         <li><a href="SUBMISSION_README.md">Package README</a></li>
@@ -124,16 +124,16 @@ contributions, metrics/figures, and runnable ML scripts.
 1. Open **`index.html`** (links to the live site + local files), or go straight to:
    - Live site: {LIVE}
    - Full untruncated package tabs: {SUBMIT}
-2. Report (IEEE two-column): `docs/report/tannins_ieee.docx` (Word) · `.pdf` · `.tex` · `.md`
-3. Slides: `docs/presentation/Tannins_CS559_presentation.pptx`
+2. Report (IEEE two-column): `docs/generated_report/tannins_ieee.docx` (Word) · `.pdf` · `.tex` · `.md`
+3. Slides: `docs/generated_presentation/Tannins_CS559_presentation.pptx`
 
 ## Contents
 
 | Path | What |
 | --- | --- |
 | `index.html` | Entry page with live-site links (HA-style) |
-| `docs/report/` | IEEE **two-column** draft: Word (from course template), PDF, LaTeX, Markdown |
-| `docs/presentation/Tannins_CS559_presentation.pptx` | Brand cover and six timed sections |
+| `docs/generated_report/` | IEEE **two-column** draft: Word (from course template), PDF, LaTeX, Markdown |
+| `docs/generated_presentation/` | Brand cover, slides source, and six timed sections |
 | `docs/statement_of_contributions.md` | Team members and contribution details |
 | `docs/project_checkin1/response1.txt` | Supplied project check-in response |
 | `ml/results/`, `ml/figures/`, `src/data/labResults.json` | Numbers & plots cited in the report |
@@ -179,21 +179,21 @@ def _clear_dir(path: Path) -> None:
 
 
 def sync_public_submission() -> None:
-    """Flat mirror for Vite/Pages: public/submission/{report,presentation,figures,results,code}/."""
+    """Flat mirror for Vite/Pages with explicitly named generated deliverables."""
     _clear_dir(PUBLIC)
     copy_file(ZIP, PUBLIC / "tannins_submission.zip")
 
-    copy_file(ROOT / "docs" / "report" / "tannins_ieee.md", PUBLIC / "report" / "tannins_ieee.md")
-    copy_file(ROOT / "docs" / "report" / "tannins_ieee.tex", PUBLIC / "report" / "tannins_ieee.tex")
-    copy_file(ROOT / "docs" / "report" / "tannins_ieee.docx", PUBLIC / "report" / "tannins_ieee.docx")
-    copy_file(ROOT / "docs" / "report" / "tannins_ieee.pdf", PUBLIC / "report" / "tannins_ieee.pdf")
+    copy_file(ROOT / "docs" / "report" / "tannins_ieee.md", PUBLIC / "generated_report" / "tannins_ieee.md")
+    copy_file(ROOT / "docs" / "report" / "tannins_ieee.tex", PUBLIC / "generated_report" / "tannins_ieee.tex")
+    copy_file(ROOT / "docs" / "report" / "tannins_ieee.docx", PUBLIC / "generated_report" / "tannins_ieee.docx")
+    copy_file(ROOT / "docs" / "report" / "tannins_ieee.pdf", PUBLIC / "generated_report" / "tannins_ieee.pdf")
     copy_file(
         ROOT / "docs" / "presentation" / "slides.md",
-        PUBLIC / "presentation" / "slides.md",
+        PUBLIC / "generated_presentation" / "slides.md",
     )
     copy_file(
         ROOT / "docs" / "presentation" / "Tannins_CS559_presentation.pptx",
-        PUBLIC / "presentation" / "Tannins_CS559_presentation.pptx",
+        PUBLIC / "generated_presentation" / "Tannins_CS559_presentation.pptx",
     )
     write_index_html(PUBLIC / "index.html")
     copy_file(
@@ -251,13 +251,17 @@ def sync_public_submission() -> None:
 def main() -> None:
     _clear_dir(PKG)
 
+    for source, target in [
+        ("docs/report/tannins_ieee.md", "docs/generated_report/tannins_ieee.md"),
+        ("docs/report/tannins_ieee.tex", "docs/generated_report/tannins_ieee.tex"),
+        ("docs/report/tannins_ieee.docx", "docs/generated_report/tannins_ieee.docx"),
+        ("docs/report/tannins_ieee.pdf", "docs/generated_report/tannins_ieee.pdf"),
+        ("docs/presentation/slides.md", "docs/generated_presentation/slides.md"),
+        ("docs/presentation/Tannins_CS559_presentation.pptx", "docs/generated_presentation/Tannins_CS559_presentation.pptx"),
+    ]:
+        copy_file(ROOT / source, PKG / target)
+
     for rel in [
-        "docs/report/tannins_ieee.md",
-        "docs/report/tannins_ieee.tex",
-        "docs/report/tannins_ieee.docx",
-        "docs/report/tannins_ieee.pdf",
-        "docs/presentation/slides.md",
-        "docs/presentation/Tannins_CS559_presentation.pptx",
         "docs/statement_of_contributions.md",
         "docs/project_checkin1/response1.txt",
         "docs/PRODUCT.md",

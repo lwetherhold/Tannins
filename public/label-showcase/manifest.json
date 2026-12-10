@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated": "2026-12-07T10:22:52.487037+00:00",
+  "generated": "2026-12-10T19:30:49.887221+00:00",
   "note": "Public Label showcase (mine + teammate). Live site supports an in-browser demo; lasting edits need npm run dev.",
   "images": [
     {
@@ -29,42 +29,42 @@
     },
     {
       "id": "images/frog_inat_011.jpg",
-      "filename": "frog_inat_011.jpg",
+      "filename": "frog_inat_011.jpeg",
       "source": "images",
       "label": "african_dwarf_frog"
     },
     {
-      "id": "images/frog_inat_012.jpg",
+      "id": "images/frog_inat_012__jpeg_2f5e8630.jpg",
+      "filename": "frog_inat_012.jpeg",
+      "source": "images",
+      "label": "african_dwarf_frog"
+    },
+    {
+      "id": "images/frog_inat_012__jpg_71d76505.jpg",
       "filename": "frog_inat_012.jpg",
       "source": "images",
       "label": "african_dwarf_frog"
     },
     {
-      "id": "images/frog_inat_012.jpg",
-      "filename": "frog_inat_012.jpg",
+      "id": "images/frog_inat_013__jpeg_f09368ee.jpg",
+      "filename": "frog_inat_013.jpeg",
       "source": "images",
       "label": "african_dwarf_frog"
     },
     {
-      "id": "images/frog_inat_013.jpg",
+      "id": "images/frog_inat_013__jpg_329be29a.jpg",
       "filename": "frog_inat_013.jpg",
       "source": "images",
       "label": "african_dwarf_frog"
     },
     {
-      "id": "images/frog_inat_013.jpg",
-      "filename": "frog_inat_013.jpg",
+      "id": "images/frog_inat_014__jpeg_c133dc1f.jpg",
+      "filename": "frog_inat_014.jpeg",
       "source": "images",
       "label": "african_dwarf_frog"
     },
     {
-      "id": "images/frog_inat_014.jpg",
-      "filename": "frog_inat_014.jpg",
-      "source": "images",
-      "label": "african_dwarf_frog"
-    },
-    {
-      "id": "images/frog_inat_014.jpg",
+      "id": "images/frog_inat_014__jpg_fbadb8ce.jpg",
       "filename": "frog_inat_014.jpg",
       "source": "images",
       "label": "african_dwarf_frog"
@@ -77,13 +77,13 @@
     },
     {
       "id": "images/frog_inatg_001.jpg",
-      "filename": "frog_inatg_001.jpg",
+      "filename": "frog_inatg_001.jpeg",
       "source": "images",
       "label": "african_dwarf_frog"
     },
     {
       "id": "images/frog_inatg_002.jpg",
-      "filename": "frog_inatg_002.jpg",
+      "filename": "frog_inatg_002.jpeg",
       "source": "images",
       "label": "african_dwarf_frog"
     },
@@ -95,7 +95,7 @@
     },
     {
       "id": "images/frog_inatg_004.jpg",
-      "filename": "frog_inatg_004.jpg",
+      "filename": "frog_inatg_004.jpeg",
       "source": "images",
       "label": "african_dwarf_frog"
     },
@@ -118,50 +118,50 @@
       "label": "neocaridina"
     },
     {
-      "id": "images/neo_inat_015.jpg",
+      "id": "images/neo_inat_015__jpeg_260b1d09.jpg",
+      "filename": "neo_inat_015.jpeg",
+      "source": "images",
+      "label": "neocaridina"
+    },
+    {
+      "id": "images/neo_inat_015__jpg_38716a9b.jpg",
       "filename": "neo_inat_015.jpg",
       "source": "images",
       "label": "neocaridina"
     },
     {
-      "id": "images/neo_inat_015.jpg",
-      "filename": "neo_inat_015.jpg",
+      "id": "images/neo_inat_016__jpeg_7c23a0fd.jpg",
+      "filename": "neo_inat_016.jpeg",
       "source": "images",
       "label": "neocaridina"
     },
     {
-      "id": "images/neo_inat_016.jpg",
+      "id": "images/neo_inat_016__jpg_06b460da.jpg",
       "filename": "neo_inat_016.jpg",
       "source": "images",
       "label": "neocaridina"
     },
     {
-      "id": "images/neo_inat_016.jpg",
-      "filename": "neo_inat_016.jpg",
+      "id": "images/neo_inat_017__jpeg_c11fde23.jpg",
+      "filename": "neo_inat_017.jpeg",
       "source": "images",
       "label": "neocaridina"
     },
     {
-      "id": "images/neo_inat_017.jpg",
-      "filename": "neo_inat_017.jpg",
-      "source": "images",
-      "label": "neocaridina"
-    },
-    {
-      "id": "images/neo_inat_017.jpg",
+      "id": "images/neo_inat_017__jpg_98f60b36.jpg",
       "filename": "neo_inat_017.jpg",
       "source": "images",
       "label": "neocaridina"
     },
     {
       "id": "images/neo_inat_018.jpg",
-      "filename": "neo_inat_018.jpg",
+      "filename": "neo_inat_018.jpeg",
       "source": "images",
       "label": "neocaridina"
     },
     {
       "id": "images/neo_inat_019.jpg",
-      "filename": "neo_inat_019.jpg",
+      "filename": "neo_inat_019.jpeg",
       "source": "images",
       "label": "neocaridina"
     },
@@ -179,13 +179,13 @@
     },
     {
       "id": "images/neo_inatg_001.jpg",
-      "filename": "neo_inatg_001.jpg",
+      "filename": "neo_inatg_001.jpeg",
       "source": "images",
       "label": "neocaridina"
     },
     {
       "id": "images/neo_inatg_006.jpg",
-      "filename": "neo_inatg_006.jpg",
+      "filename": "neo_inatg_006.jpeg",
       "source": "images",
       "label": "neocaridina"
     },
@@ -221,13 +221,13 @@
     },
     {
       "id": "images/neo_inatg_012.jpg",
-      "filename": "neo_inatg_012.jpg",
+      "filename": "neo_inatg_012.jpeg",
       "source": "images",
       "label": "neocaridina"
     },
     {
       "id": "images/neo_inatg_013.jpg",
-      "filename": "neo_inatg_013.jpg",
+      "filename": "neo_inatg_013.jpeg",
       "source": "images",
       "label": "neocaridina"
     },
@@ -1745,31 +1745,31 @@
     },
     {
       "id": "images/neo_inat_023.jpg",
-      "filename": "neo_inat_023.jpg",
+      "filename": "neo_inat_023.jpeg",
       "source": "images",
       "label": "neocaridina"
     },
     {
       "id": "images/neo_inatg_002.jpg",
-      "filename": "neo_inatg_002.jpg",
+      "filename": "neo_inatg_002.jpeg",
       "source": "images",
       "label": "neocaridina"
     },
     {
       "id": "images/neo_inatg_003.jpg",
-      "filename": "neo_inatg_003.jpg",
+      "filename": "neo_inatg_003.jpeg",
       "source": "images",
       "label": "neocaridina"
     },
     {
       "id": "images/neo_inatg_004.jpg",
-      "filename": "neo_inatg_004.jpg",
+      "filename": "neo_inatg_004.jpeg",
       "source": "images",
       "label": "neocaridina"
     },
     {
       "id": "images/neo_inatg_005.jpg",
-      "filename": "neo_inatg_005.jpg",
+      "filename": "neo_inatg_005.jpeg",
       "source": "images",
       "label": "neocaridina"
     },
@@ -1817,715 +1817,715 @@
     },
     {
       "id": "partner_raw/IMG_6168_2.jpg",
-      "filename": "IMG_6168_2.jpg",
+      "filename": "IMG_6168 2.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6169_2.jpg",
-      "filename": "IMG_6169_2.jpg",
+      "filename": "IMG_6169 2.jpeg",
       "source": "partner_raw",
       "label": "kuhli_loach"
     },
     {
       "id": "partner_raw/IMG_6170_2.jpg",
-      "filename": "IMG_6170_2.jpg",
+      "filename": "IMG_6170 2.jpeg",
       "source": "partner_raw",
       "label": "kuhli_loach"
     },
     {
       "id": "partner_raw/IMG_6171_2.jpg",
-      "filename": "IMG_6171_2.jpg",
+      "filename": "IMG_6171 2.jpeg",
       "source": "partner_raw",
       "label": "kuhli_loach"
     },
     {
       "id": "partner_raw/IMG_6172_2.jpg",
-      "filename": "IMG_6172_2.jpg",
+      "filename": "IMG_6172 2.jpeg",
       "source": "partner_raw",
       "label": "kuhli_loach"
     },
     {
       "id": "partner_raw/IMG_6173_2.jpg",
-      "filename": "IMG_6173_2.jpg",
+      "filename": "IMG_6173 2.jpeg",
       "source": "partner_raw",
       "label": "female_guppy"
     },
     {
       "id": "partner_raw/IMG_6174_2.jpg",
-      "filename": "IMG_6174_2.jpg",
+      "filename": "IMG_6174 2.jpeg",
       "source": "partner_raw",
       "label": "dumbo_guppy"
     },
     {
       "id": "partner_raw/IMG_6175_2.jpg",
-      "filename": "IMG_6175_2.jpg",
+      "filename": "IMG_6175 2.jpeg",
       "source": "partner_raw",
       "label": "female_guppy"
     },
     {
       "id": "partner_raw/IMG_6176_2.jpg",
-      "filename": "IMG_6176_2.jpg",
+      "filename": "IMG_6176 2.jpeg",
       "source": "partner_raw",
       "label": "dumbo_guppy"
     },
     {
       "id": "partner_raw/IMG_6177_2.jpg",
-      "filename": "IMG_6177_2.jpg",
+      "filename": "IMG_6177 2.jpeg",
       "source": "partner_raw",
       "label": "dumbo_guppy"
     },
     {
       "id": "partner_raw/IMG_6178_2.jpg",
-      "filename": "IMG_6178_2.jpg",
+      "filename": "IMG_6178 2.jpeg",
       "source": "partner_raw",
       "label": "neon_tetra"
     },
     {
       "id": "partner_raw/IMG_6179_2.jpg",
-      "filename": "IMG_6179_2.jpg",
+      "filename": "IMG_6179 2.jpeg",
       "source": "partner_raw",
       "label": "dumbo_guppy"
     },
     {
       "id": "partner_raw/IMG_6180_2.jpg",
-      "filename": "IMG_6180_2.jpg",
+      "filename": "IMG_6180 2.jpeg",
       "source": "partner_raw",
       "label": "endler_guppy"
     },
     {
       "id": "partner_raw/IMG_6181_2.jpg",
-      "filename": "IMG_6181_2.jpg",
+      "filename": "IMG_6181 2.jpeg",
       "source": "partner_raw",
       "label": "male_guppy"
     },
     {
       "id": "partner_raw/IMG_6182_2.jpg",
-      "filename": "IMG_6182_2.jpg",
+      "filename": "IMG_6182 2.jpeg",
       "source": "partner_raw",
       "label": "dumbo_guppy"
     },
     {
       "id": "partner_raw/IMG_6183_2.jpg",
-      "filename": "IMG_6183_2.jpg",
+      "filename": "IMG_6183 2.jpeg",
       "source": "partner_raw",
       "label": "neon_tetra"
     },
     {
       "id": "partner_raw/IMG_6184_2.jpg",
-      "filename": "IMG_6184_2.jpg",
+      "filename": "IMG_6184 2.jpeg",
       "source": "partner_raw",
       "label": "neon_tetra"
     },
     {
       "id": "partner_raw/IMG_6185_2.jpg",
-      "filename": "IMG_6185_2.jpg",
+      "filename": "IMG_6185 2.jpeg",
       "source": "partner_raw",
       "label": "neon_tetra"
     },
     {
       "id": "partner_raw/IMG_6186_2.jpg",
-      "filename": "IMG_6186_2.jpg",
+      "filename": "IMG_6186 2.jpeg",
       "source": "partner_raw",
       "label": "neon_tetra"
     },
     {
       "id": "partner_raw/IMG_6187_2.jpg",
-      "filename": "IMG_6187_2.jpg",
+      "filename": "IMG_6187 2.jpeg",
       "source": "partner_raw",
       "label": "zebra_danio"
     },
     {
       "id": "partner_raw/IMG_6188_2.jpg",
-      "filename": "IMG_6188_2.jpg",
+      "filename": "IMG_6188 2.jpeg",
       "source": "partner_raw",
       "label": "kuhli_loach"
     },
     {
       "id": "partner_raw/IMG_6189_2.jpg",
-      "filename": "IMG_6189_2.jpg",
+      "filename": "IMG_6189 2.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6190_2.jpg",
-      "filename": "IMG_6190_2.jpg",
+      "filename": "IMG_6190 2.jpeg",
       "source": "partner_raw",
       "label": "neon_tetra"
     },
     {
       "id": "partner_raw/IMG_6191_2.jpg",
-      "filename": "IMG_6191_2.jpg",
+      "filename": "IMG_6191 2.jpeg",
       "source": "partner_raw",
       "label": "betta"
     },
     {
       "id": "partner_raw/IMG_6192_2.jpg",
-      "filename": "IMG_6192_2.jpg",
+      "filename": "IMG_6192 2.jpeg",
       "source": "partner_raw",
       "label": "kuhli_loach"
     },
     {
       "id": "partner_raw/IMG_6193_2.jpg",
-      "filename": "IMG_6193_2.jpg",
+      "filename": "IMG_6193 2.jpeg",
       "source": "partner_raw",
       "label": "female_guppy"
     },
     {
       "id": "partner_raw/IMG_6194_2.jpg",
-      "filename": "IMG_6194_2.jpg",
+      "filename": "IMG_6194 2.jpeg",
       "source": "partner_raw",
       "label": "betta"
     },
     {
       "id": "partner_raw/IMG_6195_2.jpg",
-      "filename": "IMG_6195_2.jpg",
+      "filename": "IMG_6195 2.jpeg",
       "source": "partner_raw",
       "label": "betta"
     },
     {
       "id": "partner_raw/IMG_6196_2.jpg",
-      "filename": "IMG_6196_2.jpg",
+      "filename": "IMG_6196 2.jpeg",
       "source": "partner_raw",
       "label": "betta"
     },
     {
       "id": "partner_raw/IMG_6197_2.jpg",
-      "filename": "IMG_6197_2.jpg",
+      "filename": "IMG_6197 2.jpeg",
       "source": "partner_raw",
       "label": "zebra_danio"
     },
     {
       "id": "partner_raw/IMG_6198_2.jpg",
-      "filename": "IMG_6198_2.jpg",
+      "filename": "IMG_6198 2.jpeg",
       "source": "partner_raw",
       "label": "neon_tetra"
     },
     {
       "id": "partner_raw/IMG_6199_2.jpg",
-      "filename": "IMG_6199_2.jpg",
+      "filename": "IMG_6199 2.jpeg",
       "source": "partner_raw",
       "label": "neon_tetra"
     },
     {
       "id": "partner_raw/IMG_6200_2.jpg",
-      "filename": "IMG_6200_2.jpg",
+      "filename": "IMG_6200 2.jpeg",
       "source": "partner_raw",
       "label": "female_guppy"
     },
     {
       "id": "partner_raw/IMG_6201_2.jpg",
-      "filename": "IMG_6201_2.jpg",
+      "filename": "IMG_6201 2.jpeg",
       "source": "partner_raw",
       "label": "female_guppy"
     },
     {
       "id": "partner_raw/IMG_6203_2.jpg",
-      "filename": "IMG_6203_2.jpg",
+      "filename": "IMG_6203 2.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6204_2.jpg",
-      "filename": "IMG_6204_2.jpg",
+      "filename": "IMG_6204 2.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6205_2.jpg",
-      "filename": "IMG_6205_2.jpg",
+      "filename": "IMG_6205 2.jpeg",
       "source": "partner_raw",
       "label": "golden_tetra"
     },
     {
       "id": "partner_raw/IMG_6206_2.jpg",
-      "filename": "IMG_6206_2.jpg",
+      "filename": "IMG_6206 2.jpeg",
       "source": "partner_raw",
       "label": "golden_tetra"
     },
     {
       "id": "partner_raw/IMG_6207_2.jpg",
-      "filename": "IMG_6207_2.jpg",
+      "filename": "IMG_6207 2.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6208_2.jpg",
-      "filename": "IMG_6208_2.jpg",
+      "filename": "IMG_6208 2.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6216_2.jpg",
-      "filename": "IMG_6216_2.jpg",
+      "filename": "IMG_6216 2.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6217_2.jpg",
-      "filename": "IMG_6217_2.jpg",
+      "filename": "IMG_6217 2.jpeg",
       "source": "partner_raw",
       "label": "dumbo_guppy"
     },
     {
       "id": "partner_raw/IMG_6218_2.jpg",
-      "filename": "IMG_6218_2.jpg",
+      "filename": "IMG_6218 2.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6219_2.jpg",
-      "filename": "IMG_6219_2.jpg",
+      "filename": "IMG_6219 2.jpeg",
       "source": "partner_raw",
       "label": "dumbo_guppy"
     },
     {
       "id": "partner_raw/IMG_6220_2.jpg",
-      "filename": "IMG_6220_2.jpg",
+      "filename": "IMG_6220 2.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6221_2.jpg",
-      "filename": "IMG_6221_2.jpg",
+      "filename": "IMG_6221 2.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6222_2.jpg",
-      "filename": "IMG_6222_2.jpg",
+      "filename": "IMG_6222 2.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6223_2.jpg",
-      "filename": "IMG_6223_2.jpg",
+      "filename": "IMG_6223 2.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6224_2.jpg",
-      "filename": "IMG_6224_2.jpg",
+      "filename": "IMG_6224 2.jpeg",
       "source": "partner_raw",
       "label": "female_guppy"
     },
     {
       "id": "partner_raw/IMG_6225_2.jpg",
-      "filename": "IMG_6225_2.jpg",
+      "filename": "IMG_6225 2.jpeg",
       "source": "partner_raw",
       "label": "dumbo_guppy"
     },
     {
       "id": "partner_raw/IMG_6226_2.jpg",
-      "filename": "IMG_6226_2.jpg",
+      "filename": "IMG_6226 2.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6227_2.jpg",
-      "filename": "IMG_6227_2.jpg",
+      "filename": "IMG_6227 2.jpeg",
       "source": "partner_raw",
       "label": "dumbo_guppy"
     },
     {
       "id": "partner_raw/IMG_6228_2.jpg",
-      "filename": "IMG_6228_2.jpg",
+      "filename": "IMG_6228 2.jpeg",
       "source": "partner_raw",
       "label": "betta"
     },
     {
       "id": "partner_raw/IMG_6229_2.jpg",
-      "filename": "IMG_6229_2.jpg",
+      "filename": "IMG_6229 2.jpeg",
       "source": "partner_raw",
       "label": "platy"
     },
     {
       "id": "partner_raw/IMG_6230_2.jpg",
-      "filename": "IMG_6230_2.jpg",
+      "filename": "IMG_6230 2.jpeg",
       "source": "partner_raw",
       "label": "golden_tetra"
     },
     {
       "id": "partner_raw/IMG_6231_2.jpg",
-      "filename": "IMG_6231_2.jpg",
+      "filename": "IMG_6231 2.jpeg",
       "source": "partner_raw",
       "label": "platy"
     },
     {
       "id": "partner_raw/IMG_6232_2.jpg",
-      "filename": "IMG_6232_2.jpg",
+      "filename": "IMG_6232 2.jpeg",
       "source": "partner_raw",
       "label": "golden_tetra"
     },
     {
       "id": "partner_raw/IMG_6233_2.jpg",
-      "filename": "IMG_6233_2.jpg",
+      "filename": "IMG_6233 2.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6234_2.jpg",
-      "filename": "IMG_6234_2.jpg",
+      "filename": "IMG_6234 2.jpeg",
       "source": "partner_raw",
       "label": "betta"
     },
     {
       "id": "partner_raw/IMG_6235_2.jpg",
-      "filename": "IMG_6235_2.jpg",
+      "filename": "IMG_6235 2.jpeg",
       "source": "partner_raw",
       "label": "platy"
     },
     {
       "id": "partner_raw/IMG_6236_2.jpg",
-      "filename": "IMG_6236_2.jpg",
+      "filename": "IMG_6236 2.jpeg",
       "source": "partner_raw",
       "label": "golden_tetra"
     },
     {
       "id": "partner_raw/IMG_6237_2.jpg",
-      "filename": "IMG_6237_2.jpg",
+      "filename": "IMG_6237 2.jpeg",
       "source": "partner_raw",
       "label": "golden_tetra"
     },
     {
       "id": "partner_raw/IMG_6238_2.jpg",
-      "filename": "IMG_6238_2.jpg",
+      "filename": "IMG_6238 2.jpeg",
       "source": "partner_raw",
       "label": "female_guppy"
     },
     {
       "id": "partner_raw/IMG_6239_2.jpg",
-      "filename": "IMG_6239_2.jpg",
+      "filename": "IMG_6239 2.jpeg",
       "source": "partner_raw",
       "label": "neon_tetra"
     },
     {
       "id": "partner_raw/IMG_6240_2.jpg",
-      "filename": "IMG_6240_2.jpg",
+      "filename": "IMG_6240 2.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6241_2.jpg",
-      "filename": "IMG_6241_2.jpg",
+      "filename": "IMG_6241 2.jpeg",
       "source": "partner_raw",
       "label": "dumbo_guppy"
     },
     {
       "id": "partner_raw/IMG_6242_2.jpg",
-      "filename": "IMG_6242_2.jpg",
+      "filename": "IMG_6242 2.jpeg",
       "source": "partner_raw",
       "label": "male_guppy"
     },
     {
       "id": "partner_raw/IMG_6243_2.jpg",
-      "filename": "IMG_6243_2.jpg",
+      "filename": "IMG_6243 2.jpeg",
       "source": "partner_raw",
       "label": "dumbo_guppy"
     },
     {
       "id": "partner_raw/IMG_6244_2.jpg",
-      "filename": "IMG_6244_2.jpg",
+      "filename": "IMG_6244 2.jpeg",
       "source": "partner_raw",
       "label": "zebra_danio"
     },
     {
       "id": "partner_raw/IMG_6245_2.jpg",
-      "filename": "IMG_6245_2.jpg",
+      "filename": "IMG_6245 2.jpeg",
       "source": "partner_raw",
       "label": "zebra_danio"
     },
     {
       "id": "partner_raw/IMG_6246_2.jpg",
-      "filename": "IMG_6246_2.jpg",
+      "filename": "IMG_6246 2.jpeg",
       "source": "partner_raw",
       "label": "zebra_danio"
     },
     {
       "id": "partner_raw/IMG_6247_2.jpg",
-      "filename": "IMG_6247_2.jpg",
+      "filename": "IMG_6247 2.jpeg",
       "source": "partner_raw",
       "label": "platy"
     },
     {
       "id": "partner_raw/IMG_6248_2.jpg",
-      "filename": "IMG_6248_2.jpg",
+      "filename": "IMG_6248 2.jpeg",
       "source": "partner_raw",
       "label": "platy"
     },
     {
       "id": "partner_raw/IMG_6249_2.jpg",
-      "filename": "IMG_6249_2.jpg",
+      "filename": "IMG_6249 2.jpeg",
       "source": "partner_raw",
       "label": "female_guppy"
     },
     {
       "id": "partner_raw/IMG_6250_2.jpg",
-      "filename": "IMG_6250_2.jpg",
+      "filename": "IMG_6250 2.jpeg",
       "source": "partner_raw",
       "label": "dumbo_guppy"
     },
     {
       "id": "partner_raw/IMG_6251_2.jpg",
-      "filename": "IMG_6251_2.jpg",
+      "filename": "IMG_6251 2.jpeg",
       "source": "partner_raw",
       "label": "platy"
     },
     {
       "id": "partner_raw/IMG_6252_2.jpg",
-      "filename": "IMG_6252_2.jpg",
+      "filename": "IMG_6252 2.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6253_2.jpg",
-      "filename": "IMG_6253_2.jpg",
+      "filename": "IMG_6253 2.jpeg",
       "source": "partner_raw",
       "label": "platy"
     },
     {
       "id": "partner_raw/IMG_6254_2.jpg",
-      "filename": "IMG_6254_2.jpg",
+      "filename": "IMG_6254 2.jpeg",
       "source": "partner_raw",
       "label": "dumbo_guppy"
     },
     {
       "id": "partner_raw/IMG_6255_2.jpg",
-      "filename": "IMG_6255_2.jpg",
+      "filename": "IMG_6255 2.jpeg",
       "source": "partner_raw",
       "label": "betta"
     },
     {
       "id": "partner_raw/IMG_6256_2.jpg",
-      "filename": "IMG_6256_2.jpg",
+      "filename": "IMG_6256 2.jpeg",
       "source": "partner_raw",
       "label": "platy"
     },
     {
       "id": "partner_raw/IMG_6257_2.jpg",
-      "filename": "IMG_6257_2.jpg",
+      "filename": "IMG_6257 2.jpeg",
       "source": "partner_raw",
       "label": "female_guppy"
     },
     {
       "id": "partner_raw/IMG_6258_2.jpg",
-      "filename": "IMG_6258_2.jpg",
+      "filename": "IMG_6258 2.jpeg",
       "source": "partner_raw",
       "label": "platy"
     },
     {
       "id": "partner_raw/IMG_6259_2.jpg",
-      "filename": "IMG_6259_2.jpg",
+      "filename": "IMG_6259 2.jpeg",
       "source": "partner_raw",
       "label": "female_guppy"
     },
     {
       "id": "partner_raw/IMG_6260_2.jpg",
-      "filename": "IMG_6260_2.jpg",
+      "filename": "IMG_6260 2.jpeg",
       "source": "partner_raw",
       "label": "betta"
     },
     {
       "id": "partner_raw/IMG_6261_2.jpg",
-      "filename": "IMG_6261_2.jpg",
+      "filename": "IMG_6261 2.jpeg",
       "source": "partner_raw",
       "label": "endler_guppy"
     },
     {
       "id": "partner_raw/IMG_6262_2.jpg",
-      "filename": "IMG_6262_2.jpg",
+      "filename": "IMG_6262 2.jpeg",
       "source": "partner_raw",
       "label": "betta"
     },
     {
       "id": "partner_raw/IMG_6263_2.jpg",
-      "filename": "IMG_6263_2.jpg",
+      "filename": "IMG_6263 2.jpeg",
       "source": "partner_raw",
       "label": "female_guppy"
     },
     {
       "id": "partner_raw/IMG_6264_2.jpg",
-      "filename": "IMG_6264_2.jpg",
+      "filename": "IMG_6264 2.jpeg",
       "source": "partner_raw",
       "label": "betta"
     },
     {
       "id": "partner_raw/IMG_6265_2.jpg",
-      "filename": "IMG_6265_2.jpg",
+      "filename": "IMG_6265 2.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6266_2.jpg",
-      "filename": "IMG_6266_2.jpg",
+      "filename": "IMG_6266 2.jpeg",
       "source": "partner_raw",
       "label": "dumbo_guppy"
     },
     {
       "id": "partner_raw/IMG_6267_2.jpg",
-      "filename": "IMG_6267_2.jpg",
+      "filename": "IMG_6267 2.jpeg",
       "source": "partner_raw",
       "label": "platy"
     },
     {
       "id": "partner_raw/IMG_6268_2.jpg",
-      "filename": "IMG_6268_2.jpg",
+      "filename": "IMG_6268 2.jpeg",
       "source": "partner_raw",
       "label": "neon_tetra"
     },
     {
       "id": "partner_raw/IMG_6269_2.jpg",
-      "filename": "IMG_6269_2.jpg",
+      "filename": "IMG_6269 2.jpeg",
       "source": "partner_raw",
       "label": "endler_guppy"
     },
     {
       "id": "partner_raw/IMG_6270_2.jpg",
-      "filename": "IMG_6270_2.jpg",
+      "filename": "IMG_6270 2.jpeg",
       "source": "partner_raw",
       "label": "male_guppy"
     },
     {
       "id": "partner_raw/IMG_6271_2.jpg",
-      "filename": "IMG_6271_2.jpg",
+      "filename": "IMG_6271 2.jpeg",
       "source": "partner_raw",
       "label": "dumbo_guppy"
     },
     {
       "id": "partner_raw/IMG_6272_2.jpg",
-      "filename": "IMG_6272_2.jpg",
+      "filename": "IMG_6272 2.jpeg",
       "source": "partner_raw",
       "label": "platy"
     },
     {
       "id": "partner_raw/IMG_6273_2.jpg",
-      "filename": "IMG_6273_2.jpg",
+      "filename": "IMG_6273 2.jpeg",
       "source": "partner_raw",
       "label": "zebra_danio"
     },
     {
       "id": "partner_raw/IMG_6274_2.jpg",
-      "filename": "IMG_6274_2.jpg",
+      "filename": "IMG_6274 2.jpeg",
       "source": "partner_raw",
       "label": "female_guppy"
     },
     {
       "id": "partner_raw/IMG_6275_2.jpg",
-      "filename": "IMG_6275_2.jpg",
+      "filename": "IMG_6275 2.jpeg",
       "source": "partner_raw",
       "label": "platy"
     },
     {
       "id": "partner_raw/IMG_6304.jpg",
-      "filename": "IMG_6304.jpg",
+      "filename": "IMG_6304.jpeg",
       "source": "partner_raw",
       "label": "betta"
     },
     {
       "id": "partner_raw/IMG_6305.jpg",
-      "filename": "IMG_6305.jpg",
+      "filename": "IMG_6305.jpeg",
       "source": "partner_raw",
       "label": "neon_tetra"
     },
     {
       "id": "partner_raw/IMG_6306.jpg",
-      "filename": "IMG_6306.jpg",
+      "filename": "IMG_6306.jpeg",
       "source": "partner_raw",
       "label": "betta"
     },
     {
       "id": "partner_raw/IMG_6307.jpg",
-      "filename": "IMG_6307.jpg",
+      "filename": "IMG_6307.jpeg",
       "source": "partner_raw",
       "label": "betta"
     },
     {
       "id": "partner_raw/IMG_6308.jpg",
-      "filename": "IMG_6308.jpg",
+      "filename": "IMG_6308.jpeg",
       "source": "partner_raw",
       "label": "dumbo_guppy"
     },
     {
       "id": "partner_raw/IMG_6309.jpg",
-      "filename": "IMG_6309.jpg",
+      "filename": "IMG_6309.jpeg",
       "source": "partner_raw",
       "label": "zebra_danio"
     },
     {
       "id": "partner_raw/IMG_6310.jpg",
-      "filename": "IMG_6310.jpg",
+      "filename": "IMG_6310.jpeg",
       "source": "partner_raw",
       "label": "dumbo_guppy"
     },
     {
       "id": "partner_raw/IMG_6311.jpg",
-      "filename": "IMG_6311.jpg",
+      "filename": "IMG_6311.jpeg",
       "source": "partner_raw",
       "label": "zebra_danio"
     },
     {
       "id": "partner_raw/IMG_6312.jpg",
-      "filename": "IMG_6312.jpg",
+      "filename": "IMG_6312.jpeg",
       "source": "partner_raw",
       "label": "golden_tetra"
     },
     {
       "id": "partner_raw/IMG_6313.jpg",
-      "filename": "IMG_6313.jpg",
+      "filename": "IMG_6313.jpeg",
       "source": "partner_raw",
       "label": "zebra_danio"
     },
     {
       "id": "partner_raw/IMG_6314.jpg",
-      "filename": "IMG_6314.jpg",
+      "filename": "IMG_6314.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6315.jpg",
-      "filename": "IMG_6315.jpg",
+      "filename": "IMG_6315.jpeg",
       "source": "partner_raw",
       "label": "endler_guppy"
     },
     {
       "id": "partner_raw/IMG_6316.jpg",
-      "filename": "IMG_6316.jpg",
+      "filename": "IMG_6316.jpeg",
       "source": "partner_raw",
       "label": "female_guppy"
     },
     {
       "id": "partner_raw/IMG_6317.jpg",
-      "filename": "IMG_6317.jpg",
+      "filename": "IMG_6317.jpeg",
       "source": "partner_raw",
       "label": "neon_tetra"
     },
     {
       "id": "partner_raw/IMG_6318.jpg",
-      "filename": "IMG_6318.jpg",
+      "filename": "IMG_6318.jpeg",
       "source": "partner_raw",
       "label": "neon_tetra"
     },
     {
       "id": "partner_raw/IMG_6319.jpg",
-      "filename": "IMG_6319.jpg",
+      "filename": "IMG_6319.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6320.jpg",
-      "filename": "IMG_6320.jpg",
+      "filename": "IMG_6320.jpeg",
       "source": "partner_raw",
       "label": "african_dwarf_frog"
     },
     {
       "id": "partner_raw/IMG_6321.jpg",
-      "filename": "IMG_6321.jpg",
+      "filename": "IMG_6321.jpeg",
       "source": "partner_raw",
       "label": "platy"
     },
     {
       "id": "partner_raw/IMG_6322.jpg",
-      "filename": "IMG_6322.jpg",
+      "filename": "IMG_6322.jpeg",
       "source": "partner_raw",
       "label": "platy"
     }
@@ -2601,7 +2601,21 @@
       "updated": "2026-12-07T01:49:24.203Z",
       "seeded": false
     },
-    "images/frog_inat_012.jpg": {
+    "images/frog_inat_012__jpeg_2f5e8630.jpg": {
+      "status": "labeled",
+      "boxes": [
+        {
+          "x": 0.13235,
+          "y": 0.04772,
+          "w": 0.65662,
+          "h": 0.88079,
+          "label": "african_dwarf_frog"
+        }
+      ],
+      "updated": "2026-12-07T01:49:44.334Z",
+      "seeded": false
+    },
+    "images/frog_inat_012__jpg_71d76505.jpg": {
       "status": "labeled",
       "boxes": [
         {
@@ -2615,7 +2629,21 @@
       "updated": "2026-12-07T01:50:28.154Z",
       "seeded": false
     },
-    "images/frog_inat_013.jpg": {
+    "images/frog_inat_013__jpeg_f09368ee.jpg": {
+      "status": "labeled",
+      "boxes": [
+        {
+          "x": 0.11176,
+          "y": 0.16913,
+          "w": 0.67206,
+          "h": 0.72848,
+          "label": "african_dwarf_frog"
+        }
+      ],
+      "updated": "2026-12-07T01:50:56.527Z",
+      "seeded": false
+    },
+    "images/frog_inat_013__jpg_329be29a.jpg": {
       "status": "labeled",
       "boxes": [
         {
@@ -2629,7 +2657,21 @@
       "updated": "2026-12-07T05:00:25.041Z",
       "seeded": false
     },
-    "images/frog_inat_014.jpg": {
+    "images/frog_inat_014__jpeg_c133dc1f.jpg": {
+      "status": "labeled",
+      "boxes": [
+        {
+          "x": 0.08088,
+          "y": 0.08856,
+          "w": 0.66029,
+          "h": 0.91144,
+          "label": "african_dwarf_frog"
+        }
+      ],
+      "updated": "2026-12-07T05:00:43.015Z",
+      "seeded": false
+    },
+    "images/frog_inat_014__jpg_fbadb8ce.jpg": {
       "status": "labeled",
       "boxes": [
         {
@@ -2825,7 +2867,28 @@
       "updated": "2026-12-07T05:16:34.311Z",
       "seeded": false
     },
-    "images/neo_inat_015.jpg": {
+    "images/neo_inat_015__jpeg_260b1d09.jpg": {
+      "status": "labeled",
+      "boxes": [
+        {
+          "x": 0.228,
+          "y": 0.31384,
+          "w": 0.684,
+          "h": 0.23544,
+          "label": "neocaridina"
+        },
+        {
+          "x": 0.1096,
+          "y": 0.49188,
+          "w": 0.7704,
+          "h": 0.34942,
+          "label": "neocaridina"
+        }
+      ],
+      "updated": "2026-12-07T05:17:36.339Z",
+      "seeded": false
+    },
+    "images/neo_inat_015__jpg_38716a9b.jpg": {
       "status": "labeled",
       "boxes": [
         {
@@ -2839,7 +2902,28 @@
       "updated": "2026-12-07T05:17:43.633Z",
       "seeded": false
     },
-    "images/neo_inat_016.jpg": {
+    "images/neo_inat_016__jpeg_7c23a0fd.jpg": {
+      "status": "labeled",
+      "boxes": [
+        {
+          "x": 0.25588,
+          "y": 0.37101,
+          "w": 0.4625,
+          "h": 0.21372,
+          "label": "neocaridina"
+        },
+        {
+          "x": 0.15441,
+          "y": 0.5718,
+          "w": 0.6875,
+          "h": 0.18787,
+          "label": "neocaridina"
+        }
+      ],
+      "updated": "2026-12-07T05:18:21.515Z",
+      "seeded": false
+    },
+    "images/neo_inat_016__jpg_06b460da.jpg": {
       "status": "labeled",
       "boxes": [
         {
@@ -2853,7 +2937,28 @@
       "updated": "2026-12-07T05:18:33.991Z",
       "seeded": false
     },
-    "images/neo_inat_017.jpg": {
+    "images/neo_inat_017__jpeg_c11fde23.jpg": {
+      "status": "labeled",
+      "boxes": [
+        {
+          "x": 0.26029,
+          "y": 0.37818,
+          "w": 0.40735,
+          "h": 0.18307,
+          "label": "neocaridina"
+        },
+        {
+          "x": 0.17868,
+          "y": 0.55732,
+          "w": 0.59779,
+          "h": 0.15453,
+          "label": "neocaridina"
+        }
+      ],
+      "updated": "2026-12-07T05:18:57.174Z",
+      "seeded": false
+    },
+    "images/neo_inat_017__jpg_98f60b36.jpg": {
       "status": "labeled",
       "boxes": [
         {
@@ -14475,8 +14580,8 @@
     }
   },
   "classes": {
-    "version": 2,
-    "note": "Adelina fish-detect taxonomy, plus Neocaridina. Original crop labels are preserved in filenames (adelina_<originalClass>_\u2026). classifierId merges look-alike / same-care groups for training.",
+    "version": 3,
+    "note": "Adelina fish-detect taxonomy, plus Neocaridina and Ikan Hias imports. Original crop labels are preserved in filenames / annotations. classifierId merges look-alike / same-care groups for training. Deployed Scan ONNX may still use an older classifierId list until retrained.",
     "classes": [
       {
         "id": "african_dwarf_frog",
@@ -14492,8 +14597,8 @@
         "key": "2",
         "slug": "dumbo-guppy",
         "group": "fish",
-        "classifierId": "male_guppy",
-        "note": "Fancy guppy morph (large pectoral fins); usually male in the trade. Same care as other guppies. Merged into male_guppy for the classifier; original id kept on disk."
+        "classifierId": "guppy",
+        "note": "Fancy guppy morph (large pectoral fins); usually male in the trade. Same care as other common guppies. Merged into shared guppy classifierId; original id kept on disk."
       },
       {
         "id": "endler_guppy",
@@ -14502,7 +14607,7 @@
         "slug": "endler-guppy",
         "group": "fish",
         "classifierId": "endler_guppy",
-        "note": "Keep separate \u2014 looks different from common guppy males."
+        "note": "Keep separate \u2014 looks different from common guppies."
       },
       {
         "id": "male_guppy",
@@ -14510,7 +14615,8 @@
         "key": "4",
         "slug": "male-guppy",
         "group": "fish",
-        "classifierId": "male_guppy"
+        "classifierId": "guppy",
+        "note": "Sex label preserved on disk; trains as shared guppy."
       },
       {
         "id": "female_guppy",
@@ -14518,7 +14624,17 @@
         "key": "5",
         "slug": "female-guppy",
         "group": "fish",
-        "classifierId": "female_guppy"
+        "classifierId": "guppy",
+        "note": "Sex label preserved on disk; trains as shared guppy."
+      },
+      {
+        "id": "guppy",
+        "name": "Guppy (unsexed / common)",
+        "key": "g",
+        "slug": "guppy",
+        "group": "fish",
+        "classifierId": "guppy",
+        "note": "Unsexed common guppy (e.g. Ikan Hias Ikan Guppi). Do not invent sex labels. Shared classifierId with male/female/dumbo; Endlers stay separate."
       },
       {
         "id": "golden_tetra",
@@ -14569,6 +14685,15 @@
         "classifierId": "zebra_danio"
       },
       {
+        "id": "celestial_pearl_danio",
+        "name": "Celestial pearl danio",
+        "key": "c",
+        "slug": "celestial-pearl-danio",
+        "group": "fish",
+        "classifierId": "celestial_pearl_danio",
+        "note": "Added to taxonomy/care map; collect photos before training expects this class."
+      },
+      {
         "id": "neocaridina",
         "name": "Neocaridina shrimp",
         "key": "n",
@@ -14591,13 +14716,19 @@
       "endler_guppy": "endler-guppy",
       "male_guppy": "guppy",
       "female_guppy": "guppy",
+      "guppy": "guppy",
       "golden_tetra": "golden-tetra",
       "neon_tetra": "neon-tetra",
       "betta": "betta",
       "kuhli_loach": "kuhli-loach",
       "platy": "platy",
       "zebra_danio": "danio",
+      "celestial_pearl_danio": "celestial-pearl-danio",
       "neocaridina": "neocaridina"
+    },
+    "deferredSpecies": {
+      "ghost_shrimp": "Wishlist / deferred \u2014 not in training set yet",
+      "pinocchio_shrimp": "Wishlist / deferred \u2014 not in training set yet"
     },
     "phase1Map": {
       "african_dwarf_frog": "adf",

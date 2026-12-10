@@ -1,6 +1,6 @@
 {
   "note": "Labeled frames with bounding boxes only (no unlabeled raw dumps). Browse overlays on the live Submit \u2192 Dataset tab; images under public/label-showcase/.",
-  "frame_count": 415,
+  "frame_count": 421,
   "annotations": {
     "images/frog_inat_005.jpg": {
       "status": "labeled",
@@ -72,7 +72,21 @@
       "updated": "2026-12-07T01:49:24.203Z",
       "seeded": false
     },
-    "images/frog_inat_012.jpg": {
+    "images/frog_inat_012__jpeg_2f5e8630.jpg": {
+      "status": "labeled",
+      "boxes": [
+        {
+          "x": 0.13235,
+          "y": 0.04772,
+          "w": 0.65662,
+          "h": 0.88079,
+          "label": "african_dwarf_frog"
+        }
+      ],
+      "updated": "2026-12-07T01:49:44.334Z",
+      "seeded": false
+    },
+    "images/frog_inat_012__jpg_71d76505.jpg": {
       "status": "labeled",
       "boxes": [
         {
@@ -86,7 +100,21 @@
       "updated": "2026-12-07T01:50:28.154Z",
       "seeded": false
     },
-    "images/frog_inat_013.jpg": {
+    "images/frog_inat_013__jpeg_f09368ee.jpg": {
+      "status": "labeled",
+      "boxes": [
+        {
+          "x": 0.11176,
+          "y": 0.16913,
+          "w": 0.67206,
+          "h": 0.72848,
+          "label": "african_dwarf_frog"
+        }
+      ],
+      "updated": "2026-12-07T01:50:56.527Z",
+      "seeded": false
+    },
+    "images/frog_inat_013__jpg_329be29a.jpg": {
       "status": "labeled",
       "boxes": [
         {
@@ -100,7 +128,21 @@
       "updated": "2026-12-07T05:00:25.041Z",
       "seeded": false
     },
-    "images/frog_inat_014.jpg": {
+    "images/frog_inat_014__jpeg_c133dc1f.jpg": {
+      "status": "labeled",
+      "boxes": [
+        {
+          "x": 0.08088,
+          "y": 0.08856,
+          "w": 0.66029,
+          "h": 0.91144,
+          "label": "african_dwarf_frog"
+        }
+      ],
+      "updated": "2026-12-07T05:00:43.015Z",
+      "seeded": false
+    },
+    "images/frog_inat_014__jpg_fbadb8ce.jpg": {
       "status": "labeled",
       "boxes": [
         {
@@ -296,7 +338,28 @@
       "updated": "2026-12-07T05:16:34.311Z",
       "seeded": false
     },
-    "images/neo_inat_015.jpg": {
+    "images/neo_inat_015__jpeg_260b1d09.jpg": {
+      "status": "labeled",
+      "boxes": [
+        {
+          "x": 0.228,
+          "y": 0.31384,
+          "w": 0.684,
+          "h": 0.23544,
+          "label": "neocaridina"
+        },
+        {
+          "x": 0.1096,
+          "y": 0.49188,
+          "w": 0.7704,
+          "h": 0.34942,
+          "label": "neocaridina"
+        }
+      ],
+      "updated": "2026-12-07T05:17:36.339Z",
+      "seeded": false
+    },
+    "images/neo_inat_015__jpg_38716a9b.jpg": {
       "status": "labeled",
       "boxes": [
         {
@@ -310,7 +373,28 @@
       "updated": "2026-12-07T05:17:43.633Z",
       "seeded": false
     },
-    "images/neo_inat_016.jpg": {
+    "images/neo_inat_016__jpeg_7c23a0fd.jpg": {
+      "status": "labeled",
+      "boxes": [
+        {
+          "x": 0.25588,
+          "y": 0.37101,
+          "w": 0.4625,
+          "h": 0.21372,
+          "label": "neocaridina"
+        },
+        {
+          "x": 0.15441,
+          "y": 0.5718,
+          "w": 0.6875,
+          "h": 0.18787,
+          "label": "neocaridina"
+        }
+      ],
+      "updated": "2026-12-07T05:18:21.515Z",
+      "seeded": false
+    },
+    "images/neo_inat_016__jpg_06b460da.jpg": {
       "status": "labeled",
       "boxes": [
         {
@@ -324,7 +408,28 @@
       "updated": "2026-12-07T05:18:33.991Z",
       "seeded": false
     },
-    "images/neo_inat_017.jpg": {
+    "images/neo_inat_017__jpeg_c11fde23.jpg": {
+      "status": "labeled",
+      "boxes": [
+        {
+          "x": 0.26029,
+          "y": 0.37818,
+          "w": 0.40735,
+          "h": 0.18307,
+          "label": "neocaridina"
+        },
+        {
+          "x": 0.17868,
+          "y": 0.55732,
+          "w": 0.59779,
+          "h": 0.15453,
+          "label": "neocaridina"
+        }
+      ],
+      "updated": "2026-12-07T05:18:57.174Z",
+      "seeded": false
+    },
+    "images/neo_inat_017__jpg_98f60b36.jpg": {
       "status": "labeled",
       "boxes": [
         {
@@ -11946,8 +12051,8 @@
     }
   },
   "classes": {
-    "version": 2,
-    "note": "Adelina fish-detect taxonomy, plus Neocaridina. Original crop labels are preserved in filenames (adelina_<originalClass>_\u2026). classifierId merges look-alike / same-care groups for training.",
+    "version": 3,
+    "note": "Adelina fish-detect taxonomy, plus Neocaridina and Ikan Hias imports. Original crop labels are preserved in filenames / annotations. classifierId merges look-alike / same-care groups for training. Deployed Scan ONNX may still use an older classifierId list until retrained.",
     "classes": [
       {
         "id": "african_dwarf_frog",
@@ -11963,8 +12068,8 @@
         "key": "2",
         "slug": "dumbo-guppy",
         "group": "fish",
-        "classifierId": "male_guppy",
-        "note": "Fancy guppy morph (large pectoral fins); usually male in the trade. Same care as other guppies. Merged into male_guppy for the classifier; original id kept on disk."
+        "classifierId": "guppy",
+        "note": "Fancy guppy morph (large pectoral fins); usually male in the trade. Same care as other common guppies. Merged into shared guppy classifierId; original id kept on disk."
       },
       {
         "id": "endler_guppy",
@@ -11973,7 +12078,7 @@
         "slug": "endler-guppy",
         "group": "fish",
         "classifierId": "endler_guppy",
-        "note": "Keep separate \u2014 looks different from common guppy males."
+        "note": "Keep separate \u2014 looks different from common guppies."
       },
       {
         "id": "male_guppy",
@@ -11981,7 +12086,8 @@
         "key": "4",
         "slug": "male-guppy",
         "group": "fish",
-        "classifierId": "male_guppy"
+        "classifierId": "guppy",
+        "note": "Sex label preserved on disk; trains as shared guppy."
       },
       {
         "id": "female_guppy",
@@ -11989,7 +12095,17 @@
         "key": "5",
         "slug": "female-guppy",
         "group": "fish",
-        "classifierId": "female_guppy"
+        "classifierId": "guppy",
+        "note": "Sex label preserved on disk; trains as shared guppy."
+      },
+      {
+        "id": "guppy",
+        "name": "Guppy (unsexed / common)",
+        "key": "g",
+        "slug": "guppy",
+        "group": "fish",
+        "classifierId": "guppy",
+        "note": "Unsexed common guppy (e.g. Ikan Hias Ikan Guppi). Do not invent sex labels. Shared classifierId with male/female/dumbo; Endlers stay separate."
       },
       {
         "id": "golden_tetra",
@@ -12040,6 +12156,15 @@
         "classifierId": "zebra_danio"
       },
       {
+        "id": "celestial_pearl_danio",
+        "name": "Celestial pearl danio",
+        "key": "c",
+        "slug": "celestial-pearl-danio",
+        "group": "fish",
+        "classifierId": "celestial_pearl_danio",
+        "note": "Added to taxonomy/care map; collect photos before training expects this class."
+      },
+      {
         "id": "neocaridina",
         "name": "Neocaridina shrimp",
         "key": "n",
@@ -12062,13 +12187,19 @@
       "endler_guppy": "endler-guppy",
       "male_guppy": "guppy",
       "female_guppy": "guppy",
+      "guppy": "guppy",
       "golden_tetra": "golden-tetra",
       "neon_tetra": "neon-tetra",
       "betta": "betta",
       "kuhli_loach": "kuhli-loach",
       "platy": "platy",
       "zebra_danio": "danio",
+      "celestial_pearl_danio": "celestial-pearl-danio",
       "neocaridina": "neocaridina"
+    },
+    "deferredSpecies": {
+      "ghost_shrimp": "Wishlist / deferred \u2014 not in training set yet",
+      "pinocchio_shrimp": "Wishlist / deferred \u2014 not in training set yet"
     },
     "phase1Map": {
       "african_dwarf_frog": "adf",

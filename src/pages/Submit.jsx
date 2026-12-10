@@ -78,8 +78,8 @@ const LIVE_SUBMIT = "https://lwetherhold.github.io/Tannins/#/submit";
 const PACKAGE_ITEMS = [
   { name: "Live site / HTML entry", path: "index.html + live URL", note: "Full project package is available on this page" },
   { name: "Source code", path: "code/", note: "ML scripts + GitHub repo for the full React site" },
-  { name: "Written report", path: "report/tannins_ieee.docx (+ .pdf / .tex / .md)", note: "IEEE two-column Word + PDF from IEEEtran" },
-  { name: "Presentation", path: "presentation/Tannins_CS559_presentation.pptx", note: "Blackwater cover plus six timed sections" },
+  { name: "Written report", path: "generated_report/tannins_ieee.docx (+ .pdf / .tex / .md)", note: "IEEE two-column Word + PDF from IEEEtran" },
+  { name: "Presentation", path: "generated_presentation/Tannins_CS559_presentation.pptx", note: "Blackwater cover plus six timed sections" },
   {
     name: "Data / results",
     path: "results/ + figures/ + Dataset tab",
@@ -291,9 +291,9 @@ export default function Submit() {
   const [codeFile, setCodeFile] = useState(CODE_FILES[0]);
   const [resultFile, setResultFile] = useState(RESULT_FILES[0]);
 
-  const report = useText(`${BASE}/report/tannins_ieee.md`);
+  const report = useText(`${BASE}/generated_report/tannins_ieee.md`);
   const contrib = useText(`${BASE}/statement_of_contributions.md`);
-  const slidesMd = useText(`${BASE}/presentation/slides.md`);
+  const slidesMd = useText(`${BASE}/generated_presentation/slides.md`);
   const code = useText(`${BASE}/code/${codeFile}`);
   const resultJson = useText(`${BASE}/results/${resultFile}`);
 
@@ -380,12 +380,12 @@ export default function Submit() {
               </a>
             </p>
             <div className="row left" style={{ marginTop: "0.8rem", flexWrap: "wrap", gap: "0.5rem" }}>
-              <FileLink href={`${BASE}/presentation/Tannins_CS559_presentation.pptx`}>Download PPTX</FileLink>
+              <FileLink href={`${BASE}/generated_presentation/Tannins_CS559_presentation.pptx`}>Download PPTX</FileLink>
               <FileLink href={`${BASE}/tannins_submission.zip`}>Download full submission ZIP</FileLink>
-              <FileLink href={`${BASE}/report/tannins_ieee.docx`}>Report Word (2-col)</FileLink>
-              <FileLink href={`${BASE}/report/tannins_ieee.pdf`}>Report PDF</FileLink>
-              <FileLink href={`${BASE}/report/tannins_ieee.tex`}>Report TeX</FileLink>
-              <FileLink href={`${BASE}/report/tannins_ieee.md`}>Report markdown</FileLink>
+              <FileLink href={`${BASE}/generated_report/tannins_ieee.docx`}>Report Word (2-col)</FileLink>
+              <FileLink href={`${BASE}/generated_report/tannins_ieee.pdf`}>Report PDF</FileLink>
+              <FileLink href={`${BASE}/generated_report/tannins_ieee.tex`}>Report TeX</FileLink>
+              <FileLink href={`${BASE}/generated_report/tannins_ieee.md`}>Report markdown</FileLink>
               <FileLink href={`${BASE}/index.html`}>Package index.html</FileLink>
               <FileLink href={`${BASE}/checkin/project_checkin_response.txt`}>Project check-in text</FileLink>
               <FileLink href="https://github.com/lwetherhold/Tannins">GitHub repo</FileLink>
@@ -428,15 +428,15 @@ export default function Submit() {
             <div className="kicker">full report · untruncated</div>
             <p className="tiny muted" style={{ marginBottom: "0.8rem" }}>
               Official IEEE two-column look:{" "}
-              <a href={`${BASE}/report/tannins_ieee.docx`} target="_blank" rel="noreferrer">
+              <a href={`${BASE}/generated_report/tannins_ieee.docx`} target="_blank" rel="noreferrer">
                 Word
               </a>
               {" · "}
-              <a href={`${BASE}/report/tannins_ieee.pdf`} target="_blank" rel="noreferrer">
+              <a href={`${BASE}/generated_report/tannins_ieee.pdf`} target="_blank" rel="noreferrer">
                 PDF
               </a>
               {" · "}
-              <a href={`${BASE}/report/tannins_ieee.tex`} target="_blank" rel="noreferrer">
+              <a href={`${BASE}/generated_report/tannins_ieee.tex`} target="_blank" rel="noreferrer">
                 LaTeX
               </a>
               . The report lists all three team members.
@@ -453,7 +453,7 @@ export default function Submit() {
           <section className="card submit-panel">
             <div className="kicker">presentation</div>
             <p>
-              <FileLink href={`${BASE}/presentation/Tannins_CS559_presentation.pptx`}>
+              <FileLink href={`${BASE}/generated_presentation/Tannins_CS559_presentation.pptx`}>
                 Download Tannins_CS559_presentation.pptx
               </FileLink>
             </p>

@@ -11,7 +11,9 @@ with `npm run dev`; the live site can demo edits in-memory only.
 from __future__ import annotations
 
 import json
+import hashlib
 import shutil
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -66,6 +68,17 @@ def write_resized(src: Path, dest: Path) -> str:
     return out.name
 
 
+def output_name(filename: str, stem_counts: Counter[str]) -> str:
+    """Keep same-stem source files distinct after converting them to JPEG."""
+    path = Path(filename)
+    stem = path.stem
+    if stem_counts[stem.casefold()] <= 1:
+        return f"{stem}.jpg"
+    extension = path.suffix.lower().lstrip(".") or "file"
+    digest = hashlib.sha1(filename.encode("utf-8")).hexdigest()[:8]
+    return f"{stem}__{extension}_{digest}.jpg"
+
+
 def main() -> None:
     labels = read_json(LABELS, {"version": 2, "images": {}})
     partner = read_json(PARTNER_ANN, {})
@@ -75,28 +88,41 @@ def main() -> None:
     images = []
     annotations = {}
 
+    mine_entries = [
+        (id_, ann)
+        for id_, ann in (labels.get("images") or {}).items()
+        if ann
+        and not ann.get("seeded")
+        and ann.get("status") != "no_animal"
+        and ann.get("boxes")
+        and id_.startswith("images/")
+    ]
+    mine_stem_counts = Counter(
+        Path(id_.split("/", 1)[1]).stem.casefold() for id_, _ in mine_entries
+    )
+    partner_entries = [
+        (filename, ann)
+        for filename, ann in sorted(partner.items())
+        if ann.get("status") not in ("no_fish", "no_animal") and ann.get("boxes")
+    ]
+    partner_stem_counts = Counter(Path(filename).stem.casefold() for filename, _ in partner_entries)
+
     # --- Mine: confirmed labeled frames only ---
-    for id_, ann in (labels.get("images") or {}).items():
-        if not ann or ann.get("seeded"):
-            continue
-        if ann.get("status") == "no_animal":
-            continue
+    for id_, ann in mine_entries:
         boxes = ann.get("boxes") or []
-        if not boxes:
-            continue
-        if not id_.startswith("images/"):
-            continue
         filename = id_.split("/", 1)[1]
         src = IMAGES_DIR / filename
         if not src.is_file():
             print(f"skip missing mine: {filename}")
             continue
-        out_name = write_resized(src, OUT_DIR / "images" / Path(filename).stem)
+        out_name = write_resized(
+            src, OUT_DIR / "images" / Path(output_name(filename, mine_stem_counts)).stem
+        )
         file_id = f"images/{out_name}"
         images.append(
             {
                 "id": file_id,
-                "filename": out_name,
+                "filename": filename,
                 "source": "images",
                 "label": boxes[0].get("label"),
             }
@@ -112,7 +138,7 @@ def main() -> None:
     if not PARTNER_RAW.is_dir():
         print("warn: data/partner_raw missing — teammate frames skipped")
     else:
-        for filename, ann in sorted(partner.items()):
+        for filename, ann in partner_entries:
             src = PARTNER_RAW / filename
             if not src.is_file():
                 # try case / extension variants
@@ -126,16 +152,13 @@ def main() -> None:
                     continue
                 src = matches[0]
             boxes = ann.get("boxes") or []
-            status = ann.get("status") or ("labeled" if boxes else "reviewed")
-            if status in ("no_fish", "no_animal") or not boxes:
-                continue
-            safe_stem = Path(filename).stem.replace(" ", "_")
+            safe_stem = Path(output_name(filename, partner_stem_counts)).stem.replace(" ", "_")
             out_name = write_resized(src, OUT_DIR / "partner_raw" / safe_stem)
             file_id = f"partner_raw/{out_name}"
             images.append(
                 {
                     "id": file_id,
-                    "filename": out_name,
+                    "filename": filename,
                     "source": "partner_raw",
                     "label": boxes[0].get("label"),
                 }
@@ -175,7 +198,7 @@ def main() -> None:
     size_mb = sum(p.stat().st_size for p in OUT_DIR.rglob("*") if p.is_file()) / (1024 * 1024)
     print(
         f"Wrote {len(images)} frame(s) "
-        f"(mine={mine_n}, teammate={partner_n}) → public/label-showcase/ "
+        f"(mine={mine_n}, teammate={partner_n}) -> public/label-showcase/ "
         f"({size_mb:.1f} MB)"
     )
 

@@ -251,3 +251,8 @@
 - Replaced stale dated-snapshot montage cards on Lab Examples tab with single current-model success (24 panels) and failure (18 panels) montages covering all 42 unique test crops from prior Phase-2 montages, re-scored with the rebuilt Dec-10 ResNet-18 checkpoint.
 - Updated `ml/plot_detect_cnn_examples.py` (`--refresh` preserves all unique prior crop paths under current predictions), re-ran `ml/export_detect_site.py`, rebuilt `tannins_submission`, and verified `npm run build`.
 - Disclosure: AI assistant.
+
+## 2026-12-10 (Submission package and contributions sync)
+- Codex updated the Submit tab, label showcase export, Scan and Label pages, and the submission package. Report and slide outputs now live under generated_report/ and generated_presentation/ in public/submission/ and 	annins_submission/docs/. The 8-page IEEE PDF was re-checked (8 pages).
+- Statement of Contributions: Hannah Martinez is listed for report writing and slide preparation only. Codex's extra Hannah claims were removed because git history and team notes do not support them. Adelina and Laura entries are unchanged.
+- Disclosure: AI assistant.

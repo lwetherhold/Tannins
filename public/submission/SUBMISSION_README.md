@@ -8,16 +8,16 @@ contributions, metrics/figures, and runnable ML scripts.
 1. Open **`index.html`** (links to the live site + local files), or go straight to:
    - Live site: https://lwetherhold.github.io/Tannins/
    - Full untruncated package tabs: https://lwetherhold.github.io/Tannins/#/submit
-2. Report (IEEE two-column): `docs/report/tannins_ieee.docx` (Word) · `.pdf` · `.tex` · `.md`
-3. Slides: `docs/presentation/Tannins_CS559_presentation.pptx`
+2. Report (IEEE two-column): `docs/generated_report/tannins_ieee.docx` (Word) · `.pdf` · `.tex` · `.md`
+3. Slides: `docs/generated_presentation/Tannins_CS559_presentation.pptx`
 
 ## Contents
 
 | Path | What |
 | --- | --- |
 | `index.html` | Entry page with live-site links (HA-style) |
-| `docs/report/` | IEEE **two-column** draft: Word (from course template), PDF, LaTeX, Markdown |
-| `docs/presentation/Tannins_CS559_presentation.pptx` | Brand cover and six timed sections |
+| `docs/generated_report/` | IEEE **two-column** draft: Word (from course template), PDF, LaTeX, Markdown |
+| `docs/generated_presentation/` | Brand cover, slides source, and six timed sections |
 | `docs/statement_of_contributions.md` | Team members and contribution details |
 | `docs/project_checkin1/response1.txt` | Supplied project check-in response |
 | `ml/results/`, `ml/figures/`, `src/data/labResults.json` | Numbers & plots cited in the report |

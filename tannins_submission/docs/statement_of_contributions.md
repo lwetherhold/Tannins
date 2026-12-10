@@ -27,7 +27,8 @@ The work descriptions below reflect the project materials and team information p
 
 ## Hannah Martinez
 
-- Report and slide preparation
+- Led the final report writing and analysis of the team's model training and evaluation results, including the two experiment phases, class-level results, figures, and limitations
+- Prepared the presentation slides covering the project task, datasets, methods, results, and future work
 
 ## Shared work
 

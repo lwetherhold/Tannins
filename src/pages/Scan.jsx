@@ -7,6 +7,70 @@ import scanEval from "../data/scanEvalResults.json";
 
 const GALLERY_BASE = `${import.meta.env.BASE_URL}scan-gallery`;
 const COMPARISON_PAGE_SIZE = 25;
+const FEATURED_COMPARISON_IDS = new Set([
+  // Personal photos identified by filename.
+  "personal/critters/IMG_0466.jpg",
+  "personal/critters/IMG_0667.jpg",
+  "personal/critters/IMG_0686.jpg",
+  "personal/critters/IMG_0983.jpg",
+  "personal/critters/IMG_1014.jpg",
+  "personal/critters/IMG_1025.jpg",
+  "personal/critters/IMG_1190.jpg",
+  "personal/critters/IMG_1409.jpg",
+  "personal/critters/IMG_1443.jpg",
+  "personal/critters/IMG_1452.jpg",
+  "personal/critters/IMG_1460.jpg",
+  "personal/critters/IMG_1467.jpg",
+  // Guide photos attached without IDs.
+  "public/guide_african-dwarf-frog__adf-hero.jpg",
+  "public/guide_betta__betta-splendens-bubble-nest.jpg",
+  "public/guide_betta__betta-splendens-hero.jpg",
+  "public/guide_betta__betta-splendens-male.jpg",
+  "public/guide_celestial-pearl-danio__cpd-planted.jpg",
+  "public/guide_chili-rasbora__chili-rasbora-planted.jpg",
+  "public/guide_danio__danio-rerio-aquarium.jpg",
+  "public/guide_danio__danio-rerio-lab-school.jpg",
+  "public/guide_endler-guppy__endler-cologne-zoo.jpg",
+  "public/guide_endler-guppy__endler-female.jpg",
+  "public/guide_golden-tetra__golden-tetra-hero.jpg",
+  "public/guide_golden-tetra__golden-tetra-wild.jpg",
+  "public/guide_guppy__guppy-female.jpg",
+  "public/guide_guppy__guppy-reticulata-hero.jpg",
+  "public/guide_home__community-tank.jpg",
+  // Page 6 and 7 examples identified by their current predictions.
+  "public/guide_kuhli-loach__kuhli-aquarium.jpg",
+  "public/guide_kuhli-loach__kuhli-hero.jpg",
+  "public/guide_kuhli-loach__kuhli-pregnant.jpg",
+  "public/guide_molly__molly-poecilia-sphenops-hero.jpg",
+  "public/guide_molly__molly-poecilia-sphenops.jpg",
+  "public/guide_neocaridina__neocaridina-eggs.jpg",
+  "public/guide_neocaridina__neocaridina-hero.jpg",
+  "public/guide_neon-tetra__neon-tetra-hero.jpg",
+  "public/guide_neon-tetra__neon-tetra-side.jpg",
+  "public/guide_panda-cory__panda-cory-gravel.jpg",
+  "public/guide_platy__platy-maculatus-females.jpg",
+  "external_pilot/african_dwarf_frog/african_dwarf_frog__03.jpg",
+  "external_pilot/african_dwarf_frog/african_dwarf_frog__04.jpg",
+  "external_pilot/betta/betta__02.jpg",
+  "external_pilot/endler_guppy/endler_guppy__02.jpg",
+  "external_pilot/endler_guppy/endler_guppy__03.jpg",
+  "external_pilot/golden_tetra/golden_tetra__01.jpg",
+  "external_pilot/guppy/guppy__01.jpg",
+  "external_pilot/guppy/guppy__02.jpg",
+  "external_pilot/guppy/guppy__03.jpg",
+  "external_pilot/guppy/guppy__04.jpg",
+  "external_pilot/kuhli_loach/kuhli_loach__02.jpg",
+  "external_pilot/kuhli_loach/kuhli_loach__03.jpg",
+  "external_pilot/neocaridina/neocaridina__01.jpg",
+  "external_pilot/neocaridina/neocaridina__02.jpg",
+  "external_pilot/neocaridina/neocaridina__03.jpg",
+  "external_pilot/neon_tetra/neon_tetra__01.jpg",
+  "external_pilot/neon_tetra/neon_tetra__03.jpg",
+  "external_pilot/platy/platy__01.jpg",
+  "external_pilot/platy/platy__03.jpg",
+  "external_pilot/zebra_danio/zebra_danio__02.jpg",
+  "challenge/busy_planted_tank.jpg",
+]);
 
 const SET_LABELS = {
   held_out: "Held-out",
@@ -17,6 +81,10 @@ const SET_LABELS = {
 
 function isPersonal(item) {
   return item.group === "personal";
+}
+
+function isComparisonFeatured(item) {
+  return FEATURED_COMPARISON_IDS.has(item.id);
 }
 
 function isPublicBucket(item) {
@@ -83,16 +151,36 @@ export default function Scan() {
   const [sourceFilter, setSourceFilter] = useState("all");
   const [comparisonOpen, setComparisonOpen] = useState(false);
   const [comparisonPage, setComparisonPage] = useState(1);
+  const [comparisonFocus, setComparisonFocus] = useState("all");
+  const [comparisonModelFilter, setComparisonModelFilter] = useState("all");
   const [comparisonResults, setComparisonResults] = useState({});
-  const comparisonStartedPagesRef = useRef(new Set());
+  const comparisonStartedIdsRef = useRef(new Set());
 
   const active = liveDets?.[activeIdx] || liveDets?.[0] || null;
   const selected = useMemo(() => gallery.find((g) => g.id === galleryId) || null, [gallery, galleryId]);
-  const comparisonPageCount = Math.max(1, Math.ceil(gallery.length / COMPARISON_PAGE_SIZE));
-  const comparisonPageItems = gallery.slice(
-    (comparisonPage - 1) * COMPARISON_PAGE_SIZE,
-    comparisonPage * COMPARISON_PAGE_SIZE,
+  const comparisonFocusItems = useMemo(
+    () => gallery.filter((item) => {
+      if (comparisonFocus === "featured") return isComparisonFeatured(item);
+      if (comparisonFocus === "random") return isPersonal(item) && item.subgroup === "random";
+      return true;
+    }),
+    [gallery, comparisonFocus],
   );
+  const comparisonPageCount = Math.max(1, Math.ceil(comparisonFocusItems.length / COMPARISON_PAGE_SIZE));
+  const comparisonPageItems = useMemo(
+    () => comparisonFocusItems.slice(
+      (comparisonPage - 1) * COMPARISON_PAGE_SIZE,
+      comparisonPage * COMPARISON_PAGE_SIZE,
+    ),
+    [comparisonFocusItems, comparisonPage],
+  );
+  const comparisonVisiblePageItems = comparisonPageItems.filter((item) => {
+    if (comparisonModelFilter === "all") return true;
+    const result = comparisonResults[item.id];
+    if (!result) return false;
+    return comparisonModelFilter === "CNN" ? result.model === "CNN fallback" : result.model === "YOLO";
+  });
+  const comparisonPagePending = comparisonPageItems.some((item) => !comparisonResults[item.id]);
 
   const scopedGallery = useMemo(() => {
     return gallery.filter((g) => {
@@ -171,14 +259,10 @@ export default function Scan() {
   }, []);
 
   useEffect(() => {
-    if (!comparisonOpen || galleryLoading || !gallery.length || comparisonStartedPagesRef.current.has(comparisonPage)) {
-      return;
-    }
-    comparisonStartedPagesRef.current.add(comparisonPage);
-    const pageItems = gallery.slice(
-      (comparisonPage - 1) * COMPARISON_PAGE_SIZE,
-      comparisonPage * COMPARISON_PAGE_SIZE,
-    );
+    if (!comparisonOpen || galleryLoading || !comparisonPageItems.length) return;
+    const pageItems = comparisonPageItems.filter((item) => !comparisonStartedIdsRef.current.has(item.id));
+    if (!pageItems.length) return;
+    pageItems.forEach((item) => comparisonStartedIdsRef.current.add(item.id));
 
     async function compareGallery() {
       for (const item of pageItems) {
@@ -225,7 +309,7 @@ export default function Scan() {
     }
 
     compareGallery();
-  }, [comparisonOpen, galleryLoading, gallery, comparisonPage]);
+  }, [comparisonOpen, galleryLoading, comparisonPageItems]);
 
   async function runIdentify() {
     setError("");
@@ -829,6 +913,7 @@ export default function Scan() {
             <p className="tiny muted" style={{ marginTop: "0.7rem" }}>
               Scan results are shown 25 photos at a time. YOLO draws boxes around detected animals.
               Photos without boxes use the CNN classifier. The gallery label is shown when available.
+              Featured marks selected examples. CNN and YOLO filter the current page. Random shows non-target photos.
             </p>
             {galleryLoading ? (
               <p className="tiny muted">Loading gallery photos…</p>
@@ -836,6 +921,46 @@ export default function Scan() {
               <p className="tiny muted">No gallery photos are available for comparison.</p>
             ) : (
               <>
+                <div className="tabs scan-comparison-filters" aria-label="Comparison filters">
+                  <button
+                    type="button"
+                    className={`chip ${comparisonFocus === "featured" ? "active" : ""}`}
+                    aria-pressed={comparisonFocus === "featured"}
+                    onClick={() => {
+                      setComparisonFocus((focus) => focus === "featured" ? "all" : "featured");
+                      setComparisonPage(1);
+                    }}
+                  >
+                    Featured
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip ${comparisonModelFilter === "CNN" ? "active" : ""}`}
+                    aria-pressed={comparisonModelFilter === "CNN"}
+                    onClick={() => setComparisonModelFilter((model) => model === "CNN" ? "all" : "CNN")}
+                  >
+                    CNN
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip ${comparisonModelFilter === "YOLO" ? "active" : ""}`}
+                    aria-pressed={comparisonModelFilter === "YOLO"}
+                    onClick={() => setComparisonModelFilter((model) => model === "YOLO" ? "all" : "YOLO")}
+                  >
+                    YOLO
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip ${comparisonFocus === "random" ? "active" : ""}`}
+                    aria-pressed={comparisonFocus === "random"}
+                    onClick={() => {
+                      setComparisonFocus((focus) => focus === "random" ? "all" : "random");
+                      setComparisonPage(1);
+                    }}
+                  >
+                    Random
+                  </button>
+                </div>
                 <p className="tiny muted">
                   {Object.keys(comparisonResults).length} of {gallery.length} photos processed.
                 </p>
@@ -860,16 +985,17 @@ export default function Scan() {
                     Next
                   </button>
                 </div>
-                <div className="scan-gallery-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))" }}>
-                  {comparisonPageItems.map((item) => {
+                <div className="scan-gallery-grid scan-comparison-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))" }}>
+                  {comparisonVisiblePageItems.map((item) => {
                     const result = comparisonResults[item.id];
                     if (!result) return null;
                     const { detections, model, error } = result;
                     const truth = expectedTruth(item);
+                    const featured = isComparisonFeatured(item);
                     return (
                       <button
                         type="button"
-                        className="card"
+                        className={`card scan-comparison-card ${featured ? "featured" : ""}`}
                         key={item.id}
                         onClick={() => showComparisonResult(result)}
                         style={{ display: "block", width: "100%", padding: "0.6rem", minWidth: 0, textAlign: "left", color: "inherit", cursor: "pointer" }}
@@ -881,6 +1007,7 @@ export default function Scan() {
                             loading="lazy"
                             style={{ display: "block", width: "100%", height: "auto" }}
                           />
+                          {featured && <span className="scan-comparison-featured-badge">Featured</span>}
                           {detections.map((d, index) => {
                             if (!d.box) return null;
                             const { x, y, w, h } = d.box;
@@ -910,6 +1037,13 @@ export default function Scan() {
                     );
                   })}
                 </div>
+                {!comparisonVisiblePageItems.length && comparisonModelFilter !== "all" && (
+                  <p className="tiny muted">
+                    {comparisonPagePending
+                      ? `Checking this page for ${comparisonModelFilter} results…`
+                      : `No ${comparisonModelFilter} results on this page.`}
+                  </p>
+                )}
               </>
             )}
           </details>

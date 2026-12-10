@@ -265,8 +265,13 @@ function LabelTool({ canPersist }) {
     if (dirtyRef.current && !window.confirm("Change filter and discard unsaved boxes on this image?")) return;
     setSourceFilter(next);
     if (next === "adelina") {
+      setUnreviewedOnly(false);
       setUiMode("gallery");
       setCurrentId(null);
+      setBoxes([]);
+      setSelected(-1);
+      setHistory([]);
+      setView({ scale: 1, x: 0, y: 0 });
     } else {
       jumpIfHidden(next, classFilter, unreviewedOnly);
     }
@@ -759,8 +764,8 @@ function LabelTool({ canPersist }) {
             {view.scale !== 1 ? ` · ${view.scale.toFixed(1)}×` : ""}
           </span>
           <select className="chip" value={sourceFilter} onChange={(e) => changeSourceFilter(e.target.value)}>
-            <option value="mine">{demo ? "My frames" : "My frames (~302)"}</option>
-            <option value="adelina">Adelina (raw + boxes)</option>
+            <option value="mine">Laura</option>
+            <option value="adelina">Adelina</option>
           </select>
           <select className="chip" value={classFilter} onChange={(e) => changeClassFilter(e.target.value)}>
             <option value="all">All classes</option>

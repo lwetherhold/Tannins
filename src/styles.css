@@ -1809,6 +1809,30 @@ a.submit-file {
   gap: 0.7rem;
 }
 
+.scan-comparison-filters {
+  margin: 0.7rem 0;
+}
+
+.scan-comparison-card.featured {
+  border-color: var(--tea);
+  box-shadow: 0 0 0 1px rgba(240, 211, 160, 0.32), inset 0 1px 0 rgba(255, 220, 170, 0.16);
+}
+
+.scan-comparison-featured-badge {
+  position: absolute;
+  z-index: 3;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid rgba(255, 244, 221, 0.4);
+  border-radius: 999px;
+  background: var(--tea);
+  color: var(--depths);
+  font-family: var(--ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
 .scan-gallery-thumb {
   display: flex;
   flex-direction: column;
