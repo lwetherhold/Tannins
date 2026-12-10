@@ -14,7 +14,7 @@ Pet-store care cards often give incomplete or wrong advice about aquarium animal
 
 This report follows the CS 559 comparative plan: at least one classical baseline and one deep model under a shared split discipline. Phase 1 is whole-image binary classification of African dwarf frog versus Neocaridina shrimp on 302 images (103 frog, 199 shrimp). Near-duplicate photos are grouped so the same shot cannot leak across train, validation, and test. Classical features use Histogram of Oriented Gradients (HOG) with a linear support vector machine (SVM). The deep model is ResNet-18 fine-tuned from ImageNet. On the held-out test set, HOG+SVM reaches 68.9% accuracy (macro-F1 0.60) while ResNet-18 reaches 91.1% accuracy (macro-F1 0.90). We report confidence intervals, confusion matrices, learning curves, HOG hyperparameter sensitivity, and CNN ablations.
 
-Phase 2 uses padded ground-truth crops from the full detect manifest (5,270 crops, 2,232 frames, 11 classes after Ikan/AquariumAI/AquaAI imports; AquaAI ADF held out). Multi-class HOG+SVM reaches 70.3% accuracy and macro-F1 0.55. Crop ResNet-18 reaches 88.0% accuracy and macro-F1 0.83. Live Scan also runs a fine-tuned YOLOv8n detector in ONNX so the browser draws boxes and opens care guides. Limits include class imbalance, domain shift, and the gap between crop ID scores and full-tank detection difficulty.
+Phase 2 uses 5,271 padded ground-truth crops rebuilt from 2,233 annotated frames across 11 classes. AquaAI African dwarf frog frames remain held out. Multi-class HOG+SVM reaches 58.6% test accuracy and 0.479 macro-F1. Crop ResNet-18 reaches 82.9% test accuracy and 0.790 macro-F1. Live Scan also runs a fine-tuned YOLOv8n detector in ONNX so the browser draws boxes and opens care guides. Limits include class imbalance, domain shift, and the gap between crop ID scores and full-tank detection difficulty.
 
 **Keywords:** aquarium species recognition, HOG+SVM, ResNet-18, YOLO, transfer learning, ethical husbandry, ONNX
 
@@ -126,7 +126,7 @@ Export uses ONNX so the same weights can run in Lab visualizations and as a Scan
 
 ### 6.3.2 Reading the quantitative gap
 
-The Phase 1 gap (about 0.69 versus 0.91 accuracy, 0.60 versus 0.90 macro-F1) is large enough that we treat deep features as clearly stronger for this binary tank task. On the full Phase 2 manifest, crop HOG reaches about 0.70 accuracy and 0.55 macro-F1 while crop ResNet reaches about 0.88 / 0.83. Deep features still lead, especially on fairness across rare classes.
+The Phase 1 gap (about 0.69 versus 0.91 accuracy, 0.60 versus 0.90 macro-F1) favors deep features on the binary task. The rebuilt Phase 2 test set also favors ResNet-18, with a macro-F1 of 0.790 compared with 0.479 for HOG+SVM.
 
 YOLO validation mAP on owner+partner boxes is useful for detector debugging but is not a substitute for the classification table above. Graders should read crop ID metrics and detector mAP as different questions: what is this crop, versus where are animals in a full frame.
 
@@ -138,7 +138,7 @@ Those visuals are not decoration. The course guide says failure analysis demonst
 
 ### 5.3 Phase 2: Multi-species padded crops
 
-Owner `boxes.json`, partner annotations, and later Roboflow imports produce padded crops. Frames are split about 70/15/15 so every crop from one frame stays in the same split. Classical baseline: multi-class HOG+SVM with a validation sweep over kernel, C, and balanced class weights (published full-manifest pick: RBF, C=10, balanced). Deep baseline: ResNet-18 fine-tuned on the same crops for 8 epochs (best epoch 8 by validation macro-F1). Crop models export to ONNX for Lab pages and Scan fallback.
+Owner, partner, and Roboflow annotations define the boxes. The rebuild crops each source frame with 10% padding and checks each output against the corresponding annotated frame. All 5,271 outputs passed the mean absolute pixel difference threshold of 12. Existing frames kept their original splits, including all 760 test crops. The HOG+SVM validation sweep selected an RBF kernel with C=10 and balanced class weights. ResNet-18 fine-tunes on the same training crops for eight epochs. Validation macro-F1 selected epoch 8. Its ONNX export serves Lab and the Scan fallback.
 
 ### 5.4 Live Scan detector
 
@@ -190,7 +190,7 @@ Public Roboflow and similar exports accelerate coverage, but they are not free o
 
 **Phase 1.** 302 images (103 African dwarf frog, 199 Neocaridina), 244 near-duplicate groups, seed 42, target fractions 70/15/15. Sources include personal photos, iNaturalist, and a small Roboflow Neocaridina set.
 
-**Phase 2 crops (full detect manifest cited in tables).** 5,270 padded crops from 2,232 frames; train/val/test crops 3,752/758/760; 11 `classifierId` classes (African dwarf frog, Neocaridina, betta, guppy, Endler, platy, golden tetra, neon tetra, kuhli loach, zebra danio, celestial pearl danio). Sources include owner, partner, Ikan, AquariumAI, and AquaAI freshwater. AquaAI ADF remains held out.
+**Phase 2 crops.** The verified manifest includes 5,271 padded crops from 2,233 frames, with 3,753 for training, 758 for validation, and 760 for testing. The 11 `classifierId` classes are African dwarf frog, Neocaridina, betta, guppy, Endler, platy, golden tetra, neon tetra, kuhli loach, zebra danio, and celestial pearl danio. Sources include owner, partner, Ikan Hias, AquariumAI, and AquaAI Fresh Water. AquaAI ADF remains held out.
 
 **Annotations.** Owner frames boxed in `/label`. Partner fish-detect boxes ingested. Public showcase publishes labeled overlays only (no unlabeled dumps).
 
@@ -204,10 +204,10 @@ Classification: accuracy, macro-F1, per-class precision/recall, confusion matric
 | --- | ---: | ---: |
 | Phase 1 HOG+SVM | 0.689 | 0.602 |
 | Phase 1 ResNet-18 | 0.911 | 0.900 |
-| Phase 2 crop HOG+SVM (full manifest) | 0.703 | 0.555 |
-| Phase 2 crop ResNet-18 (full manifest) | **0.880** | **0.826** |
+| Phase 2 crop HOG+SVM | 0.586 | 0.479 |
+| Phase 2 crop ResNet-18 | **0.829** | **0.790** |
 
-Phase 1 confirms a large classical versus deep gap on the binary task. Phase-1 ResNet-18 test accuracy has a 95% bootstrap-style interval reported on the Lab page (about 82–98% on 45 test images), which reminds us that the absolute accuracy number is still noisy even when the deep model clearly leads. Phase 2 on the full post-AquaAI manifest still favors ResNet (best epoch 8 of 8). HOG is stronger than the early owner+partner-only baseline but trails on macro-F1 when rare classes matter. Lab Phase-2 now shows both retrained models together via `export_detect_site.py`.
+Phase-1 ResNet-18 test accuracy has a 95% bootstrap-style interval of about 82–98% on 45 test images. Both Phase 2 models used the same 760 held-out crops from the rebuilt set. ResNet-18 performed better on both metrics. Each of Endler and golden tetra had just two test crops, so their per-class scores are sensitive to individual predictions.
 
 **Four result types (course guide).** (1) Convergence: Phase-1 CNN train/val curves (`cnn_curves.png`) show validation macro-F1 rising then flattening, which we use to pick the checkpoint. (2) Hyperparameter sensitivity: HOG/SVM sweeps (`tuning_hog_svm.png`) vary C, kernel, and class weighting on validation. (3) Quantitative comparison: table above under each model's selected settings. (4) Qualitative visuals: success/failure grids and incorrect crop panels for visual diagnosis.
 
@@ -234,7 +234,7 @@ Transfer learning helps when minority aquarium classes are scarce. Class weighti
 
 **Failure hypotheses.** (a) Domain shift between sources. (b) Severe imbalance so rare classes get few training crops. (c) Reflections and occlusion in tanks. (d) Crop models scored on tight boxes while Scan users upload wide scenes (addressed partly by YOLO boxes). These hypotheses are meant to show scientific rigor, not to excuse errors.
 
-**Implementation notes.** Training and evaluation scripts are separated (`prepare_*`, `train_*`, `evaluate_*`, `visualize.py`, export scripts). The public site reads JSON metrics and ONNX weights so graders can inspect results without re-running every experiment. Reproduce Phase 1 with `python ml/prepare_dataset.py` and the Phase-1 train/eval scripts. Reproduce crops with `python ml/prepare_detection_dataset.py`, `train_detect_hog_svm.py`, and `train_detect_cnn.py`. Site numbers live in `src/data/labResults.json` and `ml/results/detect_*_train.json`.
+**Implementation notes.** Training and evaluation scripts are separated (`prepare_*`, `train_*`, `evaluate_*`, `visualize.py`, export scripts). The public site reads JSON metrics and ONNX weights so graders can inspect results without rerunning every experiment. Reproduce Phase 1 with `python ml/prepare_dataset.py` and the Phase-1 train and evaluation scripts. For Phase 2, run `prepare_detection_dataset.py` and `verify_detection_crops.py` before the HOG and CNN training scripts. The Lab reads `src/data/detectLabResults.json`, which the exporter generates from the training results.
 
 ---
 
@@ -244,7 +244,7 @@ Transfer learning helps when minority aquarium classes are scarce. Class weighti
 
 Phase 1 contains 103 frog images and 199 shrimp images before grouping. After near-duplicate grouping we have 244 groups. The target split fractions are 70% train, 15% validation, and 15% test. Because groups vary in size, exact image counts per split are close to those fractions rather than exact quotas. Seed 42 makes the split reproducible across machines.
 
-Phase 2 crops in the published table use 3,752 train, 758 validation, and 760 test crops. Neo, neon tetra, and guppy dominate. Endler, golden tetra, and similar tail classes stay sparse, which still shows up in errors even after the larger import. More frames help common classes more than they fix the long tail.
+Phase 2 crops in the published table use 3,753 train, 758 validation, and 760 test crops. Neo, neon tetra, and guppy dominate. Endler, golden tetra, and similar tail classes stay sparse, which still shows up in errors even after the larger import. More frames help common classes more than they fix the long tail.
 
 ### 6.2.1 Metric choices and what we avoid
 
@@ -266,7 +266,7 @@ A grader should be able to (1) open the live site and run Scan, (2) open Lab for
 
 Tannins delivers a clear classical versus deep Phase-1 baseline, a multi-species crop path for Lab, and a live Scan experience that draws boxes and opens ethical care guides. Challenges around labeling, leakage, imbalance, and browser deployment were handled with tooling and split discipline rather than ignored.
 
-Looking ahead, the largest product gap is still full-frame detection quality on rare classes and messy tanks. Promising directions include more balanced rare-class data (celestial pearl danio; deferred ghost/pinocchio shrimp), multi-seed evaluation, tighter near-duplicate audits across partner sessions, stronger detector training once raw external datasets are local, and care-guide fact-checking against reputable sources. Those next steps keep the project aligned with both the course experiment guide and the welfare goal of the site.
+Full-frame detection on rare classes and cluttered tanks remains a priority. More Endler and golden tetra data would improve coverage for training and evaluation. Other next steps include multi-seed evaluation, tighter near-duplicate audits across partner sessions, and care-guide fact-checking.
 
 ---
 

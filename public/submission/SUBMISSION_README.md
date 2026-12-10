@@ -17,7 +17,7 @@ contributions, metrics/figures, and runnable ML scripts.
 | --- | --- |
 | `index.html` | Entry page with live-site links (HA-style) |
 | `docs/report/` | IEEE **two-column** draft: Word (from course template), PDF, LaTeX, Markdown |
-| `docs/presentation/Tannins_CS559_presentation.pptx` | Blackwater-themed 6-slide deck |
+| `docs/presentation/Tannins_CS559_presentation.pptx` | Brand cover and six timed sections |
 | `docs/statement_of_contributions.md` | Team contributions (fill names/%) |
 | `ml/results/`, `ml/figures/`, `src/data/labResults.json` | Numbers & plots cited in the report |
 | `ml/*.py` | Reproduce Phase-1 + detection-crop experiments |
@@ -29,9 +29,12 @@ final graded PDF if required; this zip ships the filled draft (Word + TeX + MD).
 
 ## Reproduce (short)
 
+Run these commands from the repository checkout with the local frames and annotations described in `ml/README.md`.
+
 ```bash
 pip install -r ml/requirements.txt
 python ml/prepare_detection_dataset.py
+python ml/verify_detection_crops.py
 python ml/train_detect_hog_svm.py
 python ml/train_detect_cnn.py
 ```

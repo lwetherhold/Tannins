@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -10,12 +12,61 @@ import torch
 from torch import nn
 from torchvision import models
 
-from common import LABEL_CLASSES_PATH, MODELS_DIR, REPO_DIR, SEED, load_label_classes
+from common import (
+    DETECT_CROPS_DIR, DETECT_MANIFEST, LABEL_CLASSES_PATH, MODELS_DIR, REPO_DIR,
+    RESULTS_DIR, SEED, load_label_classes, read_manifest, rows_for,
+)
 from cnn_common import IMAGENET_MEAN, IMAGENET_STD
 
 OUT_DIR = REPO_DIR / "public" / "models"
 CKPT = MODELS_DIR / "detect_cnn.pt"
 STEM = "resnet18_detect_multiclass"
+PARITY_PATH = RESULTS_DIR / "detect_onnx_parity.json"
+
+
+def check_crop_parity(model: nn.Module, path: Path, classes: list[str]) -> dict | None:
+    from onnxruntime import InferenceSession
+    from torch.utils.data import DataLoader
+
+    from train_detect_cnn import CropRows
+
+    if not DETECT_MANIFEST.is_file():
+        return None
+    test_rows = rows_for(read_manifest(DETECT_MANIFEST), "test")
+    available = [row for row in test_rows if (DETECT_CROPS_DIR / row["crop_path"]).is_file()]
+    if not available:
+        return None
+    rows = random.Random(SEED).sample(available, min(12, len(available)))
+    loader = DataLoader(
+        CropRows(rows, {label: i for i, label in enumerate(classes)}, train=False),
+        batch_size=len(rows),
+    )
+    images, _ = next(iter(loader))
+    session = InferenceSession(str(path), providers=["CPUExecutionProvider"])
+    with torch.inference_mode():
+        pt = model(images).softmax(dim=1)
+        exported = session.run(["logits"], {"input": images.numpy()})[0]
+        onnx = torch.from_numpy(exported).softmax(dim=1)
+    samples = []
+    for row, pt_probs, onnx_probs in zip(rows, pt, onnx, strict=True):
+        pt_label = classes[int(pt_probs.argmax())]
+        onnx_label = classes[int(onnx_probs.argmax())]
+        samples.append({
+            "crop": row["crop_path"],
+            "pt": pt_label,
+            "onnx": onnx_label,
+            "agree": pt_label == onnx_label,
+            "max_abs_prob_diff": float((pt_probs - onnx_probs).abs().max()),
+        })
+    return {
+        "samples": samples,
+        "agree": sum(sample["agree"] for sample in samples),
+        "n": len(samples),
+        "classes": classes,
+        "model": path.name,
+        "model_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "seed": SEED,
+    }
 
 
 def care_slug(class_id: str) -> str:
@@ -71,6 +122,7 @@ def main() -> None:
     print(f"Wrote {fp32_path} ({fp32_path.stat().st_size / 1e6:.1f} MB)")
 
     out_path = fp32_path
+    parity = None
     try:
         from onnxruntime.quantization import QuantType, quantize_dynamic
     except ImportError:
@@ -80,6 +132,14 @@ def main() -> None:
         quantize_dynamic(str(fp32_path), str(q_path), weight_type=QuantType.QUInt8)
         print(f"Wrote {q_path} ({q_path.stat().st_size / 1e6:.1f} MB)")
         out_path = q_path
+        parity = check_crop_parity(model, out_path, classes)
+
+    if parity:
+        RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+        PARITY_PATH.write_text(json.dumps(parity, indent=2) + "\n", encoding="utf-8")
+        print(f"Crop parity: {parity['agree']}/{parity['n']} top-1 predictions agree")
+    else:
+        PARITY_PATH.unlink(missing_ok=True)
 
     meta = {
         "file": out_path.name,

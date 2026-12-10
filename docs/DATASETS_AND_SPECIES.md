@@ -21,7 +21,7 @@ Update when imports or taxonomy change. Product decisions stay in `docs/PRODUCT.
 
 Fetch helpers: `ml/fetch_ikan_hias.py`, `ml/fetch_aquariumai.py`, `ml/fetch_aquaai_fresh_water.py` (`ROBOFLOW_API_KEY` or `--zip`).
 
-Detect crop counts (current `detect_manifest.csv`): **5286 crops / 2233 frames** (AquaAI ADF excluded).
+The December 10 rebuild produced **5,271 verified crops from 2,233 frames** in `detect_manifest.csv`. The source counts are owner 985, partner 312, Ikan Hias 1,991, AquariumAI 585, and AquaAI Fresh Water 1,398. AquaAI ADF remains held out.
 
 ---
 
@@ -47,16 +47,16 @@ Canonical taxonomy: `src/data/labelClasses.json`. Care pages: `src/data/content.
 | Care slug | classifierId | ~crops in manifest | Notes |
 | --- | --- | ---: | --- |
 | african-dwarf-frog | african_dwarf_frog | 271 | No AquaAI ADF in manifest |
-| betta | betta | 340 | |
+| betta | betta | 334 | |
 | celestial-pearl-danio | celestial_pearl_danio | 150 | From AquaAI FW |
 | danio | zebra_danio | 229 | |
 | endler-guppy | endler_guppy | 12 | Still thin |
 | golden-tetra | golden_tetra | 12 | Still thin; not in AquaAI map |
-| guppy | guppy | 1009 | Shared male/female/dumbo/unsexed |
+| guppy | guppy | 1007 | Shared male/female/dumbo/unsexed |
 | kuhli-loach | kuhli_loach | 148 | |
 | neocaridina | neocaridina | 1122 | |
-| neon-tetra | neon_tetra | 1212 | |
-| platy | platy | 781 | |
+| neon-tetra | neon_tetra | 1211 | |
+| platy | platy | 775 | |
 
 ### Care guide on site, **not** in training / Scan head
 

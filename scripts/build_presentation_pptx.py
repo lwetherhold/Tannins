@@ -9,6 +9,7 @@ Six timed sections from the course talk outline:
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -268,6 +269,8 @@ def first_existing(*paths: Path) -> Path | None:
 
 
 def ensure_frog_mark(path: Path = LOGO) -> Path:
+    if path.is_file():
+        return path
     path.parent.mkdir(parents=True, exist_ok=True)
     scale = 12
     w, h = 116 * scale, 76 * scale
@@ -321,6 +324,14 @@ def footer_brand(slide):
 
 
 def main() -> None:
+    summary = json.loads((ROOT / "ml/splits/detect_summary.json").read_text(encoding="utf-8"))
+    crop_counts = {
+        "crops": f"{summary['crops']:,}",
+        "frames": f"{summary['frames']:,}",
+        "classes": len(summary["by_label"]),
+    }
+    hog_test = json.loads((ROOT / "ml/results/detect_hog_train.json").read_text(encoding="utf-8"))["test"]
+    cnn_test = json.loads((ROOT / "ml/results/detect_cnn_train.json").read_text(encoding="utf-8"))["test"]
     ensure_frog_mark()
     prs = Presentation()
     prs.slide_width = Inches(10)
@@ -404,7 +415,8 @@ def main() -> None:
             "Collect: personal tank photos + partner livestock frames + public neo/iNat",
             "Annotate: /label boxes on 302 owner frames; partner boxes ingested",
             "Phase 1: 302 whole photos (ADF vs Neocaridina), near-dup groups, 70/15/15",
-            "Phase 2: 5,270 padded GT crops / 2,232 frames / 11 train classes",
+            f"Phase 2 rebuilt {crop_counts['crops']} crops from {crop_counts['frames']} annotated frames "
+            f"across {crop_counts['classes']} classes",
             "Leakage control: near-duplicate groups stay in one split",
         ],
         width=5.1,
@@ -413,8 +425,8 @@ def main() -> None:
         size=15,
     )
     metric_card(s, 0.7, 5.55, 1.9, 1.2, "302", "Phase-1 images")
-    metric_card(s, 2.75, 5.55, 1.9, 1.2, "2,232", "boxed frames")
-    metric_card(s, 4.8, 5.55, 1.9, 1.2, "5,270", "padded crops")
+    metric_card(s, 2.75, 5.55, 1.9, 1.2, crop_counts["frames"], "boxed frames")
+    metric_card(s, 4.8, 5.55, 1.9, 1.2, crop_counts["crops"], "padded crops")
     add_pic(s, FIG / "confusion_hog_svm_test.png", 6.1, 1.35, width=3.5)
     footer_brand(s)
 
@@ -456,30 +468,27 @@ def main() -> None:
     kicker(s, "Major Results  ·  ~90 sec")
     title(s, "Key numbers")
     rows = [
+        ("Model", "Accuracy", "Macro-F1"),
         ("Phase 1 HOG+SVM", "0.69", "0.60"),
         ("Phase 1 ResNet-18", "0.91", "0.90"),
-        ("Crop HOG+SVM", "0.70", "0.55"),
-        ("Crop ResNet-18", "0.88", "0.83"),
+        ("Crop HOG+SVM", f"{hog_test['accuracy']:.3f}", f"{hog_test['macro_f1']:.3f}"),
+        ("Crop ResNet-18", f"{cnn_test['accuracy']:.3f}", f"{cnn_test['macro_f1']:.3f}"),
     ]
     y = 1.25
-    round_rect(s, 0.55, y, 5.2, 0.42, WOOD, alpha=0.9)
-    _, tf = textbox(s, 0.7, y + 0.05, 5.0, 0.35)
-    set_para(tf.paragraphs[0], "Model          Acc          Macro-F1", size=13, bold=True, color=TEA, space_after=0)
-    y += 0.5
-    for i, (name, acc, f1) in enumerate(rows):
-        bg = GLASS if i % 2 == 0 else PEAT
-        round_rect(s, 0.55, y, 5.2, 0.48, bg, alpha=0.85)
-        _, tf = textbox(s, 0.7, y + 0.08, 5.0, 0.35)
-        accent = TEA if "ResNet" in name and "Crop" in name else FOAM
-        set_para(
-            tf.paragraphs[0],
-            f"{name:<22}  {acc}          {f1}",
-            size=14,
-            bold=("ResNet" in name),
-            color=accent,
-            space_after=0,
-        )
-        y += 0.52
+    columns = [(0.7, 2.2, PP_ALIGN.LEFT), (2.95, 1.1, PP_ALIGN.CENTER), (4.08, 1.5, PP_ALIGN.CENTER)]
+    for i, row in enumerate(rows):
+        is_header = i == 0
+        name = row[0]
+        bg = WOOD if is_header else (GLASS if i % 2 else PEAT)
+        round_rect(s, 0.55, y, 5.2, 0.42 if is_header else 0.48, bg, alpha=0.85)
+        accent = TEA if is_header or name == "Crop ResNet-18" else FOAM
+        for value, (left, width, align) in zip(row, columns, strict=True):
+            _, tf = textbox(s, left, y + 0.06, width, 0.35)
+            set_para(
+                tf.paragraphs[0], value, size=13 if is_header else 14,
+                bold=is_header or "ResNet" in name, color=accent, align=align, space_after=0,
+            )
+        y += 0.5 if is_header else 0.52
     _, tf = textbox(s, 0.7, 5.45, 5.1, 1.3)
     set_para(
         tf.paragraphs[0],

@@ -1,25 +1,33 @@
 {
-  "version": 4,
+  "version": 5,
   "seed": 42,
   "padding": 0.1,
-  "crops": 5270,
-  "frames": 2232,
-  "aquariumai_original_groups": 0,
-  "aquaai_fresh_water_original_groups": 963,
-  "skipped_frames": 1,
-  "skipped_boxes": 16,
-  "frozen_frames_reused": 1255,
-  "frozen_split_pool": 1255,
+  "crops": 5271,
+  "frames": 2233,
+  "aquariumai_original_groups": 67,
+  "aquaai_fresh_water_original_groups": 964,
+  "skipped_frames": 0,
+  "skipped_boxes": 0,
+  "dropped_by_source": {
+    "owner": 0,
+    "partner": 0,
+    "roboflow_aquaai_fresh_water": 0,
+    "roboflow_aquariumai": 0,
+    "roboflow_ikan_hias": 0
+  },
+  "drop_reasons_by_source": {},
+  "frozen_frames_reused": 2232,
+  "frozen_split_pool": 2232,
   "by_split": {
     "test": 760,
-    "train": 3752,
+    "train": 3753,
     "val": 758
   },
   "by_label": {
     "african_dwarf_frog": 271,
     "betta": 334,
     "celestial_pearl_danio": 150,
-    "endler_guppy": 11,
+    "endler_guppy": 12,
     "golden_tetra": 12,
     "guppy": 1007,
     "kuhli_loach": 148,
@@ -33,7 +41,7 @@
     "betta": 334,
     "celestial_pearl_danio": 150,
     "dumbo_guppy": 47,
-    "endler_guppy": 11,
+    "endler_guppy": 12,
     "female_guppy": 84,
     "golden_tetra": 12,
     "guppy": 850,
@@ -49,12 +57,12 @@
     "partner": 312,
     "roboflow_ikan_hias": 1991,
     "roboflow_aquariumai": 585,
-    "roboflow_aquaai_fresh_water": 1397
+    "roboflow_aquaai_fresh_water": 1398
   },
   "frames_by_split": {
     "test": 336,
-    "train": 1560,
+    "train": 1561,
     "val": 336
   },
-  "note": "Padded GT crops for classical crop\u2192HOG+SVM localization/ID baseline. classifierId merges male/female/dumbo/unsexed \u2192 guppy; Endlers separate. Prior owner/partner/ikan/aquariumai rows+splits preserved; AquaAI Fresh Water appends with original_group_id split units so related variants stay together."
+  "note": "Padded GT crops for classical crop\u2192HOG+SVM localization/ID baseline. classifierId merges male/female/dumbo/unsexed \u2192 guppy; Endlers separate. Usable prior rows preserve their split assignments. Roboflow crops are rebuilt from annotated raw frames, as are partner crops when partner_raw is present."
 }

@@ -4,11 +4,11 @@ african_dwarf_frog/frog_inat_008_box1.jpg,images/frog_inat_008.jpg,owner,african
 african_dwarf_frog/frog_inat_009_box1.jpg,images/frog_inat_009.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
 african_dwarf_frog/frog_inat_010_box1.jpg,images/frog_inat_010.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,test
 african_dwarf_frog/frog_inat_011_box1.jpg,images/frog_inat_011.jpeg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,val
-african_dwarf_frog/frog_inat_012_box1.jpg,images/frog_inat_012.jpeg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/frog_inat_012_jpeg_box1.jpg,images/frog_inat_012.jpeg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
 african_dwarf_frog/frog_inat_012_box1.jpg,images/frog_inat_012.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
-african_dwarf_frog/frog_inat_013_box1.jpg,images/frog_inat_013.jpeg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/frog_inat_013_jpeg_box1.jpg,images/frog_inat_013.jpeg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
 african_dwarf_frog/frog_inat_013_box1.jpg,images/frog_inat_013.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
-african_dwarf_frog/frog_inat_014_box1.jpg,images/frog_inat_014.jpeg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
+african_dwarf_frog/frog_inat_014_jpeg_box1.jpg,images/frog_inat_014.jpeg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
 african_dwarf_frog/frog_inat_014_box1.jpg,images/frog_inat_014.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
 african_dwarf_frog/frog_inat_015_box1.jpg,images/frog_inat_015.jpg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
 african_dwarf_frog/frog_inatg_001_box1.jpg,images/frog_inatg_001.jpeg,owner,african_dwarf_frog,african_dwarf_frog,1,african_dwarf_frog,train
@@ -28,11 +28,11 @@ neocaridina/neo_inat_012_box8.jpg,images/neo_inat_012.jpg,owner,neocaridina,neoc
 neocaridina/neo_inat_012_box9.jpg,images/neo_inat_012.jpg,owner,neocaridina,neocaridina,9,neocaridina,test
 neocaridina/neo_inat_012_box10.jpg,images/neo_inat_012.jpg,owner,neocaridina,neocaridina,10,neocaridina,test
 neocaridina/neo_inat_012_box11.jpg,images/neo_inat_012.jpg,owner,neocaridina,neocaridina,11,neocaridina,test
-neocaridina/neo_inat_015_box1.jpg,images/neo_inat_015.jpeg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inat_015_jpeg_box1.jpg,images/neo_inat_015.jpeg,owner,neocaridina,neocaridina,1,neocaridina,train
 neocaridina/neo_inat_015_box1.jpg,images/neo_inat_015.jpg,owner,neocaridina,neocaridina,1,neocaridina,test
-neocaridina/neo_inat_016_box1.jpg,images/neo_inat_016.jpeg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inat_016_jpeg_box1.jpg,images/neo_inat_016.jpeg,owner,neocaridina,neocaridina,1,neocaridina,train
 neocaridina/neo_inat_016_box1.jpg,images/neo_inat_016.jpg,owner,neocaridina,neocaridina,1,neocaridina,val
-neocaridina/neo_inat_017_box1.jpg,images/neo_inat_017.jpeg,owner,neocaridina,neocaridina,1,neocaridina,train
+neocaridina/neo_inat_017_jpeg_box1.jpg,images/neo_inat_017.jpeg,owner,neocaridina,neocaridina,1,neocaridina,train
 neocaridina/neo_inat_017_box1.jpg,images/neo_inat_017.jpg,owner,neocaridina,neocaridina,1,neocaridina,train
 neocaridina/neo_inat_018_box1.jpg,images/neo_inat_018.jpeg,owner,neocaridina,neocaridina,1,neocaridina,train
 neocaridina/neo_inat_018_box2.jpg,images/neo_inat_018.jpeg,owner,neocaridina,neocaridina,2,neocaridina,train
@@ -5269,3 +5269,4 @@ betta/Siamese-Tiger-Fish-Datnioides-pulcher-52-_jpg.rf.5f6beb05a0d6ea0b3b5ebf4ac
 betta/Siamese-Tiger-Fish-Datnioides-pulcher-73-_jpg.rf.0d20015defef526dba51ddff3796d407_box1.jpg,external/aquaai-fresh-water/v1/valid/Siamese-Tiger-Fish-Datnioides-pulcher-73-_jpg.rf.0d20015defef526dba51ddff3796d407.jpg,roboflow_aquaai_fresh_water,betta,betta,1,betta,test
 betta/Siamese-Tiger-Fish-Datnioides-pulcher-93-_jpg.rf.3e680491de19319637dc21111a4618a1_box1.jpg,external/aquaai-fresh-water/v1/valid/Siamese-Tiger-Fish-Datnioides-pulcher-93-_jpg.rf.3e680491de19319637dc21111a4618a1.jpg,roboflow_aquaai_fresh_water,betta,betta,1,betta,train
 betta/Siamese-Tiger-Fish-Datnioides-pulcher-45-_jpg.rf.9007a7d85680451cdd639eb375f7029b_box1.jpg,external/aquaai-fresh-water/v1/valid/Siamese-Tiger-Fish-Datnioides-pulcher-45-_jpg.rf.9007a7d85680451cdd639eb375f7029b.jpg,roboflow_aquaai_fresh_water,betta,betta,1,betta,test
+endler_guppy/Endler-s-Guppy-Poecilia-wingei_jpg.rf.944c5cd1369b430c1f58d5785df8ad51_box1.jpg,external/aquaai-fresh-water/v1/train/Endler-s-Guppy-Poecilia-wingei_jpg.rf.944c5cd1369b430c1f58d5785df8ad51.jpg,roboflow_aquaai_fresh_water,endler_guppy,endler_guppy,1,endler_guppy,train

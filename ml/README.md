@@ -44,12 +44,13 @@ python ml/ingest_aquaai_fresh_water.py  # optional: taxonomy-mapped boxes + rf_a
 python ml/audit_aquaai_fresh_water_near_dups.py
 
 # Detection path (Lab): GT padded crops → classical HOG+SVM + ResNet multi-class
-python ml/prepare_detection_dataset.py   # freezes prior owner/partner/ikan/aquariumai; AquaAI FW by original_group_id
+python ml/prepare_detection_dataset.py   # rebuild crops from annotated frames and preserve existing splits
+python ml/verify_detection_crops.py      # require every manifest row to pass the raw-frame pixel check
 python ml/train_detect_hog_svm.py
 python ml/train_detect_cnn.py            # ResNet-18; val macro-F1 checkpoint
-python ml/plot_detect_cnn_examples.py    # correct/incorrect grids from detect_cnn_examples.json
-python ml/export_detect_site.py          # Lab Phase-2 JSON + copy figures → public/examples/detect/
 python ml/export_detect_onnx.py          # crop CNN ONNX (Lab / Scan fallback)
+python ml/plot_detect_cnn_examples.py --refresh  # sample correct/incorrect test predictions and render figures
+python ml/export_detect_site.py          # Lab Phase-2 JSON and three montage sets
 
 # Scan detector: fine-tune YOLO nano on full frames + boxes
 python ml/export_yolo_detect.py     # owner+partner+Ikan+AquariumAI+AquaAI FW (fails if raw missing; no ADF)
@@ -61,7 +62,7 @@ Common guppies train as shared `classifierId` `guppy` (male/female/dumbo/unsexed
 `prepare_detection_dataset.py` freezes prior owner/partner/**ikan**/**aquariumai** rows+splits when AquaAI Fresh Water is added;
 AquaAI Fresh Water variants share one `original_group_id` split unit.
 **Live Scan** uses the YOLO detector ONNX; crop ResNet stays Lab history (+ Scan fallback if YOLO fails to load).
-Current Lab/fallback crop head is the **11-class** post-AquaAI ResNet (`resnet18_detect_multiclass*`; shared `guppy`, Endler separate, CPD included).
+The Lab and Scan fallback use the **11-class** crop ResNet trained on the December 10 raw-frame rebuild (`resnet18_detect_multiclass*`). The manifest has 5,271 crops from 2,233 frames and preserves the 760-row test split. It includes a shared guppy class, separate Endlers, and celestial pearl danio.
 
 
 

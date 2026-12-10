@@ -70,6 +70,8 @@ Not the end goal anymore: binary frog-vs-shrimp classification as the product. P
 | 2026-12-08 | Parallel retrain plan: **HOG done** (test ≈0.703 / F1 ≈0.555); **CNN done** (test ≈0.880 / F1 ≈0.826, 11-class Lab/fallback ONNX); **YOLO expanded** (val mAP50≈0.611 / mAP50-95≈0.415 on 2233 frames). |
 | 2026-12-08 | Raw COCO installed from Downloads ZIPs: Ikan → `data/external/ikan-hias/`, AquariumAI → `aquariumai/`, AquaAI FW selective → `aquaai-fresh-water/` (~1078 images). YOLO retrain unblocked; still exclude AquaAI ADF. |
 | 2026-12-08 | After HOG+CNN chats: report/slides Phase‑2 table updated to full-manifest **HOG 0.703 / 0.555** and **CNN 0.880 / 0.826** (Lab export already shipped in CNN commit). |
+| 2026-12-10 | **Phase 2 raw-frame rebuild.** The Dec 8 archive passed the raw crop check on 2,470 of 5,270 rows. All 5,271 rebuilt crops passed. The rebuild removed inventory fallbacks for the three Roboflow sources and bypassed the partner fallback because partner raw frames were present. All 760 held-out rows kept their assignments. The rebuild recovered one AquaAI Fresh Water Endler training crop and dropped no rows. |
+| 2026-12-10 | **Phase 2 retrain.** Both models used seed 42 and the verified manifest. Test accuracy and macro-F1 were **0.586 and 0.479** for HOG+SVM, and **0.829 and 0.790** for ResNet-18. The Lab retains both previous montage sets alongside the rebuilt examples. |
 | 2026-12-07 | **Course rubric** can be met with classical + deep **classification** compare (Phase‑1 + Phase‑2 crops) without a detector; **product** still wants detect→care guide. Detector was deferred for rubric, then shipped YOLO evening of 12/7. |
 | 2026-12-07 | Scan UX prefs: expand CNN/HOG/ONNX **once** at first mention (no repeat expansions); **no em dashes** in Scan copy; **Random gallery** button; mobile = Random with Run/Upload/Clear on preview card; desktop = Run group under quick-steps. |
 | 2026-12-07 | Partner Ikan/AquariumAI/AquaAI imports left **retrain to teammate**; Phase‑2 published metrics stayed post-Ikan until parallel CNN/HOG chats (evening). |
@@ -99,9 +101,9 @@ Aligned with course guide: classical baseline + deep model, train/val/test, metr
 - [x] Phase‑1 frog vs shrimp: HOG+SVM + ResNet‑18, ONNX Scan (2-class)  
 - [x] Partner ingest (Adelina taxonomy + boxes)  
 - [x] `/label` tool; **302/302** owner frames boxed; showcase published  
-- [x] **A1** Detection crop dataset — post-Ikan 3297/1054/10; after AquariumAI+AquaAI FW **5270 / 2232 / 11** (incl. CPD; AquaAI ADF held out) → `detect_manifest.csv`  
-- [x] **A2** Classical crop→HOG+SVM — full post-AquaAI manifest retrain: test **acc ≈ 0.703 / macro‑F1 ≈ 0.555** (RBF C=10 balanced; 11 classes) → `ml/results/detect_hog_train.json`; Lab Phase‑2 classical only (Scan primary remains YOLO)  
-- [x] **A3** ResNet‑18 multi-class — full post-AquaAI retrain: test **acc ≈ 0.880 / macro‑F1 ≈ 0.826** (11 classes incl. CPD; best ep 8) → `detect_cnn_train.json` + Lab/fallback ONNX; Scan primary remains YOLO  
+- [x] **A1** Detection crop dataset rebuilt from annotated frames. **5,271 verified crops from 2,233 frames across 11 classes** in `detect_manifest.csv`. AquaAI ADF remains held out.
+- [x] **A2** HOG+SVM on verified crops. Validation selected RBF with C=10 and balanced class weights. Test accuracy **0.586** and macro-F1 **0.479** in `ml/results/detect_hog_train.json`.
+- [x] **A3** ResNet-18 on verified crops. Validation selected epoch 8. Test accuracy **0.829** and macro-F1 **0.790** in `ml/results/detect_cnn_train.json`. The 11-class ONNX export serves the Lab and Scan fallback.
 
 - [x] **A4** Scan → standalone care guide click-through  
 - [x] **Live Scan = multi-class crop ONNX** (`resnet18_detect_multiclass_int8.onnx`) — Lab / fallback; not frog-vs-shrimp-only  

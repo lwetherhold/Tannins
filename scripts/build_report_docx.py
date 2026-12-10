@@ -6,12 +6,13 @@
 from __future__ import annotations
 
 import re
-import shutil
 from pathlib import Path
 
 from docx import Document
+from docx.enum.section import WD_SECTION_START
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
-from docx.shared import Inches
+from docx.shared import Twips
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / "docs" / "ieee_format" / "format" / "trans_jour.docx"
@@ -36,28 +37,37 @@ def clear_body(doc: Document) -> None:
         body.remove(child)
 
 
-def add_p(doc: Document, text: str, style: str) -> None:
-    p = doc.add_paragraph(text)
+def add_inline_text(paragraph, text: str, bold: bool = False) -> None:
+    for part in re.split(r"(\*\*[^*]+\*\*|`[^`]+`)", text):
+        if part.startswith("**") and part.endswith("**"):
+            paragraph.add_run(part[2:-2]).bold = True
+        elif part.startswith("`") and part.endswith("`"):
+            paragraph.add_run(part[1:-1]).bold = True if bold else None
+        elif part:
+            paragraph.add_run(part).bold = True if bold else None
+
+
+def add_p(doc: Document, text: str, style: str):
+    p = doc.add_paragraph()
     try:
         p.style = doc.styles[style]
     except Exception:
         p.style = doc.styles["Normal"]
+    add_inline_text(p, text)
+    return p
 
 
 def add_text(doc: Document, text: str) -> None:
     add_p(doc, text, "Text")
 
 
-def try_picture(doc: Document, path: Path, caption: str) -> None:
+def try_picture(doc: Document, path: Path, caption: str, column_width: int) -> None:
     if not path.is_file():
         return
-    add_text(doc, caption)
-    try:
-        # Near full text width so figures consume vertical space toward the 8-page budget.
-        doc.add_picture(str(path), width=Inches(6.5))
-    except Exception as err:
-        add_text(doc, f"(Could not embed figure: {err})")
-    doc.add_paragraph()
+    heading = add_p(doc, caption, "Text")
+    heading.paragraph_format.keep_with_next = True
+    doc.add_picture(str(path), width=column_width)
+    doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
     doc.add_paragraph()
 
 
@@ -142,19 +152,26 @@ def main() -> None:
         raise SystemExit(f"Missing {MD}")
 
     data = parse_md(MD.read_text(encoding="utf-8"))
-    out_path = OUT
-    try:
-        shutil.copy2(TEMPLATE, OUT)
-    except PermissionError:
-        out_path = OUT.with_name(OUT.stem + ".rebuild.docx")
-        shutil.copy2(TEMPLATE, out_path)
-        print(f"Canonical DOCX locked; writing {out_path}")
-
-    doc = Document(str(out_path))
+    doc = Document(str(TEMPLATE))
     clear_body(doc)
 
+    title_section = doc.sections[0]
+    title_section._sectPr.find(qn("w:cols")).set(qn("w:num"), "1")
+    for style_name in ("Title", "Authors"):
+        properties = doc.styles[style_name].element.pPr
+        frame = properties.find(qn("w:framePr"))
+        if frame is not None:
+            properties.remove(frame)
     add_p(doc, data["title"], "Title")
     add_p(doc, data["authors"], "Authors")
+
+    body_section = doc.add_section(WD_SECTION_START.CONTINUOUS)
+    columns = body_section._sectPr.find(qn("w:cols"))
+    columns.set(qn("w:num"), "2")
+    column_gap = Twips(int(columns.get(qn("w:space"))))
+    text_width = body_section.page_width - body_section.left_margin - body_section.right_margin
+    column_width = (text_width - column_gap) // 2
+
     add_p(doc, "Abstract. " + data["abstract"], "Abstract")
     add_p(doc, "Index Terms. " + data["keywords"], "Index Terms")
 
@@ -183,16 +200,17 @@ def main() -> None:
                 add_p(doc, payload, "Heading 2")
                 # insert figures near major-results / analysis
                 key = payload.lower()
-                if "major result" in key and "cnn_curves" not in figs_inserted:
+                if "additional diagnostics" in key and "cnn_curves" not in figs_inserted:
                     for fid in ("cnn_curves", "tuning_hog", "confusion_cnn", "cnn_ablation", "failures"):
                         fn, cap = FIG_MAP[fid]
-                        try_picture(doc, FIG / fn, cap)
+                        try_picture(doc, FIG / fn, cap, column_width)
                         figs_inserted.add(fid)
                 if "analysis" in key and "hog_cm" not in figs_inserted:
                     try_picture(
                         doc,
                         FIG / "confusion_hog_svm_test.png",
                         "Fig. Phase-1 HOG+SVM test confusion.",
+                        column_width,
                     )
                     figs_inserted.add("hog_cm")
             elif kind == "table":
@@ -207,7 +225,7 @@ def main() -> None:
                     pass
                 for r, row in enumerate(rows):
                     for c, val in enumerate(row):
-                        table.rows[r].cells[c].text = val
+                        add_inline_text(table.cell(r, c).paragraphs[0], val, bold=r == 0)
                 doc.add_paragraph()
             elif kind == "p":
                 # references as individual lines
@@ -226,9 +244,11 @@ def main() -> None:
         n = cols.get(qn("w:num")) if cols is not None else "?"
         print(f"section {i}: columns={n}")
 
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    doc.save(out_path)
-    print(f"Wrote IEEE two-column Word draft: {out_path}")
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    staged_path = OUT.with_name(OUT.stem + ".rebuild.docx")
+    doc.save(staged_path)
+    staged_path.replace(OUT)
+    print(f"Wrote IEEE two-column Word draft: {OUT}")
     print(f"Approx words from md abstract+body source: {len(MD.read_text(encoding='utf-8').split())}")
 
 

@@ -380,49 +380,35 @@ export default function DetectLab() {
 
       {tab === "examples" && (
         <>
-          {detect.figures?.correct && (
-            <section className="section card">
-              <div className="kicker">success montage</div>
-              <img
-                src={`${import.meta.env.BASE_URL}${detect.figures.correct}`}
-                alt="Correct crop predictions"
-                style={{ width: "100%", borderRadius: 12 }}
-              />
+          {(detect.figureHistory ?? [{
+            date: "2026-12-08",
+            cropSet: "Expanded crops with inventory fallbacks",
+            figures: detect.figures,
+            examples: detect.examples,
+          }]).map(({ date, cropSet, figures, examples }) => (
+            <section className="section card" key={date}>
+              <h3><time dateTime={date}>{date}</time> · {cropSet}</h3>
+              {["correct", "incorrect"].map((kind) => (
+                <div className="section" key={kind}>
+                  <h4>{kind === "correct" ? "Correct predictions" : "Incorrect predictions"}</h4>
+                  <img
+                    src={`${import.meta.env.BASE_URL}${figures[kind]}`}
+                    alt={`${cropSet} · ${kind} crop predictions`}
+                    style={{ width: "100%", borderRadius: 12 }}
+                  />
+                  <ul className="tiny">
+                    {(examples[kind] ?? []).map((ex) => (
+                      <li key={ex.crop_path} title={ex.crop_path}>
+                        {classNames[ex.true] || ex.true}
+                        {kind === "incorrect" && ` → ${classNames[ex.pred] || ex.pred}`}
+                        {" · confidence "}{num(ex.confidence)}{" · "}{ex.source}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </section>
-          )}
-          {detect.figures?.incorrect && (
-            <section className="section card">
-              <div className="kicker">failure montage</div>
-              <img
-                src={`${import.meta.env.BASE_URL}${detect.figures.incorrect}`}
-                alt="Incorrect crop predictions"
-                style={{ width: "100%", borderRadius: 12 }}
-              />
-            </section>
-          )}
-          <section className="section grid two">
-            <article className="card">
-              <div className="kicker">representative correct</div>
-              <ul className="tiny">
-                {(detect.examples.correct || []).slice(0, 6).map((ex) => (
-                  <li key={ex.crop_path}>
-                    {classNames[ex.true] || ex.true} · conf {num(ex.confidence)} · {ex.source}
-                  </li>
-                ))}
-              </ul>
-            </article>
-            <article className="card">
-              <div className="kicker">representative incorrect</div>
-              <ul className="tiny">
-                {(detect.examples.incorrect || []).slice(0, 6).map((ex) => (
-                  <li key={ex.crop_path}>
-                    true {classNames[ex.true] || ex.true} → pred {classNames[ex.pred] || ex.pred} · conf{" "}
-                    {num(ex.confidence)}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </section>
+          ))}
         </>
       )}
 

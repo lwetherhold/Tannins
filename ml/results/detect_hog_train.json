@@ -19,7 +19,7 @@
     "platy",
     "zebra_danio"
   ],
-  "n_train": 3752,
+  "n_train": 3753,
   "n_val": 758,
   "n_test": 760,
   "sweep": [
@@ -27,114 +27,114 @@
       "kernel": "linear",
       "C": 0.1,
       "balanced": true,
-      "val_accuracy": 0.6451187335092349,
-      "val_macro_f1": 0.5049035546409144
+      "val_accuracy": 0.46965699208443273,
+      "val_macro_f1": 0.4112246855881158
     },
     {
       "kernel": "linear",
       "C": 1.0,
       "balanced": true,
-      "val_accuracy": 0.6451187335092349,
-      "val_macro_f1": 0.5049035546409144
+      "val_accuracy": 0.46965699208443273,
+      "val_macro_f1": 0.4112246855881158
     },
     {
       "kernel": "linear",
       "C": 10.0,
       "balanced": true,
-      "val_accuracy": 0.6451187335092349,
-      "val_macro_f1": 0.5049035546409144
+      "val_accuracy": 0.46965699208443273,
+      "val_macro_f1": 0.4112246855881158
     },
     {
       "kernel": "rbf",
       "C": 0.1,
       "balanced": true,
-      "val_accuracy": 0.4023746701846966,
-      "val_macro_f1": 0.32470434466436165
+      "val_accuracy": 0.3390501319261214,
+      "val_macro_f1": 0.25615808959166475
     },
     {
       "kernel": "rbf",
       "C": 1.0,
       "balanced": true,
-      "val_accuracy": 0.6319261213720316,
-      "val_macro_f1": 0.5344122005216693
+      "val_accuracy": 0.5065963060686016,
+      "val_macro_f1": 0.4544653214028002
     },
     {
       "kernel": "rbf",
       "C": 10.0,
       "balanced": true,
-      "val_accuracy": 0.6846965699208444,
-      "val_macro_f1": 0.561664485835715
+      "val_accuracy": 0.5606860158311345,
+      "val_macro_f1": 0.46849563939237504
     },
     {
       "kernel": "linear",
       "C": 0.1,
       "balanced": false,
-      "val_accuracy": 0.6451187335092349,
-      "val_macro_f1": 0.5049035546409144
+      "val_accuracy": 0.46965699208443273,
+      "val_macro_f1": 0.4112246855881158
     },
     {
       "kernel": "linear",
       "C": 1.0,
       "balanced": false,
-      "val_accuracy": 0.6451187335092349,
-      "val_macro_f1": 0.5049035546409144
+      "val_accuracy": 0.46965699208443273,
+      "val_macro_f1": 0.4112246855881158
     },
     {
       "kernel": "linear",
       "C": 10.0,
       "balanced": false,
-      "val_accuracy": 0.6451187335092349,
-      "val_macro_f1": 0.5049035546409144
+      "val_accuracy": 0.46965699208443273,
+      "val_macro_f1": 0.4112246855881158
     },
     {
       "kernel": "rbf",
       "C": 0.1,
       "balanced": false,
-      "val_accuracy": 0.4630606860158311,
-      "val_macro_f1": 0.23438038413113657
+      "val_accuracy": 0.2994722955145119,
+      "val_macro_f1": 0.08082597482937906
     },
     {
       "kernel": "rbf",
       "C": 1.0,
       "balanced": false,
-      "val_accuracy": 0.6385224274406333,
-      "val_macro_f1": 0.49858744989068493
+      "val_accuracy": 0.5026385224274407,
+      "val_macro_f1": 0.38531868106969536
     },
     {
       "kernel": "rbf",
       "C": 10.0,
       "balanced": false,
-      "val_accuracy": 0.6846965699208444,
-      "val_macro_f1": 0.561664485835715
+      "val_accuracy": 0.5606860158311345,
+      "val_macro_f1": 0.46849563939237504
     }
   ],
   "best": {
     "kernel": "rbf",
     "C": 10.0,
     "balanced": true,
-    "val_accuracy": 0.6846965699208444,
-    "val_macro_f1": 0.561664485835715
+    "val_accuracy": 0.5606860158311345,
+    "val_macro_f1": 0.46849563939237504
   },
   "test": {
-    "accuracy": 0.7026315789473684,
-    "macro_f1": 0.5545558865151666,
+    "accuracy": 0.5855263157894737,
+    "macro_f1": 0.479077091053937,
     "per_class": {
       "african_dwarf_frog": {
-        "precision": 0.6818181818181818,
+        "precision": 0.625,
         "recall": 0.36585365853658536,
-        "f1-score": 0.47619047619047616,
+        "f1-score": 0.46153846153846156,
         "support": 41.0
       },
       "betta": {
-        "precision": 0.9761904761904762,
-        "recall": 0.7454545454545455,
-        "f1-score": 0.845360824742268,
+        "precision": 0.9393939393939394,
+        "recall": 0.5636363636363636,
+        "f1-score": 0.7045454545454546,
         "support": 55.0
       },
       "celestial_pearl_danio": {
-        "precision": 0.8947368421052632,
-        "recall": 0.5666666666666667,
-        "f1-score": 0.6938775510204082,
+        "precision": 0.9411764705882353,
+        "recall": 0.5333333333333333,
+        "f1-score": 0.6808510638297872,
         "support": 30.0
       },
       "endler_guppy": {
@@ -150,33 +150,33 @@
         "support": 2.0
       },
       "guppy": {
-        "precision": 0.7083333333333334,
-        "recall": 0.5985915492957746,
-        "f1-score": 0.648854961832061,
+        "precision": 0.5362318840579711,
+        "recall": 0.5211267605633803,
+        "f1-score": 0.5285714285714286,
         "support": 142.0
       },
       "kuhli_loach": {
-        "precision": 0.9,
+        "precision": 0.8181818181818182,
         "recall": 0.36,
-        "f1-score": 0.5142857142857142,
+        "f1-score": 0.5,
         "support": 25.0
       },
       "neocaridina": {
-        "precision": 0.6414342629482072,
-        "recall": 0.8702702702702703,
-        "f1-score": 0.7385321100917431,
+        "precision": 0.611353711790393,
+        "recall": 0.7567567567567568,
+        "f1-score": 0.6763285024154589,
         "support": 185.0
       },
       "neon_tetra": {
-        "precision": 0.6282722513089005,
-        "recall": 0.8571428571428571,
-        "f1-score": 0.7250755287009063,
+        "precision": 0.5147058823529411,
+        "recall": 0.75,
+        "f1-score": 0.6104651162790697,
         "support": 140.0
       },
       "platy": {
-        "precision": 0.8108108108108109,
-        "recall": 0.5882352941176471,
-        "f1-score": 0.6818181818181818,
+        "precision": 0.3972602739726027,
+        "recall": 0.28431372549019607,
+        "f1-score": 0.3314285714285714,
         "support": 102.0
       },
       "zebra_danio": {
@@ -185,17 +185,17 @@
         "f1-score": 0.7761194029850746,
         "support": 36.0
       },
-      "accuracy": 0.7026315789473684,
+      "accuracy": 0.5855263157894737,
       "macro avg": {
-        "precision": 0.6436641669031389,
-        "recall": 0.5158579148824153,
-        "f1-score": 0.5545558865151666,
+        "precision": 0.5656376052506596,
+        "recall": 0.4415675291398944,
+        "f1-score": 0.479077091053937,
         "support": 760.0
       },
       "weighted avg": {
-        "precision": 0.7251186383683905,
-        "recall": 0.7026315789473684,
-        "f1-score": 0.6940188109086298,
+        "precision": 0.6026313030500365,
+        "recall": 0.5855263157894737,
+        "f1-score": 0.5762995443608158,
         "support": 760.0
       }
     },
@@ -222,35 +222,35 @@
           0,
           3,
           0,
-          14,
-          7,
-          2,
+          12,
+          8,
+          3,
           0
         ],
         [
-          1,
-          41,
+          2,
+          31,
           0,
           0,
           0,
-          4,
-          0,
-          4,
           5,
           0,
-          0
+          9,
+          5,
+          2,
+          1
         ],
         [
           1,
           0,
-          17,
+          16,
           0,
           0,
-          4,
-          1,
-          3,
+          7,
           1,
           2,
+          1,
+          1,
           1
         ],
         [
@@ -261,9 +261,9 @@
           0,
           0,
           0,
-          1,
-          1,
           0,
+          1,
+          1,
           0
         ],
         [
@@ -272,76 +272,76 @@
           0,
           0,
           0,
-          1,
           0,
           0,
-          1,
+          0,
+          2,
           0,
           0
         ],
         [
-          4,
+          3,
+          1,
+          0,
+          0,
+          0,
+          74,
+          0,
+          23,
+          29,
+          12,
+          0
+        ],
+        [
           0,
           1,
           0,
           0,
-          85,
           0,
-          31,
-          15,
+          2,
+          9,
+          9,
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          16,
+          1,
+          140,
+          20,
           6,
           0
         ],
         [
           0,
-          1,
-          0,
-          0,
-          0,
-          2,
-          9,
-          12,
-          1,
-          0,
-          0
-        ],
-        [
-          1,
           0,
           0,
           0,
           0,
-          4,
-          0,
-          161,
-          18,
-          1,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          4,
+          8,
           0,
           11,
-          120,
-          1,
-          4
+          105,
+          13,
+          3
         ],
         [
+          1,
           0,
           0,
           0,
           0,
+          19,
           0,
-          9,
-          0,
-          12,
-          21,
-          60,
+          22,
+          31,
+          29,
           0
         ],
         [
@@ -352,15 +352,15 @@
           0,
           4,
           0,
-          2,
           1,
-          2,
+          0,
+          4,
           26
         ]
       ]
     }
   },
   "model": "ml/models/detect_hog_svm.joblib",
-  "seconds": 3231.4,
+  "seconds": 3452.0,
   "note": "This is a crop-classification baseline on ground-truth boxes (with padding), not a full sliding-window detector. It supports the due-today detection story alongside Phase-1 full-frame frog/shrimp models."
 }

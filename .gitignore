@@ -51,6 +51,7 @@ data/partner_raw/
 data/crops/
 # Detection-pipeline padded crops (rebuilt by ml/prepare_detection_dataset.py)
 data/detect_crops/
+data/archive/2026-12-08-prerebuild/
 # External dataset downloads (Ikan Hias COCO zip/extract, etc.)
 data/external/**
 !data/external/README.md

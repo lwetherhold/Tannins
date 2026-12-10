@@ -42,11 +42,11 @@ Course deliverables: [`docs/class_project_instructions.md`](docs/class_project_i
 
 Order matches `docs/PRODUCT.md` (due-today section):
 
-- [x] **A1** `python ml/prepare_detection_dataset.py` — was 3297/1054 post-Ikan; after AquariumAI+AquaAI FW **5270 crops / 2232 frames** / **11** `classifierId`s (`detect_manifest.csv`; AquaAI ADF held out)
-- [x] **A2** `python ml/train_detect_hog_svm.py` — full post-AquaAI HOG+SVM retrain: test **≈0.703 / F1 ≈0.555** (`detect_hog_train.json`); Lab classical baseline only
-- [x] **A3** `python ml/train_detect_cnn.py` — full post-AquaAI ResNet‑18: test **≈0.880 / F1 ≈0.826** (11 classes incl. CPD; `detect_cnn_train.json`)
+- [x] **A1** Rebuild and verify the Phase 2 dataset from annotated frames. **5,271 crops from 2,233 frames across 11 classes**, with the same 760 test rows. AquaAI ADF remains held out.
+- [x] **A2** Retrain HOG+SVM on verified crops. Test accuracy **0.586** and macro-F1 **0.479** in `detect_hog_train.json`.
+- [x] **A3** Retrain ResNet-18 on verified crops. Test accuracy **0.829** and macro-F1 **0.790** in `detect_cnn_train.json`.
 - [x] **A4** Scan → standalone care-guide click-through (+ new tab)
-- [x] Multi-class crop CNN → ONNX (Lab / Scan fallback); **11-class** head deployed 2026-12-08; Scan **primary** remains YOLO
+- [x] Export the rebuilt 11-class crop CNN to ONNX for the Lab and Scan fallback.
 - [x] Lab Phase‑2 multiclass crop results on site (`detectLabResults.json` from HOG+CNN retrain artifacts)
 - [x] Scan gallery v3: sets, filters, expected labels, loading state, honest overlap claims
 - [x] External pilot + challenge galleries + Scan tile eval on scorable pilot only (`scan_gallery_eval.json`)
@@ -66,7 +66,7 @@ Order matches `docs/PRODUCT.md` (due-today section):
 - [ ] Spot-check submission package vs HA1–HA3 (`../CS559_HA1_*`, `../CS559_HA2_*`, `../CS559_HA3_*` — see PRODUCT)
 - [x] `docs/ieee_format/` home for course IEEE template (README tracked; files gitignored)
 - [x] IEEE draft in LaTeX + Word/PDF rebuild scripts (`docs/report/tannins_ieee.*`) — two-column via those scripts
-- [ ] Fill author names / %; Word IEEE draft is **8 pages** (at the max).
+- [ ] Fill author names and contribution percentages. The Word draft is **7 pages**.
 - [ ] Do **not** commit/upload course `format.zip` (template only; same as HAs)
 
 ### Detector → care guide (Scan path)
@@ -81,9 +81,8 @@ Order matches `docs/PRODUCT.md` (due-today section):
 
 ### Phase‑2 retrain (parallel chats)
 
-- [x] **Crop CNN retrain** on full post-AquaAI manifest → `detect_cnn_train.json` + Lab/fallback ONNX (**11 classes**; test ≈0.880 / F1 ≈0.826). Done 2026-12-08 (`86ab512`); joint `export_detect_site` included.
-- [x] **Crop HOG+SVM retrain** on same manifest → `detect_hog_train.json` (test ≈0.703 / F1 ≈0.555; 11 classes). Done 2026-12-08 (`30cd80b`).
-- [x] Report/slides Phase‑2 numbers refreshed to full-manifest HOG+CNN (this chat).
+- [x] Rebuild Phase 2 crops from the original annotated frames, verify every row, and retrain both models with seed 42.
+- [x] Refresh the Lab, report, and slides from the rebuilt results. Preserve the Dec 7 and Dec 8 montage sets.
 - [x] Fetch **raw** Ikan + AquariumAI + AquaAI COCO locally (`data/external/…`) from Downloads ZIPs via `fetch_* --zip` (2026-12-08).
 - [x] **YOLO retrain** on owner+partner+Ikan+AquariumAI+AquaAI full frames (**exclude AquaAI ADF**). **2233** frames / **5286** boxes / **11** classes; val **mAP50 ≈ 0.611 / mAP50-95 ≈ 0.415**; ONNX int8 redeployed 2026-12-08.
 

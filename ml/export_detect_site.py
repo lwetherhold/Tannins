@@ -25,6 +25,12 @@ FIGURE_MAP = {
     "incorrect": "detect_cnn_incorrect.png",
 }
 
+FIGURE_HISTORY = (
+    ("2026-12-07", "Owner, partner, and Ikan Hias crops", "4001474"),
+    ("2026-12-08", "Expanded crops with inventory fallbacks", "3060be6"),
+    ("2026-12-10", "Crops rebuilt from annotated raw frames", None),
+)
+
 TINY_SUPPORT_THRESHOLD = 10
 
 
@@ -56,6 +62,32 @@ def copy_figures() -> dict:
         shutil.copy2(src, dst)
         urls[key] = f"examples/detect/{name}"
     return urls
+
+
+def copy_figure_history() -> list[dict]:
+    sources = {
+        "correct": FIGURES_DIR / FIGURE_MAP["correct"],
+        "incorrect": FIGURES_DIR / FIGURE_MAP["incorrect"],
+        "examples": RESULTS_DIR / "detect_cnn_examples.json",
+    }
+    history = []
+    for date, crop_set, commit in FIGURE_HISTORY:
+        files = {}
+        for kind, source in sources.items():
+            if commit:
+                source = source.parent / "history" / f"{source.stem}_{date}{source.suffix}"
+            public_path = PUBLIC_DETECT / source.name
+            shutil.copy2(source, public_path)
+            files[kind] = f"examples/detect/{source.name}"
+        history.append({
+            "date": date,
+            "cropSet": crop_set,
+            "commit": commit,
+            "figures": {kind: files[kind] for kind in ("correct", "incorrect")},
+            "examplesFile": files["examples"],
+            "examples": read(REPO_DIR / "public" / files["examples"]),
+        })
+    return history
 
 
 def main() -> None:
@@ -91,9 +123,9 @@ def main() -> None:
             "title": "Phase 2 · multiclass padded crops",
             "task": cnn.get("task"),
             "note": (
-                "Crop-level classical vs deep comparison on GT padded boxes. "
-                "This is NOT the same protocol as Scan (full-photo tile averaging). "
-                "Do not compare Phase-1 whole-image frog/shrimp scores to these numbers as an improvement."
+                "This comparison uses crops rebuilt from annotated raw frames. "
+                "The Scan fallback averages tiles from full photos. Phase 1 evaluates whole-image "
+                "frog versus shrimp identification on its own split."
             ),
             "seed": cnn.get("seed", summary.get("seed")),
         },
@@ -122,7 +154,7 @@ def main() -> None:
                 "nTrain": hog["n_train"],
                 "nVal": hog["n_val"],
                 "nTest": hog["n_test"],
-                "config": hog.get("selected") or hog.get("hog"),
+                "config": hog.get("selected") or hog.get("best") or hog.get("hog"),
                 "test": {
                     "nCrops": hog["n_test"],
                     "accuracy": round(hog["test"]["accuracy"], 4),
@@ -187,6 +219,7 @@ def main() -> None:
             ),
         },
         "figures": figures,
+        "figureHistory": copy_figure_history(),
         "examples": {
             "correct": (examples or {}).get("correct") or [],
             "incorrect": (examples or {}).get("incorrect") or [],

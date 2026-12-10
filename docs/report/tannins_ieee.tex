@@ -44,8 +44,10 @@ The deep model is ResNet-18 fine-tuned from ImageNet.
 On the held-out test set, HOG+SVM reaches 68.9\% accuracy (macro-F1 0.60) while ResNet-18 reaches 91.1\% accuracy (macro-F1 0.90).
 We report confidence intervals, confusion matrices, learning curves, HOG hyperparameter sensitivity, and CNN ablations.
 
-Phase~2 uses padded ground-truth crops from the full detect manifest (5{,}270 crops / 2{,}232 frames / 11 classes; AquaAI ADF held out).
-Multi-class HOG+SVM reaches 70.3\% accuracy and macro-F1 0.55 while crop ResNet-18 reaches 88.0\% accuracy and macro-F1 0.83.
+Phase~2 uses 5{,}271 padded ground-truth crops rebuilt from 2{,}233 annotated frames across 11 classes.
+AquaAI African dwarf frog frames remain held out.
+Multi-class HOG+SVM reaches 58.6\% test accuracy and 0.479 macro-F1.
+Crop ResNet-18 reaches 82.9\% test accuracy and 0.790 macro-F1.
 Live Scan also runs a fine-tuned YOLOv8n detector in ONNX so the browser draws boxes and opens care guides.
 Limits include class imbalance, domain shift, and the gap between crop ID scores and full-tank detection difficulty.
 \end{abstract}
@@ -118,8 +120,9 @@ Best epoch is chosen by validation macro-F1; the held-out test set is scored onc
 This matches the course comparative strategy: classical HOG+SVM versus a deep CNN under the same split discipline.
 
 \subsection{Phase 2: Multi-species Padded Crops}
-Owner \texttt{boxes.json} and partner annotations yield padded crops.
-Frames are split $70/15/15$ so all crops from one frame share a split.
+Owner, partner, and Roboflow annotations define the boxes.
+All 5{,}271 rebuilt crops passed a mean absolute pixel difference threshold of 12 against the 10\% padded crop from the source frame.
+The rebuild retained the split assignment of every existing row, including the 760 test crops.
 Classical baseline: multi-class HOG+SVM with a validation sweep over kernel, $C$, and balanced weights.
 Deep baseline: ResNet-18 fine-tuned on the same crops (8 epochs; best epoch 8) and exported to ONNX for Lab / Scan fallback.
 
@@ -132,8 +135,9 @@ Lab keeps the classical-versus-deep crop compare; Scan owns detect$\rightarrow$g
 \subsection{Dataset Description}
 \textbf{Phase 1:} 302 images (103 frog / 199 shrimp), 244 near-duplicate groups, seed 42, target $70/15/15$.
 Sources include personal photos, iNaturalist, and a small Roboflow Neocaridina set.\\
-\textbf{Phase 2:} 5{,}270 padded crops from 2{,}232 frames; train/val/test crops $3752/758/760$; 11 classes spanning frogs, shrimp, and common hobby fish (incl.\ celestial pearl danio).
-Sources include owner, partner, Ikan, AquariumAI, and AquaAI freshwater; AquaAI ADF remains held out.\\
+\textbf{Phase 2.} The verified manifest includes 5{,}271 padded crops from 2{,}233 frames, with 3{,}753 for training, 758 for validation, and 760 for testing.
+Eleven classes cover frogs, shrimp, and hobby fish, including celestial pearl danio.
+Sources include owner, partner, Ikan Hias, AquariumAI, and AquaAI Fresh Water. AquaAI ADF remains held out.\\
 \textbf{Annotations:} owner frames boxed in \texttt{/label}; partner fish-detect boxes ingested; public showcase publishes labeled overlays only.
 
 \subsection{Evaluation Metrics}
@@ -152,15 +156,16 @@ Model & Accuracy & Macro-F1 \\
 \midrule
 Phase~1 HOG+SVM & 0.689 & 0.602 \\
 Phase~1 ResNet-18 & 0.911 & 0.900 \\
-Phase~2 crop HOG+SVM & 0.703 & 0.555 \\
-Phase~2 crop ResNet-18 & 0.880 & 0.826 \\
+Phase~2 crop HOG+SVM & 0.586 & 0.479 \\
+Phase~2 crop ResNet-18 & 0.829 & 0.790 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Phase~1 confirms a large classical versus deep gap.
 Phase~1 ResNet-18 accuracy still has a wide interval on only 45 test images, so we emphasize the comparative gap and macro-F1 rather than a single accuracy claim.
-Phase~2 on the full manifest still favors ResNet-18 (best epoch 8 of 8; test macro-F1 0.826) over HOG+SVM (test macro-F1 0.555).
+On the rebuilt Phase~2 set, ResNet-18 at epoch 8 reached a test macro-F1 of 0.790, compared with 0.479 for HOG+SVM.
+Endler and golden tetra each had two test crops, so individual predictions can substantially change their per-class scores.
 
 \begin{figure}[!t]
 \centering
@@ -212,7 +217,8 @@ Training, evaluation, and visualization scripts are separated so the package sta
 \section{Conclusion}
 Tannins delivers a clear classical versus deep Phase~1 baseline, a multi-species crop path for Lab, and a live Scan experience that draws boxes and opens ethical care guides.
 Challenges around labeling, leakage, imbalance, and browser deployment were handled with tooling and split discipline.
-Future work includes stronger full-frame detection with more balanced rare-class data (celestial pearl danio; deferred ghost/pinocchio shrimp), multi-seed evaluation, tighter near-duplicate audits, detector retrain once raw externals are local, and care-guide fact-checking.
+Full-frame detection on rare classes and cluttered tanks remains a priority.
+Future work includes more Endler and golden tetra data, multi-seed evaluation, tighter near-duplicate audits, and care-guide fact-checking.
 
 \section*{Acknowledgment}
 Course project for CS~559. Partner annotations from Adelina's fish-detect dataset.

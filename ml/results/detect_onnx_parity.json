@@ -1,88 +1,88 @@
 {
   "samples": [
     {
-      "crop": "platy/1118_mp4-0446_jpg.rf.854e51838e7755f36a258b375f1b114b_box3.jpg",
+      "crop": "guppy/Poecilia-reticulata-40-_jpg.rf.873e8b5535b6ee840ca71562a5e318b8_box2.jpg",
       "pt": "guppy",
       "onnx": "guppy",
       "agree": true,
-      "max_abs_prob_diff": 0.022203832864761353
-    },
-    {
-      "crop": "neocaridina/own_shrimp_034_box3.jpg",
-      "pt": "neocaridina",
-      "onnx": "neocaridina",
-      "agree": true,
-      "max_abs_prob_diff": 0.0028834939002990723
-    },
-    {
-      "crop": "neocaridina/neo_inat_012_box10.jpg",
-      "pt": "neocaridina",
-      "onnx": "neocaridina",
-      "agree": true,
-      "max_abs_prob_diff": 0.027639269828796387
-    },
-    {
-      "crop": "neon_tetra/1118_mp4-0476_jpg.rf.f4ab4f86ee15a31e9e113cbd716e504e_box3.jpg",
-      "pt": "neon_tetra",
-      "onnx": "neon_tetra",
-      "agree": true,
-      "max_abs_prob_diff": 0.0011780615895986557
-    },
-    {
-      "crop": "neocaridina/neo_inat_013_box2.jpg",
-      "pt": "zebra_danio",
-      "onnx": "zebra_danio",
-      "agree": true,
-      "max_abs_prob_diff": 0.009442731738090515
-    },
-    {
-      "crop": "neocaridina/own_shrimp_127_box2.jpg",
-      "pt": "neocaridina",
-      "onnx": "neocaridina",
-      "agree": true,
-      "max_abs_prob_diff": 0.037641942501068115
+      "max_abs_prob_diff": 0.03797668218612671
     },
     {
       "crop": "neocaridina/own_shrimp_077_box15.jpg",
       "pt": "neocaridina",
       "onnx": "neocaridina",
       "agree": true,
-      "max_abs_prob_diff": 0.006034303456544876
+      "max_abs_prob_diff": 0.0098227858543396
     },
     {
-      "crop": "neocaridina/own_shrimp_036_box7.jpg",
-      "pt": "neocaridina",
-      "onnx": "neocaridina",
+      "crop": "african_dwarf_frog/own_frog_029_box2.jpg",
+      "pt": "african_dwarf_frog",
+      "onnx": "african_dwarf_frog",
       "agree": true,
-      "max_abs_prob_diff": 0.012834392488002777
+      "max_abs_prob_diff": 0.021463871002197266
     },
     {
-      "crop": "platy/1118_mp4-0476_jpg.rf.f4ab4f86ee15a31e9e113cbd716e504e_box1.jpg",
-      "pt": "guppy",
-      "onnx": "guppy",
+      "crop": "betta/Siamese-Tiger-Fish-Datnioides-pulcher-45-_jpg.rf.9007a7d85680451cdd639eb375f7029b_box1.jpg",
+      "pt": "betta",
+      "onnx": "betta",
       "agree": true,
-      "max_abs_prob_diff": 0.04249298572540283
+      "max_abs_prob_diff": 0.07083392143249512
     },
     {
-      "crop": "neocaridina/own_shrimp_031_box1.jpg",
-      "pt": "neocaridina",
-      "onnx": "neocaridina",
+      "crop": "neon_tetra/1118_mp4-0209_jpg.rf.e1f7c803ed7a67c8bc0aa270aa11f169_box2.jpg",
+      "pt": "neon_tetra",
+      "onnx": "neon_tetra",
       "agree": true,
-      "max_abs_prob_diff": 0.05546128749847412
+      "max_abs_prob_diff": 0.000179290771484375
     },
     {
-      "crop": "platy/1118_mp4-0148_jpg.rf.35fff3b0b75347e4f4e7105a4e7e2500_box2.jpg",
-      "pt": "guppy",
-      "onnx": "guppy",
-      "agree": true,
-      "max_abs_prob_diff": 0.03603619337081909
-    },
-    {
-      "crop": "guppy/1118_mp4-0496_jpg.rf.cc5f837abde7602b9ef50f80ce4defe0_box1.jpg",
+      "crop": "neon_tetra/1118_mp4-0404_jpg.rf.b46f46d8d15b5394adb9e9825b91b1f9_box1.jpg",
       "pt": "platy",
       "onnx": "platy",
       "agree": true,
-      "max_abs_prob_diff": 0.01989275962114334
+      "max_abs_prob_diff": 0.009481221437454224
+    },
+    {
+      "crop": "guppy/1118_mp4-0173_jpg.rf.72557bfc903987e9dcaf8f032c6eba15_box1.jpg",
+      "pt": "platy",
+      "onnx": "platy",
+      "agree": true,
+      "max_abs_prob_diff": 0.02911776304244995
+    },
+    {
+      "crop": "neocaridina/neo_inat_013_box4.jpg",
+      "pt": "neocaridina",
+      "onnx": "neocaridina",
+      "agree": true,
+      "max_abs_prob_diff": 0.0031210780143737793
+    },
+    {
+      "crop": "zebra_danio/Zebra-Danio-Danio-rerio-30-_jpg.rf.5b62cd033c3c19179cdd3b7eae91020b_box1.jpg",
+      "pt": "zebra_danio",
+      "onnx": "zebra_danio",
+      "agree": true,
+      "max_abs_prob_diff": 5.3942203521728516e-05
+    },
+    {
+      "crop": "neocaridina/own_shrimp_077_box5.jpg",
+      "pt": "neocaridina",
+      "onnx": "neocaridina",
+      "agree": true,
+      "max_abs_prob_diff": 0.01655036211013794
+    },
+    {
+      "crop": "zebra_danio/Danio-rerio-34-_jpg.rf.de8312fe7db5efe8b0365af4d1dc09ab_box1.jpg",
+      "pt": "zebra_danio",
+      "onnx": "zebra_danio",
+      "agree": true,
+      "max_abs_prob_diff": 7.019386976025999e-05
+    },
+    {
+      "crop": "betta/Siamese-Tiger-Fish-Datnioides-pulcher-73-_jpg.rf.0d20015defef526dba51ddff3796d407_box1.jpg",
+      "pt": "betta",
+      "onnx": "betta",
+      "agree": true,
+      "max_abs_prob_diff": 7.50422477722168e-05
     }
   ],
   "agree": 12,
@@ -90,6 +90,7 @@
   "classes": [
     "african_dwarf_frog",
     "betta",
+    "celestial_pearl_danio",
     "endler_guppy",
     "golden_tetra",
     "guppy",
@@ -98,5 +99,8 @@
     "neon_tetra",
     "platy",
     "zebra_danio"
-  ]
+  ],
+  "model": "resnet18_detect_multiclass_int8.onnx",
+  "model_sha256": "20730958378b51b30769b380f2c8102f4f33a1b1409f661d352604c7d2cf53a6",
+  "seed": 42
 }

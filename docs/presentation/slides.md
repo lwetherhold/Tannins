@@ -33,7 +33,7 @@ Plain language. No em dashes. Aligns with course timed outline + `docs/project_5
 - Collect: personal + partner + public neo/iNat.
 - Annotate: `/label` on 302 owner frames; partner boxes ingested.
 - Phase 1: 302 whole photos, near-dup groups, 70/15/15.
-- Phase 2: 5,270 padded GT crops / 2,232 frames / 11 classes.
+- Phase 2 rebuilt 5,271 crops from 2,233 annotated frames across 11 classes.
 - Leakage control: near-dups stay in one split.
 
 ---
@@ -57,8 +57,8 @@ Plain language. No em dashes. Aligns with course timed outline + `docs/project_5
 | --- | ---: | ---: |
 | P1 HOG+SVM | 0.69 | 0.60 |
 | P1 ResNet-18 | 0.91 | 0.90 |
-| P2 crop HOG | 0.70 | 0.55 |
-| P2 crop ResNet | 0.88 | 0.83 |
+| P2 crop HOG | 0.586 | 0.479 |
+| P2 crop ResNet | 0.829 | 0.790 |
 
 - Metrics: accuracy, macro-F1, confusion, Phase-1 CI.
 - Show CNN curves + ablation on slide.

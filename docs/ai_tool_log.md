@@ -239,3 +239,10 @@
 - Fine-tuned YOLOv8n from COCO (`yolov8n.pt`, 40 ep, imgsz 416, CPU, disk cache) → val **mAP50 ≈ 0.611 / mAP50-95 ≈ 0.415**. Weak: Endler AP50≈0.031.
 - Exported `yolov8n_detect_int8.onnx` + meta (Scan primary); did **not** retrain crop CNN/HOG or reclaim AquaAI ADF.
 - Disclosure: AI assistant; commit/push for Pages deploy.
+
+## 2026-12-10 (Phase 2 crop rebuild)
+
+- Codex archived the Dec 8 crops, manifest, results, and model files under the ignored `data/archive/2026-12-08-prerebuild/`. The raw-frame pixel check passed on 2,470 of 5,270 archived rows and all 5,271 rebuilt rows.
+- The rebuild removed inventory substitutions for Ikan Hias, AquariumAI, and AquaAI Fresh Water. The partner path used raw frames. Six owner JPEG filename collisions received distinct crop paths. The 760 test rows kept their split membership, and one recovered AquaAI Fresh Water Endler crop joined training. The rebuild dropped zero rows.
+- Seed-42 training produced test accuracy and macro-F1 of **0.586 and 0.479** for HOG+SVM and **0.829 and 0.790** for ResNet-18. The Lab shows the new examples alongside the archived December 7 and 8 montages.
+- Disclosure. Codex edited the crop and verification code, ran the audit and training scripts, and updated the Lab and submission materials. The source annotations supplied the boxes.

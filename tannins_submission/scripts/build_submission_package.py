@@ -22,6 +22,7 @@ PUBLIC = ROOT / "public" / "submission"
 
 CODE_SCRIPTS = [
     "prepare_detection_dataset.py",
+    "verify_detection_crops.py",
     "train_detect_hog_svm.py",
     "train_detect_cnn.py",
     "export_detect_onnx.py",
@@ -145,7 +146,7 @@ contributions, metrics/figures, and runnable ML scripts.
 | --- | --- |
 | `index.html` | Entry page with live-site links (HA-style) |
 | `docs/report/` | IEEE **two-column** draft: Word (from course template), PDF, LaTeX, Markdown |
-| `docs/presentation/Tannins_CS559_presentation.pptx` | Blackwater-themed 6-slide deck |
+| `docs/presentation/Tannins_CS559_presentation.pptx` | Brand cover and six timed sections |
 | `docs/statement_of_contributions.md` | Team contributions (fill names/%) |
 | `ml/results/`, `ml/figures/`, `src/data/labResults.json` | Numbers & plots cited in the report |
 | `ml/*.py` | Reproduce Phase-1 + detection-crop experiments |
@@ -157,9 +158,12 @@ final graded PDF if required; this zip ships the filled draft (Word + TeX + MD).
 
 ## Reproduce (short)
 
+Run these commands from the repository checkout with the local frames and annotations described in `ml/README.md`.
+
 ```bash
 pip install -r ml/requirements.txt
 python ml/prepare_detection_dataset.py
+python ml/verify_detection_crops.py
 python ml/train_detect_hog_svm.py
 python ml/train_detect_cnn.py
 ```
@@ -179,24 +183,11 @@ python scripts/build_submission_package.py
 
 
 def _clear_dir(path: Path) -> None:
-    """Best-effort clear (OneDrive/Windows can lock empty dirs after rmtree)."""
-    if not path.exists():
-        path.mkdir(parents=True, exist_ok=True)
-        return
-    for child in sorted(path.rglob("*"), reverse=True):
-        try:
-            if child.is_file() or child.is_symlink():
-                child.unlink()
-            elif child.is_dir():
-                child.rmdir()
-        except OSError as err:
-            print(f"warn: could not remove {child}: {err}")
-    try:
-        if path.exists() and not any(path.iterdir()):
-            path.rmdir()
-    except OSError:
-        pass
+    """Remove previous package files while retaining OneDrive directories."""
     path.mkdir(parents=True, exist_ok=True)
+    for child in path.rglob("*"):
+        if child.is_symlink() or child.is_file():
+            child.unlink()
 
 
 def sync_public_submission() -> None:
@@ -265,9 +256,7 @@ def sync_public_submission() -> None:
 
 
 def main() -> None:
-    if PKG.exists():
-        shutil.rmtree(PKG, ignore_errors=True)
-    PKG.mkdir(parents=True)
+    _clear_dir(PKG)
 
     for rel in [
         "docs/report/tannins_ieee.md",

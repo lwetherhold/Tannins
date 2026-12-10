@@ -14,20 +14,21 @@ AquariumAI / AquaAI Fresh Water variants share original_group_id for split
 assignment. Labels use classifierId (male/female/dumbo/unsexed → guppy;
 Endlers stay separate).
 
-All prior detect_manifest rows (owner/partner/ikan/aquariumai/…) are preserved
-verbatim; only new AquaAI Fresh Water groups get fresh seed-42 stratified splits.
+Existing manifest rows retain their splits when their crops can be rebuilt.
+New split units get seed-42 stratified splits.
 """
 
 from __future__ import annotations
 
 import csv
 import json
-import shutil
+import math
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image
 
 from common import (
     AQUAAI_FW_ANN,
@@ -46,6 +47,7 @@ from common import (
     SEED,
     SPLITS_DIR,
     classifier_id_for_taxonomy,
+    load_image,
     load_label_classes,
 )
 
@@ -57,7 +59,10 @@ AQUARIUMAI_EXCLUDE_FRAMES = REPO_DIR / "ml" / "labels" / "aquariumai_exclude_fra
 AQUAAI_FW_EXCLUDE_FRAMES = REPO_DIR / "ml" / "labels" / "aquaai_fresh_water_exclude_frames.json"
 
 # Sources whose rows+splits are frozen from a prior detect_manifest.
-PRIOR_SOURCES = {"owner", "partner", "roboflow_ikan_hias", "roboflow_aquariumai"}
+PRIOR_SOURCES = {
+    "owner", "partner", "roboflow_ikan_hias", "roboflow_aquariumai",
+    "roboflow_aquaai_fresh_water",
+}
 
 
 def load_exclude_frames(path: Path) -> set[str]:
@@ -69,7 +74,12 @@ def load_exclude_frames(path: Path) -> set[str]:
 
 def crop_box(img: Image.Image, box: dict, padding: float = PADDING) -> Image.Image | None:
     w, h = img.size
-    x, y, bw, bh = float(box["x"]), float(box["y"]), float(box["w"]), float(box["h"])
+    try:
+        x, y, bw, bh = (float(box[key]) for key in ("x", "y", "w", "h"))
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return None
+    if not all(math.isfinite(value) for value in (x, y, bw, bh)):
+        return None
     px, py = bw * padding, bh * padding
     left = max(0, (x - px) * w)
     top = max(0, (y - py) * h)
@@ -124,11 +134,13 @@ def resolve_frame(image_id: str, filename_hint: str | None = None) -> Path | Non
         if path.is_file():
             return path
         name = Path(image_id).name
-        for raw_dir in (IKAN_HIAS_RAW_DIR, AQUARIUMAI_RAW_DIR, AQUAAI_FW_RAW_DIR):
-            if raw_dir.is_dir():
-                matches = list(raw_dir.rglob(name))
-                if matches:
-                    return matches[0]
+        dataset = image_id.split("/", 2)[1]
+        raw_dirs = (IKAN_HIAS_RAW_DIR, AQUARIUMAI_RAW_DIR, AQUAAI_FW_RAW_DIR)
+        raw_dir = next((directory for directory in raw_dirs if directory.name == dataset), None)
+        if raw_dir and raw_dir.is_dir():
+            matches = list(raw_dir.rglob(name))
+            if len(matches) == 1:
+                return matches[0]
         return None
     path = PARTNER_RAW_DIR / image_id
     if path.is_file():
@@ -152,18 +164,6 @@ def partner_inventory_crop(tid: str, filename_hint: str, box_index: int) -> Path
     return matches[0] if matches else None
 
 
-def inventory_crop_fallback(prefix: str, tid: str, frame_id: str, box_index: int) -> Path | None:
-    stem_hint = Path(frame_id).name
-    if ".rf." in stem_hint:
-        stem_hint = stem_hint.split(".rf.")[0]
-    else:
-        stem_hint = Path(stem_hint).stem
-    matches = sorted(IMAGES_DIR.glob(f"{prefix}{tid}_*_box{box_index}.jpg"))
-    tight = [p for p in matches if stem_hint[:40] in p.name]
-    pick = tight or matches
-    return pick[0] if pick else None
-
-
 def collect_entries(frozen: dict[str, str] | None = None) -> list[dict]:
     entries: list[dict] = []
     frozen = frozen or {}
@@ -177,19 +177,13 @@ def collect_entries(frozen: dict[str, str] | None = None) -> list[dict]:
                 continue
             raw_id = image_id if "/" in image_id else f"images/{image_id}"
             stem = Path(raw_id).stem
-            disk_siblings = []
-            for ext in (".jpg", ".jpeg", ".png"):
-                sibling = IMAGES_DIR / f"{stem}{ext}"
-                if sibling.is_file():
-                    disk_siblings.append(f"images/{sibling.name}")
-            frozen_hits = [sid for sid in disk_siblings if sid in frozen]
+            candidate_ids = {raw_id, *(f"images/{stem}{ext}" for ext in (".jpg", ".jpeg", ".png"))}
+            frozen_hits = [sid for sid in candidate_ids if sid in frozen]
             if frozen_hits:
                 chosen = frozen_hits
             else:
                 chosen = [canonical_images_frame_id(raw_id)]
             for fid in sorted(set(chosen)):
-                if not _existing_image_path(Path(fid).name):
-                    continue
                 entries.append(
                     {
                         "frame_id": fid,
@@ -338,7 +332,7 @@ def assign_splits(
 
 
 def load_prior_rows(path: Path = DETECT_MANIFEST) -> list[dict]:
-    """Keep prior owner/partner/ikan crop rows verbatim so eval splits stay stable."""
+    """Load the crop rows whose evaluation split assignments are frozen."""
     if not path.is_file():
         return []
     with path.open(newline="", encoding="utf-8") as f:
@@ -347,81 +341,78 @@ def load_prior_rows(path: Path = DETECT_MANIFEST) -> list[dict]:
 
 def main() -> None:
     rng = np.random.default_rng(SEED)
-    known = {c["id"] for c in load_label_classes()["classes"] if c.get("classifierId")}
+    known = {c["id"] for c in load_label_classes()["classes"]}
     frozen = load_frozen_splits()
     prior_rows = load_prior_rows()
     prior_frame_ids = {r["frame_id"] for r in prior_rows}
 
-    if DETECT_CROPS_DIR.exists():
-        shutil.rmtree(DETECT_CROPS_DIR)
     DETECT_CROPS_DIR.mkdir(parents=True, exist_ok=True)
 
     entries = collect_entries(frozen=frozen)
     rows: list[dict] = []
+    written_crop_paths: set[Path] = set()
     frame_box_labels: dict[str, list[str]] = defaultdict(list)
     frame_to_split_key: dict[str, str] = {}
     skipped_frames = 0
-    skipped_boxes = 0
+    dropped = defaultdict(Counter)
 
     entries_by_frame = {e["frame_id"]: e for e in entries}
 
+    def drop(row: dict, reason: str) -> None:
+        dropped[row["source"]][reason] += 1
+        print(f"Dropped {row['source']} {row['frame_id']} box {row['box_index']}: {reason}", file=sys.stderr)
+
     def export_crop_for_row(row: dict) -> bool:
-        """Write detect_crops/<crop_path> for one manifest row. Returns ok."""
         entry = entries_by_frame.get(row["frame_id"])
         tid = row["taxonomy_id"]
         box_index = int(row["box_index"])
-        rel = row["crop_path"]
-        out_path = DETECT_CROPS_DIR / rel
-        out_path.parent.mkdir(parents=True, exist_ok=True)
 
         crop = None
+        reason = "missing_annotation"
         if entry:
             src = resolve_frame(entry["frame_id"], entry.get("filename_hint"))
-            full_img = None
+            reason = "missing_raw_frame"
             if src:
                 try:
-                    full_img = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+                    full_img = load_image(src)
                 except OSError:
-                    full_img = None
-            boxes = entry.get("boxes") or []
-            same = [b for b in boxes if b.get("label") == tid]
-            box = same[box_index - 1] if len(same) >= box_index else (
-                boxes[box_index - 1] if len(boxes) >= box_index else None
-            )
-            if full_img is not None and box is not None:
-                crop = crop_box(full_img, box)
-            if crop is None and entry["source"] == "partner":
+                    reason = "unreadable_raw_frame"
+                else:
+                    boxes = entry["boxes"]
+                    same = [box for box in boxes if box.get("label") == tid]
+                    candidates = same if box_index <= len(same) else boxes
+                    reason = "missing_box"
+                    if 1 <= box_index <= len(candidates):
+                        crop = crop_box(full_img, candidates[box_index - 1])
+                        reason = "invalid_box"
+            if crop is None and entry["source"] == "partner" and not PARTNER_RAW_DIR.exists():
                 inv = partner_inventory_crop(str(tid), entry.get("filename_hint") or "", box_index)
                 if inv:
                     try:
-                        crop = ImageOps.exif_transpose(Image.open(inv)).convert("RGB")
+                        crop = load_image(inv)
                     except OSError:
-                        crop = None
-        if crop is None and row["source"] == "roboflow_ikan_hias":
-            inv = inventory_crop_fallback("rf_ikan_", tid, row["frame_id"], box_index)
-            if inv:
-                try:
-                    crop = ImageOps.exif_transpose(Image.open(inv)).convert("RGB")
-                except OSError:
-                    crop = None
-        if crop is None and row["source"] == "roboflow_aquariumai":
-            inv = inventory_crop_fallback("rf_aquariumai_", tid, row["frame_id"], box_index)
-            if inv:
-                try:
-                    crop = ImageOps.exif_transpose(Image.open(inv)).convert("RGB")
-                except OSError:
-                    crop = None
-        if crop is None and row["source"] == "roboflow_aquaai_fresh_water":
-            inv = inventory_crop_fallback("rf_aquaai_", tid, row["frame_id"], box_index)
-            if inv:
-                try:
-                    crop = ImageOps.exif_transpose(Image.open(inv)).convert("RGB")
-                except OSError:
-                    crop = None
+                        reason = "unreadable_partner_inventory_crop"
         if crop is None:
+            drop(row, reason)
             return False
+        out_path = DETECT_CROPS_DIR / row["crop_path"]
+        if out_path in written_crop_paths:
+            raise SystemExit(f"Duplicate crop path for {row['frame_id']}: {out_path}")
+        out_path.parent.mkdir(parents=True, exist_ok=True)
         crop.save(out_path, "JPEG", quality=JPEG_QUALITY)
+        written_crop_paths.add(out_path)
         return True
+
+    # Older owner .jpg/.jpeg siblings shared a filename. Keep the .jpg path and
+    # give its sibling a distinct filename without changing either split.
+    duplicate_paths = Counter(row["crop_path"] for row in prior_rows)
+    for row in prior_rows:
+        if row["source"] == "owner" and duplicate_paths[row["crop_path"]] > 1:
+            extension = Path(row["frame_id"]).suffix.lower().lstrip(".")
+            if extension != "jpg":
+                path = Path(row["crop_path"])
+                stem, box_suffix = path.stem.rsplit("_box", 1)
+                row["crop_path"] = path.with_name(f"{stem}_{extension}_box{box_suffix}.jpg").as_posix()
 
     # Only keep prior rows whose crops actually write (avoid orphaned manifest paths).
     for row in prior_rows:
@@ -429,8 +420,6 @@ def main() -> None:
             rows.append(dict(row))
             frame_box_labels[row["frame_id"]].append(row["label"])
             frame_to_split_key[row["frame_id"]] = row["frame_id"]
-        else:
-            skipped_boxes += 1
 
     for entry in entries:
         if entry["source"] in PRIOR_SOURCES and entry["frame_id"] in prior_frame_ids:
@@ -445,13 +434,7 @@ def main() -> None:
         wrote_any = False
         for i, box in enumerate(entry["boxes"], start=1):
             tid = box.get("label")
-            if tid not in known and tid not in {c["id"] for c in load_label_classes()["classes"]}:
-                skipped_boxes += 1
-                continue
             cid = classifier_id_for_taxonomy(tid)
-            if not cid:
-                skipped_boxes += 1
-                continue
             rel = f"{cid}/{stem}_box{i}.jpg"
             row = {
                 "crop_path": rel.replace("\\", "/"),
@@ -461,8 +444,10 @@ def main() -> None:
                 "label": cid,
                 "box_index": str(i),
             }
+            if tid not in known or not cid:
+                drop(row, "unmapped_label")
+                continue
             if not export_crop_for_row(row):
-                skipped_boxes += 1
                 continue
             rows.append(row)
             frame_box_labels[frame_id].append(cid)
@@ -477,6 +462,10 @@ def main() -> None:
             "No detection crops written — check boxes.json / partner / ikan / "
             "aquariumai / aquaai_fresh_water annotations."
         )
+
+    for old_crop in DETECT_CROPS_DIR.glob("*/*.jpg"):
+        if old_crop not in written_crop_paths:
+            old_crop.unlink()
 
     frame_primary = {}
     for frame_id, labels in frame_box_labels.items():
@@ -531,10 +520,12 @@ def main() -> None:
     by_source = Counter(r["source"] for r in rows)
     by_taxonomy = Counter(r["taxonomy_id"] for r in rows)
     frames = len(frame_primary)
-    aqua_groups = len([u for u in unit_members if str(u).startswith("aquariumai_group:")])
-    aquaai_fw_groups = len([u for u in unit_members if str(u).startswith("aquaai_fw_group:")])
+    group_keys = {entries_by_frame[fid]["split_key"] for fid in frame_primary}
+    aqua_groups = sum(key.startswith("aquariumai_group:") for key in group_keys)
+    aquaai_fw_groups = sum(key.startswith("aquaai_fw_group:") for key in group_keys)
+    dropped_by_source = {source: dropped[source].total() for source in sorted(PRIOR_SOURCES)}
     summary = {
-        "version": 4,
+        "version": 5,
         "seed": SEED,
         "padding": PADDING,
         "crops": len(rows),
@@ -542,7 +533,9 @@ def main() -> None:
         "aquariumai_original_groups": aqua_groups,
         "aquaai_fresh_water_original_groups": aquaai_fw_groups,
         "skipped_frames": skipped_frames,
-        "skipped_boxes": skipped_boxes,
+        "skipped_boxes": sum(dropped_by_source.values()),
+        "dropped_by_source": dropped_by_source,
+        "drop_reasons_by_source": {source: dict(reasons) for source, reasons in sorted(dropped.items()) if reasons},
         "frozen_frames_reused": frozen_used,
         "frozen_split_pool": len(frozen),
         "by_split": dict(by_split),
@@ -553,8 +546,8 @@ def main() -> None:
         "note": (
             "Padded GT crops for classical crop→HOG+SVM localization/ID baseline. "
             "classifierId merges male/female/dumbo/unsexed → guppy; Endlers separate. "
-            "Prior owner/partner/ikan/aquariumai rows+splits preserved; AquaAI Fresh Water "
-            "appends with original_group_id split units so related variants stay together."
+            "Usable prior rows preserve their split assignments. Roboflow crops are rebuilt "
+            "from annotated raw frames, as are partner crops when partner_raw is present."
         ),
     }
     (SPLITS_DIR / "detect_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
@@ -566,6 +559,7 @@ def main() -> None:
     print(json.dumps(summary["by_split"], indent=2))
     print("labels:", dict(sorted(by_label.items())))
     print("sources:", dict(by_source))
+    print("dropped by source:", dropped_by_source)
 
 
 if __name__ == "__main__":
