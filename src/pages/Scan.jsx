@@ -367,12 +367,16 @@ export default function Scan() {
         <p>
           Upload a photo or pick one from the test gallery, then open the care guide for what
           shows up. The live model is a fine-tuned YOLO (You Only Look Once, an object detector
-          that finds bounding boxes and species) packaged as ONNX (Open Neural Network Exchange)
-          so it can run in your browser without a server. Busy tanks can show several boxes;
-          click one to open its care guide, though rare classes and tiny animals may still miss
-          (with a CNN, Convolutional Neural Network, crop fallback if no box is found). For how
-          HOG (Histogram of Oriented Gradients, a classical edge/shape feature) stacks up against
-          the CNN, see the <Link to="/lab">Lab</Link>.
+          that finds bounding boxes and species) packaged as ONNX (Open Neural Network Exchange, a
+          portable format for trained models) so it can run in your browser without a server. Busy
+          tanks can show several boxes, so click one to open its care guide. However, rare classes
+          and tiny animals may still miss. If no bounding boxes are found, there is a crop
+          fallback with a different model. This live model is a CNN (Convolutional Neural Network,
+          a neural net that looks at image patches), also packaged as ONNX. It scores the photo as
+          a whole from a few square crops (not a real detector), so it works best on one clear
+          animal and can struggle with busy tanks or many shrimp at once. For how HOG (Histogram
+          of Oriented Gradients, a classical edge/shape feature) stacks up against the CNN, see
+          the <Link to="/lab">Lab</Link>.
         </p>
         {error && (
           <p className="tiny" style={{ color: "var(--blush)" }}>
@@ -590,11 +594,11 @@ export default function Scan() {
               <>
                 <div className="kicker">quick steps</div>
                 <p className="tiny muted">
-                  1. Upload a photo or pick one below.
+                  1. Upload a photo or pick one below (one clear animal works best).
                   <br />
-                  2. Hit Run — YOLO finds animals and labels them.
+                  2. Hit Run (YOLO finds animals and labels them, or falls back to the CNN on a few square crops).
                   <br />
-                  3. Click a box (or list row) and open its care guide.
+                  3. Click a box (or list row) and open the care guide for that guess.
                 </p>
                 {selected && (
                   <div className="notice" style={{ marginTop: "0.75rem" }}>
