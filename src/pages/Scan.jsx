@@ -596,9 +596,9 @@ export default function Scan() {
                 <p className="tiny muted">
                   1. Upload a photo or pick one below (one clear animal works best).
                   <br />
-                  2. Hit Run (YOLO finds animals and labels them, or falls back to the CNN on a few square crops).
+                  2. Hit Run (YOLO finds animals and labels them, or falls back to the CNN, the CNN scores a few square crops of the photo).
                   <br />
-                  3. Click a box (or list row) and open the care guide for that guess.
+                  3. Click on a bounding box or species card to open the care guide for that guess.
                 </p>
                 {selected && (
                   <div className="notice" style={{ marginTop: "0.75rem" }}>
