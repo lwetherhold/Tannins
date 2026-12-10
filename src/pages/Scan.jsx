@@ -365,11 +365,14 @@ export default function Scan() {
           <span className="chip quiet tag-partial">live YOLO</span>
         </div>
         <p>
-          Upload a photo or pick one from the test gallery, then open the care guide for a
-          detected animal. Scan runs a fine-tuned YOLO detector (boxes + species) as ONNX in
-          your browser. Busy tanks can show several boxes; click one to open its care guide.
-          Rare classes and tiny animals may still miss. Crop CNN vs HOG comparison stays on the{" "}
-          <Link to="/lab">Lab</Link>.
+          Upload a photo or pick one from the test gallery, then open the care guide for what
+          shows up. The live model is a fine-tuned YOLO (You Only Look Once, an object detector
+          that finds bounding boxes and species) packaged as ONNX (Open Neural Network Exchange)
+          so it can run in your browser without a server. Busy tanks can show several boxes;
+          click one to open its care guide, though rare classes and tiny animals may still miss
+          (with a CNN, Convolutional Neural Network, crop fallback if no box is found). For how
+          HOG (Histogram of Oriented Gradients, a classical edge/shape feature) stacks up against
+          the CNN, see the <Link to="/lab">Lab</Link>.
         </p>
         {error && (
           <p className="tiny" style={{ color: "var(--blush)" }}>
