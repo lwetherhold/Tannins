@@ -21,12 +21,31 @@ from PIL import Image
 from common import DETECT_CROPS_DIR, DETECT_MANIFEST, FIGURES_DIR, MODELS_DIR, RESULTS_DIR, read_manifest, rows_for
 
 EXAMPLES_JSON = RESULTS_DIR / "detect_cnn_examples.json"
+HISTORY_DIR = RESULTS_DIR / "history"
 TRAIN_JSON = RESULTS_DIR / "detect_cnn_train.json"
-COLS = 3
+COLS = 4
 EXAMPLES_PER_OUTCOME = 8
 
 
-def refresh_examples(result: dict) -> None:
+def collect_prior_example_paths() -> list[str]:
+    """Collect every unique crop_path shown across history + current examples."""
+    paths: list[str] = []
+    seen: set[str] = set()
+    sources = sorted(HISTORY_DIR.glob("detect_cnn_examples_*.json")) if HISTORY_DIR.is_dir() else []
+    if EXAMPLES_JSON.is_file():
+        sources.append(EXAMPLES_JSON)
+    for src in sources:
+        data = json.loads(src.read_text(encoding="utf-8"))
+        for bucket in ("correct", "incorrect"):
+            for item in data.get(bucket) or []:
+                cp = item.get("crop_path")
+                if cp and cp not in seen:
+                    seen.add(cp)
+                    paths.append(cp)
+    return paths
+
+
+def refresh_examples(result: dict, *, keep_all_unique: bool = True) -> None:
     import torch
     from sklearn.metrics import confusion_matrix
     from torch import nn
@@ -60,11 +79,12 @@ def refresh_examples(result: dict) -> None:
     if matrix != result["test"]["confusion_matrix"]["matrix"]:
         raise SystemExit("The checkpoint predictions do not match the recorded CNN test matrix.")
 
+    by_path: dict[str, tuple[str, dict]] = {}
     outcomes = {"correct": [], "incorrect": []}
     for row, prediction, score in zip(rows, predictions, scores, strict=True):
         predicted_label = classes[prediction]
         outcome = "correct" if predicted_label == row["label"] else "incorrect"
-        outcomes[outcome].append({
+        rec = {
             "crop_path": row["crop_path"],
             "true": row["label"],
             "pred": predicted_label,
@@ -72,17 +92,32 @@ def refresh_examples(result: dict) -> None:
             "taxonomy_id": row["taxonomy_id"],
             "source": row["source"],
             "frame_id": row["frame_id"],
-        })
+        }
+        outcomes[outcome].append(rec)
+        by_path[row["crop_path"]] = (outcome, rec)
 
-    rng = random.Random(checkpoint["seed"])
-    examples = {
-        kind: rng.sample(items, min(EXAMPLES_PER_OUTCOME, len(items)))
-        for kind, items in outcomes.items()
-    }
+    prior_paths = collect_prior_example_paths() if keep_all_unique else []
+    if prior_paths:
+        examples = {"correct": [], "incorrect": []}
+        for cp in prior_paths:
+            hit = by_path.get(cp)
+            if hit:
+                outcome, rec = hit
+                examples[outcome].append(rec)
+        note = "All unique test crops from prior Phase-2 montages, re-scored by the current checkpoint."
+    else:
+        rng = random.Random(checkpoint["seed"])
+        examples = {
+            kind: rng.sample(items, min(EXAMPLES_PER_OUTCOME, len(items)))
+            for kind, items in outcomes.items()
+        }
+        note = "Seeded test-split sample from the current checkpoint."
+
     EXAMPLES_JSON.write_text(json.dumps({
         "split": "test",
         "seed": checkpoint["seed"],
         "checkpoint": result["model"],
+        "note": note,
         **examples,
         "counts": {f"{kind}_shown": len(items) for kind, items in examples.items()},
     }, indent=2) + "\n", encoding="utf-8")

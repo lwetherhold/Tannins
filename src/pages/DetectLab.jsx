@@ -380,35 +380,56 @@ export default function DetectLab() {
 
       {tab === "examples" && (
         <>
-          {(detect.figureHistory ?? [{
-            date: "2026-12-08",
-            cropSet: "Expanded crops with inventory fallbacks",
-            figures: detect.figures,
-            examples: detect.examples,
-          }]).map(({ date, cropSet, figures, examples }) => (
-            <section className="section card" key={date}>
-              <h3><time dateTime={date}>{date}</time> · {cropSet}</h3>
-              {["correct", "incorrect"].map((kind) => (
-                <div className="section" key={kind}>
-                  <h4>{kind === "correct" ? "Correct predictions" : "Incorrect predictions"}</h4>
-                  <img
-                    src={`${import.meta.env.BASE_URL}${figures[kind]}`}
-                    alt={`${cropSet} · ${kind} crop predictions`}
-                    style={{ width: "100%", borderRadius: 12 }}
-                  />
-                  <ul className="tiny">
-                    {(examples[kind] ?? []).map((ex) => (
-                      <li key={ex.crop_path} title={ex.crop_path}>
-                        {classNames[ex.true] || ex.true}
-                        {kind === "incorrect" && ` → ${classNames[ex.pred] || ex.pred}`}
-                        {" · confidence "}{num(ex.confidence)}{" · "}{ex.source}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </section>
-          ))}
+          <section className="section card">
+            <div className="kicker">success montage ({(detect.examples?.correct || []).length} crops)</div>
+            <h3>Current crop ResNet-18 · correct predictions</h3>
+            <p className="tiny muted">
+              All unique test crops from prior Phase-2 montages, re-scored by the current rebuilt model (2026-12-10).
+            </p>
+            {detect.figures?.correct && (
+              <img
+                src={`${import.meta.env.BASE_URL}${detect.figures.correct}`}
+                alt="Current crop ResNet-18 correct predictions"
+                style={{ width: "100%", borderRadius: 12 }}
+              />
+            )}
+          </section>
+
+          <section className="section card">
+            <div className="kicker">failure montage ({(detect.examples?.incorrect || []).length} crops)</div>
+            <h3>Current crop ResNet-18 · incorrect predictions</h3>
+            {detect.figures?.incorrect && (
+              <img
+                src={`${import.meta.env.BASE_URL}${detect.figures.incorrect}`}
+                alt="Current crop ResNet-18 incorrect predictions"
+                style={{ width: "100%", borderRadius: 12 }}
+              />
+            )}
+          </section>
+
+          <section className="section grid two">
+            <article className="card">
+              <div className="kicker">correct ({(detect.examples?.correct || []).length})</div>
+              <ul className="tiny">
+                {(detect.examples?.correct || []).map((ex) => (
+                  <li key={ex.crop_path} title={ex.crop_path}>
+                    {classNames[ex.true] || ex.true} · confidence {num(ex.confidence)} · {ex.source}
+                  </li>
+                ))}
+              </ul>
+            </article>
+            <article className="card">
+              <div className="kicker">incorrect ({(detect.examples?.incorrect || []).length})</div>
+              <ul className="tiny">
+                {(detect.examples?.incorrect || []).map((ex) => (
+                  <li key={ex.crop_path} title={ex.crop_path}>
+                    {classNames[ex.true] || ex.true} → {classNames[ex.pred] || ex.pred} · confidence{" "}
+                    {num(ex.confidence)} · {ex.source}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </section>
         </>
       )}
 

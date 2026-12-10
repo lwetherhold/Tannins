@@ -246,3 +246,8 @@
 - The rebuild removed inventory substitutions for Ikan Hias, AquariumAI, and AquaAI Fresh Water. The partner path used raw frames. Six owner JPEG filename collisions received distinct crop paths. The 760 test rows kept their split membership, and one recovered AquaAI Fresh Water Endler crop joined training. The rebuild dropped zero rows.
 - Seed-42 training produced test accuracy and macro-F1 of **0.586 and 0.479** for HOG+SVM and **0.829 and 0.790** for ResNet-18. The Lab shows the new examples alongside the archived December 7 and 8 montages.
 - Disclosure. Codex edited the crop and verification code, ran the audit and training scripts, and updated the Lab and submission materials. The source annotations supplied the boxes.
+
+## 2026-12-10 (Phase-2 unified current-model montages)
+- Replaced stale dated-snapshot montage cards on Lab Examples tab with single current-model success (24 panels) and failure (18 panels) montages covering all 42 unique test crops from prior Phase-2 montages, re-scored with the rebuilt Dec-10 ResNet-18 checkpoint.
+- Updated `ml/plot_detect_cnn_examples.py` (`--refresh` preserves all unique prior crop paths under current predictions), re-ran `ml/export_detect_site.py`, rebuilt `tannins_submission`, and verified `npm run build`.
+- Disclosure: AI assistant.
