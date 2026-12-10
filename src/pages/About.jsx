@@ -6,12 +6,11 @@ export default function About() {
     <main className="page">
       <div className="wrap">
         <div className="kicker">about</div>
-        <h2>A care guide with a computer vision spine.</h2>
+        <h2>Animal identification and practical care guides</h2>
         <p>
-          Tannins is a CS 559 final project idea: identify the animals in an
-          aquarium photo, then hand the keeper a guide that matches wild
-          habitat and decent husbandry — not the card that came with a
-          half-gallon kit.
+          Tannins is a CS 559 project that identifies animals in aquarium
+          photos and connects them to care guides based on natural habitat and
+          sound husbandry.
         </p>
 
         <section className="section grid three">
@@ -19,29 +18,26 @@ export default function About() {
             <div className="kicker">the name</div>
             <h3>tannins</h3>
             <p>
-              Botanicals stain water the color of tea. That gradient — bright at
-              the surface, peat at the sand — is the whole look of this site.
-              Other names on the table were aquarist, fishkeeper, water change,
-              and new tank syndrome.
+              Tannins from leaves and other botanicals can turn water the color
+              of tea. That look inspired the name and the site’s colors.
             </p>
           </article>
           <article className="card">
             <div className="kicker">the fight</div>
             <h3>fish ethics</h3>
             <p>
-              People leave shops with a betta, goldfish, or pleco and a tank
-              that cannot hold them. We want the wild picture in the same
-              place as the identification: sand for corys and frogs, schools
-              for tetras, no bowls, no pineapple of death as a personality.
+              Some fish are sold with tanks that are too small for them. We
+              pair identification with guidance on space, substrate, groups,
+              and other needs that support healthy animals.
             </p>
           </article>
           <article className="card">
             <div className="kicker">the class</div>
             <h3>not just an app</h3>
             <p>
-              The professor wants a vision experiment: input, output, a
-              classical method, a deep method, metrics, and an honest writeup.
-              The website is how we show that. It is not a substitute for it.
+              The project evaluates computer vision methods using the same
+              data split, reports their metrics, and documents the results.
+              This site presents the experiment and its demo.
             </p>
           </article>
         </section>
@@ -52,16 +48,20 @@ export default function About() {
           <ul>
             <li>Pages, tabs, sample scans, and species guides all route.</li>
             <li>
-              Upload a photo on Scan to run the live ResNet-18 ONNX model
-              (frog vs shrimp). Sample tanks and HOG / YOLO still use staged
-              boxes so the flow stays clickable without an upload.
+              Upload a photo on Scan to run the ResNet-18 model in ONNX (Open
+              Neural Network Exchange) format in the browser (frog vs shrimp).
+              Sample tanks use staged boxes. The Histogram of Oriented
+              Gradients (HOG) and support vector machine (SVM) baseline, the
+              convolutional neural network (CNN), and You Only Look Once
+              (YOLO) examples are shown with staged results.
             </li>
             <li>
-              Care copy is a draft voice, to be sourced from Seriously Fish,
-              PlanetCatfish, keeper subs, and similar.
+              Care guides are being checked against sources such as Seriously
+              Fish, PlanetCatfish, and experienced keeper communities.
             </li>
             <li>
-              Personal ADF and neo shrimp photos remain the training sets.
+              Personal African dwarf frog (ADF) and Neocaridina shrimp photos
+              remain the training sets.
               Care-guide, Home, Scan samples, and Microfauna cards use licensed
               online photographs, credited below.
             </li>
@@ -105,9 +105,9 @@ export default function About() {
             <div className="kicker">methods</div>
             <h3>HOG + SVM vs CNN</h3>
             <p>
-              Same split, same classes. Compare accuracy and F1, then look at
-              the photos that fool each one. YOLO is the leftover from a prior
-              frog/shrimp detector — reuse if the labels still fit.
+              Both methods use the same split and classes. We compare accuracy
+              and F1, then review photos each model misclassifies. YOLO is an
+              earlier frog and shrimp detector retained for reference.
             </p>
           </article>
         </section>

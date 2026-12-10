@@ -381,7 +381,7 @@ def main() -> None:
     set_para(
         tf.add_paragraph(),
         "Problem: shop cards mislead keepers.\n"
-        "Goal: upload a tank photo → name the animals → open a full care-guide page.\n"
+        "Goal: upload a tank photo → name the animals → open a separate care-guide tab.\n"
         "Best photos: one centered animal. Real tanks are often busy or multi-animal.",
         size=15,
         color=FOAM_DIM,
@@ -393,7 +393,7 @@ def main() -> None:
     _, tf = textbox(s, 3.5, 5.15, 5.8, 1.0)
     set_para(
         tf.paragraphs[0],
-        "Team: [Your name] · Adelina [Last name]\n"
+        "Fish & Tips\nLaura Wetherhold · Adelina Martinez · Hannah Martinez\n"
         "Lab keeps frog vs shrimp history. Product path is multi-species ID.",
         size=14,
         color=FOAM_DIM,

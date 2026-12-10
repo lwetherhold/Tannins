@@ -19,7 +19,6 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/scan" element={<Scan />} />
         <Route path="/guides" element={<Guides />} />
-        <Route path="/guides/:slug" element={<SpeciesDetail />} />
         <Route path="/microfauna" element={<Microfauna />} />
         <Route path="/lab" element={<Lab />} />
         <Route path="/about" element={<About />} />
@@ -29,6 +28,7 @@ export default function App() {
         <Route path="/identify" element={<Navigate to="/scan" replace />} />
         <Route path="*" element={<NotFound />} />
       </Route>
+      <Route path="/guides/:slug" element={<SpeciesDetail />} />
     </Routes>
   );
 }

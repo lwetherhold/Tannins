@@ -25,18 +25,42 @@ const FIGURES = [
 ];
 
 const CODE_FILES = [
+  "audit_aquaai_fresh_water_near_dups.py",
+  "audit_aquariumai_near_dups.py",
+  "cnn_common.py",
+  "common.py",
+  "diagnose_scan_pilot.py",
+  "evaluate_cnn.py",
+  "evaluate_scan_gallery.py",
+  "evaluate.py",
+  "export_detect_onnx.py",
+  "export_detect_site.py",
+  "export_label_crops.py",
+  "export_onnx.py",
+  "export_site.py",
+  "export_yolo_detect.py",
+  "export_yolo_onnx.py",
+  "fetch_aquaai_fresh_water.py",
+  "fetch_aquariumai.py",
+  "fetch_ikan_hias.py",
+  "ingest_aquaai_fresh_water.py",
+  "ingest_aquariumai.py",
+  "ingest_ikan_hias.py",
+  "ingest_partner.py",
+  "isolate_pt_onnx_disagreement.py",
+  "make_data.py",
+  "plot_detect_cnn_examples.py",
   "prepare_detection_dataset.py",
+  "verify_detection_crops.py",
   "train_detect_hog_svm.py",
   "train_detect_cnn.py",
-  "export_detect_onnx.py",
   "prepare_dataset.py",
   "train_hog_svm.py",
-  "evaluate.py",
   "train_cnn.py",
-  "evaluate_cnn.py",
-  "export_site.py",
-  "common.py",
-  "cnn_common.py",
+  "run_cnn_experiments.py",
+  "smoke_yolo_onnx.py",
+  "train_yolo_detect.py",
+  "visualize.py",
 ];
 
 const RESULT_FILES = [
@@ -52,16 +76,17 @@ const LIVE_SITE = "https://lwetherhold.github.io/Tannins/";
 const LIVE_SUBMIT = "https://lwetherhold.github.io/Tannins/#/submit";
 
 const PACKAGE_ITEMS = [
-  { name: "Live site / HTML entry", path: "index.html + live URL", note: "HA-style entry; full untruncated package on Pages" },
+  { name: "Live site / HTML entry", path: "index.html + live URL", note: "Full project package is available on this page" },
   { name: "Source code", path: "code/", note: "ML scripts + GitHub repo for the full React site" },
   { name: "Written report", path: "report/tannins_ieee.docx (+ .pdf / .tex / .md)", note: "IEEE two-column Word + PDF from IEEEtran" },
-  { name: "Presentation", path: "presentation/Tannins_CS559_presentation.pptx", note: "Blackwater 6-slide timed talk" },
+  { name: "Presentation", path: "presentation/Tannins_CS559_presentation.pptx", note: "Blackwater cover plus six timed sections" },
   {
     name: "Data / results",
     path: "results/ + figures/ + Dataset tab",
-    note: "Metrics JSON, Lab figures, and all labeled frames with boxes (HA-style gallery)",
+    note: "Metrics JSON, Lab figures, and all labeled frames with boxes",
   },
-  { name: "Statement of contributions", path: "statement_of_contributions.md", note: "Fill names and %" },
+  { name: "Statement of contributions", path: "statement_of_contributions.md", note: "Team roles and contribution shares" },
+  { name: "Project check-in", path: "docs/project_checkin1/response1.txt", note: "Full supplied text, unchanged" },
 ];
 
 const PAGE_SIZE = 24;
@@ -189,13 +214,14 @@ function DatasetGallery() {
   return (
     <>
       <p>
-        HA-style dataset gallery: <strong>{frames.length}</strong> labeled frames with bounding boxes
-        (owner + partner). Unlabeled raw dumps are omitted — only annotated frames, same idea as HA
-        train/test image galleries + annotations.
+        This gallery shows <strong>{frames.length}</strong> labeled frames with
+        bounding boxes from the owner and partner sets. It includes annotated
+        frames; unlabeled raw images are not part of this gallery.
       </p>
       <p className="tiny muted">
-        Images from <code>public/label-showcase/</code>; boxes from the showcase manifest. Full
-        annotation JSON also mirrored under <code>submission/dataset/</code>.
+        Images come from <code>public/label-showcase/</code>, and box
+        coordinates come from its manifest. The full annotation JSON is also
+        in <code>submission/dataset/</code>.
       </p>
       <div className="tabs" style={{ marginBottom: "0.6rem" }}>
         {[
@@ -290,13 +316,13 @@ export default function Submit() {
       <div className="wrap">
         <div className="kicker">CS 559 · submission package</div>
         <div className="split-head">
-          <h2>Full package on the live site.</h2>
-          <span className="chip quiet">untruncated · HA-style tabs</span>
+          <h2>Project materials</h2>
+          <span className="chip quiet">Full files and results</span>
         </div>
         <p>
-          Same idea as your HA1–HA3 <code>index.html</code> packages: the grader can open this page and
-          read the entire report, figures, metrics, presentation, contributions, labeled dataset with
-          boxes, and source without a truncated zip view. The rest of Tannins stays as-is.
+          Open the tabs to read the report, figures, metrics, presentation,
+          contribution statement, labeled dataset, and source files. The page
+          includes the full materials rather than a shortened preview.
         </p>
 
         <div className="tabs submit-tabs" role="tablist" aria-label="Submission sections">
@@ -321,15 +347,15 @@ export default function Submit() {
                 <span>required deliverable types</span>
               </div>
               <div className="submit-stat">
-                <b>8</b>
+                <b>7</b>
                 <span>presentation slides</span>
               </div>
               <div className="submit-stat">
-                <b>421</b>
-                <span>labeled frames w/ boxes</span>
+                <b>415</b>
+                <span>labeled frames with boxes</span>
               </div>
               <div className="submit-stat">
-                <b>0.87</b>
+                <b>0.829</b>
                 <span>crop ResNet test acc</span>
               </div>
             </div>
@@ -355,11 +381,13 @@ export default function Submit() {
             </p>
             <div className="row left" style={{ marginTop: "0.8rem", flexWrap: "wrap", gap: "0.5rem" }}>
               <FileLink href={`${BASE}/presentation/Tannins_CS559_presentation.pptx`}>Download PPTX</FileLink>
+              <FileLink href={`${BASE}/tannins_submission.zip`}>Download full submission ZIP</FileLink>
               <FileLink href={`${BASE}/report/tannins_ieee.docx`}>Report Word (2-col)</FileLink>
               <FileLink href={`${BASE}/report/tannins_ieee.pdf`}>Report PDF</FileLink>
               <FileLink href={`${BASE}/report/tannins_ieee.tex`}>Report TeX</FileLink>
               <FileLink href={`${BASE}/report/tannins_ieee.md`}>Report markdown</FileLink>
               <FileLink href={`${BASE}/index.html`}>Package index.html</FileLink>
+              <FileLink href={`${BASE}/checkin/project_checkin_response.txt`}>Project check-in text</FileLink>
               <FileLink href="https://github.com/lwetherhold/Tannins">GitHub repo</FileLink>
             </div>
           </section>
@@ -381,9 +409,9 @@ export default function Submit() {
               </table>
             </div>
             <p className="tiny muted" style={{ marginTop: "0.8rem" }}>
-              IEEE templates live locally at <code>docs/ieee_format/format/</code> — not a graded
-              deliverable. Use <code>IEEEtran/bare_conf.tex</code> or <code>trans_jour.docx</code> to
-              produce the final PDF/DOCX.
+              IEEE templates are in <code>docs/ieee_format/format/</code> and
+              are not a graded deliverable. Use <code>IEEEtran/bare_conf.tex</code>{" "}
+              or <code>trans_jour.docx</code> to produce the final PDF or DOCX.
             </p>
           </section>
         )}
@@ -411,7 +439,7 @@ export default function Submit() {
               <a href={`${BASE}/report/tannins_ieee.tex`} target="_blank" rel="noreferrer">
                 LaTeX
               </a>
-              . Fill author names before Canvas upload.
+              . The report lists all three team members.
             </p>
             {report.err ? (
               <p className="notice">{report.err}</p>

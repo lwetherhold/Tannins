@@ -21,10 +21,10 @@ Plain language. No em dashes. Aligns with course timed outline + `docs/project_5
 **Big logo + tannins**
 
 - Problem: shop cards mislead; keepers need honest ID and care.
-- Goal: photo -> species -> full care-guide page (not stuck inside Scan).
+- Goal: photo -> species -> a separate care-guide tab.
 - Best photos: one centered animal; real tanks are often busy.
 - Lab keeps frog vs shrimp; product is multi-species detect -> guide.
-- Team: [Name], Adelina [Last] · CS 559
+- Team: Fish & Tips, Laura Wetherhold, Adelina Martinez, Hannah Martinez. CS 559.
 
 ---
 

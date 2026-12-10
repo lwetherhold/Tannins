@@ -1,5 +1,7 @@
 const commons = (file) =>
   `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file).replace(/%20/g, "_")}`;
+const commonsMedia = (file) =>
+  `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=1400`;
 
 function photo({
   file,
@@ -28,7 +30,226 @@ function photo({
   };
 }
 
+const onlinePhoto = (details) => photo({ ...details, file: commonsMedia(details.commonsFile) });
+
 export const guidePhotos = {
+  angelfish: {
+    hero: onlinePhoto({
+      alt: "Freshwater angelfish in an aquarium",
+      caption: "Freshwater angelfish",
+      animal: "Angelfish / Pterophyllum scalare",
+      commonsFile: "Pterophyllum scalare 1.jpg",
+      photographer: "Karelj",
+      license: "Public domain",
+    }),
+    crops: [
+      onlinePhoto({
+        alt: "Angelfish in a freshwater aquarium",
+        caption: "Pterophyllum scalare",
+        animal: "Angelfish / Pterophyllum scalare",
+        commonsFile: "Angel fish - Scalaires.jpg",
+        photographer: "Mahieddine23",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+      }),
+    ],
+  },
+  "dwarf-gourami": {
+    hero: onlinePhoto({
+      alt: "Dwarf gourami swimming in an aquarium",
+      caption: "Dwarf gourami at the surface",
+      animal: "Dwarf gourami / Trichogaster lalius",
+      commonsFile: "Dwarf gourami 2325.jpg",
+      photographer: "Gourami Watcher",
+      license: "Public domain",
+    }),
+    crops: [
+      onlinePhoto({
+        alt: "Red dwarf gourami",
+        caption: "Red dwarf gourami",
+        animal: "Dwarf gourami / Trichogaster lalius",
+        commonsFile: "Trichogaster lalius 'Red'.JPG",
+        photographer: "Kennyannydenny",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+      }),
+    ],
+  },
+  swordtail: {
+    hero: onlinePhoto({
+      alt: "Male and female green swordtails",
+      caption: "Male and female swordtails",
+      animal: "Swordtail / Xiphophorus hellerii",
+      commonsFile: "Xiphophorus hellerii - male and female.jpg",
+      photographer: "Bartosz Kowalewicz",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    }),
+    crops: [
+      onlinePhoto({
+        alt: "Red male swordtail",
+        caption: "Red male swordtail",
+        animal: "Swordtail / Xiphophorus hellerii",
+        commonsFile: "Xiphophorus hellerii red male 01.jpg",
+        photographer: "Wojciech J. Płuciennik",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      }),
+    ],
+  },
+  "common-pleco": {
+    hero: onlinePhoto({
+      alt: "Common pleco in an aquarium",
+      caption: "Common pleco",
+      animal: "Common pleco / Hypostomus plecostomus",
+      commonsFile: "Common pleco(Hypostomus plecostomus) (64331).jpg",
+      photographer: "Motu purkait",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    }),
+  },
+  otocinclus: {
+    hero: onlinePhoto({
+      alt: "Otocinclus catfish on driftwood in a home aquarium",
+      caption: "Otocinclus on driftwood",
+      animal: "Otocinclus catfish / Otocinclus sp.",
+      commonsFile: "Otocinclus Catfish (Otocinclus sp.) on Malaysian driftwood 3.jpg",
+      photographer: "Evan Baldonado",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+    }),
+    crops: [
+      onlinePhoto({
+        alt: "Otocinclus catfish resting on driftwood",
+        caption: "Otocinclus on wood",
+        animal: "Otocinclus catfish / Otocinclus sp.",
+        commonsFile: "Otocinclus Catfish (Otocinclus sp.) on Malaysian driftwood 2.jpg",
+        photographer: "Evan Baldonado",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+      }),
+    ],
+  },
+  "amano-shrimp": {
+    hero: onlinePhoto({
+      alt: "Close view of an Amano shrimp",
+      caption: "Amano shrimp",
+      animal: "Amano shrimp / Caridina multidentata",
+      commonsFile: "Caridina multidentata close.jpg",
+      photographer: "Richard Bartz",
+      license: "CC BY-SA 2.5",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5",
+    }),
+    crops: [
+      onlinePhoto({
+        alt: "Amano shrimp feeding on plant remains",
+        caption: "Amano shrimp grazing",
+        animal: "Amano shrimp / Caridina multidentata",
+        commonsFile: "Amano Shrimp.jpg",
+        photographer: "Atulbhats",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      }),
+    ],
+  },
+  "ghost-shrimp": {
+    hero: onlinePhoto({
+      alt: "Eastern grass shrimp, commonly sold as ghost shrimp",
+      caption: "Ghost shrimp",
+      animal: "Ghost shrimp / Palaemon paludosus",
+      commonsFile: "Palaemon paludosus (I1689) 0992 (25496984387).jpg",
+      photographer: "Robert Aguilar, Smithsonian Environmental Research Center",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+    }),
+    crops: [
+      onlinePhoto({
+        alt: "Eastern grass shrimp photographed by the Smithsonian Environmental Research Center",
+        caption: "Eastern grass shrimp",
+        animal: "Ghost shrimp / Palaemon paludosus",
+        commonsFile: "Palaemon paludosus (I2052) 0773 (44226581975).jpg",
+        photographer: "Robert Aguilar, Smithsonian Environmental Research Center",
+        license: "CC BY 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+      }),
+    ],
+  },
+  "pinocchio-shrimp": {
+    hero: onlinePhoto({
+      alt: "Pinocchio shrimp with a long red-tipped rostrum",
+      caption: "Pinocchio shrimp",
+      animal: "Pinocchio shrimp / Caridina gracilirostris",
+      commonsFile: "Caridina gracilirostris.JPG",
+      photographer: "Oorenotsoo",
+      license: "Public domain",
+    }),
+  },
+  "caridina-shrimp": {
+    hero: onlinePhoto({
+      alt: "Red bee shrimp, a Caridina bee shrimp variety",
+      caption: "Crystal red bee shrimp",
+      animal: "Caridina bee shrimp / Caridina cf. cantonensis",
+      commonsFile: "Caridina cf. cantonensis - crystal red - 1 adult.jpg",
+      photographer: "Christophe Cagé",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    }),
+    crops: [
+      onlinePhoto({
+        alt: "Crystal red bee shrimp in a freshwater aquarium",
+        caption: "Crystal red shrimp",
+        animal: "Caridina bee shrimp / Caridina cf. cantonensis",
+        commonsFile: "Caridina cf. cantonensis (crysta red shrimp).JPG",
+        photographer: "Bahersayana",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+      }),
+    ],
+  },
+  "mystery-snail": {
+    hero: onlinePhoto({
+      alt: "Mystery snail, Pomacea diffusa",
+      caption: "Mystery snail",
+      animal: "Mystery snail / Pomacea diffusa",
+      commonsFile: "Pomacea diffusa live.jpg",
+      photographer: "RealGatba",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0",
+    }),
+  },
+  "nerite-snail": {
+    hero: onlinePhoto({
+      alt: "Nerite snail in a home aquarium",
+      caption: "Nerite snail",
+      animal: "Nerite snail / Neritidae",
+      commonsFile: "Nerite snail.jpg",
+      photographer: "Roundish",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0",
+    }),
+  },
+  "african-clawed-frog": {
+    hero: onlinePhoto({
+      alt: "African clawed frog in an aquarium",
+      caption: "African clawed frog",
+      animal: "African clawed frog / Xenopus laevis",
+      commonsFile: "Krallenfrosch Xenopus laevis.jpg",
+      photographer: "Holger Krisp",
+      license: "CC BY 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/3.0",
+    }),
+  },
+  "whisker-shrimp": {
+    hero: onlinePhoto({
+      alt: "Whisker shrimp, Macrobrachium lanchesteri",
+      caption: "Whisker shrimp",
+      animal: "Whisker shrimp / Macrobrachium lanchesteri",
+      commonsFile: "Macrobrachium Lanchesteri (19306434602).jpg",
+      photographer: "Weimar Meneses",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+    }),
+  },
   betta: {
     hero: photo({
       file: "guides/betta/betta-splendens-hero.jpg",
@@ -744,10 +965,33 @@ export const microfaunaPhotos = {
     license: "CC0",
     licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/",
   }),
+  "brine-shrimp": onlinePhoto({ alt: "Brine shrimp under a microscope", caption: "Brine shrimp, Artemia salina", animal: "Brine shrimp / Artemia salina", commonsFile: "Artemia salina 4.jpg", photographer: "Hans Hillewaert", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }),
+  bloodworms: onlinePhoto({ alt: "A red chironomid midge larva under a microscope", caption: "Bloodworm, a chironomid midge larva", animal: "Bloodworms / Chironomidae", commonsFile: "Single Bloodworm.jpg", photographer: "Bill Kasman", license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" }),
+  "damselfly-nymph": onlinePhoto({ alt: "Azure damselfly nymph near the water surface", caption: "Azure damselfly nymph", animal: "Damselfly nymph / Zygoptera", commonsFile: "Azure Damselfly larva.jpg", photographer: "IoannaOwl", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }),
+  daphnia: onlinePhoto({ alt: "Daphnia magna under magnification", caption: "Daphnia magna", animal: "Daphnia / Daphnia magna", commonsFile: "Daphnia magna - NTNU.jpg", photographer: "NTNU, Faculty of Natural Sciences", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0" }),
+  "fairy-shrimp": onlinePhoto({ alt: "Fairy shrimp nauplius larva", caption: "Fairy shrimp larva", animal: "Fairy shrimp / Anostraca", commonsFile: "Fairy shrimp larva.jpg", photographer: "U.S. Geological Survey", license: "Public domain", notes: "Public domain U.S. Geological Survey photo." }),
+  hydra: onlinePhoto({ alt: "Green hydra attached to aquarium glass", caption: "Hydra viridissima in a freshwater aquarium", animal: "Hydra / Hydra viridissima", commonsFile: "Hydra viridissima in freshwater aquarium (also visible are a rhabdocoelan and albino planorbid ramshorn snail) 02.jpg", photographer: "Obsidian Soul", license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" }),
+  leeches: onlinePhoto({ alt: "Freshwater leech on a submerged surface", caption: "Freshwater leech", animal: "Leeches / Hirudinea", commonsFile: "Leech.jpg", photographer: "Greg Schechter", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0" }),
+  "midge-larvae": onlinePhoto({ alt: "Chironomid midge larvae in sediment", caption: "Midge larvae in river sediment", animal: "Midge larvae / Chironomidae", commonsFile: "Midge (chironomid) larvae at Seedskadee National Wildlife Refuge (47519310422).jpg", photographer: "U.S. Fish and Wildlife Service", license: "Public domain", notes: "Work of a U.S. Fish and Wildlife Service employee." }),
+  "mysis-shrimp": onlinePhoto({ alt: "Mysis relicta, a shrimp-like freshwater crustacean", caption: "Mysis relicta", animal: "Mysis shrimp / Mysida", commonsFile: "Mysis relicta - NTNU.jpg", photographer: "NTNU, Faculty of Natural Sciences", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0" }),
+  moina: onlinePhoto({ alt: "Moina water flea under a microscope", caption: "Moina sp.", animal: "Moina / Moina spp.", commonsFile: "Moina sp.jpg", photographer: "Biodiversity Institute of Ontario", license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0" }),
+  "mosquito-larvae": onlinePhoto({ alt: "Culex mosquito larvae swimming in standing water", caption: "Culex mosquito larvae", animal: "Mosquito larvae / Culicidae", commonsFile: "Close-up of Culex mosquito larvae in water.jpg", photographer: "CDC / James Gathany", license: "Public domain" }),
+  naidinae: onlinePhoto({ alt: "Live Stylaria lacustris worm in a pond", caption: "Stylaria lacustris", animal: "Naidinae worms / Naididae", commonsFile: "Stylaria lacustris, Среднерогатский пруд, Московский р-н, Санкт-Петербург, Россия imported from iNaturalist photo 232087073.jpg", photographer: "Igor Shelpiakov", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0" }),
+  nematodes: onlinePhoto({ alt: "Caenorhabditis elegans under a microscope", caption: "Caenorhabditis elegans", animal: "Nematodes / Nematoda", commonsFile: "Nematode Caenorhabditis Elegans.jpg", photographer: "ГП", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }),
+  planaria: onlinePhoto({ alt: "Planarian photographed through a digital microscope", caption: "Planaria under a microscope", animal: "Planaria / Dugesiidae", commonsFile: "Planariafull.jpg", photographer: "Mike6271", license: "Public domain" }),
+  protozoa: onlinePhoto({ alt: "Paramecium bursaria viewed through a digital microscope", caption: "Paramecium bursaria", animal: "Protists / Paramecium bursaria", commonsFile: "Paramecium Bursaria.jpg", photographer: "Cucumberkvp", license: "Public domain" }),
+  rhabdocoela: onlinePhoto({ alt: "A rhabdocoelan among hydra and a ramshorn snail in an aquarium", caption: "Rhabdocoelan on aquarium glass", animal: "Rhabdocoela", commonsFile: "Hydra viridissima in freshwater aquarium (also visible are a rhabdocoelan and albino planorbid ramshorn snail) 01.jpg", photographer: "Obsidian Soul", license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", notes: "The rhabdocoelan is visible in a photograph that also shows hydra and a ramshorn snail." }),
+  rotifers: onlinePhoto({ alt: "Rotifer viewed under a microscope", caption: "Rotifer under a microscope", animal: "Rotifers / Rotifera", commonsFile: "Rotifer animation-first still.jpg", photographer: "Ra'ike", license: "CC BY 2.5", licenseUrl: "https://creativecommons.org/licenses/by/2.5" }),
+  springtails: onlinePhoto({ alt: "Several aquatic springtails on the water surface", caption: "Sminthurides aquaticus springtails", animal: "Springtails / Collembola", commonsFile: "Family Springtail- Sminthurides aquaticus (7097253105).jpg", photographer: "Andy Murray", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0" }),
+  tubifex: onlinePhoto({ alt: "Tubifex worms gathered in freshwater sediment", caption: "Tubifex worms in sediment", animal: "Tubifex worms / Tubifex tubifex", commonsFile: "Tubifex worms, Brede High Woods - geograph.org.uk - 5294604.jpg", photographer: "Patrick Roper", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0" }),
+  "water-aphids": onlinePhoto({ alt: "Waterlily aphid, Rhopalosiphum nymphaeae", caption: "Waterlily aphid", animal: "Water aphids / Rhopalosiphum nymphaeae", commonsFile: "Rhopalosiphum nymphaeae.jpg", photographer: "Reiner Jakubowski", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" }),
+  "vinegar-eels": onlinePhoto({ alt: "Microscopic nematode viewed under a microscope", caption: "Microscopic nematode", animal: "Vinegar eels / Turbatrix aceti", commonsFile: "Nematode (Caenorhabditis elegans).png", photographer: "Database Center for Life Science", license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", notes: "Representative nematode image; this is Caenorhabditis elegans, not Turbatrix aceti." }),
+  microworms: onlinePhoto({ alt: "Microscopic nematode viewed under a microscope", caption: "Microscopic nematode", animal: "Microworms / Panagrellus spp.", commonsFile: "Caenorhabditis elegans.jpg", photographer: "Unknown (National Human Genome Research Institute source)", license: "Public domain mark", licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/", notes: "Representative nematode photo; this is C. elegans, not a microworm culture." }),
 };
 
 export function assetUrl(file) {
   if (!file) return "";
+  if (/^https?:\/\//i.test(file)) return file;
   return `${import.meta.env.BASE_URL}${file}`;
 }
 
@@ -763,7 +1007,7 @@ export function speciesPhotos(slug) {
 export function allPhotoCredits() {
   const rows = [homeCommunityPhoto];
   for (const entry of Object.values(guidePhotos)) {
-    rows.push(entry.hero, ...entry.crops);
+    rows.push(entry.hero, ...(entry.crops || []));
   }
   rows.push(...Object.values(scanPhotos), ...Object.values(microfaunaPhotos));
   return rows;

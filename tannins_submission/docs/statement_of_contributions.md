@@ -1,54 +1,48 @@
-# Statement of Contributions — Tannins (CS 559)
+# Statement of Contributions: Tannins (CS 559)
 
-**Team:** [Team name if any]  
-**Members:** [Your full name], Adelina [Last name]  
-**Date:** December 7, 2026  
+**Team:** Fish & Tips
 
-Edit names/percentages before submission so both members agree.
+**Members:** Laura Wetherhold, Adelina Martinez, Hannah Martinez
 
----
+**Date:** December 10, 2026
 
-## [Your full name]
+The work descriptions below reflect the project materials and team information provided. The team has not supplied approved percentage shares.
 
-- Project concept, website (React/Vite), blackwater UX, care-guide pages, Scan/Lab/Label flows  
-- Phase-1 dataset curation (ADF / Neocaridina), HOG+SVM and ResNet-18 training/eval pipeline, Lab results export  
-- Bounding-box labeling of owner frames (302/302), public label showcase, ONNX multi-class Scan wiring  
-- Detection-crop dataset scripts, classical crop HOG+SVM and crop ResNet experiments  
-- Report / presentation drafts, documentation (`PRODUCT.md`, READMEs), GitHub Pages deploy  
+## Laura Wetherhold
 
-**Approx. share of total project effort:** [e.g. 55–65%] *(fill in jointly)*
+- Project concept, React/Vite website, blackwater styling, care-guide pages, Scan, Lab, and Label flows
+- Phase-1 dataset curation for African dwarf frogs and Neocaridina, HOG+SVM and ResNet-18 training and evaluation, and Lab results export
+- Bounding-box labeling of owner frames (302/302), public label showcase, and ONNX multi-class Scan wiring
+- Detection-crop dataset scripts, crop HOG+SVM, and crop ResNet experiments
+- Product documentation, READMEs, and GitHub Pages deployment
 
----
+## Adelina Martinez
 
-## Adelina [Last name]
+- Fish-detect dataset, raw frames, crop set, and partner box annotations for the multi-species fish taxonomy
+- Species coverage for partner livestock, including guppies, Endlers, bettas, tetras, platies, danios, Celestial Pearl Danios, and kuhli loaches
+- External dataset ingestion pipelines and near-duplicate audits for Ikan Hias v2, AquariumAI v2, and AquaAI Fresh Water v1 (with ADF quarantine flags and shared guppy `classifierId`)
+- Multiclass Phase-2 Lab export (`export_detect_site.py`), honest Scan evaluation galleries, and PyTorch-to-ONNX int8 quantization diagnostics
+- Licensed care-guide and microfauna photography integration and card layout polish
+- Reference labeling and boxing workflow that informed Tannins `/label` upgrades and taxonomy review
 
-- Fish-detect dataset: raw frames, crop set, and partner box annotations (multi-species fish taxonomy)  
-- Species coverage for partner livestock (guppies, Endlers, betta, tetras, platy, danio, kuhli, etc.)  
-- Reference labeling/boxing workflow that informed Tannins `/label` upgrades  
-- Review of taxonomy decisions (e.g., morph notes; partner photo criteria such as gray zebra danio, orange/black platy)  
-- [Add: report/slides sections, presentation speaking parts, care-guide fact review, etc.]  
+## Hannah Martinez
 
-**Approx. share of total project effort:** [e.g. 35–45%] *(fill in jointly)*
+- Report and slide preparation
 
----
+## Shared work
 
-## Shared / joint
-
-- Product direction: multi-species ID → standalone ethical care guides (not frog-vs-shrimp-only as the end product)  
-- Agreement on taxonomy merges (dumbo → male guppy for training; Endlers separate; original labels preserved)  
-- Final submission package review  
-
----
+- Product direction: multi-species identification with species-specific care guides
+- Taxonomy decisions, including the guppy training merge and keeping Endlers separate
+- Final submission package review
 
 ## Tools disclosure
 
-AI coding assistance (Cursor) was used for implementation and drafting under team direction. The team reviews code, metrics, and written content before submission. See `docs/ai_tool_log.md`.
-
----
+The team used AI coding assistance in Cursor for implementation and drafting. The team reviews the code, metrics, and written content. Image labels were not checked by hand one photo at a time. The AI tool log is in `docs/ai_tool_log.md`.
 
 ## Sign-off
 
 | Member | Signature / initials | Date |
 | --- | --- | --- |
-| [Your name] | | |
-| Adelina [Last] | | |
+| Laura Wetherhold | | |
+| Adelina Martinez | | |
+| Hannah Martinez | | |

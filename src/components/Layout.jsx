@@ -71,8 +71,15 @@ export default function Layout() {
             <NavLink
               key={link.to}
               to={link.to}
+              aria-label={link.to === "/microfauna" ? "Microfauna (unavailable)" : undefined}
               className={({ isActive }) => (isActive ? "active" : undefined)}
             >
+              {link.to === "/microfauna" && (
+                <svg className="nav-lock" viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="3" y="7" width="10" height="8" rx="1.5" />
+                  <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+                </svg>
+              )}
               {link.label}
             </NavLink>
           ))}
@@ -84,18 +91,15 @@ export default function Layout() {
           <div>
             <div className="wordmark">tannins</div>
             <p className="tiny">
-              This site is still a prototype, but the Lab numbers come from real
-              experiments. Scan runs a trained image model in your browser and sends
-              you to a care guide page. The care writing is a draft and will be
-              checked against good sources later.
+              This site is a prototype. Lab results come from the project
+              experiments. Scan runs a trained image model in your browser and
+              links its result to a care guide. Guide information is being
+              checked against reliable sources.
             </p>
           </div>
           <p className="tiny muted">
-            Named for the tea-stained water that botanicals leave behind.
-            <br />
-            Whether you call yourself aquarist, aquascaper, or fishkeeper, fix your
-            new tank syndrome with Tannins today! Your knowledge deserves a water
-            change, too!
+            Tannins are plant compounds that can turn aquarium water the color
+            of tea. The name reflects the habitats that inspired this project.
           </p>
         </div>
       </footer>

@@ -4,6 +4,8 @@ Online photographs used on Home, Guides, species pages, Scan sample tanks, and M
 
 Share-alike photos stay under their listed CC BY-SA licenses. Resized JPEGs in `public/guides/`, `public/scan/`, and `public/microfauna/` are derivatives of those files.
 
+The new guide photos load directly from Wikimedia Commons. Their source pages and licenses are listed below.
+
 ## Name flags
 
 - Golden tetra: the guide scientific name is still `Hemigrammus / related golden tetra forms`. Photos were chosen only when the source page names a golden tetra or *Hemigrammus rodwayi*. The guide label was not rewritten.
@@ -21,6 +23,31 @@ Share-alike photos stay under their listed CC BY-SA licenses. Resized JPEGs in `
 - Microfauna limpet photo is *Ancylus fluviatilis*, a river limpet. Aquarium hitchhiker limpets are often *Ferrissia*; the card remains Ancylidae, and the caption names the photographed species.
 - Detritus-worm photo is a preserved *Stylaria lacustris* microslide (Naididae), not a live tank shot.
 - Copepod photo is a U.S. EPA *Cyclops* from the Great Lakes Image Collection, public domain.
+
+## New online guide images
+
+| Animal | Commons file | Photographer | License | Source |
+| --- | --- | --- | --- | --- |
+| African clawed frog / *Xenopus laevis* | Krallenfrosch Xenopus laevis.jpg | Holger Krisp | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Krallenfrosch_Xenopus_laevis.jpg |
+| Whisker shrimp / *Macrobrachium lanchesteri* | Macrobrachium Lanchesteri (19306434602).jpg | Weimar Meneses | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Macrobrachium_Lanchesteri_(19306434602).jpg |
+| Angelfish / *Pterophyllum scalare* | Pterophyllum scalare 1.jpg | Karelj | Public domain | https://commons.wikimedia.org/wiki/File:Pterophyllum_scalare_1.jpg |
+| Angelfish / *Pterophyllum scalare* | Angel fish - Scalaires.jpg | Mahieddine23 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Angel_fish_-_Scalaires.jpg |
+| Dwarf gourami / *Trichogaster lalius* | Dwarf gourami 2325.jpg | Gourami Watcher | Public domain | https://commons.wikimedia.org/wiki/File:Dwarf_gourami_2325.jpg |
+| Dwarf gourami / *Trichogaster lalius* | Trichogaster lalius 'Red'.JPG | Kennyannydenny | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Trichogaster_lalius_%27Red%27.JPG |
+| Swordtail / *Xiphophorus hellerii* | Xiphophorus hellerii - male and female.jpg | Bartosz Kowalewicz | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Xiphophorus_hellerii_-_male_and_female.jpg |
+| Swordtail / *Xiphophorus hellerii* | Xiphophorus hellerii red male 01.jpg | Wojciech J. Płuciennik | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Xiphophorus_hellerii_red_male_01.jpg |
+| Common pleco / *Hypostomus plecostomus* | Common pleco(Hypostomus plecostomus) (64331).jpg | Motu purkait | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Common_pleco(Hypostomus_plecostomus)_(64331).jpg |
+| Otocinclus catfish / *Otocinclus* sp. | Otocinclus Catfish (Otocinclus sp.) on Malaysian driftwood 3.jpg | Evan Baldonado | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Otocinclus_Catfish_(Otocinclus_sp.)_on_Malaysian_driftwood_3.jpg |
+| Otocinclus catfish / *Otocinclus* sp. | Otocinclus Catfish (Otocinclus sp.) on Malaysian driftwood 2.jpg | Evan Baldonado | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Otocinclus_Catfish_(Otocinclus_sp.)_on_Malaysian_driftwood_2.jpg |
+| Amano shrimp / *Caridina multidentata* | Caridina multidentata close.jpg | Richard Bartz | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:Caridina_multidentata_close.jpg |
+| Amano shrimp / *Caridina multidentata* | Amano Shrimp.jpg | Atulbhats | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Amano_Shrimp.jpg |
+| Ghost shrimp / *Palaemon paludosus* | Palaemon paludosus (I1689) 0992 (25496984387).jpg | Robert Aguilar, Smithsonian Environmental Research Center | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Palaemon_paludosus_(I1689)_0992_(25496984387).jpg |
+| Ghost shrimp / *Palaemon paludosus* | Palaemon paludosus (I2052) 0773 (44226581975).jpg | Robert Aguilar, Smithsonian Environmental Research Center | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Palaemon_paludosus_(I2052)_0773_(44226581975).jpg |
+| Pinocchio shrimp / *Caridina gracilirostris* | Caridina gracilirostris.JPG | Oorenotsoo | Public domain | https://commons.wikimedia.org/wiki/File:Caridina_gracilirostris.JPG |
+| Bee shrimp / *Caridina cf. cantonensis* | Caridina cf. cantonensis - crystal red - 1 adult.jpg | Christophe Cagé | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Caridina_cf._cantonensis_-_crystal_red_-_1_adult.jpg |
+| Bee shrimp / *Caridina cf. cantonensis* | Caridina cf. cantonensis (crysta red shrimp).JPG | Bahersayana | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Caridina_cf._cantonensis_(crysta_red_shrimp).JPG |
+| Mystery snail / *Pomacea diffusa* | Pomacea diffusa live.jpg | RealGatba | CC0 | https://commons.wikimedia.org/wiki/File:Pomacea_diffusa_live.jpg |
+| Nerite snail | Nerite snail.jpg | Roundish | CC0 | https://commons.wikimedia.org/wiki/File:Nerite_snail.jpg |
 
 ## Photos
 
@@ -99,3 +126,32 @@ Goldfish hero note: Commons has no machine-readable author and credits Heptagon 
 No care-guide, Scan sample, Microfauna, or Home bento photo slot was left empty. Home’s fifth bento tile uses the chili rasbora hero.
 
 Rejected Scan/Microfauna candidates after visual or license review: `File:Aquarium with red shrimps.JPG` (shrimp too small in a wide tank shot), `File:Karlik-szponiasty02.jpg` (the background animal is a newt-like salamander, not an ADF), `File:Vervelling1hb.JPG` (shed skin only), `File:Female bettas in community tank.jpg` (mixed community, incomplete author field), `File:Betta hmpk.jpg` (shop-cup photo with a URL watermark), `File:RamshornSnail.jpg` (source says unknown species), and `File:Acute Bladder Snail (Physella acuta) in Japan.jpg` (mudflat shot, weaker than the aquarium *Physella acuta* photo).
+
+## Additional Microfauna photos
+
+These photos are served from Wikimedia Commons. Some cards use a representative image of a related organism where noted in the photo caption.
+
+| Animal | Commons file | Photographer | License | Source |
+| --- | --- | --- | --- | --- |
+| Brine shrimp / Artemia salina | Artemia salina 4.jpg | Hans Hillewaert | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Artemia_salina_4.jpg |
+| Bloodworms / Chironomidae | Single Bloodworm.jpg | Bill Kasman | CC0 | https://commons.wikimedia.org/wiki/File:Single_Bloodworm.jpg |
+| Damselfly nymph / Zygoptera | Azure Damselfly larva.jpg | IoannaOwl | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Azure_Damselfly_larva.jpg |
+| Daphnia / Daphnia magna | Daphnia magna - NTNU.jpg | NTNU, Faculty of Natural Sciences | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Daphnia_magna_-_NTNU.jpg |
+| Fairy shrimp / Anostraca | Fairy shrimp larva.jpg | U.S. Geological Survey | Public domain | https://commons.wikimedia.org/wiki/File:Fairy_shrimp_larva.jpg |
+| Hydra / Hydra viridissima | Hydra viridissima in freshwater aquarium (also visible are a rhabdocoelan and albino planorbid ramshorn snail) 02.jpg | Obsidian Soul | CC0 | https://commons.wikimedia.org/wiki/File:Hydra_viridissima_in_freshwater_aquarium_(also_visible_are_a_rhabdocoelan_and_albino_planorbid_ramshorn_snail)_02.jpg |
+| Leeches / Hirudinea | Leech.jpg | Greg Schechter | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Leech.jpg |
+| Midge larvae / Chironomidae | Midge (chironomid) larvae at Seedskadee National Wildlife Refuge (47519310422).jpg | U.S. Fish and Wildlife Service | Public domain | https://commons.wikimedia.org/wiki/File:Midge_(chironomid)_larvae_at_Seedskadee_National_Wildlife_Refuge_(47519310422).jpg |
+| Mysis shrimp / Mysida | Mysis relicta - NTNU.jpg | NTNU, Faculty of Natural Sciences | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Mysis_relicta_-_NTNU.jpg |
+| Moina / Moina spp. | Moina sp.jpg | Biodiversity Institute of Ontario | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Moina_sp.jpg |
+| Mosquito larvae / Culicidae | Close-up of Culex mosquito larvae in water.jpg | CDC / James Gathany | Public domain | https://commons.wikimedia.org/wiki/File:Close-up_of_Culex_mosquito_larvae_in_water.jpg |
+| Naidinae worms / Naididae | Stylaria lacustris, Russian pond photo | Igor Shelpiakov | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Stylaria_lacustris,_Среднерогатский_пруд,_Московский_р-н,_Санкт-Петербург,_Россия_imported_from_iNaturalist_photo_232087073.jpg |
+| Nematodes / Nematoda | Nematode Caenorhabditis Elegans.jpg | ГП | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Nematode_Caenorhabditis_Elegans.jpg |
+| Planaria / Dugesiidae | Planariafull.jpg | Mike6271 | Public domain | https://commons.wikimedia.org/wiki/File:Planariafull.jpg |
+| Protists / Paramecium bursaria | Paramecium Bursaria.jpg | Cucumberkvp | Public domain | https://commons.wikimedia.org/wiki/File:Paramecium_Bursaria.jpg |
+| Rhabdocoela | Hydra viridissima in freshwater aquarium (also visible are a rhabdocoelan and albino planorbid ramshorn snail) 01.jpg | Obsidian Soul | CC0 | https://commons.wikimedia.org/wiki/File:Hydra_viridissima_in_freshwater_aquarium_(also_visible_are_a_rhabdocoelan_and_albino_planorbid_ramshorn_snail)_01.jpg |
+| Rotifers / Rotifera | Rotifer animation-first still.jpg | Ra'ike | CC BY 2.5 | https://commons.wikimedia.org/wiki/File:Rotifer_animation-first_still.jpg |
+| Springtails / Collembola | Family Springtail- Sminthurides aquaticus (7097253105).jpg | Andy Murray | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Family_Springtail-_Sminthurides_aquaticus_(7097253105).jpg |
+| Tubifex worms / Tubifex tubifex | Tubifex worms, Brede High Woods - geograph.org.uk - 5294604.jpg | Patrick Roper | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Tubifex_worms,_Brede_High_Woods_-_geograph.org.uk_-_5294604.jpg |
+| Water aphids / Rhopalosiphum nymphaeae | Rhopalosiphum nymphaeae.jpg | Reiner Jakubowski | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Rhopalosiphum_nymphaeae.jpg |
+| Vinegar eels / Turbatrix aceti | Nematode (Caenorhabditis elegans).png | Database Center for Life Science | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Nematode_(Caenorhabditis_elegans).png |
+| Microworms / Panagrellus spp. | Caenorhabditis elegans.jpg | National Human Genome Research Institute source, author unknown | Public Domain Mark | https://commons.wikimedia.org/wiki/File:Caenorhabditis_elegans.jpg |

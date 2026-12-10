@@ -1,8 +1,10 @@
 # Tannins: Multi-Species Aquarium Animal Identification for Ethical Care Guidance
 
-**Official IEEE two-column:** open `tannins_ieee.docx` (built from course `trans_jour.docx`) or `tannins_ieee.pdf` (from IEEEtran LaTeX). Rebuild with `python scripts/build_report_docx.py` and `python scripts/build_ieee_pdf.py`. Target: **≤8 pages**, 12 pt, single spacing, two-column.
+**Official IEEE two-column:** open `tannins_ieee.docx` (built from course `trans_jour.docx`) or `tannins_ieee.pdf` (from IEEEtran LaTeX). Rebuild with `python scripts/build_report_docx.py` and `python scripts/build_ieee_pdf.py`. Target: **8 pages**, 12 pt, single spacing, two-column.
 
-**Authors:** [Your full name], Adelina [Last name]  
+**Authors:** Laura Wetherhold, Adelina Martinez, Hannah Martinez
+
+**Team:** Fish & Tips
 **Course:** CS 559 Visual Perception and Learning  
 **Live site:** https://lwetherhold.github.io/Tannins/ · Submit: https://lwetherhold.github.io/Tannins/#/submit  
 
@@ -260,7 +262,7 @@ Promising directions from the course future-work slide include scaling to larger
 
 ### 7.2 Reproducibility checklist
 
-A grader should be able to (1) open the live site and run Scan, (2) open Lab for Phase-1 and Phase-2 tables, (3) open the Submit package for the report, slides, figures, boxed dataset gallery, and ML scripts, and (4) re-run prepare/train/eval scripts from `ml/` with `ml/requirements.txt`. Author names and contribution percentages must be filled before Canvas upload. Course `format.zip` stays local for template polishing and is not part of the submission zip.
+A grader can open the live site and run Scan, review the Phase-1 and Phase-2 tables in Lab, and use Submit to access the report, slides, figures, labeled frames, and ML scripts. The submission package also includes the scripts and requirements needed to rerun the training pipeline. The contribution statement lists all three team members and the work descriptions supplied by the team. Course `format.zip` stays local and is not part of the submission zip.
 
 ## 7. Conclusion
 

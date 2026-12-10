@@ -18,11 +18,12 @@ contributions, metrics/figures, and runnable ML scripts.
 | `index.html` | Entry page with live-site links (HA-style) |
 | `docs/report/` | IEEE **two-column** draft: Word (from course template), PDF, LaTeX, Markdown |
 | `docs/presentation/Tannins_CS559_presentation.pptx` | Brand cover and six timed sections |
-| `docs/statement_of_contributions.md` | Team contributions (fill names/%) |
+| `docs/statement_of_contributions.md` | Team members and contribution details |
+| `docs/project_checkin1/response1.txt` | Supplied project check-in response |
 | `ml/results/`, `ml/figures/`, `src/data/labResults.json` | Numbers & plots cited in the report |
 | `ml/*.py` | Reproduce Phase-1 + detection-crop experiments |
 
-## Do **not** expect `format.zip` here
+## Course template files
 
 The IEEE blank template stays local under `docs/ieee_format/`. Use it to polish the
 final graded PDF if required; this zip ships the filled draft (Word + TeX + MD).

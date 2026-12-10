@@ -1,34 +1,52 @@
-import { useState } from "react";
+import { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import PhotoSlot from "../components/PhotoSlot.jsx";
 import { getSpecies, species } from "../data/content.js";
 import { assetUrl, photoCaption, speciesPhotos } from "../data/guidePhotos.js";
 
-const tabs = [
-  { id: "wild", label: "In the wild" },
-  { id: "tank", label: "In your tank" },
-  { id: "diet", label: "Diet" },
-  { id: "mates", label: "Tank mates" },
-  { id: "model", label: "For the model" },
-  { id: "sources", label: "Sources" },
-];
+const sourceHome = {
+  "Seriously Fish": "https://www.seriouslyfish.com/",
+  PlanetCatfish: "https://www.planetcatfish.com/common/",
+  FishBase: "https://www.fishbase.se/search.php",
+  "IUCN Red List": "https://www.iucnredlist.org/",
+  "r/BettaFish": "https://www.reddit.com/r/bettafish/",
+  "r/Goldfish": "https://www.reddit.com/r/Goldfish/",
+  "r/PlantedTank": "https://www.reddit.com/r/PlantedTank/",
+  "r/Corydoras": "https://www.reddit.com/r/Corydoras/",
+  "r/Pleco": "https://www.reddit.com/r/pleco/",
+  "r/Boraras": "https://www.reddit.com/r/Boraras/",
+  "r/Aquariums": "https://www.reddit.com/r/Aquariums/",
+  "r/guppies": "https://www.reddit.com/r/guppies/",
+  "r/shrimptank": "https://www.reddit.com/r/shrimptank/",
+  "r/AfricanDwarfFrogs": "https://www.reddit.com/r/AfricanDwarfFrogs/",
+  "Aquarium Co-Op": "https://www.aquariumcoop.com/blogs/aquarium",
+  Aqueon: "https://www.aqueon.com/resources/care-guides",
+  Fluval: "https://fluvalaquatics.com/us/care-guides",
+  Fishkeeper: "https://www.fishkeeper.co.uk/fish/freshwater",
+  "Ornamental Aquatic Trade Association": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/",
+};
 
 export default function SpeciesDetail() {
   const { slug } = useParams();
   const animal = getSpecies(slug);
-  const [tab, setTab] = useState("wild");
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
 
   if (!animal) return <Navigate to="/guides" replace />;
 
-  const others = species.filter((s) => s.slug !== animal.slug).slice(0, 4);
+  const others = species
+    .filter((s) => s.slug !== animal.slug)
+    .sort((a, b) => a.commonName.localeCompare(b.commonName))
+    .slice(0, 4);
   const photos = speciesPhotos(animal.slug);
 
   return (
-    <main className="page">
+    <main className="standalone-guide">
+      <div className="standalone-guide-top"><Link className="brand" to="/guides">TANNINS <span>Care guides</span></Link><a href="https://lwetherhold.github.io/Tannins/" className="tiny">Open Tannins</a></div>
       <div className="wrap">
-        <p className="tiny">
-          <Link to="/guides">Care guides</Link> · {animal.group}
-        </p>
+        <p className="tiny"><Link to="/guides">← All care guides</Link> · {animal.group}</p>
 
         <div className="species-hero">
           <div>
@@ -39,20 +57,20 @@ export default function SpeciesDetail() {
             <div className="stat-row">
               <div className="stat">
                 <span className="tiny muted">tank floor</span>
-                <b>{animal.minGal}</b>
+                  <b>{animal.minGal} gal</b>
               </div>
               <div className="stat">
                 <span className="tiny muted">temperature</span>
                 <b>{animal.temp}</b>
               </div>
               <div className="stat">
-                <span className="tiny muted">images</span>
+                <span className="tiny muted">photos</span>
                 <b>
                   {animal.status === "have-dataset"
-                    ? "ours"
+                    ? "project set"
                     : photos?.hero
-                      ? "care set"
-                      : "todo"}
+                      ? "public sources"
+                      : "being collected"}
                 </b>
               </div>
             </div>
@@ -85,7 +103,7 @@ export default function SpeciesDetail() {
                   caption={photoCaption(crop)}
                 />
               ))}
-              {!photos?.crops?.length && (
+              {!photos?.hero && !photos?.crops?.length && (
                 <>
                   <PhotoSlot empty emptyText="photo still needed" />
                   <PhotoSlot empty emptyText="photo still needed" />
@@ -95,22 +113,10 @@ export default function SpeciesDetail() {
           </div>
         </div>
 
-        <div className="tabs">
-          {tabs.map((t) => (
-            <button
-              key={t.id}
-              className={`chip ${tab === t.id ? "active" : ""}`}
-              onClick={() => setTab(t.id)}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
+        <nav className="guide-toc" aria-label="On this page">{[["habitat","Natural range"],["care","Aquarium care"],["diet","Food"],["behavior","Behavior and tank mates"],["identify","Identification"],["sources","Sources and photo credits"]].map(([id,label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
 
-        <section className="card guide-block">
-          {tab === "wild" && (
-            <>
-              <h3>Where they actually live</h3>
+        <section id="habitat" className="card guide-block">
+          <h3>Natural range and habitat</h3>
               <p>
                 <b>Range.</b> {animal.wild.range}
               </p>
@@ -118,11 +124,9 @@ export default function SpeciesDetail() {
                 <b>Water.</b> {animal.wild.water}
               </p>
               <p>{animal.wild.notes}</p>
-            </>
-          )}
-          {tab === "tank" && (
-            <>
-              <h3>What that means in glass</h3>
+        </section>
+        <section id="care" className="card guide-block">
+              <h3>Aquarium care</h3>
               <p>
                 <b>Volume.</b> {animal.tank.volume}
               </p>
@@ -136,47 +140,36 @@ export default function SpeciesDetail() {
                 <b>Scape.</b> {animal.tank.scape}
               </p>
               <p>{animal.tank.extras}</p>
-            </>
-          )}
-          {tab === "diet" && (
-            <>
+        </section>
+        <section id="diet" className="card guide-block">
               <h3>Food</h3>
               <p>{animal.diet}</p>
-            </>
-          )}
-          {tab === "mates" && (
-            <>
+              {animal.group === "fish" && /frozen|live/i.test(animal.diet) && <p>Some suitable prey foods are also sold freeze-dried. Soak them before feeding and offer small portions alongside a complete staple. <a href="https://www.aqueon.com/articles/how-to-properly-feed-your-fish" target="_blank" rel="noreferrer">Aqueon’s feeding guide</a> recommends soaking dried food or swishing it at the surface to help it sink.</p>}
+        </section>
+        <section id="behavior" className="card guide-block">
               <h3>Behavior and company</h3>
               <p>{animal.behavior}</p>
               <p>{animal.compatibility}</p>
-            </>
-          )}
-          {tab === "model" && (
-            <>
-              <h3>What the camera has to deal with</h3>
+        </section>
+        <section id="identify" className="card guide-block">
+              <h3>How to identify it in a photo</h3>
               <p>{animal.visual}</p>
               <p className="tiny muted">
-                This tab is for the CS 559 writeup: where classes collide, what
-                camouflage looks like in tannin-stained water, and which photos
-                we still need.
+                Compare the animal's shape, markings, and fins in several clear photos. Trade names can cover more than one species, so check the scientific name when you can.
               </p>
-            </>
-          )}
-          {tab === "sources" && (
-            <>
-              <h3>Where the care should be checked</h3>
+        </section>
+        <section id="sources" className="card guide-block">
+              <h3>References</h3>
+              <p>Species profiles, care sheets, and keeper references are listed here. Check the scientific name when trade names are unclear.</p>
               <ul className="sources">
-                {animal.sources.map((src) => (
+                {animal.sources.filter((src) => src.kind !== "images").map((src) => (
                   <li key={src.name}>
-                    <b>{src.name}</b> · {src.kind}
-                    {src.note ? ` — ${src.note}` : ""}
+                    {(src.url || sourceHome[src.name]) ? <a href={src.url || sourceHome[src.name]} target="_blank" rel="noreferrer"><b>{src.name}</b></a> : <b>{src.name}</b>}
+                    {src.kind ? ` · ${src.kind}` : ""}
+                    {src.note ? `: ${src.note}` : ""}
                   </li>
                 ))}
               </ul>
-              <p className="tiny muted">
-                Links stay off until we verify the exact pages. Nothing here is
-                scraped from a pet shop.
-              </p>
               {photos && (
                 <>
                   <h3>Photo credits</h3>
@@ -188,21 +181,19 @@ export default function SpeciesDetail() {
                         <a href={item.sourceUrl} target="_blank" rel="noreferrer">
                           source
                         </a>
-                        {item.notes ? ` — ${item.notes}` : ""}
+                        {item.notes ? `: ${item.notes}` : ""}
                       </li>
                     ))}
                   </ul>
                 </>
               )}
-            </>
-          )}
         </section>
 
         <section className="section">
           <div className="kicker">other animals</div>
           <div className="grid cards">
             {others.map((s) => (
-              <Link className="card clickable" key={s.slug} to={`/guides/${s.slug}`}>
+              <Link className="card clickable" key={s.slug} to={`/guides/${s.slug}`} target="_blank" rel="noreferrer">
                 <h3>{s.commonName}</h3>
                 <p className="tiny">{s.scientificName}</p>
               </Link>
@@ -210,6 +201,7 @@ export default function SpeciesDetail() {
           </div>
         </section>
       </div>
+      <footer className="standalone-guide-footer"><Link to="/guides">Browse all Tannins care guides</Link></footer>
     </main>
   );
 }

@@ -12,9 +12,9 @@ const hogTune = lab.tuning.hog;
 const cnnTune = lab.tuning.cnn;
 const valCount = lab.dataset.classes.reduce((a, c) => a + c.val, 0);
 
-const pct = (x) => (x == null ? "—" : `${(x * 100).toFixed(1)}%`);
-const num = (x) => (x == null ? "—" : x.toFixed(3));
-const signed = (x) => (x == null ? "—" : `${x > 0 ? "+" : ""}${x.toFixed(3)}`);
+const pct = (x) => (x == null ? "n/a" : `${(x * 100).toFixed(1)}%`);
+const num = (x) => (x == null ? "n/a" : x.toFixed(3));
+const signed = (x) => (x == null ? "n/a" : `${x > 0 ? "+" : ""}${x.toFixed(3)}`);
 const ciText = (m) => (m.test ? `${m.test.accuracyCI95.map((v) => (v * 100).toFixed(0)).join("–")}%` : "");
 const mark = (ok) => (ok ? "✓" : "✗");
 
@@ -72,8 +72,8 @@ const rubric = [
 const statusClass = { done: "tag-have", partial: "tag-partial", pending: "tag-need" };
 
 const blurbs = {
-  hog_svm: "Hand-built gradient features (HOG) with a linear or RBF SVM. Fast and easy to read. This is the floor the deep model has to beat.",
-  cnn: "Pretrained ResNet-18 fine-tuned on the same split, with augmentation. The deep model we compare against the baseline.",
+  hog_svm: "Hand-built HOG features with a linear or radial basis function (RBF) SVM. This is a fast, readable baseline for the deep model.",
+  cnn: "ResNet-18 starts with pretrained weights, then is fine-tuned on the same split with image augmentation.",
 };
 
 const exampleLabels = {
@@ -278,11 +278,14 @@ export default function Lab() {
     <main className="page">
       <div className="wrap">
         <div className="kicker">CS 559 lab</div>
-        <h2>Classical vs deep, on the same animals.</h2>
+        <h2>Comparing image classification methods</h2>
         <p>
-          Results are precomputed from verified <code>ml/results/</code> artifacts. Phase&nbsp;1 is historical whole-image
-          frog vs shrimp. Phase&nbsp;2 is multiclass padded-crop ID — a different task and split, not an upgrade score over
-          Phase&nbsp;1.
+          The page compares Histogram of Oriented Gradients (HOG) with a support
+          vector machine (SVM) to a convolutional neural network (CNN). Results
+          come from the saved files in <code>ml/results/</code>. Phase 1
+          classifies full images as frog or shrimp. Phase 2 classifies padded
+          animal crops across multiple classes. The tasks use different data
+          splits, so compare results within each phase.
         </p>
 
         <div className="tabs" style={{ marginBottom: "0.85rem" }}>
@@ -307,9 +310,10 @@ export default function Lab() {
         ) : (
           <>
         <div className="notice">
-          Historical Phase 1: frog vs shrimp only (African dwarf frog, Neocaridina). The test set has {hog.test.nImages}{" "}
-          images and the validation set is smaller still, so each number moves a lot. Treat small differences as noise.
-          Do not compare these scores to Phase&nbsp;2 crop metrics.
+          Phase 1 includes African dwarf frogs and Neocaridina shrimp. Its test
+          set has {hog.test.nImages} images, and the validation set is smaller.
+          Small score differences may be due to the limited sample. These scores
+          are separate from Phase 2 crop metrics.
         </div>
 
         <div className="tabs">
@@ -351,7 +355,7 @@ export default function Lab() {
                 <h3>{lab.dataset.total} photos total</h3>
                 <p>
                   Test has {hog.test.nImages} images, scored once per model. Hyperparameters and the best epoch were
-                  chosen on validation only.
+                  chosen using the validation set.
                 </p>
               </article>
             </div>
@@ -375,11 +379,11 @@ export default function Lab() {
                     <tr key={m.id}>
                       <td>{m.name}</td>
                       <td>frog vs shrimp</td>
-                      <td>{m.test ? pct(m.test.accuracy) : "—"}</td>
+                      <td>{m.test ? pct(m.test.accuracy) : "n/a"}</td>
                       <td>n/a</td>
-                      <td>{m.test ? num(m.test.macroF1) : "—"}</td>
+                      <td>{m.test ? num(m.test.macroF1) : "n/a"}</td>
                       <td>n/a</td>
-                      <td>{m.val ? num(m.val.macroF1) : "—"}</td>
+                      <td>{m.val ? num(m.val.macroF1) : "n/a"}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -639,10 +643,10 @@ export default function Lab() {
                     </td>
                     <td>pretrained, augmentation, class weights, 224 px</td>
                     <td>{num(cnn.val.macroF1)}</td>
-                    <td>—</td>
+                    <td>n/a</td>
                     <td>{pct(cnn.test.accuracy)}</td>
                     <td>{num(cnn.test.macroF1)}</td>
-                    <td>—</td>
+                    <td>n/a</td>
                   </tr>
                 )}
                 {(lab.ablation.length ? lab.ablation : ablationPlaceholders).map((row) => (
@@ -881,7 +885,7 @@ export default function Lab() {
               <h3>Still open</h3>
               <p>
                 Full-frame detector, Scan gallery scoring on verified held-out photos, and care-guide redirects from real
-                boxes — tracked in <code>TODO.md</code>.
+                boxes are tracked in <code>TODO.md</code>.
               </p>
             </article>
           </div>

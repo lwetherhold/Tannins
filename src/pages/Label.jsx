@@ -739,9 +739,11 @@ function LabelTool({ canPersist }) {
             </>
           ) : (
             <>
-              Click and drag on the image to draw a box. Gallery shows every frame with boxes overlaid — click a tile or
-              use the panel arrows / ← →. <code>[</code>/<code>]</code> cycle boxes · <code>c</code> copy from prev ·
-              Enter save.
+              Click and drag on the image to draw a box. The gallery shows every
+              frame with boxes overlaid. Click a tile, use the panel arrows, or
+              press ← or →. Press <code>[</code> or <code>]</code> to cycle
+              boxes, <code>c</code> to copy from the previous frame, and Enter
+              to save.
             </>
           )}
         </p>

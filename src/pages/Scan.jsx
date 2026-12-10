@@ -6,6 +6,7 @@ import { detectImage, warmupYolo } from "../lib/yoloInfer.js";
 import scanEval from "../data/scanEvalResults.json";
 
 const GALLERY_BASE = `${import.meta.env.BASE_URL}scan-gallery`;
+const COMPARISON_PAGE_SIZE = 25;
 
 const SET_LABELS = {
   held_out: "Held-out",
@@ -61,6 +62,7 @@ function matchesAnimal(item, animalFilter) {
 
 export default function Scan() {
   const inputRef = useRef(null);
+  const previewPanelRef = useRef(null);
   const [phase, setPhase] = useState("ready");
   const [uploadUrl, setUploadUrl] = useState("");
   const [uploadFile, setUploadFile] = useState(null);
@@ -79,9 +81,18 @@ export default function Scan() {
   const [publicFilter, setPublicFilter] = useState("all");
   const [animalFilter, setAnimalFilter] = useState("all");
   const [sourceFilter, setSourceFilter] = useState("all");
+  const [comparisonOpen, setComparisonOpen] = useState(false);
+  const [comparisonPage, setComparisonPage] = useState(1);
+  const [comparisonResults, setComparisonResults] = useState({});
+  const comparisonStartedPagesRef = useRef(new Set());
 
   const active = liveDets?.[activeIdx] || liveDets?.[0] || null;
   const selected = useMemo(() => gallery.find((g) => g.id === galleryId) || null, [gallery, galleryId]);
+  const comparisonPageCount = Math.max(1, Math.ceil(gallery.length / COMPARISON_PAGE_SIZE));
+  const comparisonPageItems = gallery.slice(
+    (comparisonPage - 1) * COMPARISON_PAGE_SIZE,
+    comparisonPage * COMPARISON_PAGE_SIZE,
+  );
 
   const scopedGallery = useMemo(() => {
     return gallery.filter((g) => {
@@ -118,6 +129,16 @@ export default function Scan() {
     return item.displayName || item.caption || fileLabel(item);
   }
 
+  function expectedTruth(item) {
+    const expectedId = item.expectedClassifierId;
+    if (expectedId) return galleryMeta?.labels?.[expectedId] || expectedId;
+    if (item.expectedSlug) {
+      const id = Object.keys(galleryMeta?.slugs || {}).find((key) => galleryMeta.slugs[key] === item.expectedSlug);
+      return id ? galleryMeta?.labels?.[id] || id : item.expectedSlug;
+    }
+    return null;
+  }
+
   useEffect(() => {
     warmupYolo().then((ok) => {
       if (!ok) warmupCnn();
@@ -148,6 +169,63 @@ export default function Scan() {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    if (!comparisonOpen || galleryLoading || !gallery.length || comparisonStartedPagesRef.current.has(comparisonPage)) {
+      return;
+    }
+    comparisonStartedPagesRef.current.add(comparisonPage);
+    const pageItems = gallery.slice(
+      (comparisonPage - 1) * COMPARISON_PAGE_SIZE,
+      comparisonPage * COMPARISON_PAGE_SIZE,
+    );
+
+    async function compareGallery() {
+      for (const item of pageItems) {
+        const source = `${GALLERY_BASE}/${item.id}`;
+        let result;
+        try {
+          let detections = null;
+          let model = "YOLO";
+          try {
+            const yolo = await detectImage(source);
+            if (yolo.detections?.length) {
+              detections = yolo.detections
+                .slice()
+                .sort((a, b) => b.conf - a.conf)
+                .map((d) => {
+                  const resolved = resolveDetection({ slug: d.slug, conf: d.conf, live: true });
+                  resolved.classId = d.classId;
+                  resolved.box = d.box;
+                  resolved.label = d.label;
+                  return resolved;
+                });
+            } else {
+              model = "CNN fallback";
+            }
+          } catch {
+            model = "CNN fallback";
+          }
+
+          if (!detections) {
+            const pred = await classifyImage(source);
+            const det = resolveDetection({ slug: pred.slug, conf: pred.confidence, live: true });
+            det.probs = pred.probs;
+            det.top = pred.top;
+            det.classId = pred.classId;
+            det.box = null;
+            detections = [det];
+          }
+          result = { item, detections, model, error: "" };
+        } catch (err) {
+          result = { item, detections: [], model: "Unavailable", error: err?.message || String(err) };
+        }
+        setComparisonResults((previous) => ({ ...previous, [item.id]: result }));
+      }
+    }
+
+    compareGallery();
+  }, [comparisonOpen, galleryLoading, gallery, comparisonPage]);
 
   async function runIdentify() {
     setError("");
@@ -251,6 +329,25 @@ export default function Scan() {
     setError("");
     setPhase("ready");
     if (inputRef.current) inputRef.current.value = "";
+  }
+
+  function showComparisonResult(result) {
+    setUploadUrl((prev) => {
+      if (prev?.startsWith("blob:")) URL.revokeObjectURL(prev);
+      return `${GALLERY_BASE}/${result.item.id}`;
+    });
+    setUploadFile(null);
+    setGalleryId(result.item.id);
+    setLiveDets(result.detections);
+    setActiveIdx(0);
+    setEngine(result.model === "YOLO" ? "yolo" : result.model === "CNN fallback" ? "cnn-fallback" : "");
+    setStatus("");
+    setError(result.error || "");
+    setPhase("results");
+    if (inputRef.current) inputRef.current.value = "";
+    requestAnimationFrame(() => {
+      previewPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
   }
 
   function pickRandomGallery() {
@@ -396,7 +493,7 @@ export default function Scan() {
               </div>
             ) : (
               <>
-                <div className="preview-wrap">
+                <div className="preview-wrap" ref={previewPanelRef}>
                   {uploadUrl ? (
                     <>
                       <img src={uploadUrl} alt="Selected photo" />
@@ -457,13 +554,29 @@ export default function Scan() {
                       : galleryId
                         ? galleryId.split("/").pop()
                         : "Your upload"}
-                    {liveDets
-                      ? ` · ${liveDets.length} detection${liveDets.length === 1 ? "" : "s"}${
-                          active
-                            ? ` · ${active.animal?.commonName || "result"} ${Math.round((active.conf || 0) * 100)}%`
-                            : ""
-                        }`
-                      : ""}
+                    {liveDets && (
+                      <>
+                        {` · ${liveDets.length} detection${liveDets.length === 1 ? "" : "s"}`}
+                        {active && (
+                          <>
+                            {` · ${active.animal?.commonName || "result"}`}
+                            {active.animal?.scientificName && (
+                              <span
+                                style={{
+                                  marginLeft: "0.35rem",
+                                  fontSize: "0.9em",
+                                  color: "rgba(255, 255, 255, 0.62)",
+                                  fontStyle: "italic",
+                                }}
+                              >
+                                {active.animal.scientificName}
+                              </span>
+                            )}
+                            {` ${Math.round((active.conf || 0) * 100)}%`}
+                          </>
+                        )}
+                      </>
+                    )}
                   </p>
                 )}
                 <div className="scan-preview-actions">
@@ -518,9 +631,21 @@ export default function Scan() {
                       <b>{d.animal?.commonName || d.label}</b>
                       <div className="tiny muted">
                         {Math.round((d.conf || 0) * 100)}% confidence
-                        {d.animal?.scientificName ? ` · ${d.animal.scientificName}` : ""}
                         {d.box ? " · boxed" : " · no box"}
                       </div>
+                      {d.animal?.scientificName && (
+                        <div
+                          className="tiny"
+                          style={{
+                            marginTop: "0.1rem",
+                            fontSize: "0.9em",
+                            color: "rgba(255, 255, 255, 0.62)",
+                            fontStyle: "italic",
+                          }}
+                        >
+                          {d.animal.scientificName}
+                        </div>
+                      )}
                     </button>
                   ))}
                 </div>
@@ -642,20 +767,21 @@ export default function Scan() {
             </summary>
             <h3 style={{ margin: "0.7rem 0 0.35rem" }}>Pilot checklist</h3>
             <p className="tiny muted">
-              Outside photos with known labels, kept out of training, used only to spot-check Scan.
-              Lab crop scores are a different test.
+              These outside photos have known labels, were not used for training, and provide a spot-check of Scan.
+              This score uses full photos; Lab scores use cropped images.
             </p>
             {pilotSet.status === "evaluated" && (
               <p className="tiny muted">
                 Latest pilot score: {pilotSet.nImages} photos, {pct(pilotSet.accuracy)} correct overall.
-                Macro-F1 {pilotSet.macroF1} is the average of each species' F1 (balance score). Rare or
-                missed species pull that number down. Only single-animal photos with a clear expected
-                label count.
+                Macro-F1 {pilotSet.macroF1} is the average of each species' F1 (balance score). Species with
+                few photos or low scores can lower the average. Only single-animal photos with a clear
+                expected label are counted.
               </p>
             )}
             <p className="tiny muted">
               Status is about how full the photo set is: <b>ok</b> = about 3-5 photos, <b>partial</b> =
-              fewer than that, <b>unfilled</b> = none yet. Correct and F1 are from the scored pilot run.
+              fewer than that, <b>unfilled</b> = none yet. The Correct and F1 columns show results from the
+              scored pilot run.
             </p>
             <table className="table">
               <thead>
@@ -689,6 +815,103 @@ export default function Scan() {
                 })}
               </tbody>
             </table>
+          </details>
+        </section>
+
+        <section className="card" style={{ marginTop: "0.75rem" }}>
+          <details
+            className="scan-eval-details"
+            onToggle={(event) => setComparisonOpen(event.currentTarget.open)}
+          >
+            <summary className="kicker" style={{ cursor: "pointer" }}>
+              Comparison
+            </summary>
+            <p className="tiny muted" style={{ marginTop: "0.7rem" }}>
+              Scan results are shown 25 photos at a time. YOLO draws boxes around detected animals.
+              Photos without boxes use the CNN classifier. The gallery label is shown when available.
+            </p>
+            {galleryLoading ? (
+              <p className="tiny muted">Loading gallery photos…</p>
+            ) : !gallery.length ? (
+              <p className="tiny muted">No gallery photos are available for comparison.</p>
+            ) : (
+              <>
+                <p className="tiny muted">
+                  {Object.keys(comparisonResults).length} of {gallery.length} photos processed.
+                </p>
+                <div className="tabs" style={{ margin: "0.7rem 0" }}>
+                  <button
+                    type="button"
+                    className="btn ghost"
+                    disabled={comparisonPage <= 1}
+                    onClick={() => setComparisonPage((page) => Math.max(1, page - 1))}
+                  >
+                    Previous
+                  </button>
+                  <span className="tiny muted" style={{ alignSelf: "center" }}>
+                    Page {comparisonPage} / {comparisonPageCount}
+                  </span>
+                  <button
+                    type="button"
+                    className="btn ghost"
+                    disabled={comparisonPage >= comparisonPageCount}
+                    onClick={() => setComparisonPage((page) => Math.min(comparisonPageCount, page + 1))}
+                  >
+                    Next
+                  </button>
+                </div>
+                <div className="scan-gallery-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))" }}>
+                  {comparisonPageItems.map((item) => {
+                    const result = comparisonResults[item.id];
+                    if (!result) return null;
+                    const { detections, model, error } = result;
+                    const truth = expectedTruth(item);
+                    return (
+                      <button
+                        type="button"
+                        className="card"
+                        key={item.id}
+                        onClick={() => showComparisonResult(result)}
+                        style={{ display: "block", width: "100%", padding: "0.6rem", minWidth: 0, textAlign: "left", color: "inherit", cursor: "pointer" }}
+                      >
+                        <div style={{ position: "relative", overflow: "hidden", borderRadius: "0.7rem" }}>
+                          <img
+                            src={`${GALLERY_BASE}/${item.id}`}
+                            alt={`${thumbSubtitle(item)} with Scan predictions`}
+                            loading="lazy"
+                            style={{ display: "block", width: "100%", height: "auto" }}
+                          />
+                          {detections.map((d, index) => {
+                            if (!d.box) return null;
+                            const { x, y, w, h } = d.box;
+                            return (
+                              <div
+                                key={`${d.classId}-${index}`}
+                                className="bbox"
+                                style={{ left: `${x * 100}%`, top: `${y * 100}%`, width: `${w * 100}%`, height: `${h * 100}%` }}
+                              >
+                                <span>{d.animal?.commonName || d.label} {Math.round((d.conf || 0) * 100)}%</span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                        <div className="tiny" style={{ marginTop: "0.55rem" }}>
+                          <b>{thumbSubtitle(item)}</b>
+                          <div className="muted">Model: {model}</div>
+                          {truth && <div>Truth: {truth}</div>}
+                          {detections.some((d) => !d.box) && (
+                            <div className="muted">
+                              Prediction: {detections.map((d) => `${d.animal?.commonName || d.label} (${Math.round((d.conf || 0) * 100)}%)`).join(", ")}
+                            </div>
+                          )}
+                          {error && <div style={{ color: "var(--blush)" }}>Error: {error}</div>}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            )}
           </details>
         </section>
 

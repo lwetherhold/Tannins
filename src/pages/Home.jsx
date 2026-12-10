@@ -78,27 +78,27 @@ export default function Home() {
 
         <section className="section">
           <div className="kicker">how a visit works</div>
-          <h2>Photo in. Care out.</h2>
+          <h2>From photo to care guide</h2>
           <div className="grid three steps">
             <article className="card">
               <h3>Look at a picture</h3>
               <p>
-                Upload a tank photo on Scan. The live path runs a multi-class
-                ResNet in the browser, then opens a care guide.
+                Upload a tank photo on Scan. A ResNet image model runs in the
+                browser and opens the matching care guide.
               </p>
             </article>
             <article className="card">
               <h3>Compare methods</h3>
               <p>
-                Classical HOG+SVM vs deep ResNet is compared on the Lab page.
-                Scan itself is the product demo: photo → species → care guide.
+                The Lab page compares a traditional image method with a ResNet
+                model. Scan turns a photo into a species result and care guide.
               </p>
             </article>
             <article className="card">
-              <h3>Open the honest guide</h3>
+              <h3>Read a care guide</h3>
               <p>
-                Habitat, tank size, diet, tank mates, and sources. Bettas do
-                not live in bowls. Goldfish are carp. Frogs need sand.
+                Each guide covers habitat, tank size, diet, tank mates, and
+                sources. It explains the space and care each animal needs.
               </p>
             </article>
           </div>
@@ -108,7 +108,7 @@ export default function Home() {
           <div className="split-head">
             <div>
               <div className="kicker">what we will try to recognize</div>
-              <h2>Fish, dwarf shrimp, frogs.</h2>
+              <h2>Fish, shrimp, and frogs</h2>
             </div>
             <Link className="btn tiny ghost" to="/guides">
               All guides
@@ -151,24 +151,23 @@ export default function Home() {
         <section className="section grid two">
           <article className="card">
             <div className="kicker">why this exists</div>
-            <h2>People get fed awful info at the register.</h2>
+            <h2>Good care starts with good information.</h2>
             <p>
-              A betta, a goldfish, or a pleco goes home in a tiny tank with
-              rainbow gravel, fake plants, and the pineapple of death. Tannins
-              is supposed to answer “what is this animal” and then “what does
-              it actually need,” including what the water looks like where it
-              comes from.
+              Bettas, goldfish, and plecos are often sold with care advice that
+              leaves out their space and habitat needs. Tannins pairs animal
+              identification with practical care information and details about
+              the animal’s natural environment.
             </p>
             <Link className="btn tiny" to="/about">
-              Read the ethics page
+              About Tannins
             </Link>
           </article>
           <article className="card">
             <div className="kicker">CS 559</div>
             <h2>The experiment sits in the lab.</h2>
             <p>
-              Classical vs deep models, confusion matrices, failure cases.
-              The website is the demo. The graded work is the comparison.
+              The Lab page reports model comparisons, confusion matrices, and
+              failure cases from the class project.
             </p>
             <Link className="btn tiny ghost" to="/lab">
               Open the lab

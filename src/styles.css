@@ -61,6 +61,23 @@ body {
   min-height: 100vh;
 }
 
+body:has(.microfauna-page) {
+  background:
+    radial-gradient(ellipse at 15% 8%, rgba(158, 164, 169, 0.20), transparent 40%),
+    radial-gradient(ellipse at 88% 24%, rgba(110, 116, 121, 0.16), transparent 40%),
+    linear-gradient(180deg, #24272a 0%, #17191b 55%, #101112 100%);
+}
+body:has(.microfauna-page)::before {
+  background:
+    radial-gradient(ellipse at 45% 0%, rgba(190, 195, 199, 0.12), transparent 42%),
+    radial-gradient(ellipse at 50% 100%, rgba(80, 85, 90, 0.12), transparent 48%);
+}
+body:has(.microfauna-page) .nav,
+body:has(.microfauna-page) .footer,
+body:has(.microfauna-page) .scene {
+  filter: grayscale(1);
+}
+
 body::before {
   content: "";
   position: fixed;
@@ -241,6 +258,16 @@ p {
   color: var(--foam-dim);
 }
 
+.nav-lock {
+  width: 0.78rem;
+  height: 0.78rem;
+  margin-right: 0.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  vertical-align: -0.08rem;
+}
+
 .nav-links a:hover,
 .nav-links a.active {
   background: rgba(255, 214, 160, 0.14);
@@ -255,6 +282,63 @@ p {
 .page {
   padding: 2.2rem 0 4.5rem;
   flex: 1;
+}
+
+.microfauna-page {
+  filter: grayscale(0.82);
+  background: linear-gradient(180deg, rgba(115, 119, 122, 0.17), rgba(34, 37, 40, 0.22));
+}
+
+.standalone-guide {
+  min-height: 100vh;
+  padding: 1.2rem 0 3rem;
+}
+.standalone-guide-top {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1rem;
+}
+.standalone-guide-top .brand { text-decoration: none; }
+.standalone-guide-top .brand span { display: block; font-size: .7rem; color: var(--muted); letter-spacing: .12em; }
+.guide-toc { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0; }
+.guide-toc a { padding: .45rem .7rem; border: 1px solid var(--line); border-radius: 999px; color: var(--foam); text-decoration: none; }
+.guide-toc a:hover { background: var(--glass-2); }
+.standalone-guide .guide-block { scroll-margin-top: 1rem; margin: 1rem 0; }
+.standalone-guide-footer { width: min(1120px, calc(100% - 2rem)); margin: 2rem auto 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+.standalone-guide-footer a { color: var(--foam); }
+.checkin-original { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.6; background: rgba(0,0,0,.22); border: 1px solid var(--line); border-radius: 1rem; padding: 1.25rem; }
+
+.microfauna-page .card,
+.microfauna-page .notice {
+  border-color: rgba(220, 224, 226, 0.2);
+  background-color: rgba(62, 66, 69, 0.38);
+}
+
+.microfauna-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.microfauna-lock {
+  flex: 0 0 auto;
+  font-size: 1rem;
+  filter: grayscale(1);
+}
+
+.microfauna-warning {
+  border-left: 3px solid #d2b36f;
+  padding: 0.55rem 0.7rem;
+  background: rgba(210, 179, 111, 0.1);
+  border-radius: 0.25rem;
+}
+
+.microfauna-warning a {
+  white-space: nowrap;
 }
 
 .hero {
@@ -364,6 +448,30 @@ p {
 
 .chip.quiet {
   cursor: default;
+}
+
+.difficulty-tag.difficulty-beginner {
+  color: #c8efc2;
+  background: rgba(76, 145, 74, 0.22);
+  border-color: rgba(142, 207, 133, 0.52);
+}
+
+.difficulty-tag.difficulty-intermediate {
+  color: #f5dfa0;
+  background: rgba(185, 145, 38, 0.2);
+  border-color: rgba(225, 188, 89, 0.5);
+}
+
+.difficulty-tag.difficulty-advanced {
+  color: #ffc0b8;
+  background: rgba(171, 55, 47, 0.24);
+  border-color: rgba(224, 111, 99, 0.52);
+}
+
+.difficulty-tag.difficulty-expert {
+  color: #dec4ff;
+  background: rgba(115, 66, 169, 0.26);
+  border-color: rgba(177, 129, 228, 0.55);
 }
 
 .grid,
@@ -1786,4 +1894,18 @@ a.submit-file {
   color: #1a0c06;
   background: var(--tea);
   border-radius: 0.2rem;
+}
+
+.guides-headline-cycle {
+  display: inline-block;
+  animation: guides-headline-in 420ms ease both;
+}
+
+@keyframes guides-headline-in {
+  from { opacity: 0; transform: translateY(0.35em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guides-headline-cycle { animation: none; }
 }

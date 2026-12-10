@@ -4,7 +4,7 @@ Pattern from CS559 HA1–HA3 packages:
   - named folder tannins_submission/ + zip at repo root
   - report, presentation, contributions, metrics/figures, code
   - live Pages copy under public/submission/ (flat, untruncated tabs on /submit)
-  - does NOT ship course assignment text or format.zip
+  - includes the supplied project check-in text; does not ship format.zip
 
     python scripts/build_submission_package.py
 """
@@ -20,21 +20,7 @@ PKG = ROOT / "tannins_submission"
 ZIP = ROOT / "tannins_submission.zip"
 PUBLIC = ROOT / "public" / "submission"
 
-CODE_SCRIPTS = [
-    "prepare_detection_dataset.py",
-    "verify_detection_crops.py",
-    "train_detect_hog_svm.py",
-    "train_detect_cnn.py",
-    "export_detect_onnx.py",
-    "prepare_dataset.py",
-    "train_hog_svm.py",
-    "evaluate.py",
-    "train_cnn.py",
-    "evaluate_cnn.py",
-    "export_site.py",
-    "common.py",
-    "cnn_common.py",
-]
+CODE_SCRIPTS = sorted(path.name for path in (ROOT / "ml").glob("*.py"))
 
 
 def copy_file(src: Path, dest: Path) -> None:
@@ -112,6 +98,7 @@ def write_index_html(dest: Path) -> None:
             <a href="docs/report/tannins_ieee.md">Markdown</a></li>
         <li><a href="docs/presentation/Tannins_CS559_presentation.pptx">Presentation (PPTX)</a></li>
         <li><a href="docs/statement_of_contributions.md">Statement of contributions</a></li>
+        <li><a href="docs/project_checkin1/response1.txt">Project check-in response</a></li>
         <li><a href="SUBMISSION_README.md">Package README</a></li>
       </ul>
     </div>
@@ -147,11 +134,12 @@ contributions, metrics/figures, and runnable ML scripts.
 | `index.html` | Entry page with live-site links (HA-style) |
 | `docs/report/` | IEEE **two-column** draft: Word (from course template), PDF, LaTeX, Markdown |
 | `docs/presentation/Tannins_CS559_presentation.pptx` | Brand cover and six timed sections |
-| `docs/statement_of_contributions.md` | Team contributions (fill names/%) |
+| `docs/statement_of_contributions.md` | Team members and contribution details |
+| `docs/project_checkin1/response1.txt` | Supplied project check-in response |
 | `ml/results/`, `ml/figures/`, `src/data/labResults.json` | Numbers & plots cited in the report |
 | `ml/*.py` | Reproduce Phase-1 + detection-crop experiments |
 
-## Do **not** expect `format.zip` here
+## Course template files
 
 The IEEE blank template stays local under `docs/ieee_format/`. Use it to polish the
 final graded PDF if required; this zip ships the filled draft (Word + TeX + MD).
@@ -193,6 +181,7 @@ def _clear_dir(path: Path) -> None:
 def sync_public_submission() -> None:
     """Flat mirror for Vite/Pages: public/submission/{report,presentation,figures,results,code}/."""
     _clear_dir(PUBLIC)
+    copy_file(ZIP, PUBLIC / "tannins_submission.zip")
 
     copy_file(ROOT / "docs" / "report" / "tannins_ieee.md", PUBLIC / "report" / "tannins_ieee.md")
     copy_file(ROOT / "docs" / "report" / "tannins_ieee.tex", PUBLIC / "report" / "tannins_ieee.tex")
@@ -210,6 +199,10 @@ def sync_public_submission() -> None:
     copy_file(
         ROOT / "docs" / "statement_of_contributions.md",
         PUBLIC / "statement_of_contributions.md",
+    )
+    copy_file(
+        ROOT / "docs" / "project_checkin1" / "response1.txt",
+        PUBLIC / "checkin" / "project_checkin_response.txt",
     )
     copy_tree_files(ROOT / "ml" / "figures", PUBLIC / "figures", ("*.png",))
 
@@ -266,6 +259,7 @@ def main() -> None:
         "docs/presentation/slides.md",
         "docs/presentation/Tannins_CS559_presentation.pptx",
         "docs/statement_of_contributions.md",
+        "docs/project_checkin1/response1.txt",
         "docs/PRODUCT.md",
         "docs/ai_tool_log.md",
         "README.md",
@@ -301,10 +295,7 @@ def main() -> None:
     copy_file(ROOT / "src" / "data" / "labResults.json", PKG / "src" / "data" / "labResults.json")
     copy_file(ROOT / "src" / "data" / "labelClasses.json", PKG / "src" / "data" / "labelClasses.json")
 
-    for name in CODE_SCRIPTS + [
-        "run_cnn_experiments.py",
-        "export_onnx.py",
-    ]:
+    for name in CODE_SCRIPTS:
         copy_file(ROOT / "ml" / name, PKG / "ml" / name)
 
     for rel in [
