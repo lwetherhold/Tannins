@@ -1,6 +1,6 @@
 % Tannins IEEE two-column report (IEEEtran). Target <=8 pages.
 % python scripts/build_ieee_pdf.py
-\documentclass[conference]{IEEEtran}
+\documentclass[12pt,conference]{IEEEtran}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
@@ -174,8 +174,15 @@ Endler and golden tetra each had two test crops, so individual predictions can s
 
 \begin{figure}[!t]
 \centering
+\includegraphics[width=\columnwidth]{confusion_hog_svm_test.png}
+\caption{Phase-1 HOG+SVM test confusion matrix (frog vs.\ shrimp).}
+\label{fig:hog_cm}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
 \includegraphics[width=\columnwidth]{confusion_cnn_test.png}
-\caption{Phase-1 ResNet-18 test confusion (frog vs.\ shrimp).}
+\caption{Phase-1 ResNet-18 test confusion matrix (frog vs.\ shrimp).}
 \label{fig:cnn_cm}
 \end{figure}
 
@@ -189,12 +196,125 @@ Endler and golden tetra each had two test crops, so individual predictions can s
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{failures_comparison.png}
-\caption{Qualitative success and failure examples.}
+\caption{Phase-1 qualitative success and failure examples.}
 \label{fig:fail}
 \end{figure}
 
-Following the course guide, we report four result types: convergence curves (Fig.~\ref{fig:curves}), hyperparameter sensitivity (Fig.~\ref{fig:tune}), quantitative comparison (Table~\ref{tab:main}), and qualitative visuals (Fig.~\ref{fig:fail}), plus CNN ablation (Fig.~\ref{fig:ablation}).
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{detect_cnn_curves.png}
+\caption{Phase-2 crop ResNet-18 training and validation curves on the rebuilt 5,271-crop manifest.}
+\label{fig:p2_curves}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.72\textwidth]{detect_cnn_confusion.png}
+\caption{Phase-2 crop ResNet-18 test confusion matrix across all 11 classifier classes ($n=760$).}
+\label{fig:p2_cm}
+\end{figure*}
+
+\begin{figure*}[!p]
+\centering
+\includegraphics[width=0.92\textwidth,height=0.84\textheight,keepaspectratio]{detect_cnn_correct.png}
+\caption{Phase-2 crop ResNet-18 correct test predictions across 24 unique crops from prior and rebuilt montages.}
+\label{fig:p2_ok}
+\end{figure*}
+
+\begin{figure*}[!p]
+\centering
+\includegraphics[width=0.92\textwidth,height=0.84\textheight,keepaspectratio]{detect_cnn_incorrect.png}
+\caption{Phase-2 crop ResNet-18 incorrect test predictions across 18 unique crops from prior and rebuilt montages.}
+\label{fig:p2_err}
+\end{figure*}
+
+Following the course guide, we report four result types: convergence curves (Figs.~\ref{fig:curves} and \ref{fig:p2_curves}), hyperparameter sensitivity (Fig.~\ref{fig:tune}), quantitative comparison (Table~\ref{tab:main}), and qualitative visuals (Figs.~\ref{fig:fail}, \ref{fig:p2_ok}, and \ref{fig:p2_err}), plus confusion matrices (Figs.~\ref{fig:hog_cm}, \ref{fig:cnn_cm}, and \ref{fig:p2_cm}) and CNN ablation (Fig.~\ref{fig:ablation}).
 Ablations show that ImageNet initialization and fine-tuning matter more than modest augmentation changes on this small set.
+
+\begin{table}[!t]
+\caption{Rebuilt Phase-2 Crop Manifest by Source (5,271 Crops, 2,233 Frames)}
+\label{tab:sources}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Source & Crops & Verified Raw Match \\
+\midrule
+Owner tank frames & 985 & 985 / 985 \\
+Partner fish-detect frames & 312 & 312 / 312 \\
+Ikan Hias v2 (Roboflow) & 1,991 & 1,991 / 1,991 \\
+AquariumAI v2 (Roboflow) & 585 & 585 / 585 \\
+AquaAI Fresh Water v1 (no ADF) & 1,398 & 1,398 / 1,398 \\
+\midrule
+Total (11 classes) & 5,271 & 5,271 / 5,271 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Phase-2 Per-Class Test F1 on Rebuilt Crops ($n=760$)}
+\label{tab:p2_perclass}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Classifier Class & Support & HOG+SVM F1 & ResNet-18 F1 \\
+\midrule
+African dwarf frog & 41 & 0.462 & 0.791 \\
+Betta & 55 & 0.705 & 0.901 \\
+Celestial pearl danio & 30 & 0.681 & 0.967 \\
+Endler guppy & 2 & 0.000 & 0.667 \\
+Golden tetra & 2 & 0.000 & 0.500 \\
+Guppy & 142 & 0.529 & 0.779 \\
+Kuhli loach & 25 & 0.500 & 0.696 \\
+Neocaridina & 185 & 0.676 & 0.846 \\
+Neon tetra & 140 & 0.610 & 0.878 \\
+Platy & 102 & 0.331 & 0.764 \\
+Zebra danio & 36 & 0.776 & 0.901 \\
+\midrule
+Macro average & 760 & 0.479 & 0.790 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Raw-Frame Rebuild and Live YOLO Detector}
+An audit of the initial Phase-2 crop directory found that earlier inventory fallbacks had substituted mismatched crops for 44\% of external rows when raw trees were absent.
+We removed the fallback, rebuilt every crop directly from its annotated raw frame with 10\% padding, and verified 5,271 of 5,271 crops against raw pixels (Table~\ref{tab:sources}).
+Retraining on the verified crops lowered both crop scores (HOG+SVM to 0.586 accuracy / 0.479 macro-F1; ResNet-18 to 0.829 / 0.790) while removing artificial leakage.
+
+On the live Scan page, a fine-tuned YOLOv8n detector trained on the same 2,233 full frames and 5,286 boxes (11 classes, AquaAI ADF held out) reaches validation mAP@50 of 0.611 and mAP@50--95 of 0.415 (Table~\ref{tab:yolo}).
+The browser runs the quantized int8 ONNX model locally without a server, draws clickable bounding boxes, and opens each species care guide as a standalone page in a new tab.
+When YOLO finds no boxes, Scan falls back to the crop ResNet-18 ONNX classifier.
+
+\begin{table}[!t]
+\caption{Expanded YOLOv8n Validation AP@50 by Class (2,233 Frames, 5,286 Boxes)}
+\label{tab:yolo}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Classifier Class & Boxes & Val AP@50 \\
+\midrule
+African dwarf frog & 271 & 0.679 \\
+Betta & 340 & 0.705 \\
+Celestial pearl danio & 150 & 0.910 \\
+Endler guppy & 12 & 0.031 \\
+Golden tetra & 12 & 0.995 \\
+Guppy & 1,009 & 0.518 \\
+Kuhli loach & 148 & 0.706 \\
+Neocaridina shrimp & 1,122 & 0.660 \\
+Neon tetra & 1,212 & 0.415 \\
+Platy & 781 & 0.293 \\
+Zebra danio & 229 & 0.807 \\
+\midrule
+Overall mAP@50 / mAP@50--95 & 5,286 & 0.611 / 0.415 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ethical Care Guides and Web Architecture}
+Every detected species links directly to a standalone care guide rendered outside the main site navigation so users can bookmark, print, or keep a species sheet open in its own browser tab.
+Guides document minimum tank volume, temperature, social group size, diet, substrate, and common husbandry pitfalls sourced from Seriously Fish, PlanetCatfish, FishBase, and aquarium care references.
+All inference runs client-side in WebAssembly via ONNX Runtime Web, so user tank photos never leave the browser.
+The Lab page surfaces both Phase~1 (whole-image binary frog vs.\ shrimp) and Phase~2 (11-class crops) tables, curves, confusion matrices, and the unified 42-crop success and failure montages.
+The Submit page mirrors all source scripts, metrics, figures, slides, and report formats so graders can inspect every artifact directly.
 
 \subsection{Analysis}
 Transfer learning helps when minority classes are scarce.
@@ -204,6 +324,17 @@ Owner and partner domains differ in background and framing.
 Failures concentrate on rare classes, low contrast against plants, and busy whole-frame uploads.
 Hypotheses include domain shift, imbalance, reflections/occlusion, and the mismatch between crop training and wide user uploads (partly addressed by YOLO boxes).
 Training, evaluation, and visualization scripts are separated so the package stays reproducible; the public site reads JSON metrics and ONNX weights.
+
+\subsection{Threats to Validity and Reproducibility}
+Several limitations bound how these scores should be interpreted.
+First, Phase~1 evaluates on 45 held-out test images, so accuracy carries a wide confidence interval even though the classical-to-deep gap is large.
+Second, Phase~2 crop evaluation isolates ground-truth bounding boxes and does not measure full-frame localization errors; live Scan performance depends on YOLOv8n recall and precision on cluttered user tanks.
+Third, Endler guppy and golden tetra each have only 12 boxes total (two test crops), making their per-class F1 and AP@50 sensitive to single mistakes.
+Fourth, AquaAI Fresh Water African dwarf frog images remain quarantined after species-mismatch checks, so frog coverage still relies on owner and AquariumAI photos.
+Fifth, int8 dynamic quantization reduces browser ONNX size by roughly 4$\times$ at a modest parity cost documented in \texttt{detect\_onnx\_parity.json}.
+
+All experiments are scripted with fixed seed~42 and separated into dataset preparation, training, evaluation, plotting, and web export (\texttt{ml/prepare\_detection\_dataset.py}, \texttt{ml/verify\_detection\_crops.py}, \texttt{ml/train\_detect\_hog\_svm.py}, \texttt{ml/train\_detect\_cnn.py}, \texttt{ml/train\_yolo\_detect.py}, and \texttt{ml/export\_detect\_site.py}).
+Graders can reproduce the full pipeline from \texttt{ml/requirements.txt} or inspect every figure, JSON artifact, slide deck, and standalone care guide directly on the live site and submission archive.
 
 \section{Conclusion}
 Tannins delivers a clear classical versus deep Phase~1 baseline, a multi-species crop path for Lab, and a live Scan experience that draws boxes and opens ethical care guides.
